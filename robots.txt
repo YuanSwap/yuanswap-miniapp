@@ -1,0 +1,8 @@
+# YuanSwap Mini App — robots.txt (2026-12-06)
+# Allow all public content; the admin panel is an owner-only tool
+# with no public content, so crawlers are kept out of it.
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+Sitemap: https://yuanswap.github.io/yuanswap-miniapp/sitemap.xml

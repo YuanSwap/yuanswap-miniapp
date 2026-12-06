@@ -243,6 +243,14 @@ h2.screen-title { font-size: 20px; font-weight: 700; margin: 4px 0 4px; letter-s
 }
 .brand-lockup h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
 .brand-lockup .brand-sub { font-size: 11px; color: var(--muted); font-weight: 500; }
+/* v12 logo (logo-09 Orbit+Flag lockup): object-fit:cover crops the lockup's
+   white margins (content bbox x440-1464 / y176-1138 of 1920x1280) so the
+   symbol + wordmark fill the tile. The wordmark is inside the image, so
+   no <h1> text sits next to it. */
+.brand-logo {
+  width: 118px; height: 111px; object-fit: cover; object-position: center;
+  border-radius: 10px; background: #FFFFFF; flex: none; display: block;
+}
 .lang-btn {
   display: inline-flex; align-items: center; gap: 5px;
   background: var(--surface-1); color: var(--gold-dark); border: 1px solid var(--border);
@@ -1224,3 +1232,39 @@ body.hero-off .hero-glow { animation-play-state: paused; }
 .sec-row b { color: var(--text); font-weight: 600; }
 #pfDisplayId { font-weight: 700; }
 #walletDepositMethodSeg, #walletWithdrawCurSeg { margin: 8px 0; }
+
+/* v12 (2026-12-06): Account Center — white + gold, no green. Chips use
+   ONLY the spec §5.2 vocabulary: gold filled (On / Verified / Active),
+   grey outline (Off / Not verified), gold outline (Pending / cooling),
+   red outline (Rejected), red filled (Frozen). Success is a gold check
+   + dark text — never green. */
+.acct-section h3 { border-inline-start: 3px solid var(--yellow); padding-inline-start: 9px; }
+.acct-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.acct-row b { color: var(--text); font-weight: 600; }
+.acct-chip-btn { background: none; border: none; padding: 0; cursor: pointer; }
+.acct-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.acct-chip-gold { background: var(--yellow); color: #0B0E11; }
+.acct-chip-outline { background: #FFFFFF; color: var(--text); border: 1px solid #B9BEC6; }
+.acct-chip-gold-outline { background: #FFFFFF; color: var(--text); border: 1px solid var(--yellow-deep); }
+.acct-chip-red-outline { background: #FFFFFF; color: var(--text); border: 1px solid var(--red); }
+.acct-chip-red-filled { background: var(--red); color: #FFFFFF; }
+.acct-score-bar { height: 8px; border-radius: 4px; background: #ECECEC; overflow: hidden; margin: 8px 0 4px; cursor: pointer; }
+.acct-score-fill { height: 100%; width: 0%; background: var(--gold-grad); border-radius: 4px; transition: width 300ms var(--ease); }
+.acct-level-row { border: 1px solid var(--border); border-radius: var(--r-md); padding: 10px 12px; margin: 8px 0; }
+.acct-level-row.acct-current { border-color: var(--yellow-deep); background: var(--yellow-tint); }
+.acct-level-row b { font-size: 14px; }
+.acct-frozen-banner { background: var(--red-tint); border: 1px solid var(--red); color: var(--red-pressed); font-weight: 600; border-radius: var(--r-md); padding: 10px 12px; }
+.acct-toast { background: var(--yellow); color: #0B0E11; font-weight: 700; border-radius: var(--r-md); padding: 10px 12px; text-align: center; }
+.acct-toast button { background: #FFFFFF; border: 1px solid var(--yellow-deep); color: #0B0E11; border-radius: var(--r-pill); padding: 4px 12px; font-weight: 700; cursor: pointer; margin-inline-start: 8px; }
+.acct-wl-list { list-style: none; margin: 8px 0 0; padding: 0; }
+.acct-wl-entry { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 2px; border-bottom: 1px solid var(--border-soft); }
+.acct-wl-entry:last-child { border-bottom: none; }
+.acct-wl-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+.acct-wl-actions button { background: none; border: 1px solid var(--red); color: var(--red); border-radius: var(--r-pill); padding: 3px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.acct-activity { list-style: none; margin: 0; padding: 0; }
+.acct-activity li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 2px; border-bottom: 1px solid var(--border-soft); font-size: 13px; }
+.acct-activity li:last-child { border-bottom: none; }
+#acctCopyIdBtn { background: var(--surface-2); border: 1px solid var(--border); color: var(--gold-dark); border-radius: var(--r-pill); padding: 3px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+#acctOverviewEmailAdd { background: none; border: 1px solid var(--yellow-deep); color: var(--gold-dark); border-radius: var(--r-pill); padding: 3px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+.danger-btn { background: #FFFFFF; border: 1px solid var(--red); color: var(--red); border-radius: var(--r-md); padding: 10px 14px; font-size: 14px; font-weight: 700; cursor: pointer; }
+#acctWlTypeSeg, #secTotpDisableModeSeg { margin: 8px 0; }

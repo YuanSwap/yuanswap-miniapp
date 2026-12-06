@@ -8,7 +8,10 @@
    (snap.owner, set by the bot — never hardcoded here). The
    client-side gate is UI only — the bot re-checks the owner id on
    every action. Snapshots older than 60 minutes are refused (v9.1
-   P-4a). Per-user page (v10): SNAP.user_detail carries one member's
+   P-4a) — v12: an expired link shows its own "link expired, get a
+   fresh one from /admin" gate instead of the generic "no data" gate,
+   and the bot's panel button now carries a fresh snapshot, so the
+   panel opens in one tap. Per-user page (v10): SNAP.user_detail carries one member's
    full account; actions from that page carry from_user so the bot's
    fresh link re-opens the same page.
    v11: the per-user page also shows the account profile (display ID,
@@ -16,6 +19,14 @@
    (password set / email verified / TOTP) from user_detail.profile
    and user_detail.security; the members list shows the display ID
    (members row index 12) alongside the name.
+   v12 (spec §10): per-user page gains rev + frozen state (+ freeze /
+   unfreeze actions), verification level / reviewed-by / submissions
+   count, security score + all five flags + recovery codes left,
+   the masked whitelist, the last 20 activity events and the
+   Telegram session; the overview tab gains security-level / frozen /
+   whitelist stats. Admin snapshot stays v:10. Support TOTP disable
+   (admin_totp_disable) needs a typed reason. Visa tab fixed (D6):
+   switchTab now lists all 8 tabs.
    No secrets, no payment details, no verification photos ever render
    here. No demo/trial wording. No green text. */
 (function () {
@@ -30,7 +41,8 @@
       gate_title: "لوحة تحكم admin",
       gate_need_tg: "هذه اللوحة لصاحب الموقع فقط. افتحها من زر «فتح YuanSwap» داخل بوت @YuanSwapbot، أو من رابط اللوحة الذي يرسله البوت في المحادثة.",
       gate_denied: "هذا الحساب ليس حساب admin. هذه اللوحة لصاحب الموقع فقط.",
-      gate_no_data: "لا توجد بيانات بعد. اضغط «طلب البيانات» وسيرسل لك البوت رابطاً جديداً بالبيانات المحدّثة في المحادثة.",
+      gate_no_data: "لا توجد بيانات بعد — هذا الرابط بلا بيانات. اضغط «طلب البيانات» أو أرسل /admin في البوت ليصلك رابط جديد بالبيانات المحدّثة.",
+      gate_expired: "انتهت صلاحية هذا الرابط — الروابط صالحة 60 دقيقة فقط. اضغط «طلب البيانات» أو أرسل /admin في البوت ليصلك رابط جديد.",
       gate_note: "لا توجد هنا أي بيانات حساسة، ولا كلمات سر، ولا تفاصيل دفع — كل الإجراءات تتم في البوت.",
       request_data: "طلب البيانات",
       refresh: "تحديث البيانات",
@@ -47,6 +59,8 @@
       stat_verify_p: "توثيق معلّق", stat_verify_a: "توثيق مقبول", stat_verify_r: "توثيق مرفوض",
       stat_wallet_p: "طلبات محفظة معلّقة", stat_refq: "إحالات معلّقة",
       stat_banned: "محظورون", stat_alipay_p: "طلبات Alipay معلّقة", stat_visa_p: "طلبات Visa معلّقة",
+      stat_sec_low: "أمان منخفض", stat_sec_medium: "أمان متوسط", stat_sec_high: "أمان مرتفع",
+      stat_frozen: "مجمّدون", stat_wl_on: "قائمة بيضاء مفعّلة",
       rates_title: "الأسعار (سعر الشركة)",
       rates_body: "أقل من ¥1,000: 40.80 دج/¥ · من ¥1,000 إلى ¥4,999: 40.50 دج/¥ · ¥5,000: 40.30 دج/¥. الحد الأقصى ¥5,000 للطلب، 205,000 دج/يوم. أول طلب مجاني = ¥1 لكل إحالة.",
       how_title: "كيف تعمل اللوحة؟",
@@ -70,6 +84,9 @@
       confirm: "تأكيد", reject: "رفض", approve: "موافقة",
       details: "التفاصيل", add_balance: "إضافة رصيد",
       ban: "حظر", unban: "إزالة الحظر", mark_verified: "توثيق المستخدم",
+      freeze: "تجميد", unfreeze: "إلغاء التجميد",
+      confirm_freeze: "تجميد حساب هذا المستخدم؟ لن يستطيع السحب أو إنشاء طلبات جديدة.",
+      confirm_unfreeze: "إلغاء تجميد حساب هذا المستخدم؟",
       contact: "مراسلة المستخدم",
       user: "المستخدم", status: "الحالة", created: "أُنشئ",
       order: "طلب", amount: "المبلغ", currency: "العملة", method: "الطريقة",
@@ -124,12 +141,24 @@
       sec_notes: "ملاحظات admin", sec_audit: "سجل هذا المستخدم",
       sec_actions: "إجراءات",
       sec_security: "الأمان",
+      sec_whitelist: "القائمة البيضاء للسحب", sec_activity: "النشاط الأخير",
+      sec_sessions: "الجلسات",
       f_display_id: "المعرّف", f_email: "البريد الإلكتروني",
       f_wilaya: "الولاية", f_daira: "الدائرة",
       f_commune: "البلدية", f_residence: "مكان الإقامة",
       f_password_set: "كلمة السر مضبوطة",
       f_email_verified: "البريد الإلكتروني موثّق",
       f_totp: "التحقق بخطوتين (TOTP)",
+      f_antiphish: "رمز مكافحة الاحتيال",
+      f_whitelist: "القائمة البيضاء",
+      f_recovery_codes: "رموز الاسترداد المتبقية",
+      f_sec_score: "نقاط الأمان", f_sec_level: "مستوى الأمان",
+      sec_level_low: "منخفض", sec_level_medium: "متوسط", sec_level_high: "مرتفع",
+      f_rev: "رقم المراجعة", f_username: "@username", f_frozen: "مجمّد",
+      badge_frozen: "مجمّد",
+      totp_disable: "تعطيل التحقق بخطوتين (دعم)",
+      totp_disable_reason_prompt: "سبب تعطيل التحقق بخطوتين؟ (مطلوب — طلب المستخدم عبر الدعم)",
+      confirm_totp_disable: "تعطيل التحقق بخطوتين لهذا المستخدم؟ سيُعلم المستخدم بذلك.",
       not_provided: "غير مقدَّم",
       copy: "نسخ", copied: "تم النسخ",
       f_lang: "اللغة", f_contact: "البريد / الهاتف",
@@ -144,6 +173,16 @@
       v_submitted: "أُرسل في", v_reviewed: "رُوجع في",
       v_reason: "السبب", v_photos: "الصور موجودة",
       v_none: "غير موثّق", v_submissions: "محاولات الإرسال",
+      v_level: "المستوى",
+      v_level0: "المستوى 0 — هوية تيليجرام",
+      v_level1: "المستوى 1 — موثّق",
+      v_reviewed_by: "رُوجع من",
+      wl_enabled: "مفعّلة", wl_disabled: "متوقفة",
+      wl_empty: "لا عناوين محفوظة بعد.",
+      wl_cooling: "بانتظار التفعيل", wl_ready: "جاهز",
+      wl_ready_in: "جاهز في",
+      act_empty: "لا نشاط بعد.",
+      sess_telegram: "تيليجرام — هذا الحساب", sess_since: "نشط منذ",
       unverify: "إزالة التوثيق",
       confirm_unverify: "إزالة التوثيق عن هذا المستخدم؟ سيحتاج لإعادة إرسال وثائقه.",
       o_proof: "إثبات الدفع مُرسل", o_proof_text: "الإثبات",
@@ -167,7 +206,8 @@
       gate_title: "admin control panel",
       gate_need_tg: "This panel is for the site owner only. Open it from the «Open YuanSwap» button inside the @YuanSwapbot chat, or from the panel link the bot sends in chat.",
       gate_denied: "This account is not the admin account. This panel is for the site owner only.",
-      gate_no_data: "No data yet. Tap «Request data» and the bot will send you a fresh link with updated data in chat.",
+      gate_no_data: "No data yet — this link carries no data. Tap «Request data» or send /admin in the bot for a fresh link with updated data.",
+      gate_expired: "This link expired — links last 60 minutes only. Tap «Request data» or send /admin in the bot for a fresh link.",
       gate_note: "No sensitive data, no passwords and no payment details live here — every action runs in the bot.",
       request_data: "Request data",
       refresh: "Refresh data",
@@ -184,6 +224,8 @@
       stat_verify_p: "Verification pending", stat_verify_a: "Verification approved", stat_verify_r: "Verification rejected",
       stat_wallet_p: "Wallet requests pending", stat_refq: "Referrals pending",
       stat_banned: "Banned", stat_alipay_p: "Alipay requests pending", stat_visa_p: "Visa requests pending",
+      stat_sec_low: "Low security", stat_sec_medium: "Medium security", stat_sec_high: "High security",
+      stat_frozen: "Frozen", stat_wl_on: "Whitelist on",
       rates_title: "Prices (company rate)",
       rates_body: "Under ¥1,000: 40.80 DZD/¥ · ¥1,000–¥4,999: 40.50 DZD/¥ · ¥5,000: 40.30 DZD/¥. Max ¥5,000 per order, 205,000 DZD/day. First free order = ¥1 per referral.",
       how_title: "How does the panel work?",
@@ -207,6 +249,9 @@
       confirm: "Confirm", reject: "Reject", approve: "Approve",
       details: "Details", add_balance: "Add balance",
       ban: "Ban", unban: "Unban", mark_verified: "Verify user",
+      freeze: "Freeze", unfreeze: "Unfreeze",
+      confirm_freeze: "Freeze this user's account? They will no longer be able to withdraw or create new orders.",
+      confirm_unfreeze: "Unfreeze this user's account?",
       contact: "Message user",
       user: "User", status: "Status", created: "Created",
       order: "Order", amount: "Amount", currency: "Currency", method: "Method",
@@ -261,12 +306,24 @@
       sec_notes: "admin notes", sec_audit: "This user's log",
       sec_actions: "Actions",
       sec_security: "Security",
+      sec_whitelist: "Withdrawal whitelist", sec_activity: "Recent activity",
+      sec_sessions: "Sessions",
       f_display_id: "Display ID", f_email: "Email",
       f_wilaya: "Wilaya", f_daira: "Daira",
       f_commune: "Commune", f_residence: "Residence",
       f_password_set: "Password set",
       f_email_verified: "Email verified",
       f_totp: "Two-step verification (TOTP)",
+      f_antiphish: "Anti-phishing code",
+      f_whitelist: "Whitelist",
+      f_recovery_codes: "Recovery codes left",
+      f_sec_score: "Security score", f_sec_level: "Security level",
+      sec_level_low: "Low", sec_level_medium: "Medium", sec_level_high: "High",
+      f_rev: "Revision", f_username: "@username", f_frozen: "Frozen",
+      badge_frozen: "Frozen",
+      totp_disable: "Disable two-step verification (support)",
+      totp_disable_reason_prompt: "Reason for disabling two-step verification? (required — user request via support)",
+      confirm_totp_disable: "Disable two-step verification for this user? The user will be notified.",
       not_provided: "Not provided",
       copy: "Copy", copied: "Copied",
       f_lang: "Language", f_contact: "Email / phone",
@@ -281,6 +338,16 @@
       v_submitted: "Submitted", v_reviewed: "Reviewed",
       v_reason: "Reason", v_photos: "Photos present",
       v_none: "Not verified", v_submissions: "Submissions",
+      v_level: "Level",
+      v_level0: "Level 0 — Telegram identity",
+      v_level1: "Level 1 — Verified",
+      v_reviewed_by: "Reviewed by",
+      wl_enabled: "Enabled", wl_disabled: "Disabled",
+      wl_empty: "No saved addresses yet.",
+      wl_cooling: "Cooling", wl_ready: "Ready",
+      wl_ready_in: "Ready on",
+      act_empty: "No activity yet.",
+      sess_telegram: "Telegram — this account", sess_since: "Active since",
       unverify: "Remove verification",
       confirm_unverify: "Remove verification for this user? They will need to resubmit documents.",
       o_proof: "Payment proof sent", o_proof_text: "Proof",
@@ -304,7 +371,8 @@
       gate_title: "panneau de contrôle admin",
       gate_need_tg: "Ce panneau est réservé au propriétaire du site. Ouvre-le depuis le bouton «Ouvrir YuanSwap» dans le bot @YuanSwapbot, ou depuis le lien que le bot envoie dans la conversation.",
       gate_denied: "Ce compte n'est pas le compte admin. Ce panneau est réservé au propriétaire du site.",
-      gate_no_data: "Aucune donnée pour l'instant. Touche « Demander les données » et le bot t'enverra un nouveau lien avec les données à jour dans la conversation.",
+      gate_no_data: "Aucune donnée pour l'instant — ce lien ne contient aucune donnée. Touche « Demander les données » ou envoie /admin dans le bot pour recevoir un nouveau lien avec les données à jour.",
+      gate_expired: "Ce lien a expiré — les liens durent 60 minutes seulement. Touche « Demander les données » ou envoie /admin dans le bot pour recevoir un nouveau lien.",
       gate_note: "Aucune donnée sensible, aucun mot de passe et aucun détail de paiement ici — chaque action passe par le bot.",
       request_data: "Demander les données",
       refresh: "Actualiser les données",
@@ -321,6 +389,8 @@
       stat_verify_p: "Vérification en attente", stat_verify_a: "Vérification approuvée", stat_verify_r: "Vérification refusée",
       stat_wallet_p: "Demandes de portefeuille en attente", stat_refq: "Parrainages en attente",
       stat_banned: "Bannis", stat_alipay_p: "Demandes Alipay en attente", stat_visa_p: "Demandes Visa en attente",
+      stat_sec_low: "Sécurité faible", stat_sec_medium: "Sécurité moyenne", stat_sec_high: "Sécurité élevée",
+      stat_frozen: "Gelés", stat_wl_on: "Liste blanche active",
       rates_title: "Tarifs (tarif de l'entreprise)",
       rates_body: "Moins de ¥1 000 : 40,80 DZD/¥ · ¥1 000–¥4 999 : 40,50 DZD/¥ · ¥5 000 : 40,30 DZD/¥. Max ¥5 000 par commande, 205 000 DZD/jour. Première commande gratuite = ¥1 par parrainage.",
       how_title: "Comment fonctionne le panneau ?",
@@ -344,6 +414,9 @@
       confirm: "Confirmer", reject: "Refuser", approve: "Approuver",
       details: "Détails", add_balance: "Ajouter un solde",
       ban: "Bannir", unban: "Lever le ban", mark_verified: "Vérifier l'utilisateur",
+      freeze: "Geler", unfreeze: "Dégeler",
+      confirm_freeze: "Geler le compte de cet utilisateur ? Il ne pourra plus retirer ni créer de nouvelles commandes.",
+      confirm_unfreeze: "Dégeler le compte de cet utilisateur ?",
       contact: "Contacter l'utilisateur",
       user: "Utilisateur", status: "Statut", created: "Créée",
       order: "Commande", amount: "Montant", currency: "Devise", method: "Méthode",
@@ -398,12 +471,24 @@
       sec_notes: "Notes admin", sec_audit: "Journal de cet utilisateur",
       sec_actions: "Actions",
       sec_security: "Sécurité",
+      sec_whitelist: "Liste blanche des retraits", sec_activity: "Activité récente",
+      sec_sessions: "Sessions",
       f_display_id: "ID affiché", f_email: "Email",
       f_wilaya: "Wilaya", f_daira: "Daïra",
       f_commune: "Commune", f_residence: "Résidence",
       f_password_set: "Mot de passe défini",
       f_email_verified: "Email vérifié",
       f_totp: "Vérification en deux étapes (TOTP)",
+      f_antiphish: "Code anti-hameçonnage",
+      f_whitelist: "Liste blanche",
+      f_recovery_codes: "Codes de récupération restants",
+      f_sec_score: "Score de sécurité", f_sec_level: "Niveau de sécurité",
+      sec_level_low: "Faible", sec_level_medium: "Moyen", sec_level_high: "Élevé",
+      f_rev: "Révision", f_username: "@username", f_frozen: "Gelé",
+      badge_frozen: "Gelé",
+      totp_disable: "Désactiver la vérification en deux étapes (support)",
+      totp_disable_reason_prompt: "Motif de la désactivation de la vérification en deux étapes ? (obligatoire — demande de l'utilisateur via le support)",
+      confirm_totp_disable: "Désactiver la vérification en deux étapes pour cet utilisateur ? L'utilisateur sera informé.",
       not_provided: "Non fourni",
       copy: "Copier", copied: "Copié",
       f_lang: "Langue", f_contact: "Email / téléphone",
@@ -418,6 +503,16 @@
       v_submitted: "Envoyé le", v_reviewed: "Examiné le",
       v_reason: "Motif", v_photos: "Photos présentes",
       v_none: "Non vérifié", v_submissions: "Envois",
+      v_level: "Niveau",
+      v_level0: "Niveau 0 — Identité Telegram",
+      v_level1: "Niveau 1 — Vérifié",
+      v_reviewed_by: "Examiné par",
+      wl_enabled: "Activée", wl_disabled: "Désactivée",
+      wl_empty: "Aucune adresse enregistrée.",
+      wl_cooling: "En attente", wl_ready: "Prête",
+      wl_ready_in: "Prête le",
+      act_empty: "Aucune activité.",
+      sess_telegram: "Telegram — ce compte", sess_since: "Actif depuis",
       unverify: "Retirer la vérification",
       confirm_unverify: "Retirer la vérification de cet utilisateur ? Il devra renvoyer ses documents.",
       o_proof: "Preuve de paiement envoyée", o_proof_text: "Preuve",
@@ -507,24 +602,31 @@
     return false;
   }
 
-  /* ---------- snapshot (bot -> panel, URL fragment) ---------- */
+  /* ---------- snapshot (bot -> panel, URL fragment) ----------
+     v12: parseSnapshot tells the failure apart instead of collapsing
+     every failure into null — the gate can then say "link expired,
+     get a fresh one from /admin" instead of a generic "no data".
+     Returns {snap} on success or {error} with one of "missing"
+     (no #s= fragment — e.g. the bare admin.html URL), "bad"
+     (undecodable, wrong version, corrupt) or "expired" (older than
+     60 minutes, or an unparsable timestamp). */
   function parseSnapshot() {
     var m = (location.hash || "").match(/#s=([A-Za-z0-9\-_]+)/);
-    if (!m) return null;
+    if (!m) return { error: "missing" };
     try {
       var b64 = m[1].replace(/-/g, "+").replace(/_/g, "/");
       while (b64.length % 4) b64 += "=";
       var json = decodeURIComponent(escape(window.atob(b64)));
       var data = JSON.parse(json);
-      if (!data || data.v !== 10) return null;
+      if (!data || data.v !== 10) return { error: "bad" };
       /* v9.1 P-4a: snapshots older than 60 minutes must NOT render —
          the owner requests a fresh link from the bot instead (the
-         "request a fresh link" state). A missing or unparsable
+         "link expired" state). A missing or unparsable
          timestamp is refused too: never trust the fragment blindly. */
       var at = Date.parse((data.at || "").replace(" UTC", "Z"));
-      if (isNaN(at) || Date.now() - at > 60 * 60 * 1000) return null;
-      return data;
-    } catch (e) { return null; }
+      if (isNaN(at) || Date.now() - at > 60 * 60 * 1000) return { error: "expired" };
+      return { snap: data };
+    } catch (e) { return { error: "bad" }; }
   }
 
   /* ---------- i18n ---------- */
@@ -549,6 +651,9 @@
     LANG = lg;
     applyI18n();
     if (SNAP) renderAll();
+    /* The gate text is set by showGate, but applyI18n resets it to
+       the data-i18n default — re-apply the current gate state. */
+    if (GATE_MODE) showGate(GATE_MODE);
   }
 
   /* ---------- rendering ---------- */
@@ -584,6 +689,14 @@
     html += statCard(t("stat_banned"), fmt(s.banned, 0));
     html += statCard(t("stat_alipay_p"), fmt(s.alipay_pending, 0));
     html += statCard(t("stat_visa_p"), fmt(s.visa_pending, 0));
+    /* v12 (spec §10): users by security level, frozen users,
+       whitelist-enabled users. Older snapshots lack these keys —
+       fmt shows "—" for them, same as any missing stat. */
+    html += statCard(t("stat_sec_low"), fmt(s.sec_low, 0));
+    html += statCard(t("stat_sec_medium"), fmt(s.sec_medium, 0));
+    html += statCard(t("stat_sec_high"), fmt(s.sec_high, 0));
+    html += statCard(t("stat_frozen"), fmt(s.frozen, 0));
+    html += statCard(t("stat_wl_on"), fmt(s.whitelist_on, 0));
     $("stats").innerHTML = html;
     var at = SNAP.at || "";
     var stale = "";
@@ -868,6 +981,7 @@
     var html = "";
     var badges = "";
     if (u.banned) badges += " " + badge(t("badge_banned"), "red");
+    if (u.frozen) badges += " " + badge(t("badge_frozen"), "red");
     if (u.verify.status === "approved") badges += " " + badge(t("badge_verified"), "gold");
     html += '<div class="user-head">' + esc(u.name) + " (" + esc(u.uid) + ")" + badges + "</div>";
     html += '<p class="muted">' + esc(t("user_title")) + "</p>";
@@ -888,6 +1002,11 @@
     }
     var prof = '<div class="display-id"><span class="display-id-label">' + esc(t("f_display_id")) + '</span><span class="display-id-value">' + esc(dispId) + "</span>"
       + '<button type="button" class="btn btn-copy" data-act="copy-display-id" data-id="' + esc(dispId) + '">' + esc(t("copy")) + "</button></div>"
+      /* v12 overview: rev counter, @username, frozen state. Older
+         snapshots lack them — rev shows "—", username "—". */
+      + kv(t("f_rev"), fmt(u.rev, 0))
+      + kv(t("f_username"), u.username ? "@" + esc(String(u.username).replace(/^@/, "")) : "—")
+      + kv(t("f_frozen"), esc(t(u.frozen ? "yes" : "no")))
       + kv(t("f_email"), profVal(profRec.email))
       + kv(t("f_wilaya"), profVal(profRec.wilaya))
       + kv(t("f_daira"), profVal(profRec.daira))
@@ -909,12 +1028,30 @@
     }
     html += sec(t("sec_profile"), prof);
 
-    /* v11 security state: booleans only — the snapshot never carries
-       a password value, TOTP secret or key. */
+    /* v12 security state (spec §10): score + level + the five
+       flags + recovery codes left. Booleans / counts only — the
+       snapshot never carries a password value, TOTP secret or key.
+       The TOTP-disable button is a support action: it prompts for
+       the required typed reason (admin_totp_disable). */
     var secRec = u.security || {};
-    var secHtml = kv(t("f_password_set"), esc(t(secRec.password_set ? "yes" : "no")))
+    var secLevelKey = secRec.level === "high" ? "sec_level_high"
+      : (secRec.level === "medium" ? "sec_level_medium" : "sec_level_low");
+    var secHtml = "";
+    if (secRec.score != null) {
+      secHtml += kv(t("f_sec_score"), fmt(secRec.score, 0) + " / 100 · "
+        + esc(t(secLevelKey)) + " · " + fmt(secRec.on_count, 0) + " / 5");
+    }
+    secHtml += kv(t("f_password_set"), esc(t(secRec.password_set ? "yes" : "no")))
       + kv(t("f_email_verified"), esc(t(secRec.email_verified ? "yes" : "no")))
-      + kv(t("f_totp"), esc(t(secRec.totp_enabled ? "yes" : "no")));
+      + kv(t("f_totp"), esc(t(secRec.totp_enabled ? "yes" : "no")))
+      + kv(t("f_antiphish"), esc(t(secRec.anti_phishing_set ? "yes" : "no")))
+      + kv(t("f_whitelist"), esc(t(secRec.whitelist_enabled ? "yes" : "no")))
+      + kv(t("f_recovery_codes"), fmt(secRec.recovery_codes_left, 0));
+    if (secRec.totp_enabled) {
+      secHtml += '<div class="row"><div class="actions">'
+        + '<button type="button" class="btn btn-danger" data-act="admin_totp_disable" data-id="' + esc(u.uid) + '">' + esc(t("totp_disable")) + "</button>"
+        + "</div></div>";
+    }
     html += sec(t("sec_security"), secHtml);
 
     var b = u.balances || {};
@@ -931,11 +1068,15 @@
 
     var v = u.verify || {};
     var vHtml = kv(t("status"), badge(verifyLabel(v.status), v.status === "pending" ? "gold" : (v.status === "approved" ? "gold" : (v.status === "rejected" ? "red" : ""))))
+      /* v12: level (bot-derived) + reviewed-by + submissions as
+         "N of 3 in 30 days". */
+      + kv(t("v_level"), esc(v.level === 1 ? t("v_level1") : t("v_level0")))
       + kv(t("v_submitted"), esc(v.submitted || "—"))
       + kv(t("v_reviewed"), esc(v.reviewed || "—"))
+      + (v.reviewed_by ? kv(t("v_reviewed_by"), esc(v.reviewed_by)) : "")
       + (v.reason ? kv(t("v_reason"), esc((REASON_LABELS[LANG] || REASON_LABELS.ar)[v.reason] || v.reason)) : "")
       + kv(t("v_photos"), esc(t(v.has_photos && v.has_photos.front ? "yes" : "no")) + " / " + esc(t(v.has_photos && v.has_photos.back ? "yes" : "no")) + " / " + esc(t(v.has_photos && v.has_photos.selfie ? "yes" : "no")))
-      + kv(t("v_submissions"), fmt(v.submissions, 0));
+      + kv(t("v_submissions"), fmt(v.submissions, 0) + (v.submissions_limit != null ? " / " + fmt(v.submissions_limit, 0) : ""));
     var vBtns = "";
     if (v.status === "pending") {
       var opts = REJECT_REASONS.map(function (r) {
@@ -958,6 +1099,47 @@
         + "</div></div>";
     }
     html += sec(t("sec_verify"), vHtml + vBtns);
+
+    /* v12 (spec §10): withdrawal whitelist — the snapshot carries
+       MASKED values only; a full destination never renders here.
+       Cooling entries show when they become usable. */
+    var wl = u.whitelist || {};
+    var wlh = kv(t("status"), badge(esc(wl.enabled ? t("wl_enabled") : t("wl_disabled")), wl.enabled ? "gold" : ""));
+    if (!(wl.entries || []).length) {
+      wlh += '<p class="empty">' + esc(t("wl_empty")) + "</p>";
+    }
+    (wl.entries || []).forEach(function (e) {
+      var ready = e.status === "cooling"
+        ? esc(t("wl_cooling")) + (e.active_at ? " · " + esc(t("wl_ready_in")) + " " + esc(e.active_at) : "")
+        : esc(t("wl_ready"));
+      wlh += '<div class="row"><div class="title">' + esc(e.label || e.type) + " " + badge(ready, "gold") + "</div>"
+        + '<div class="meta">' + esc(e.type) + " · " + esc(e.masked) + "</div></div>";
+    });
+    html += sec(t("sec_whitelist"), wlh);
+
+    /* v12 (spec §10): last 20 activity events, newest first.
+       ts is epoch seconds in the snapshot — show a local date. */
+    var actList = u.activity || [];
+    var acth = "";
+    if (!actList.length) acth = '<p class="empty">' + esc(t("act_empty")) + "</p>";
+    actList.forEach(function (e) {
+      var ats = e.ts;
+      var atn = Number(ats);
+      if (!isNaN(atn) && atn > 0) {
+        var ad = new Date(atn * 1000);
+        if (!isNaN(ad.getTime())) ats = ad.toLocaleString();
+      }
+      acth += '<div class="row"><div class="meta">' + esc(e.event) + (e.detail ? " — " + esc(e.detail) : "") + "<br>" + esc(ats) + "</div></div>";
+    });
+    html += sec(t("sec_activity") + " (" + actList.length + ")", acth);
+
+    /* v12 (spec §10): connected sessions — Telegram only, honestly.
+       The bot cannot list or revoke Telegram devices; the session
+       row says so by showing only "Telegram — this account". */
+    var sess = (u.sessions && u.sessions.telegram) || {};
+    var sesh = kv(t("sess_telegram"), esc(t("yes")))
+      + kv(t("sess_since"), esc(sess.active_since || "—"));
+    html += sec(t("sec_sessions"), sesh);
 
     var oh = "";
     if (!u.orders.length) oh = emptyHtml();
@@ -1061,9 +1243,13 @@
       + (u.banned
         ? '<button type="button" class="btn" data-act="admin_unban" data-id="' + esc(u.uid) + '">' + esc(t("unban")) + "</button>"
         : '<button type="button" class="btn btn-danger" data-act="admin_ban" data-id="' + esc(u.uid) + '">' + esc(t("ban")) + "</button>")
+      /* v12: freeze / unfreeze (admin_freeze / admin_unfreeze). */
+      + (u.frozen
+        ? '<button type="button" class="btn btn-gold" data-act="admin_unfreeze" data-id="' + esc(u.uid) + '">' + esc(t("unfreeze")) + "</button>"
+        : '<button type="button" class="btn btn-danger" data-act="admin_freeze" data-id="' + esc(u.uid) + '">' + esc(t("freeze")) + "</button>")
       + '<a class="btn" href="tg://user?id=' + esc(u.uid) + '">' + esc(t("contact")) + "</a>"
       + "</div>"
-      + '<label class="field"><span>' + esc(t("addbal_currency")) + '</span><select id="ub-currency" class="input"><option value="DZD">DZD — دينار</option><option value="CNY">CNY — يوان</option><option value="USDT">USDT</option></select></label>'
+      + '<label class="field"><span>' + esc(t("addbal_currency")) + '</span><select id="ub-currency" class="input"><option value="DZD">DZD</option><option value="CNY">CNY</option><option value="USDT">USDT</option></select></label>'
       + '<label class="field"><span>' + esc(t("addbal_amount")) + '</span><input id="ub-amount" type="text" inputmode="decimal" class="input" placeholder="5000"></label>'
       + '<label class="field"><span>' + esc(t("addbal_reason")) + '</span><input id="ub-reason" type="text" class="input" placeholder="' + esc(t("addbal_reason_ph")) + '"></label>'
       + '<button type="button" id="btn-user-add-balance" class="btn btn-gold" data-act="user-add-balance" data-id="' + esc(u.uid) + '">' + esc(t("addbal_submit")) + "</button>"
@@ -1177,6 +1363,24 @@
     } else if (act === "admin_unban") {
       payload.user_id = parseInt(id, 10);
       doAction(payload, "confirm_unban");
+    } else if (act === "admin_freeze") {
+      payload.user_id = parseInt(id, 10);
+      doAction(payload, "confirm_freeze");
+    } else if (act === "admin_unfreeze") {
+      payload.user_id = parseInt(id, 10);
+      doAction(payload, "confirm_unfreeze");
+    } else if (act === "admin_totp_disable") {
+      /* v12 support TOTP disable: the bot requires a typed reason
+         (3–200 chars); it is audit-logged server-side. */
+      payload.user_id = parseInt(id, 10);
+      var totpReason = window.prompt(t("totp_disable_reason_prompt"), "");
+      if (totpReason === null) return;
+      payload.reason = (totpReason || "").trim();
+      if (payload.reason.length < 3 || payload.reason.length > 200) {
+        $("out").textContent = t("err_reason");
+        return;
+      }
+      doAction(payload, "confirm_totp_disable");
     } else if (act === "admin_mark_verified") {
       payload.user_id = parseInt(id, 10);
       doAction(payload, "confirm_verify");
@@ -1243,7 +1447,10 @@
     tabs.forEach(function (tab) {
       tab.classList.toggle("active", tab.getAttribute("data-tab") === key);
     });
-    ["overview", "orders", "wallet", "verify", "members", "audit", "alipay"].forEach(function (k) {
+    /* D6 (v12 audit): "visa" was missing from this list, so
+       clicking the Visa tab hid every tab page and blanked the
+       panel. All 8 tabs must be listed here. */
+    ["overview", "orders", "wallet", "verify", "members", "audit", "alipay", "visa"].forEach(function (k) {
       var el = $("tab-" + k);
       if (el) el.hidden = (k !== key);
     });
@@ -1252,11 +1459,22 @@
   }
 
   /* ---------- boot ---------- */
+  /* The gate mode the panel is showing (null once the panel renders).
+     Kept so a language switch re-applies the right gate text instead
+     of the data-i18n default. */
+  var GATE_MODE = null;
   function showGate(mode) {
+    GATE_MODE = mode;
     $("gate").hidden = false;
     $("panel").hidden = true;
-    $("gate-text").textContent = t(mode === "denied" ? "gate_denied" : (mode === "nodata" ? "gate_no_data" : "gate_need_tg"));
-    $("btn-request-data").hidden = (mode !== "nodata");
+    var key = mode === "denied" ? "gate_denied"
+      : (mode === "nodata" ? "gate_no_data"
+      : (mode === "expired" ? "gate_expired" : "gate_need_tg"));
+    $("gate-text").textContent = t(key);
+    /* The owner can recover from "no data" and "expired" in one tap
+       (Request data sends admin_get_state to the bot); a denied or
+       non-Telegram open has no recovery action here. */
+    $("btn-request-data").hidden = !(mode === "nodata" || mode === "expired");
   }
 
   function boot() {
@@ -1318,8 +1536,16 @@
 
     applyI18n();
     if (!isInTelegram()) { showGate("need_tg"); return; }
-    SNAP = parseSnapshot();
-    if (!SNAP) { showGate("nodata"); return; }
+    var parsed = parseSnapshot();
+    if (!parsed.snap) {
+      /* v12: an expired (or wrong-version / corrupt) link is NOT "no
+         data" — it is a dead link whose remedy is a fresh one. A
+         missing fragment means the page was opened bare. */
+      showGate(parsed.error === "expired" || parsed.error === "bad"
+        ? "expired" : "nodata");
+      return;
+    }
+    SNAP = parsed.snap;
     /* v9.1 P-4b: the owner id comes from the snapshot (snap.owner),
        never from a hardcoded constant in this public file. */
     var user = tgUser();

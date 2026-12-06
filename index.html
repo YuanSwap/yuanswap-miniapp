@@ -3,7 +3,60 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>YuanSwap — سوق اليوان P2P</title>
+<title>YuanSwap — Yuan P2P Market | Buy &amp; Sell CNY</title>
+<meta name="description" content="Buy and sell Chinese yuan (CNY) P2P with escrow protection. Top up Alipay, WeChat Pay and Chinese bank accounts at live market prices — no markup.">
+<meta name="keywords" content="Yuan P2P, CNY P2P, buy yuan, sell yuan, Chinese yuan exchange, Alipay top-up, WeChat Pay, USDT P2P, yuan exchange Telegram">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F0B90B">
+<link rel="icon" type="image/png" href="yuanswap-icon.png">
+<link rel="canonical" href="https://yuanswap.github.io/yuanswap-miniapp/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YuanSwap">
+<meta property="og:title" content="YuanSwap — Yuan P2P Market | Buy &amp; Sell CNY">
+<meta property="og:description" content="Buy and sell Chinese yuan (CNY) P2P with escrow protection. Top up Alipay, WeChat Pay and Chinese bank accounts at live market prices — no markup.">
+<meta property="og:url" content="https://yuanswap.github.io/yuanswap-miniapp/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:image" content="https://yuanswap.github.io/yuanswap-miniapp/yuanswap-logo.png">
+
+<!-- Twitter card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="YuanSwap — Yuan P2P Market | Buy &amp; Sell CNY">
+<meta name="twitter:description" content="Buy and sell Chinese yuan (CNY) P2P with escrow protection. Top up Alipay, WeChat Pay and Chinese bank accounts at live market prices — no markup.">
+
+<!-- Structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "YuanSwap",
+      "url": "https://yuanswap.github.io/yuanswap-miniapp/",
+      "inLanguage": ["en", "ar", "fr"]
+    },
+    {
+      "@type": "FinancialService",
+      "name": "YuanSwap",
+      "serviceType": "Yuan P2P exchange",
+      "description": "Yuan P2P market on Telegram: buy and sell Chinese yuan (CNY) person-to-person with escrow protection, top up Alipay, WeChat Pay and Chinese bank accounts, and trade USDT at live market prices with no markup.",
+      "url": "https://yuanswap.github.io/yuanswap-miniapp/",
+      "areaServed": "Worldwide",
+      "availableLanguage": ["en", "ar", "fr"],
+      "currenciesAccepted": ["CNY", "USDT", "DZD"],
+      "paymentAccepted": ["Alipay", "WeChat Pay", "BaridiMob", "CCP", "USDT TRC20"],
+      "sameAs": [
+        "https://t.me/YuanSwapbot",
+        "https://www.youtube.com/@YuanSwap",
+        "https://github.com/YuanSwap/yuanswap-miniapp"
+      ]
+    }
+  ]
+}
+</script>
 <link rel="preload" href="fonts/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-arabic-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-mono-700-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -113,11 +166,8 @@
   <header>
     <div class="brand-row">
       <div class="brand-lockup">
-        <div class="brand-mark">¥</div>
-        <div>
-          <h1>YuanSwap</h1>
-          <div class="brand-sub" data-i18n="brand_sub">سوق اليوان P2P · الجزائر</div>
-        </div>
+        <img class="brand-logo" src="yuanswap-logo.png" alt="YuanSwap" width="118">
+        <div class="brand-sub" data-i18n="brand_sub">سوق اليوان P2P · الجزائر</div>
       </div>
       <div class="header-actions">
         <button id="moreBtn" class="more-btn-head" type="button" aria-label="More"><svg class="ic"><use href="#i-dots"/></svg></button>
@@ -342,7 +392,7 @@
         <p class="hint" id="walletSnapInfo"></p>
         <button id="walletRefreshBtn" class="primary"><svg class="ic ic-sm"><use href="#i-wallet"/></svg><span data-i18n="wallet_refresh">تحديث الأرصدة</span></button>
         <p class="hint" id="walletRefreshResult"></p>
-        <div class="wallet-foot">
+        <div class="wallet-foot" id="walletStatsFoot">
           <span><span data-i18n="wallet_received">يوان مستلم حتى الآن: </span><b id="walletReceived">—</b></span>
           <span><span data-i18n="wallet_orders">طلبات مكتملة: </span><b id="walletOrders">—</b></span>
         </div>
@@ -354,6 +404,7 @@
     <p class="hint" data-i18n="wallet_tab_add_text">ادفع من BaridiMob / CCP أو حوّل USDT (TRC20) — admin يؤكد الإيداع من كشفه الخاص قبل أن يُضاف الرصيد.</p>
     <label><span data-i18n="wallet_deposit_amount">مبلغ الإيداع (دج)</span>
       <input id="walletDepositAmount" type="number" min="0" step="any" inputmode="decimal" class="num-input" autocomplete="off"></label>
+    <p class="hint" data-i18n="wallet_deposit_min_hint_usdt">الحد الأدنى للإيداع: 500 دج أو 10 USDT.</p>
     <p class="field-label"><span data-i18n="wallet_deposit_method">طريقة الدفع</span></p>
     <div class="seg" id="walletDepositMethodSeg">
       <button type="button" data-dep-method="dzd" class="filter active"><span data-i18n="wallet_deposit_dzd">دينار — BaridiMob / CCP</span></button>
@@ -383,6 +434,7 @@
     </div>
     <label><span data-i18n="wallet_withdraw_amount">المبلغ</span>
       <input id="walletWithdrawAmount" type="number" min="0" step="any" inputmode="decimal" class="num-input" autocomplete="off"></label>
+    <p class="hint" id="walletWithdrawMinLine" data-i18n="wallet_withdraw_min_dzd">الحد الأدنى للسحب: 2,000 دج.</p>
     <label><span id="walletWithdrawDestLabel" data-i18n="wallet_withdraw_dest_dzd">رقم BaridiMob أو CCP لاستلام الدينار</span>
       <input id="walletWithdrawDest" type="text" class="num-input" autocomplete="off"></label>
     <!-- v11 Wave 2: TOTP code for the withdrawal — shown only when
@@ -782,42 +834,23 @@
     </div>
   </section>
 
-  <!-- ===== PROFILE ===== -->
+  <!-- ===== PROFILE — v12 Account Center =====
+       ONE "My account" tab, fixed order: Overview → Verification →
+       Security → My details → Activity & Sessions (spec §§2–5,7).
+       Every state renders from the v12 snapshot only. The v11
+       registration card, stats card and referral card are kept (the
+       suite pins their ids) and now sit BELOW the Account Center.
+       Identity (V-C28: NO verification badge here — the real status
+       renders in the Verification section from the snapshot). -->
   <section id="tab-profile" class="tab">
-    <h2 class="screen-title"><svg class="ic" style="vertical-align:-4px;color:var(--yellow)"><use href="#i-user"/></svg> <span data-i18n="profile_title">حسابي</span></h2>
+    <h2 class="screen-title"><svg class="ic" style="vertical-align:-4px;color:var(--yellow)"><use href="#i-user"/></svg> <span data-i18n="acct_title">حسابي</span></h2>
+    <p class="hint hidden acct-frozen-banner" id="acctFrozenBanner" data-i18n="acct_frozen_banner">حسابك مجمّد — السحب والطلبات الجديدة متوقفة.</p>
+    <p class="hint hidden acct-toast" id="acctToast"></p>
 
-    <!-- v9: registration entry — a CTA to the register screen. There is
-         no local "isRegistered" flag (B-7): registered state lives in
-         the bot only, so this card is always shown. -->
-    <div class="card register-card" id="pfRegisterCard" data-v5-hook="registration">
-      <h3><svg class="ic"><use href="#i-user"/></svg><span data-i18n="profile_register_title">أنشئ حساب YuanSwap</span></h3>
-      <p data-i18n="profile_register_text">حساب واحد يحفظ طلباتك ورصيدك وإحالاتك — بالبريد أو الهاتف، ثم توثيق اختياري لثقة أكبر وحدود أعلى.</p>
-      <button id="pfRegisterBtn" class="primary"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="profile_register_btn">سجّل الآن — بالبريد أو الهاتف</span></button>
-      <p id="pfRegisterResult" class="hint"></p>
-    </div>
-
-    <!-- v9 verification card (§6.4): its own card — guidance, status
-         in the bot, resubmit/cooldown note, delete path -->
-    <div class="card" id="pfVerifyCard">
-      <h3><svg class="ic"><use href="#i-shield"/></svg><span data-i18n="verify_card_title">التوثيق — شارة «موثّق»</span></h3>
-      <p class="hint" data-i18n="verify_card_hint">التوثيق اختياري، ويزيد الثقة في السوق ويسمح بالسحب. الحالة الحقيقية تظهر في البوت فقط (/profile) — هذا التطبيق لا يعرض حالة محلية أبداً.</p>
-      <ul>
-        <li data-i18n="verify_step_front">1 — صورة وجه بطاقة الهوية</li>
-        <li data-i18n="verify_step_back">2 — صورة ظهر بطاقة الهوية</li>
-        <li data-i18n="verify_step_selfie">3 — سيلفي وأنت تحمل الهوية</li>
-      </ul>
-      <div class="promo-share-row">
-        <button id="pfVerifyBtn" class="primary"><svg class="ic ic-sm"><use href="#i-shield"/></svg><span data-i18n="profile_verify_btn">وثّق حسابي في البوت</span></button>
-        <button id="pfVerifyStatusBtn" type="button"><svg class="ic ic-sm"><use href="#i-user"/></svg><span data-i18n="verify_status_btn">عرض حالتي في البوت</span></button>
-      </div>
-      <p class="hint" data-i18n="verify_resubmit_note">إن رُفض توثيقك: انتظر 24 ساعة قبل إعادة المحاولة، والحد 3 محاولات في 30 يوماً. سبب الرفض يظهر في البوت فقط.</p>
-      <button id="pfVerifyDeleteBtn" type="button"><svg class="ic ic-sm"><use href="#i-close"/></svg><span data-i18n="verify_delete_btn">احذف بيانات التوثيق</span></button>
-      <p id="pfVerifyResult" class="hint"></p>
-    </div>
-
-    <!-- Identity (V-C28: NO verification badge here — local status is
-         forgeable; status lives in the bot: /profile) -->
-    <div class="card pf-hero">
+    <!-- 1. Overview -->
+    <div class="card acct-section" id="acctOverviewCard">
+      <h3><svg class="ic"><use href="#i-user"/></svg><span data-i18n="acct_overview_title">نظرة عامة</span></h3>
+      <p class="hint hidden" id="acctNoSnap" data-i18n="acct_no_snapshot">افتح التطبيق من رابط البوت لعرض حسابك.</p>
       <div class="pf-id">
         <span class="pf-avatar" id="pfAvatar">Y</span>
         <div class="pf-id-text">
@@ -825,36 +858,53 @@
           <p class="hint"><span data-i18n="profile_lang">اللغة</span>: <span id="pfLang">—</span></p>
         </div>
       </div>
+      <p class="hint acct-row"><span data-i18n="profile_display_id">معرّف حسابك</span>: <b id="pfDisplayId" class="mono">—</b> <button type="button" id="acctCopyIdBtn" data-i18n="acct_copy_id">نسخ</button></p>
+      <p class="hint acct-row"><span data-i18n="acct_overview_email">البريد الإلكتروني</span>: <b id="acctOverviewEmail">—</b> <button type="button" id="acctOverviewEmailAdd" class="hidden" data-i18n="acct_set_up">إعداد</button></p>
+      <p class="hint acct-row"><span data-i18n="acct_verification_level">التوثيق</span>: <button type="button" id="acctOverviewVerifyChip" class="acct-chip-btn">—</button></p>
+      <p class="hint acct-row"><span data-i18n="acct_security_level">مستوى الأمان</span>: <b id="acctSecurityLevel">—</b></p>
+      <div class="acct-score-bar" id="acctScoreBar" role="img" aria-label="security score"><div class="acct-score-fill" id="acctScoreFill"></div></div>
+      <p class="hint"><span id="acctProtectionsOn">—</span></p>
+      <p class="hint acct-row"><span data-i18n="acct_member_since">عضو منذ</span>: <b id="acctMemberSince">—</b></p>
+      <p class="hint" id="acctUnlocks"></p>
     </div>
 
-    <!-- v11: profile details (bot-signed snapshot) + security flags —
-         editable fields save via profile_save; display ID is YS-<id>. -->
-    <div class="card" id="pfDetailsCard">
-      <h3><svg class="ic"><use href="#i-user"/></svg><span data-i18n="profile_edit_title">بيانات حسابي</span></h3>
-      <p class="hint"><span data-i18n="profile_display_id">معرّف حسابك</span>: <b id="pfDisplayId" class="mono">—</b></p>
-      <label><span data-i18n="profile_email_label">البريد الإلكتروني</span>
-        <input id="pfEmail" type="email" class="num-input" autocomplete="email"></label>
-      <label><span data-i18n="profile_wilaya_label">الولاية</span>
-        <input id="pfWilaya" type="text" class="num-input" autocomplete="off"></label>
-      <label><span data-i18n="profile_daira_label">الدائرة</span>
-        <input id="pfDaira" type="text" class="num-input" autocomplete="off"></label>
-      <label><span data-i18n="profile_commune_label">البلدية</span>
-        <input id="pfCommune" type="text" class="num-input" autocomplete="off"></label>
-      <label><span data-i18n="profile_residence_label">مكان الإقامة</span>
-        <input id="pfResidence" type="text" class="num-input" autocomplete="off"></label>
-      <button type="button" id="pfSaveBtn" class="primary"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="profile_save_btn">احفظ بياناتي</span></button>
-      <p class="hint" id="pfSaveResult"></p>
+    <!-- 2. Identity verification (levels wired to the existing /verify
+         flow in the bot chat — the app never collects ID photos). -->
+    <div class="card acct-section" id="acctVerifyCard">
+      <h3><svg class="ic"><use href="#i-shield"/></svg><span data-i18n="acct_verify_title">توثيق الهوية</span> <span id="acctVerifyChip"></span></h3>
+      <div class="acct-level-row" id="acctVerifyLevel0">
+        <b data-i18n="acct_level0_name">المستوى 0 — هوية تيليجرام</b>
+        <p class="hint" data-i18n="acct_level0_note">أنت هنا — هوية تيليجرام.</p>
+      </div>
+      <div class="acct-level-row" id="acctVerifyLevel1">
+        <b data-i18n="acct_level1_name">المستوى 1 — موثّق</b>
+        <p class="hint" id="acctVerifyBenefit"><span data-i18n="acct_verify_benefit1">شارة موثّق في السوق — ثقة أكبر في إعلاناتك.</span><br><span data-i18n="acct_verify_benefit2">السحب مفعّل. التوثيق مجاني.</span></p>
+      </div>
+      <p class="hint" id="acctVerifyNote"></p>
+      <ul>
+        <li data-i18n="verify_step_front">1 — صورة وجه بطاقة الهوية</li>
+        <li data-i18n="verify_step_back">2 — صورة ظهر بطاقة الهوية</li>
+        <li data-i18n="verify_step_selfie">3 — سيلفي وأنت تحمل الهوية</li>
+      </ul>
+      <div class="promo-share-row">
+        <button id="pfVerifyBtn" class="primary"><svg class="ic ic-sm"><use href="#i-shield"/></svg><span data-i18n="profile_verify_btn">وثّق حسابي في البوت</span></button>
+        <button id="acctVerifyWaitingBtn" type="button" class="hidden" disabled><span data-i18n="acct_verify_waiting">بانتظار المراجعة</span></button>
+        <button id="pfVerifyStatusBtn" type="button" class="hidden"><svg class="ic ic-sm"><use href="#i-user"/></svg><span data-i18n="verify_status_btn">عرض حالتي في البوت</span></button>
+      </div>
+      <button id="pfVerifyDeleteBtn" type="button"><svg class="ic ic-sm"><use href="#i-close"/></svg><span data-i18n="verify_delete_btn">احذف بيانات التوثيق</span></button>
+      <p id="pfVerifyResult" class="hint"></p>
     </div>
 
-    <!-- v11 Wave 2: Security Center — password / email link / TOTP.
-         No secret is ever stored here: the bot sends the TOTP key +
-         recovery codes + email code in the chat; this card only
-         pastes the key to render the QR and sends codes back. -->
-    <div class="card" id="pfSecurityCard">
-      <h3><svg class="ic"><use href="#i-shield"/></svg><span data-i18n="profile_security_title">الأمان</span></h3>
+    <!-- 3. Security center — password / email / Authenticator (v11,
+         kept) + anti-phishing code + withdrawal whitelist + freeze. -->
+    <div class="card acct-section" id="pfSecurityCard">
+      <h3><svg class="ic"><use href="#i-shield"/></svg><span data-i18n="acct_sec_title">الأمان</span></h3>
       <p class="hint sec-row"><span data-i18n="profile_sec_password">كلمة السر</span>: <b id="pfSecPassword">—</b></p>
       <p class="hint sec-row"><span data-i18n="profile_sec_email">البريد موثّق</span>: <b id="pfSecEmail">—</b></p>
       <p class="hint sec-row"><span data-i18n="profile_sec_totp">Google Authenticator</span>: <b id="pfSecTotp">—</b></p>
+      <p class="hint sec-row"><span data-i18n="acct_sec_antiphish">رمز مكافحة الاحتيال</span>: <b id="acctAntiphishChip">—</b></p>
+      <p class="hint sec-row"><span data-i18n="acct_sec_whitelist">القائمة البيضاء للسحب</span>: <b id="acctWlChip">—</b></p>
+      <p class="hint" data-i18n="profile_security_note">إعداد كلمة السر وGoogle Authenticator يتم في البوت — الحالة أعلاه من حسابك مباشرة.</p>
 
       <div style="margin-top:12px">
         <p class="field-label"><span data-i18n="sec_password_title">كلمة السر</span></p>
@@ -895,13 +945,103 @@
         <p class="hint" data-i18n="sec_totp_recovery_note">رموز الاسترداد تصلك في المحادثة ولن تظهر مجدداً — احفظها فوراً؛ هي البديل الوحيد إن فقدت هاتفك.</p>
         <label><span data-i18n="sec_totp_disable_label">إيقاف Authenticator — رمز أو كلمة سر</span>
           <input id="secTotpDisableInput" type="text" class="num-input" autocomplete="off"></label>
+        <div class="seg" id="secTotpDisableModeSeg">
+          <button type="button" data-disable-mode="code" class="filter active"><span data-i18n="acct_totp_mode_code">رمز 6 أرقام</span></button>
+          <button type="button" data-disable-mode="password" class="filter"><span data-i18n="acct_totp_mode_password">كلمة السر</span></button>
+        </div>
         <button type="button" id="secTotpDisableBtn"><span data-i18n="sec_totp_disable_btn">إيقاف Authenticator</span></button>
         <p class="hint" id="secTotpDisableResult"></p>
       </div>
+
+      <div style="margin-top:12px">
+        <p class="field-label"><span data-i18n="acct_sec_antiphish">رمز مكافحة الاحتيال</span></p>
+        <p class="hint" data-i18n="acct_sec_antiphish_note">يظهر هذا الرمز أعلى كل رسالة من YuanSwap — إن غاب عن رسالة، فهي ليست منا.</p>
+        <p class="hint hidden" id="acctAntiphishSetNote" data-i18n="acct_antiphish_set_note">الرمز مفعّل — يظهر كـ •••••••• هنا، وقيمته الحقيقية تظهر في المحادثة فقط.</p>
+        <label><span data-i18n="acct_antiphish_code_label">رمز مكافحة الاحتيال (4–20 حرفاً: أحرف وأرقام و_)</span>
+          <input id="acctAntiphishCode" type="text" class="num-input mono" autocomplete="off"></label>
+        <button type="button" id="acctAntiphishSetBtn" class="primary"><span data-i18n="acct_antiphish_set_btn">تعيين الرمز</span></button>
+        <button type="button" id="acctAntiphishShowBtn"><span data-i18n="acct_antiphish_show_btn">اعرض رمزي في المحادثة</span></button>
+        <label><span data-i18n="acct_antiphish_remove_code_label">رمز Authenticator أو كلمة السر (لإزالة الرمز)</span>
+          <input id="acctAntiphishRemoveCode" type="text" class="num-input" autocomplete="off"></label>
+        <button type="button" id="acctAntiphishRemoveBtn"><span data-i18n="acct_antiphish_remove_btn">إزالة الرمز</span></button>
+        <p class="hint" id="acctAntiphishResult"></p>
+      </div>
+
+      <div style="margin-top:12px">
+        <p class="field-label"><span data-i18n="acct_sec_whitelist">القائمة البيضاء للسحب</span></p>
+        <p class="hint" data-i18n="acct_sec_whitelist_note">عند التفعيل، السحب يكون فقط إلى العناوين المحفوظة هنا. العنوان الجديد يحتاج 24 ساعة قبل الاستخدام.</p>
+        <div class="seg" id="acctWlTypeSeg">
+          <button type="button" data-wl-type="alipay" class="filter active"><span data-i18n="acct_wl_type_alipay">Alipay</span></button>
+          <button type="button" data-wl-type="wechat" class="filter"><span data-i18n="acct_wl_type_wechat">WeChat</span></button>
+          <button type="button" data-wl-type="bank" class="filter"><span data-i18n="acct_wl_type_bank">حساب بنكي</span></button>
+        </div>
+        <label><span data-i18n="acct_wl_label">الاسم (مثال: Alipay الخاص بي)</span>
+          <input id="acctWlLabel" type="text" class="num-input" autocomplete="off"></label>
+        <label><span data-i18n="acct_wl_value">العنوان / رقم الحساب</span>
+          <input id="acctWlValue" type="text" class="num-input" autocomplete="off"></label>
+        <label><span data-i18n="acct_wl_code_label">رمز Authenticator أو كلمة السر (مطلوب لتغيير القائمة البيضاء)</span>
+          <input id="acctWlCode" type="text" class="num-input" autocomplete="off"></label>
+        <p class="hint" data-i18n="acct_wl_code_hint">إن لم تكن كلمة السر أو Authenticator مفعّلة، اتركه فارغاً.</p>
+        <button type="button" id="acctWlAddBtn" class="primary"><span data-i18n="acct_wl_add_btn">أضف عنواناً</span></button>
+        <button type="button" id="acctWlToggleBtn"><span data-i18n="acct_enable">تفعيل</span></button>
+        <p class="hint hidden" id="acctWlMaxNote" data-i18n="acct_wl_max">الحد 10 عناوين.</p>
+        <ul id="acctWlEntries" class="acct-wl-list"></ul>
+        <p class="hint" id="acctWlEmpty" data-i18n="acct_wl_empty">لا عناوين محفوظة بعد.</p>
+        <p class="hint" id="acctWlResult"></p>
+      </div>
+
+      <div style="margin-top:12px">
+        <p class="field-label"><span data-i18n="acct_freeze_title">تجميد الحساب</span></p>
+        <p class="hint" data-i18n="acct_freeze_note">يوقف السحب والطلبات الجديدة فوراً حتى تلغي التجميد.</p>
+        <div id="acctFreezeForm">
+          <label><span data-i18n="acct_freeze_code_label">رمز Authenticator أو كلمة السر (مطلوب للتجميد)</span>
+            <input id="acctFreezeCode" type="text" class="num-input" autocomplete="off"></label>
+          <button type="button" id="acctFreezeBtn" class="danger-btn"><span data-i18n="acct_freeze_btn">جمّد حسابي</span></button>
+        </div>
+        <div id="acctUnfreezeForm" class="hidden">
+          <button type="button" id="acctUnfreezeRequestBtn"><span data-i18n="acct_unfreeze_request_btn">أرسل لي رمز إلغاء التجميد</span></button>
+          <label><span data-i18n="acct_unfreeze_code_label">رمز إلغاء التجميد (من المحادثة) أو رمز Authenticator أو كلمة السر</span>
+            <input id="acctUnfreezeCode" type="text" class="num-input" autocomplete="off"></label>
+          <button type="button" id="acctUnfreezeBtn" class="primary"><span data-i18n="acct_unfreeze_btn">إلغاء التجميد</span></button>
+        </div>
+        <p class="hint" id="acctFreezeResult"></p>
+      </div>
     </div>
 
-    <!-- Stats: bot-truth only — static defaults are "—" (B-8), never 0. -->
-    <div class="card">
+    <!-- 4. My details (v11 profile form — same fields, now with the
+         §4 save handshake). Email lives here (editable) and in the
+         Overview card (display) — one field, one save. -->
+    <div class="card acct-section" id="pfDetailsCard">
+      <h3><svg class="ic"><use href="#i-user"/></svg><span data-i18n="profile_edit_title">بيانات حسابي</span></h3>
+      <label><span data-i18n="profile_email_label">البريد الإلكتروني</span>
+        <input id="pfEmail" type="email" class="num-input" autocomplete="email"></label>
+      <label><span data-i18n="profile_wilaya_label">الولاية</span>
+        <input id="pfWilaya" type="text" class="num-input" autocomplete="off"></label>
+      <label><span data-i18n="profile_daira_label">الدائرة</span>
+        <input id="pfDaira" type="text" class="num-input" autocomplete="off"></label>
+      <label><span data-i18n="profile_commune_label">البلدية</span>
+        <input id="pfCommune" type="text" class="num-input" autocomplete="off"></label>
+      <label><span data-i18n="profile_residence_label">مكان الإقامة</span>
+        <input id="pfResidence" type="text" class="num-input" autocomplete="off"></label>
+      <button type="button" id="pfSaveBtn" class="primary"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="profile_save_btn">احفظ بياناتي</span></button>
+      <p class="hint" id="pfSaveResult"></p>
+    </div>
+
+    <!-- 5. Activity & Sessions -->
+    <div class="card acct-section" id="acctActivityCard">
+      <h3><svg class="ic"><use href="#i-clock"/></svg><span data-i18n="acct_activity_title">النشاط الأخير</span></h3>
+      <ul id="acctActivityList" class="acct-activity"></ul>
+      <p class="hint" id="acctActivityEmpty" data-i18n="acct_activity_empty">لا نشاط بعد — ستظهر أفعالك هنا.</p>
+      <h3><svg class="ic"><use href="#i-globe"/></svg><span data-i18n="acct_sessions_title">الجلسات المتصلة</span></h3>
+      <p class="hint acct-row"><span data-i18n="acct_session_telegram">تيليجرام — هذا الحساب</span> <span class="acct-chip acct-chip-gold" data-i18n="acct_active">نشط</span></p>
+      <p class="hint"><span data-i18n="acct_session_since">نشط منذ</span>: <b id="acctSessionSince">—</b></p>
+      <button type="button" id="acctSessionManageBtn"><span data-i18n="acct_session_manage_btn">إدارة الأجهزة في تيليجرام</span></button>
+      <p class="hint hidden" id="acctSessionManageNote" data-i18n="acct_session_manage_note">تيليجرام يدير أجهزتك: في تيليجرام، اذهب إلى الإعدادات ← الأجهزة لرؤية كل هاتف وحاسوب متصل بحسابك، وإزالة ما لا تعرفه.</p>
+    </div>
+
+    <!-- Stats: bot-truth only — a counter whose value the snapshot
+         does not carry hides its cell (never "—" as a value). -->
+    <div class="card" id="pfStatsCard">
       <h3><svg class="ic"><use href="#i-chart"/></svg><span data-i18n="profile_stats_title">حسابي بالأرقام</span></h3>
       <div class="counter-grid" style="grid-template-columns:repeat(3,1fr)">
         <div><span class="counter-num" id="pfCredits">—</span><span class="counter-label" data-i18n="profile_stat_credits">طلبات ¥1 مجانية</span></div>
@@ -916,8 +1056,7 @@
       <button type="button" id="pfProfileBtn"><svg class="ic ic-sm"><use href="#i-user"/></svg><span data-i18n="profile_view_in_bot">عرض حسابي الكامل في البوت</span></button>
     </div>
 
-    <!-- Referral code + link (v9 rebuild fix: this card was orphaned
-         OUTSIDE the profile section in v8, so it showed on every tab) -->
+    <!-- Referral code + link -->
     <div class="card">
       <h3><svg class="ic"><use href="#i-gift"/></svg><span data-i18n="profile_referral_title">كود الإحالة</span></h3>
       <p class="big"><span id="pfRefCode" class="mono">—</span></p>
@@ -1086,3 +1225,4 @@
 <script src="app.js" defer></script>
 </body>
 </html>
+

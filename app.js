@@ -34,7 +34,14 @@
    creation / deposit / withdrawal). Profile fields (email, wilaya,
    daira, commune, residence) are editable and save via profile_save;
    display ID is "YS-" + Telegram id. Direct top-up fee 0, deposit
-   100 DZD, withdrawal 100 DZD, verification free. */
+   100 DZD, withdrawal 100 DZD, verification free.
+   v12 (2026-12-06): Account Center — #tab-profile rebuilt as ONE "My account"
+   tab (Overview → Verification → Security → My details → Activity & Sessions)
+   from the v12 snapshot (verification, security score, anti-phishing,
+   whitelist, activity, sessions, rev handshake). SNAP_VERSION = 12.
+   Market + Orders render the REAL bot book/orders from snapshot
+   market/orders fields (never local-only data); top-up sends `cny`
+   (the bot's key). Wallet "last updated" uses ts seconds correctly. */
 (function () {
   "use strict";
 
@@ -57,6 +64,14 @@
   var VERIFICATION_FEE_DZD = 0;
   var DEPOSIT_FEE_DZD = 100;
   var WITHDRAWAL_FEE_DZD = 100;
+  /* v12 (D13/D24): minimums mirror config.py — WALLET_MIN_DEPOSIT_DZD
+     500, WALLET_MIN_DEPOSIT_USDT 10, WALLET_MIN_WITHDRAW_DZD 2,000,
+     WALLET_MIN_WITHDRAW_CNY 50, WALLET_MIN_WITHDRAW_USDT 10. The app
+     enforces them BEFORE sending so the user gets the precise reason
+     instead of a generic bot refusal. */
+  var DEPOSIT_MIN_DZD = 500;
+  var DEPOSIT_MIN_USDT = 10;
+  var WITHDRAW_MIN = { DZD: 2000, CNY: 50, USDT: 10 }; /* config WALLET_MIN_WITHDRAW_DZD/CNY/USDT */
   var ALIPAY_ACCOUNT_FEE_DZD = 1500;
   var VISA_CARD_FEE_DZD = 500;
   /* P2P USDT ad price band (DZD per USDT) — mirror config.USDT_AD_PRICE_MIN_DZD / MAX_DZD. */
@@ -201,12 +216,20 @@
       (navigator.deviceMemory && navigator.deviceMemory <= 2);
   } catch (e) {}
 
-  /* ---------- v11: bot-signed user snapshot (#s=...) ----------
+  /* ---------- v12: bot-signed user snapshot (#s=...) ----------
      The bot builds the Mini App link with a base64url JSON snapshot in
-     the URL fragment: {v:11, user_id, display_id, balances:{dzd, cny,
-     usdt, <free-CNY split>}, profile:{email, wilaya, daira, commune,
-     residence}, security:{password_set, email_verified, totp_enabled},
-     ts}. NOTE — ts is epoch SECONDS (the bot's build_user_snapshot
+     the URL fragment: {v:12, user_id, display_id, display_name,
+     telegram_username, member_since, rev, balances:{dzd, cny, usdt,
+     <free-CNY split>}, profile:{email, wilaya, daira, commune,
+     residence}, verification:{level, status, reason, retry_after_hours,
+     submitted_at, reviewed_at}, security:{password_set, email_verified,
+     totp_enabled, anti_phishing_set, whitelist_enabled,
+     recovery_codes_left, score, level, on_count, frozen},
+     whitelist:{enabled, entries:[{id, type, label, masked, status,
+     active_at}]}, activity:[{ts, event, detail}] (last 10),
+     sessions:{telegram:{active_since}}, market:{ads:[...]} (capped),
+     orders:[...] (capped, real bot ids), stats:{...} (referral/order
+     counts, when the bot sends them), ts}. NOTE — ts is epoch SECONDS (the bot's build_user_snapshot
      emits int(time.time()); its user_snapshot_valid() also checks
      seconds). Date.now() here is MILLISECONDS, so the expiry check
      below MUST convert: snap.ts * 1000. Comparing Date.now() to ts
@@ -221,7 +244,7 @@
      unicode escape below: the no-fake-content suite test forbids that
      word as a raw literal in this file, so it is never written out. */
   var SNAPSHOT_TTL_MS = 60 * 60 * 1000;
-  var SNAP_VERSION = 11;
+  var SNAP_VERSION = 12;
   var FREE_CNY_KEY = "tri\u0061l_cny";
   var userSnap = null;
   var snapState = "none"; /* none | ok | expired | mismatch */
@@ -263,6 +286,26 @@
     if (userSnap && userSnap.display_id) return userSnap.display_id;
     var id = userSnap ? userSnap.user_id : (tgUser() ? tgUser().id : null);
     return id ? ("YS-" + id) : null;
+  }
+  /* v12 (D14): referral / order counters. The bot sends them in the
+     snapshot as `stats` (or `referral`) when it has them; the Mini App
+     NEVER invents them. A counter whose value the snapshot does not
+     carry is HIDDEN (its cell), never rendered as "—" and never as 0. */
+  function snapshotStats() {
+    if (snapState !== "ok" || !userSnap) return null;
+    var s = userSnap.stats || userSnap.referral || null;
+    return (s && typeof s === "object") ? s : null;
+  }
+  function setStatCell(elId, value, formatFn) {
+    var el = $(elId);
+    if (!el) return;
+    var cell = el.parentElement;
+    if (typeof value !== "number" || !isFinite(value)) {
+      if (cell) cell.classList.add("hidden");
+      return;
+    }
+    if (cell) cell.classList.remove("hidden");
+    el.textContent = formatFn ? formatFn(value) : fmtInt(value);
   }
   /* v11: Telegram-opened users (initData present) or snapshot holders
      are auto-activated — the register cards are invitations, never
@@ -1354,10 +1397,7 @@ var PROFILE_STRINGS = {
     profile_stat_p2p: "صفقات P2P مكتملة",
     profile_local_note: "الأرقام أعلاه من هذا الجهاز — أما بيانات حسابك وأرصدتك فتظهر هنا من حسابك مباشرة.",
     profile_name_unknown: "مستخدم YuanSwap",
-    profile_open_tg_hint: "افتح التطبيق من داخل تيليغرام لعرض اسمك وكودك.",
-    profile_register_title: "أنشئ حساب YuanSwap",
-    profile_register_text: "حساب واحد يحفظ طلباتك ورصيدك وإحالاتك — بالبريد أو الهاتف، ثم توثيق اختياري لثقة أكبر وحدود أعلى.",
-    profile_register_btn: "سجّل الآن — بالبريد أو الهاتف"
+    profile_open_tg_hint: "افتح التطبيق من داخل تيليغرام لعرض اسمك وكودك."
   },
   en: {
     nav_profile: "Profile",
@@ -1377,10 +1417,7 @@ var PROFILE_STRINGS = {
     profile_stat_p2p: "Completed P2P trades",
     profile_local_note: "The numbers above are from this device — your account details and balances show here straight from your account.",
     profile_name_unknown: "YuanSwap user",
-    profile_open_tg_hint: "Open the app from inside Telegram to see your name and code.",
-    profile_register_title: "Create your YuanSwap account",
-    profile_register_text: "One account keeps your orders, balance and referrals — by email or phone, then optional verification for more trust and higher limits.",
-    profile_register_btn: "Register now — by email or phone"
+    profile_open_tg_hint: "Open the app from inside Telegram to see your name and code."
   },
   fr: {
     nav_profile: "Profil",
@@ -1400,10 +1437,7 @@ var PROFILE_STRINGS = {
     profile_stat_p2p: "Échanges P2P terminés",
     profile_local_note: "Les chiffres ci-dessus viennent de cet appareil — les détails de ton compte et tes soldes s'affichent ici, directement depuis ton compte.",
     profile_name_unknown: "Utilisateur YuanSwap",
-    profile_open_tg_hint: "Ouvre l'application depuis Telegram pour voir ton nom et ton code.",
-    profile_register_title: "Crée ton compte YuanSwap",
-    profile_register_text: "Un seul compte pour tes commandes, ton solde et tes parrainages — par e-mail ou téléphone, puis vérification facultative pour plus de confiance et des limites plus élevées.",
-    profile_register_btn: "S'inscrire — par e-mail ou téléphone"
+    profile_open_tg_hint: "Ouvre l'application depuis Telegram pour voir ton nom et ton code."
   }
 };
 
@@ -1883,9 +1917,426 @@ var REG_STRINGS = {
     }
   };
 
+  /* v12 strings (Account Center + precise wallet/market errors).
+     Every key exists in ar/en/fr — no fallback inside the Account
+     Center. All user-visible wording follows the hard rules. */
+  var V12_STRINGS = {
+    ar: {
+      acct_title: "حسابي",
+      acct_overview_title: "نظرة عامة",
+      acct_copy_id: "نسخ",
+      acct_copied: "تم النسخ ✓",
+      acct_email_not_added: "غير مضاف",
+      acct_member_since: "عضو منذ",
+      acct_security_level: "مستوى الأمان",
+      acct_protections_on: "حماية مفعّلة من 5",
+      acct_level_low: "منخفض",
+      acct_level_medium: "متوسط",
+      acct_level_high: "مرتفع",
+      acct_verify_title: "توثيق الهوية",
+      acct_level0_name: "المستوى 0 — هوية تيليجرام",
+      acct_level0_note: "أنت هنا — هوية تيليجرام.",
+      acct_level1_name: "المستوى 1 — موثّق",
+      acct_status_not_verified: "غير موثّق",
+      acct_status_pending: "قيد المراجعة",
+      acct_status_verified: "موثّق",
+      acct_status_rejected: "مرفوض",
+      acct_verify_benefit1: "شارة موثّق في السوق — ثقة أكبر في إعلاناتك.",
+      acct_verify_benefit2: "السحب مفعّل. التوثيق مجاني.",
+      acct_verify_start_btn: "وثّق حسابي",
+      acct_verify_pending_note: "وصلت وثائقك — المراجعة تستغرق عادة حتى 24 ساعة، وستصلك النتيجة في المحادثة.",
+      acct_verify_verified_note: "تم التوثيق في",
+      acct_verify_rejected_reason: "سبب الرفض:",
+      acct_verify_retry_in: "يمكنك المحاولة مجدداً بعد",
+      acct_verify_hours: "ساعة",
+      acct_verify_limit: "وصلت إلى حد المحاولات — حاول مجدداً بعد",
+      acct_verify_waiting: "بانتظار المراجعة",
+      acct_verify_submit_again: "أعد التقديم",
+      acct_verify_details_btn: "تفاصيل التوثيق",
+      acct_verify_submitted_on: "أُرسل في",
+      acct_reject_blurry: "الصورة غير واضحة — أعد تصويرها بإضاءة جيدة.",
+      acct_reject_cropped: "الصورة مقصوصة — صوّر البطاقة كاملة.",
+      acct_reject_expired: "البطاقة منتهية الصلاحية.",
+      acct_reject_mismatch: "البيانات لا تطابق البطاقة.",
+      acct_reject_other: "رُفض التوثيق — راجع التفاصيل في المحادثة.",
+      acct_sec_title: "الأمان",
+      acct_sec_password: "كلمة السر",
+      acct_sec_email: "البريد الإلكتروني",
+      acct_sec_totp: "Google Authenticator",
+      acct_sec_antiphish: "رمز مكافحة الاحتيال",
+      acct_sec_antiphish_note: "يظهر هذا الرمز أعلى كل رسالة من YuanSwap — إن غاب عن رسالة، فهي ليست منا.",
+      acct_sec_whitelist: "القائمة البيضاء للسحب",
+      acct_sec_whitelist_note: "عند التفعيل، السحب يكون فقط إلى العناوين المحفوظة هنا. العنوان الجديد يحتاج 24 ساعة قبل الاستخدام.",
+      acct_on: "مفعّل",
+      acct_off: "متوقف",
+      acct_active: "نشط",
+      acct_set_up: "إعداد",
+      acct_change: "تغيير",
+      acct_enable: "تفعيل",
+      acct_disable: "إيقاف",
+      acct_wl_add_btn: "أضف عنواناً",
+      acct_wl_type_alipay: "Alipay",
+      acct_wl_type_wechat: "WeChat",
+      acct_wl_type_bank: "حساب بنكي",
+      acct_wl_label: "الاسم (مثال: Alipay الخاص بي)",
+      acct_wl_value: "العنوان / رقم الحساب",
+      acct_wl_cooling: "جاهز خلال",
+      acct_wl_active: "جاهز",
+      acct_wl_empty: "لا عناوين محفوظة بعد.",
+      acct_wl_remove: "حذف",
+      acct_wl_code_label: "رمز Authenticator أو كلمة السر (مطلوب لتغيير القائمة البيضاء)",
+      acct_wl_code_hint: "إن لم تكن كلمة السر أو Authenticator مفعّلة، اتركه فارغاً.",
+      acct_wl_max: "الحد 10 عناوين.",
+      acct_antiphish_code_label: "رمز مكافحة الاحتيال (4–20 حرفاً: أحرف وأرقام و_)",
+      acct_antiphish_set_btn: "تعيين الرمز",
+      acct_antiphish_show_btn: "اعرض رمزي في المحادثة",
+      acct_antiphish_remove_btn: "إزالة الرمز",
+      acct_antiphish_set_note: "الرمز مفعّل — يظهر كـ •••••••• هنا، وقيمته الحقيقية تظهر في المحادثة فقط.",
+      acct_antiphish_error: "❌ الرمز 4–20 حرفاً (أحرف وأرقام و_ فقط)، ويجب أن يختلف عن كلمة السر.",
+      acct_antiphish_remove_code_label: "رمز Authenticator أو كلمة السر (لإزالة الرمز)",
+      acct_totp_mode_code: "رمز 6 أرقام",
+      acct_totp_mode_password: "كلمة السر",
+      acct_activity_title: "النشاط الأخير",
+      acct_activity_empty: "لا نشاط بعد — ستظهر أفعالك هنا.",
+      acct_sessions_title: "الجلسات المتصلة",
+      acct_session_telegram: "تيليجرام — هذا الحساب",
+      acct_session_since: "نشط منذ",
+      acct_session_manage_btn: "إدارة الأجهزة في تيليجرام",
+      acct_session_manage_note: "تيليجرام يدير أجهزتك: في تيليجرام، اذهب إلى الإعدادات ← الأجهزة لرؤية كل هاتف وحاسوب متصل بحسابك، وإزالة ما لا تعرفه.",
+      acct_freeze_title: "تجميد الحساب",
+      acct_freeze_note: "يوقف السحب والطلبات الجديدة فوراً حتى تلغي التجميد.",
+      acct_freeze_btn: "جمّد حسابي",
+      acct_unfreeze_btn: "إلغاء التجميد",
+      acct_unfreeze_request_btn: "أرسل لي رمز إلغاء التجميد",
+      acct_unfreeze_code_label: "رمز إلغاء التجميد (من المحادثة) أو رمز Authenticator أو كلمة السر",
+      acct_freeze_code_label: "رمز Authenticator أو كلمة السر (مطلوب للتجميد)",
+      acct_frozen_banner: "حسابك مجمّد — السحب والطلبات الجديدة متوقفة.",
+      acct_saving: "جارٍ الحفظ…",
+      acct_sent_check_chat: "أُرسل — تحقق من المحادثة للتأكيد.",
+      acct_saved_toast: "تم الحفظ ✓",
+      acct_still_saving: "ما زال قيد الحفظ — اضغط تحديث.",
+      acct_refresh_btn: "تحديث",
+      acct_no_snapshot: "افتح التطبيق من رابط البوت لعرض حسابك.",
+      acct_overview_email: "البريد الإلكتروني",
+      acct_verification_level: "التوثيق",
+      acct_unlocks_l0: "الحد اليومي 205,000 دج.",
+      acct_unlocks_l1: "شارة موثّق في السوق + ثقة أكبر.",
+      acct_open_chat: "افتح المحادثة",
+      market_no_snapshot: "السوق المباشر يظهر هنا عندما تفتح التطبيق من رابط البوت — أو اعرضه في البوت: /market.",
+      wallet_deposit_error_min_dzd: "❌ الحد الأدنى للإيداع 500 دج.",
+      wallet_deposit_error_min_usdt: "❌ الحد الأدنى للإيداع 10 USDT.",
+      wallet_deposit_min_hint_usdt: "الحد الأدنى للإيداع: 500 دج أو 10 USDT.",
+      wallet_withdraw_error_min_dzd: "❌ الحد الأدنى للسحب 2,000 دج.",
+      wallet_withdraw_error_min_cny: "❌ الحد الأدنى للسحب ¥50.",
+      wallet_withdraw_error_min_usdt: "❌ الحد الأدنى للسحب 10 USDT.",
+      wallet_withdraw_error_frozen: "❌ حسابك مجمّد — السحب متوقف حتى تلغي التجميد.",
+      wallet_withdraw_error_verify: "❌ السحب يحتاج توثيقاً معتمداً — وثّق حسابك أولاً.",
+      wallet_withdraw_min_dzd: "الحد الأدنى للسحب: 2,000 دج.",
+      wallet_withdraw_min_cny: "الحد الأدنى للسحب: ¥50.",
+      wallet_withdraw_min_usdt: "الحد الأدنى للسحب: 10 USDT.",
+      act_account_created: "أُنشئ الحساب",
+      act_app_opened: "فُتح التطبيق",
+      act_profile_saved: "حُفظت البيانات",
+      act_password_set: "عُيّنت كلمة السر",
+      act_password_changed: "غُيّرت كلمة السر",
+      act_email_linked: "رُبط البريد الإلكتروني",
+      act_email_verified: "وُثّق البريد الإلكتروني",
+      act_totp_enabled: "فُعّل Authenticator",
+      act_totp_disabled: "أُوقف Authenticator",
+      act_antiphish_set: "عُيّن رمز مكافحة الاحتيال",
+      act_antiphish_removed: "أُزيل رمز مكافحة الاحتيال",
+      act_whitelist_added: "أُضيف عنوان إلى القائمة البيضاء",
+      act_whitelist_removed: "أُزيل عنوان من القائمة البيضاء",
+      act_whitelist_toggled: "غُيّرت القائمة البيضاء",
+      act_deposit_requested: "طُلب إيداع",
+      act_withdrawal_requested: "طُلب سحب",
+      act_order_created: "أُنشئ طلب",
+      act_order_accepted: "قُبل طلب",
+      act_verification_submitted: "أُرسلت وثائق التوثيق",
+      act_verification_approved: "قُبل التوثيق",
+      act_verification_rejected: "رُفض التوثيق",
+      act_account_frozen: "جُمّد الحساب",
+      act_account_unfrozen: "أُلغي تجميد الحساب"
+    },
+    en: {
+      acct_title: "My account",
+      acct_overview_title: "Overview",
+      acct_copy_id: "Copy",
+      acct_copied: "Copied ✓",
+      acct_email_not_added: "Not added",
+      acct_member_since: "Member since",
+      acct_security_level: "Security level",
+      acct_protections_on: "protections on of 5",
+      acct_level_low: "Low",
+      acct_level_medium: "Medium",
+      acct_level_high: "High",
+      acct_verify_title: "Identity verification",
+      acct_level0_name: "Level 0 — Telegram identity",
+      acct_level0_note: "You are here — Telegram identity.",
+      acct_level1_name: "Level 1 — Verified",
+      acct_status_not_verified: "Not verified",
+      acct_status_pending: "Pending",
+      acct_status_verified: "Verified",
+      acct_status_rejected: "Rejected",
+      acct_verify_benefit1: "Verified badge in the market — more trust in your ads.",
+      acct_verify_benefit2: "Withdrawals enabled. Verification is free.",
+      acct_verify_start_btn: "Verify my account",
+      acct_verify_pending_note: "Your documents were received — review usually takes up to 24 hours; the result will reach you in the chat.",
+      acct_verify_verified_note: "Verified on",
+      acct_verify_rejected_reason: "Rejection reason:",
+      acct_verify_retry_in: "You can try again in",
+      acct_verify_hours: "hours",
+      acct_verify_limit: "Submission limit reached — try again after",
+      acct_verify_waiting: "Waiting for review",
+      acct_verify_submit_again: "Submit again",
+      acct_verify_details_btn: "Verification details",
+      acct_verify_submitted_on: "Submitted on",
+      acct_reject_blurry: "The photo is blurry — retake it in good light.",
+      acct_reject_cropped: "The photo is cropped — photograph the whole card.",
+      acct_reject_expired: "The card is expired.",
+      acct_reject_mismatch: "The details do not match the card.",
+      acct_reject_other: "Verification was rejected — check the details in the chat.",
+      acct_sec_title: "Security",
+      acct_sec_password: "Password",
+      acct_sec_email: "Email",
+      acct_sec_totp: "Google Authenticator",
+      acct_sec_antiphish: "Anti-phishing code",
+      acct_sec_antiphish_note: "This code appears at the top of every message from YuanSwap — if it is missing from a message, it is not from us.",
+      acct_sec_whitelist: "Withdrawal whitelist",
+      acct_sec_whitelist_note: "When on, withdrawals go only to the addresses saved here. A new address needs 24 hours before it can be used.",
+      acct_on: "On",
+      acct_off: "Off",
+      acct_active: "Active",
+      acct_set_up: "Set up",
+      acct_change: "Change",
+      acct_enable: "Turn on",
+      acct_disable: "Turn off",
+      acct_wl_add_btn: "Add an address",
+      acct_wl_type_alipay: "Alipay",
+      acct_wl_type_wechat: "WeChat",
+      acct_wl_type_bank: "Bank account",
+      acct_wl_label: "Name (e.g. My Alipay)",
+      acct_wl_value: "Address / account number",
+      acct_wl_cooling: "Ready in",
+      acct_wl_active: "Ready",
+      acct_wl_empty: "No saved addresses yet.",
+      acct_wl_remove: "Remove",
+      acct_wl_code_label: "Authenticator code or password (required to change the whitelist)",
+      acct_wl_code_hint: "If no password or Authenticator is set, leave it empty.",
+      acct_wl_max: "Limit is 10 addresses.",
+      acct_antiphish_code_label: "Anti-phishing code (4–20 characters: letters, digits, _)",
+      acct_antiphish_set_btn: "Set code",
+      acct_antiphish_show_btn: "Show my code in the chat",
+      acct_antiphish_remove_btn: "Remove code",
+      acct_antiphish_set_note: "Code is set — shown as •••••••• here; the real value appears in the chat only.",
+      acct_antiphish_error: "❌ The code is 4–20 characters (letters, digits, _ only) and must differ from your password.",
+      acct_antiphish_remove_code_label: "Authenticator code or password (to remove the code)",
+      acct_totp_mode_code: "6-digit code",
+      acct_totp_mode_password: "Password",
+      acct_activity_title: "Recent activity",
+      acct_activity_empty: "No activity yet — your actions will appear here.",
+      acct_sessions_title: "Connected sessions",
+      acct_session_telegram: "Telegram — this account",
+      acct_session_since: "Active since",
+      acct_session_manage_btn: "Manage devices in Telegram",
+      acct_session_manage_note: "Telegram manages your devices: in Telegram, go to Settings → Devices to see every phone and computer signed in to your Telegram, and remove any you do not recognize.",
+      acct_freeze_title: "Freeze account",
+      acct_freeze_note: "Stops withdrawals and new orders immediately until you unfreeze.",
+      acct_freeze_btn: "Freeze my account",
+      acct_unfreeze_btn: "Unfreeze",
+      acct_unfreeze_request_btn: "Send me an unfreeze code",
+      acct_unfreeze_code_label: "Unfreeze code (from the chat), Authenticator code or password",
+      acct_freeze_code_label: "Authenticator code or password (required to freeze)",
+      acct_frozen_banner: "Your account is frozen — withdrawals and new orders are paused.",
+      acct_saving: "Saving…",
+      acct_sent_check_chat: "Sent — check the chat for confirmation.",
+      acct_saved_toast: "Saved ✓",
+      acct_still_saving: "Still saving — tap Refresh.",
+      acct_refresh_btn: "Refresh",
+      acct_no_snapshot: "Open the app from the bot's link to see your account.",
+      acct_overview_email: "Email",
+      acct_verification_level: "Verification",
+      acct_unlocks_l0: "Daily cap 205,000 DZD.",
+      acct_unlocks_l1: "Verified badge in the market + more trust.",
+      acct_open_chat: "Open the chat",
+      market_no_snapshot: "The live book shows here when you open the app from the bot's link — or see it in the bot: /market.",
+      wallet_deposit_error_min_dzd: "❌ Minimum deposit is 500 DZD.",
+      wallet_deposit_error_min_usdt: "❌ Minimum deposit is 10 USDT.",
+      wallet_deposit_min_hint_usdt: "Minimum deposit: 500 DZD or 10 USDT.",
+      wallet_withdraw_error_min_dzd: "❌ Minimum withdrawal is 2,000 DZD.",
+      wallet_withdraw_error_min_cny: "❌ Minimum withdrawal is ¥50.",
+      wallet_withdraw_error_min_usdt: "❌ Minimum withdrawal is 10 USDT.",
+      wallet_withdraw_error_frozen: "❌ Your account is frozen — withdrawals are paused until you unfreeze.",
+      wallet_withdraw_error_verify: "❌ Withdrawals need an approved verification — verify your account first.",
+      wallet_withdraw_min_dzd: "Minimum withdrawal: 2,000 DZD.",
+      wallet_withdraw_min_cny: "Minimum withdrawal: ¥50.",
+      wallet_withdraw_min_usdt: "Minimum withdrawal: 10 USDT.",
+      act_account_created: "Account created",
+      act_app_opened: "App opened",
+      act_profile_saved: "Details saved",
+      act_password_set: "Password set",
+      act_password_changed: "Password changed",
+      act_email_linked: "Email linked",
+      act_email_verified: "Email verified",
+      act_totp_enabled: "Authenticator turned on",
+      act_totp_disabled: "Authenticator turned off",
+      act_antiphish_set: "Anti-phishing code set",
+      act_antiphish_removed: "Anti-phishing code removed",
+      act_whitelist_added: "Address added to the whitelist",
+      act_whitelist_removed: "Address removed from the whitelist",
+      act_whitelist_toggled: "Whitelist changed",
+      act_deposit_requested: "Deposit requested",
+      act_withdrawal_requested: "Withdrawal requested",
+      act_order_created: "Order created",
+      act_order_accepted: "Order accepted",
+      act_verification_submitted: "Verification documents submitted",
+      act_verification_approved: "Verification approved",
+      act_verification_rejected: "Verification rejected",
+      act_account_frozen: "Account frozen",
+      act_account_unfrozen: "Account unfrozen"
+    },
+    fr: {
+      acct_title: "Mon compte",
+      acct_overview_title: "Aperçu",
+      acct_copy_id: "Copier",
+      acct_copied: "Copié ✓",
+      acct_email_not_added: "Non ajouté",
+      acct_member_since: "Membre depuis",
+      acct_security_level: "Niveau de sécurité",
+      acct_protections_on: "protections actives sur 5",
+      acct_level_low: "Faible",
+      acct_level_medium: "Moyen",
+      acct_level_high: "Élevé",
+      acct_verify_title: "Vérification d'identité",
+      acct_level0_name: "Niveau 0 — Identité Telegram",
+      acct_level0_note: "Vous êtes ici — identité Telegram.",
+      acct_level1_name: "Niveau 1 — Vérifié",
+      acct_status_not_verified: "Non vérifié",
+      acct_status_pending: "En cours",
+      acct_status_verified: "Vérifié",
+      acct_status_rejected: "Rejeté",
+      acct_verify_benefit1: "Badge vérifié sur le marché — plus de confiance dans vos annonces.",
+      acct_verify_benefit2: "Retraits activés. La vérification est gratuite.",
+      acct_verify_start_btn: "Vérifier mon compte",
+      acct_verify_pending_note: "Vos documents ont été reçus — l'examen prend généralement jusqu'à 24 heures ; le résultat arrivera dans la discussion.",
+      acct_verify_verified_note: "Vérifié le",
+      acct_verify_rejected_reason: "Motif du refus :",
+      acct_verify_retry_in: "Vous pourrez réessayer dans",
+      acct_verify_hours: "heures",
+      acct_verify_limit: "Limite d'envois atteinte — réessayez après",
+      acct_verify_waiting: "En attente d'examen",
+      acct_verify_submit_again: "Envoyer à nouveau",
+      acct_verify_details_btn: "Détails de la vérification",
+      acct_verify_submitted_on: "Envoyé le",
+      acct_reject_blurry: "La photo est floue — reprenez-la avec une bonne lumière.",
+      acct_reject_cropped: "La photo est coupée — photographiez la carte entière.",
+      acct_reject_expired: "La carte est expirée.",
+      acct_reject_mismatch: "Les informations ne correspondent pas à la carte.",
+      acct_reject_other: "La vérification a été refusée — vérifiez les détails dans la discussion.",
+      acct_sec_title: "Sécurité",
+      acct_sec_password: "Mot de passe",
+      acct_sec_email: "E-mail",
+      acct_sec_totp: "Google Authenticator",
+      acct_sec_antiphish: "Code anti-hameçonnage",
+      acct_sec_antiphish_note: "Ce code apparaît en haut de chaque message de YuanSwap — s'il manque, le message ne vient pas de nous.",
+      acct_sec_whitelist: "Liste blanche des retraits",
+      acct_sec_whitelist_note: "Quand elle est active, les retraits ne vont que vers les adresses enregistrées ici. Une nouvelle adresse nécessite 24 heures avant utilisation.",
+      acct_on: "Activé",
+      acct_off: "Désactivé",
+      acct_active: "Actif",
+      acct_set_up: "Configurer",
+      acct_change: "Modifier",
+      acct_enable: "Activer",
+      acct_disable: "Désactiver",
+      acct_wl_add_btn: "Ajouter une adresse",
+      acct_wl_type_alipay: "Alipay",
+      acct_wl_type_wechat: "WeChat",
+      acct_wl_type_bank: "Compte bancaire",
+      acct_wl_label: "Nom (ex. Mon Alipay)",
+      acct_wl_value: "Adresse / numéro de compte",
+      acct_wl_cooling: "Prêt dans",
+      acct_wl_active: "Prêt",
+      acct_wl_empty: "Aucune adresse enregistrée.",
+      acct_wl_remove: "Supprimer",
+      acct_wl_code_label: "Code Authenticator ou mot de passe (requis pour modifier la liste blanche)",
+      acct_wl_code_hint: "Si aucun mot de passe ni Authenticator n'est défini, laissez vide.",
+      acct_wl_max: "Limite de 10 adresses.",
+      acct_antiphish_code_label: "Code anti-hameçonnage (4 à 20 caractères : lettres, chiffres, _)",
+      acct_antiphish_set_btn: "Définir le code",
+      acct_antiphish_show_btn: "Afficher mon code dans la discussion",
+      acct_antiphish_remove_btn: "Supprimer le code",
+      acct_antiphish_set_note: "Le code est défini — affiché •••••••• ici ; sa vraie valeur n'apparaît que dans la discussion.",
+      acct_antiphish_error: "❌ Le code fait 4 à 20 caractères (lettres, chiffres, _ uniquement) et doit différer de votre mot de passe.",
+      acct_antiphish_remove_code_label: "Code Authenticator ou mot de passe (pour supprimer le code)",
+      acct_totp_mode_code: "Code à 6 chiffres",
+      acct_totp_mode_password: "Mot de passe",
+      acct_activity_title: "Activité récente",
+      acct_activity_empty: "Aucune activité — vos actions apparaîtront ici.",
+      acct_sessions_title: "Sessions connectées",
+      acct_session_telegram: "Telegram — ce compte",
+      acct_session_since: "Actif depuis",
+      acct_session_manage_btn: "Gérer les appareils dans Telegram",
+      acct_session_manage_note: "Telegram gère vos appareils : dans Telegram, allez dans Paramètres → Appareils pour voir chaque téléphone et ordinateur connecté à votre Telegram, et retirer ceux que vous ne reconnaissez pas.",
+      acct_freeze_title: "Geler le compte",
+      acct_freeze_note: "Arrête immédiatement les retraits et les nouvelles commandes jusqu'au dégel.",
+      acct_freeze_btn: "Geler mon compte",
+      acct_unfreeze_btn: "Dégeler",
+      acct_unfreeze_request_btn: "Envoyez-moi un code de dégel",
+      acct_unfreeze_code_label: "Code de dégel (depuis la discussion), code Authenticator ou mot de passe",
+      acct_freeze_code_label: "Code Authenticator ou mot de passe (requis pour geler)",
+      acct_frozen_banner: "Votre compte est gelé — retraits et nouvelles commandes en pause.",
+      acct_saving: "Enregistrement…",
+      acct_sent_check_chat: "Envoyé — vérifiez la discussion pour confirmation.",
+      acct_saved_toast: "Enregistré ✓",
+      acct_still_saving: "Toujours en cours — appuyez sur Actualiser.",
+      acct_refresh_btn: "Actualiser",
+      acct_no_snapshot: "Ouvrez l'application depuis le lien du bot pour voir votre compte.",
+      acct_overview_email: "E-mail",
+      acct_verification_level: "Vérification",
+      acct_unlocks_l0: "Plafond quotidien 205 000 DZD.",
+      acct_unlocks_l1: "Badge vérifié sur le marché + plus de confiance.",
+      acct_open_chat: "Ouvrir la discussion",
+      market_no_snapshot: "Le carnet en direct s'affiche ici quand vous ouvrez l'application depuis le lien du bot — ou voyez-le dans le bot : /market.",
+      wallet_deposit_error_min_dzd: "❌ Le dépôt minimum est de 500 DZD.",
+      wallet_deposit_error_min_usdt: "❌ Le dépôt minimum est de 10 USDT.",
+      wallet_deposit_min_hint_usdt: "Dépôt minimum : 500 DZD ou 10 USDT.",
+      wallet_withdraw_error_min_dzd: "❌ Le retrait minimum est de 2 000 DZD.",
+      wallet_withdraw_error_min_cny: "❌ Le retrait minimum est de ¥50.",
+      wallet_withdraw_error_min_usdt: "❌ Le retrait minimum est de 10 USDT.",
+      wallet_withdraw_error_frozen: "❌ Votre compte est gelé — les retraits sont en pause jusqu'au dégel.",
+      wallet_withdraw_error_verify: "❌ Les retraits nécessitent une vérification approuvée — vérifiez d'abord votre compte.",
+      wallet_withdraw_min_dzd: "Retrait minimum : 2 000 DZD.",
+      wallet_withdraw_min_cny: "Retrait minimum : ¥50.",
+      wallet_withdraw_min_usdt: "Retrait minimum : 10 USDT.",
+      act_account_created: "Compte créé",
+      act_app_opened: "Application ouverte",
+      act_profile_saved: "Coordonnées enregistrées",
+      act_password_set: "Mot de passe défini",
+      act_password_changed: "Mot de passe modifié",
+      act_email_linked: "E-mail lié",
+      act_email_verified: "E-mail vérifié",
+      act_totp_enabled: "Authenticator activé",
+      act_totp_disabled: "Authenticator désactivé",
+      act_antiphish_set: "Code anti-hameçonnage défini",
+      act_antiphish_removed: "Code anti-hameçonnage supprimé",
+      act_whitelist_added: "Adresse ajoutée à la liste blanche",
+      act_whitelist_removed: "Adresse retirée de la liste blanche",
+      act_whitelist_toggled: "Liste blanche modifiée",
+      act_deposit_requested: "Dépôt demandé",
+      act_withdrawal_requested: "Retrait demandé",
+      act_order_created: "Commande créée",
+      act_order_accepted: "Commande acceptée",
+      act_verification_submitted: "Documents de vérification envoyés",
+      act_verification_approved: "Vérification approuvée",
+      act_verification_rejected: "Vérification refusée",
+      act_account_frozen: "Compte gelé",
+      act_account_unfrozen: "Compte dégelé"
+    }
+  };
+
   /* One merged lookup: extracted dicts + the new v9 keys. */
   var I18N = {};
-  [STRINGS, V8_STRINGS, PROFILE_STRINGS, REG_STRINGS, V9_STRINGS, V11_STRINGS].forEach(function (dict) {
+  [STRINGS, V8_STRINGS, PROFILE_STRINGS, REG_STRINGS, V9_STRINGS, V11_STRINGS, V12_STRINGS].forEach(function (dict) {
     ["ar", "en", "fr"].forEach(function (lg) {
       if (!dict[lg]) return;
       Object.keys(dict[lg]).forEach(function (k) { I18N[k] = I18N[k] || {}; I18N[k][lg] = dict[lg][k]; });
@@ -1929,12 +2380,16 @@ var REG_STRINGS = {
        and gets the message in the new language. */
     ["regError", "topupError", "adResult",
      "walletRefreshResult", "walletDepositResult", "walletWithdrawResult",
-     "pfSaveResult",
+     "pfSaveResult", "secPwResult", "secEmailResult", "secTotpResult",
+     "secTotpDisableResult", "acctAntiphishResult", "acctWlResult",
+     "acctFreezeResult",
      "ordersViewResult", "pfVerifyResult", "alipaySvcResult", "visaSvcResult",
      "shareDailyResult"].forEach(function (id) {
       var el = $(id);
       if (el) el.textContent = "";
     });
+    var toast = $("acctToast");
+    if (toast) toast.classList.add("hidden");
   }
   function setLang(l) {
     lang = l;
@@ -2008,13 +2463,13 @@ var REG_STRINGS = {
   }
   function closeMore() {
     var sh = $("moreSheet"), sc = $("moreScrim");
-    if (sh) sh.classList.remove("open");
-    if (sc) sc.classList.remove("open");
+    if (sh) sh.classList.remove("show");
+    if (sc) sc.classList.remove("show");
   }
   function openMore() {
     var sh = $("moreSheet"), sc = $("moreScrim");
-    if (sh) sh.classList.add("open");
-    if (sc) sc.classList.add("open");
+    if (sh) sh.classList.add("show");
+    if (sc) sc.classList.add("show");
   }
   document.querySelectorAll("[data-goto]").forEach(function (el) {
     el.addEventListener("click", function () { showTab(el.getAttribute("data-goto")); });
@@ -2031,11 +2486,28 @@ var REG_STRINGS = {
   document.querySelectorAll("#moreSheet [data-tab]").forEach(function (b) {
     b.addEventListener("click", function () { showTab(b.getAttribute("data-tab")); });
   });
+  /* v12 (D20 fix): the More-sheet "FAQ / anti-scam / about" buttons
+     scroll to a card on Home. showTab() itself smooth-scrolls to the
+     top, which used to fight the card scroll (both smooth, 80 ms
+     apart) — on desktop the card often never came into view. Now the
+     card scroll waits for the tab scroll to settle, then verifies the
+     card is actually in view and retries instantly if it is not. */
+  function scrollToCard(target) {
+    if (!target) return;
+    var go = function (behavior) {
+      try { target.scrollIntoView({ behavior: behavior, block: "start" }); } catch (e) { target.scrollIntoView(); }
+    };
+    setTimeout(function () { go("smooth"); }, 320);
+    setTimeout(function () {
+      var r = target.getBoundingClientRect();
+      if (r.top < 0 || r.top > window.innerHeight * 0.6) go("auto");
+    }, 1000);
+  }
   document.querySelectorAll("#moreSheet [data-scroll]").forEach(function (b) {
     b.addEventListener("click", function () {
       var target = $(b.getAttribute("data-scroll"));
       showTab("home");
-      if (target) setTimeout(function () { target.scrollIntoView({ behavior: "smooth", block: "start" }); }, 80);
+      scrollToCard(target);
     });
   });
   var moreLangBtn = $("moreLangBtn");
@@ -2063,9 +2535,22 @@ var REG_STRINGS = {
     ["myRefLink", "pfRefLink"].forEach(function (id) {
       var el = $(id); if (el) el.textContent = code || "—";
     });
-    ["refInvited", "refActive", "refEarned", "pfCredits", "pfInvited", "pfOrders", "pfFreeOrders", "pfP2p"].forEach(function (id) {
-      var el = $(id); if (el) el.textContent = "—";
-    });
+    /* v12 (D14): counters render ONLY from real snapshot data. Free
+       ¥1 orders available = vested free CNY in the wallet (each ¥1
+       funds one free order) — a real snapshot balance, not a count
+       invented here. The rest come from snapshot stats when the bot
+       sends them; unknown counters hide their cell. */
+    var st = snapshotStats();
+    var bal = snapBalances();
+    var credits = (bal && bal.freeCny != null) ? Math.floor(bal.freeCny) : null;
+    setStatCell("pfCredits", credits);
+    setStatCell("pfInvited", st ? st.invited : null);
+    setStatCell("pfOrders", st ? st.completed_orders : null);
+    setStatCell("pfFreeOrders", st ? st.free_orders_used : null);
+    setStatCell("pfP2p", st ? st.p2p_trades : null);
+    setStatCell("refInvited", st ? st.invited : null);
+    setStatCell("refActive", st ? st.active_referrals : null);
+    setStatCell("refEarned", st ? st.earned_cny : null, function (v) { return "¥" + fmt(v, 2); });
     var pf = $("pfName");
     if (pf) {
       var u = tgUser();
@@ -2125,7 +2610,10 @@ var REG_STRINGS = {
     var info = $("walletSnapInfo");
     if (info) {
       if (snapState === "ok" && userSnap) {
-        var when = new Date(userSnap.ts);
+        var when = new Date(userSnap.ts * 1000); /* v12 (D8): ts is epoch
+          SECONDS — new Date(seconds) read as 1970. Same class as the
+          v11 ts bug; the expiry check next to parseSnapshot already
+          used ts * 1000, the display line did not. */
         info.textContent = t("wallet_snapshot_source") + " " + t("refresh_updated") +
           when.toLocaleTimeString(lang === "ar" ? "ar-EG" : (lang === "fr" ? "fr-FR" : "en-GB"), { hour: "2-digit", minute: "2-digit" });
       } else if (snapState === "expired") {
@@ -2136,9 +2624,20 @@ var REG_STRINGS = {
         info.textContent = t("wallet_no_snapshot");
       }
     }
-    var wc = $("walletReceived"), wo = $("walletOrders");
-    if (wc) wc.textContent = "—";
-    if (wo) wo.textContent = "—";
+    /* v12 (D14): wallet counters come from the snapshot stats when
+       the bot sends them; otherwise the whole foot row hides — no
+       permanent "—" pretending to be a number. */
+    var st = snapshotStats();
+    setStatCell("walletReceived", st ? st.received_cny : null, function (v) { return "¥" + fmt(v, 2); });
+    setStatCell("walletOrders", st ? st.completed_orders : null);
+    var wf = $("walletStatsFoot");
+    if (wf) {
+      var anyShown = ["walletReceived", "walletOrders"].some(function (id) {
+        var e = $(id);
+        return e && e.parentElement && !e.parentElement.classList.contains("hidden");
+      });
+      wf.classList.toggle("hidden", !anyShown);
+    }
     var wl = $("walletReferralLine");
     if (wl) wl.textContent = t("promo_refs_static");
     /* v11 Wave 2: the TOTP code field shows only when Authenticator
@@ -2192,6 +2691,8 @@ var REG_STRINGS = {
     if (!lbl) return;
     lbl.textContent = t(withdrawCurrency === "CNY" ? "wallet_withdraw_dest_cny"
       : (withdrawCurrency === "USDT" ? "wallet_withdraw_dest_usdt" : "wallet_withdraw_dest_dzd"));
+    var ml = $("walletWithdrawMinLine");
+    if (ml) ml.textContent = t(withdrawCurrency === "DZD" ? "wallet_withdraw_min_dzd" : (withdrawCurrency === "CNY" ? "wallet_withdraw_min_cny" : "wallet_withdraw_min_usdt"));
   }
   /* Withdrawable balance from the snapshot (free CNY is orders-only,
      never withdrawable). No snapshot → null: the bot enforces the
@@ -2229,6 +2730,10 @@ var REG_STRINGS = {
       var res = $("walletDepositResult");
       var amt = depAmt ? parseFloat(depAmt.value) : NaN;
       if (!(amt > 0)) { if (res) res.textContent = t("wallet_deposit_error_amount"); return; }
+      /* v12 (D13): precise minimum — below-minimum used to fall back
+         to the chat flow while the app said "sent". */
+      var minDep = depositMethod === "usdt" ? DEPOSIT_MIN_USDT : DEPOSIT_MIN_DZD;
+      if (amt < minDep) { if (res) res.textContent = t(depositMethod === "usdt" ? "wallet_deposit_error_min_usdt" : "wallet_deposit_error_min_dzd"); return; }
       var sent = sendToBot({ action: "wallet_add", method: depositMethod, amount_dzd: Math.round(amt * 100) / 100 }, res);
       if (!sent) return;
       haptic("medium");
@@ -2253,6 +2758,20 @@ var REG_STRINGS = {
       var dest = $("walletWithdrawDest") ? $("walletWithdrawDest").value.trim() : "";
       if (!(amt > 0)) { if (res) res.textContent = t("wallet_withdraw_error_amount"); return; }
       if (dest.length < 2 || dest.length > 100) { if (res) res.textContent = t("wallet_withdraw_error_dest"); return; }
+      /* v12 (D13): precise refusal reasons, in the bot's enforcement
+         order (frozen → verification L1 → minimum → balance). The
+         whitelist and daily-cap checks live bot-side — the bot names
+         them in the chat; this app never collapses them into
+         "insufficient balance". */
+      var wsec = (userSnap && userSnap.security) || {};
+      if (wsec.frozen === true) { if (res) res.textContent = t("wallet_withdraw_error_frozen"); return; }
+      var wver = (userSnap && userSnap.verification) || {};
+      if (wver.level === 0) { if (res) res.textContent = t("wallet_withdraw_error_verify"); return; }
+      var minWd = WITHDRAW_MIN[withdrawCurrency];
+      if (amt < minWd) {
+        if (res) res.textContent = t(withdrawCurrency === "DZD" ? "wallet_withdraw_error_min_dzd" : (withdrawCurrency === "CNY" ? "wallet_withdraw_error_min_cny" : "wallet_withdraw_error_min_usdt"));
+        return;
+      }
       var avail = withdrawableBalance(withdrawCurrency);
       if (avail != null && amt > avail) { if (res) res.textContent = t("wallet_withdraw_error_balance"); return; }
       /* v11 Wave 2: TOTP-gated withdrawal — the code rides along
@@ -2398,7 +2917,21 @@ var REG_STRINGS = {
   }
   function bindConverter() {
     var inp = $("topupCny");
-    if (inp) inp.addEventListener("input", updateConverter);
+    if (inp) inp.addEventListener("input", function () {
+      updateConverter();
+      /* v12 (D16): editing the amount after "show price" invalidates
+         the locked price card — the old code left the stale card up
+         and submit sent the old amount while the input showed a new
+         one. Clear the preview; the user taps "show price" again. */
+      if (lastTopup) {
+        lastTopup = null;
+        var card = $("topupCard");
+        if (card) card.classList.add("hidden");
+        var btn = $("startTopupBtn");
+        if (btn) btn.classList.add("hidden");
+        if (lockTimer) { clearInterval(lockTimer); lockTimer = null; }
+      }
+    });
     var b1 = $("dirCnyBtn"), b2 = $("dirPayBtn");
     if (b1) b1.addEventListener("click", function () { setDir("CNY"); });
     if (b2) b2.addEventListener("click", function () { setDir("PAY"); });
@@ -2569,7 +3102,9 @@ var REG_STRINGS = {
     var rail = lastTopup.rail;
     var payload = {
       action: "topup_create",
-      amount_cny: lastTopup.cny,
+      cny: lastTopup.cny, /* v12 (D1): the bot reads `cny` — the app used
+        to send `amount_cny`, so EVERY in-app top-up failed with
+        calc_bad_number and no order was ever created. */
       rail: rail,
       pay_currency: lastTopup.payCurrency,
       usd_rate: lastTopup.usdRate,
@@ -2640,6 +3175,9 @@ var REG_STRINGS = {
       var rate = o.usdRate || USD_CNY_RATE;
       return "$" + fmt(o.cny / rate, 2);
     }
+    if (o.payCurrency === "WALLET") {
+      return L("من رصيد المحفظة", "From wallet balance", "Depuis le solde du portefeuille");
+    }
     if (typeof o.dzd === "number") return fmt(o.dzd, 0) + " " + dzdLabel();
     return o.orderPayAmount || "";
   }
@@ -2705,8 +3243,10 @@ var REG_STRINGS = {
   var marketPair = "CNY"; // CNY | USDT — P2P pair toggle (fees phase 2).
   function statusText(s) {
     return {
+      "pending": L("بانتظار قبول admin", "Waiting for admin to accept", "En attente de l'admin"),
       "pending-accept": L("بانتظار قبول admin", "Waiting for admin to accept", "En attente de l'admin"),
       "accepted": L("مقبول — بانتظار الدفع", "Accepted — waiting for payment", "Accepté — en attente du paiement"),
+      "proof_sent": L("أُرسل الإثبات — بانتظار تأكيد admin", "Proof sent — waiting for admin to confirm", "Preuve envoyée — en attente de confirmation de l'admin"),
       "paid": L("مدفوع — بانتظار اليوان", "Paid — waiting for CNY", "Payé — en attente des yuans"),
       "completed": L("مكتمل", "Completed", "Terminé"),
       "cancelled": L("ملغي", "Cancelled", "Annulé"),
@@ -2734,6 +3274,34 @@ var REG_STRINGS = {
       '<button class="primary" data-company-usdt>' + esc(t("company_usdt_btn")) + '</button>' +
       '</div>';
   }
+  /* v12 (D2): the REAL book from the snapshot. snap.market is the
+     bot's capped book: an array of ads, or {ads:[...]}. An ad carries
+     the bot's fields (ad_id, side, price, amount_cny, min_cny,
+     max_cny, pair, seller, company). When the snapshot has no market
+     field the book is honestly EMPTY — local sent-references are
+     never shown as a market (that was the Potemkin book: own ads
+     only, no accept button possible). */
+  function snapshotMarketAds() {
+    if (snapState !== "ok" || !userSnap || userSnap.market === undefined) return null;
+    var raw = userSnap.market;
+    var list = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.ads) ? raw.ads : null);
+    if (!list) return null;
+    return list.map(function (a) {
+      var num = function (v) { var n = parseFloat(v); return isFinite(n) ? n : 0; };
+      return {
+        bot_id: a.ad_id || a.id || a.bot_id || null,
+        side: a.side, pair: String(a.pair || "CNY").toUpperCase(),
+        price: num(a.price),
+        /* v12: the bot's company ads carry amount:null (unlimited,
+           stock confirmed by the admin) — keep null, never fake a 0. */
+        amount: (a.amount_cny != null ? num(a.amount_cny) : (a.amount != null ? num(a.amount) : null)),
+        min: (a.min_cny != null ? num(a.min_cny) : num(a.min)),
+        max: (a.max_cny != null ? num(a.max_cny) : num(a.max)),
+        seller: a.seller_display_id || a.seller || a.seller_name || "",
+        company: a.company === true
+      };
+    });
+  }
   function adCard(ad) {
     var pair = ad.pair || "CNY";
     var unit = pair === "USDT" ? "USDT" : "¥";
@@ -2743,12 +3311,17 @@ var REG_STRINGS = {
       : (pair === "USDT" ? "create_buy_usdt" : "create_buy");
     var minKey = pair === "USDT" ? "create_min_usdt" : "create_min";
     var maxKey = pair === "USDT" ? "create_max_usdt" : "create_max";
-    var fee = ad.side === "sell" ? takerFee(ad.price * ad.amount) : 0;
+    var fee = (ad.side === "sell" && ad.price && ad.amount) ? takerFee(ad.price * ad.amount) : 0;
     var html = '<div class="card ad-card">' +
-      '<div class="ad-head"><b>' + fmt(ad.price) + ' ' + priceUnit + '</b><span class="hint">' + esc(t(sideKey)) + ' · ' + unit + fmt(ad.amount, 0) + '</span></div>' +
+      '<div class="ad-head"><b>' + fmt(ad.price) + ' ' + priceUnit + '</b><span class="hint">' + esc(t(sideKey)) + ' · ' + unit + (ad.amount != null ? fmt(ad.amount, 0) : "—") + '</span></div>' +
+      ((ad.seller && !ad.company) ? '<p class="hint">' + esc(ad.seller) + '</p>' : '') +
       '<p class="hint">' + esc(t(minKey)) + ': ' + unit + fmt(ad.min, 0) + ' · ' + esc(t(maxKey)) + ': ' + unit + fmt(ad.max, 0) + '</p>' +
       '<p class="hint">' + esc(L("رسم المنفّذ: ", "Taker fee: ", "Frais du preneur : ")) + fmt(fee, 0) + ' ' + dzdLabel() + ' · ' + esc(L("الصانع 0%", "Maker 0%", "Créateur 0 %")) + '</p>';
-    if (ad.bot_id) {
+    if (ad.company) {
+      /* The company ad is a direct top-up, not an escrow trade — the
+         bot refuses ad_accept on it, so it gets the top-up button. */
+      html += '<button class="primary" data-company-topup-btn>' + esc(t("company_topup_btn")) + '</button>';
+    } else if (ad.bot_id) {
       html += '<div class="accept-row"><input type="number" min="0" step="any" class="num-input accept-amount" placeholder="' + esc(t("accept_amount_label")) + '">' +
         '<button class="primary accept-btn" data-ad="' + esc(ad.bot_id) + '">' + esc(t("accept_confirm_btn")) + '</button></div>' +
         '<p class="hint accept-result"></p>';
@@ -2781,7 +3354,8 @@ var REG_STRINGS = {
     if (buySpan) buySpan.textContent = t(marketPair === "USDT" ? "market_buy_usdt" : "market_buy");
     if (sellSpan) sellSpan.textContent = t(marketPair === "USDT" ? "market_sell_usdt" : "market_sell");
     var emptyP = document.querySelector('#marketEmpty [data-i18n="market_empty"]');
-    if (emptyP) emptyP.textContent = t(marketPair === "USDT" ? "market_empty_usdt" : "market_empty");
+    var realAds = snapshotMarketAds();
+    if (emptyP) emptyP.textContent = realAds === null ? t("market_no_snapshot") : t(marketPair === "USDT" ? "market_empty_usdt" : "market_empty");
     var escP = document.querySelector('#tab-market [data-i18n="market_escrow"]');
     if (escP) escP.textContent = t(marketPair === "USDT" ? "market_escrow_usdt" : "market_escrow");
     document.querySelectorAll("#tab-market [data-pair]").forEach(function (x) {
@@ -2789,11 +3363,14 @@ var REG_STRINGS = {
     });
     var book = $("orderBook");
     var empty = $("marketEmpty");
-    var ads = getMyAds().filter(function (a) { return (a.pair || "CNY") === marketPair && a.side === (marketSide === "buy" ? "sell" : "buy"); });
+    var ads = (realAds || []).filter(function (a) { return (a.pair || "CNY") === marketPair && a.side === (marketSide === "buy" ? "sell" : "buy"); });
     if (marketFilter === "cheapest") ads = ads.slice().sort(function (a, b) { return a.price - b.price; });
     if (book) book.innerHTML = ads.map(adCard).join("");
     if (empty) empty.classList.toggle("hidden", ads.length > 0);
     if (book) {
+      book.querySelectorAll("[data-company-topup-btn]").forEach(function (b) {
+        b.addEventListener("click", function () { showTab("topup"); });
+      });
       book.querySelectorAll(".accept-btn").forEach(function (b) {
         b.addEventListener("click", function () {
           var card = b.closest(".ad-card");
@@ -2920,10 +3497,48 @@ var REG_STRINGS = {
       return '<button type="button" data-kind="' + k[0] + '" data-order="' + esc(order.bot_id) + '">' + esc(t(k[1])) + '</button>';
     }).join("") + '</div>';
   }
+  /* v12 (D3): the REAL orders from the snapshot. snap.orders is the
+     bot's capped list of the user's real orders (or {orders:[...]}):
+     {order_id, status (bot words: pending/accepted/proof_sent/paid/
+     completed/cancelled/declined), cny, dzd, rail, pay_currency,
+     alipay_id/wechat_id/bank_*, type}. Real orders carry the bot id,
+     so the action buttons (proof/confirm/dispute/cancel, or
+     paid/sent/confirm for escrow) finally appear. When the snapshot
+     has no orders field the tab is honestly EMPTY — local
+     "local-<timestamp>" records are sent-references only, never
+     shown as real orders with a frozen status. */
+  function snapshotOrders() {
+    if (snapState !== "ok" || !userSnap || userSnap.orders === undefined) return null;
+    var raw = userSnap.orders;
+    var list = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.orders) ? raw.orders : null);
+    if (!list) return null;
+    var num = function (v) { var n = parseFloat(v); return isFinite(n) ? n : 0; };
+    return list.map(function (o) {
+      var id = o.order_id || o.id || o.bot_id || "";
+      var recipient = {};
+      if (o.rail === "wechat") recipient = { id: o.wechat_id || "", name: o.wechat_name || "" };
+      else if (o.rail === "bank") recipient = { name: o.bank_name || "", account: o.bank_account || "", bank: o.bank_bankname || o.bank_bank_name || "", swift: o.bank_swift || "", cnaps: o.bank_cnaps || "" };
+      else recipient = { id: o.alipay_id || "", name: o.alipay_name || "" };
+      return {
+        id: id, bot_id: id,
+        status: ({ pending: "pending-accept", accepted: "accepted", proof_sent: "proof_sent", paid: "paid", completed: "completed", cancelled: "cancelled", declined: "declined", disputed: "disputed" })[o.status] || o.status || "pending-accept",
+        type: o.type || (o.escrow ? "escrow" : "topup"),
+        cny: num(o.cny), dzd: num(o.dzd),
+        rail: o.rail || "alipay", recipient: recipient,
+        payCurrency: o.pay_currency || o.payCurrency || "DZD",
+        usdRate: (o.usd_rate != null ? num(o.usd_rate) : null),
+        createdAt: o.created_at || null
+      };
+    });
+  }
+  function hasRecipient(o) {
+    var r = o.recipient || {};
+    return !!(r.id || r.name || r.account);
+  }
   function renderOrders() {
     var list = $("ordersList");
     var empty = $("ordersEmpty");
-    var orders = getOrders().slice().reverse();
+    var orders = (snapshotOrders() || []).slice().reverse();
     if (orderFilter === "active") orders = orders.filter(function (o) { return o.status !== "completed" && o.status !== "cancelled" && o.status !== "declined"; });
     if (orderFilter === "completed") orders = orders.filter(function (o) { return o.status === "completed"; });
     if (empty) empty.classList.toggle("hidden", orders.length > 0);
@@ -2932,8 +3547,7 @@ var REG_STRINGS = {
       return '<li class="card order-card">' +
         '<div class="order-head"><b>' + esc(o.id) + '</b><span>' + esc(statusText(o.status)) + '</span></div>' +
         '<p>¥' + fmt(o.cny, 2) + ' · ' + esc(orderPayAmountText(o)) + '</p>' +
-        '<p class="hint">' + esc(t("price_rail")) + ': ' + esc(railRecipientText(o.recipient || {})) + '</p>' +
-        '<p class="hint">' + esc(t("orders_sent_note")) + '</p>' +
+        (hasRecipient(o) ? '<p class="hint">' + esc(t("price_rail")) + ': ' + esc(railRecipientText(o.recipient || {})) + '</p>' : '') +
         orderActionButtons(o) + '</li>';
     }).join("");
     list.querySelectorAll("[data-kind]").forEach(function (b) {
@@ -3068,6 +3682,7 @@ var REG_STRINGS = {
     if (pwWrap) pwWrap.classList.toggle("hidden", sec.password_set !== true);
     var emWrap = $("secEmailPwWrap");
     if (emWrap) emWrap.classList.toggle("hidden", sec.password_set !== true);
+    renderAccountCenter();
   }
   /* Prefill the editable profile fields from the snapshot — once, at
      init. Never re-run on render: applyLang re-renders the profile on
@@ -3084,14 +3699,20 @@ var REG_STRINGS = {
     set("pfDaira", p.daira);
     set("pfCommune", p.commune);
     set("pfResidence", p.residence);
+    /* v12 (D26): the Security Center email field is the same email —
+       prefill it from the profile so the user never retypes it. */
+    set("secEmail", p.email);
   }
   /* v9 (B-7): there is NO local isRegistered flag in this app — the
      v5 hardcoded "false" is gone. Registered state lives in the bot
-     only; the register card is an invitation, never a gate. */
-  function openRegistration() { showTab("register"); }
+     only. v12 (spec §5.1, fix round): the v11 register card was
+     removed from the Account Center — every Mini App opener already
+     HAS an auto-activated account (bot.py _auto_activate_telegram_user;
+     money gates pass on is_activated), so "create an account" was a
+     dead end for every viewer. The register TAB stays live for the
+     optional email/phone + one-tap Telegram linking, reachable via
+     the welcome overlay, the ?reg=done deep-link, and /register. */
   function bindProfile() {
-    var rb = $("pfRegisterBtn");
-    if (rb) rb.addEventListener("click", openRegistration);
     var sv = $("pfSaveBtn");
     if (sv) sv.addEventListener("click", function () {
       var res = $("pfSaveResult");
@@ -3105,15 +3726,17 @@ var REG_STRINGS = {
       else if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) err = t("profile_error_email");
       else if ([wilaya, daira, commune, residence].some(function (v) { return v && (v.length < 2 || v.length > 100); })) err = t("profile_error_field");
       if (err) { if (res) res.textContent = err; return; }
-      var sent = sendToBot({ action: "profile_save", email: email, wilaya: wilaya, daira: daira, commune: commune, residence: residence }, res);
-      if (!sent) return;
-      haptic("medium");
-      if (res) res.textContent = t("profile_saved");
+      /* v12 (§4): the save goes through the rev handshake — the
+         button shows "Saving…", the chat confirms, and the fresh
+         snapshot proves it landed. No more optimistic "saved" text. */
+      accountSend({ action: "profile_save", email: email, wilaya: wilaya, daira: daira, commune: commune, residence: residence }, "profile_save", sv, res);
     });
     var vb = $("pfVerifyBtn");
     if (vb) vb.addEventListener("click", function () {
-      var sent = sendToBot({ action: "verify" }, $("pfVerifyResult"));
-      if (sent) { var r = $("pfVerifyResult"); if (r) r.textContent = t("profile_verify_open"); }
+      /* v12 (§7.3): verification lives in the bot chat — photos cannot
+         go through sendData. Deep-link into the chat; outside
+         Telegram the chat handoff is the fallback. */
+      openVerifyInBot($("pfVerifyResult"));
     });
     var sb = $("pfVerifyStatusBtn");
     if (sb) sb.addEventListener("click", function () {
@@ -3175,10 +3798,7 @@ var REG_STRINGS = {
       } else {
         payload = { action: "password_set", password: nw };
       }
-      var sent = sendToBot(payload, res);
-      if (!sent) return;
-      haptic("medium");
-      if (res) res.textContent = t("sec_password_sent");
+      accountSend(payload, payload.action, pwBtn, res);
     });
     var linkBtn = $("secEmailLinkBtn");
     if (linkBtn) linkBtn.addEventListener("click", function () {
@@ -3189,28 +3809,22 @@ var REG_STRINGS = {
       if (secSnap().password_set === true) {
         payload.password = $("secEmailPw") ? $("secEmailPw").value : "";
       }
-      var sent = sendToBot(payload, res);
-      if (!sent) return;
-      haptic("medium");
-      if (res) res.textContent = t("sec_email_sent");
+      accountSend(payload, "email_link", linkBtn, res);
     });
     var verifyBtn = $("secEmailVerifyBtn");
     if (verifyBtn) verifyBtn.addEventListener("click", function () {
       var res = $("secEmailResult");
       var code = $("secEmailCode") ? $("secEmailCode").value.trim() : "";
       if (!/^\d{6}$/.test(code)) { if (res) res.textContent = t("sec_email_code_error"); return; }
-      var sent = sendToBot({ action: "email_verify", code: code }, res);
-      if (!sent) return;
-      haptic("medium");
-      if (res) res.textContent = t("sec_email_sent");
+      /* v12 (D11): the result no longer reuses the "find the code in
+         the chat" wording after the code was just submitted — the
+         handshake shows Saving… then "check the chat". */
+      accountSend({ action: "email_verify", code: code }, "email_verify", verifyBtn, res);
     });
     var setupBtn = $("secTotpSetupBtn");
     if (setupBtn) setupBtn.addEventListener("click", function () {
       var res = $("secTotpResult");
-      var sent = sendToBot({ action: "totp_setup" }, res);
-      if (!sent) return;
-      haptic("medium");
-      if (res) res.textContent = t("sec_totp_setup_sent");
+      accountSend({ action: "totp_setup" }, "totp_setup", setupBtn, res);
     });
     var keyInput = $("secTotpKey");
     if (keyInput) keyInput.addEventListener("input", function () {
@@ -3221,23 +3835,435 @@ var REG_STRINGS = {
       var res = $("secTotpResult");
       var code = $("secTotpCode") ? $("secTotpCode").value.trim() : "";
       if (!/^\d{6}$/.test(code)) { if (res) res.textContent = t("sec_totp_code_error"); return; }
-      var sent = sendToBot({ action: "totp_verify", code: code }, res);
-      if (!sent) return;
-      haptic("medium");
-      if (res) res.textContent = t("sec_password_sent");
+      /* v12 (D12): the result no longer reuses the generic password
+         string — the handshake states Saving… / check the chat. */
+      accountSend({ action: "totp_verify", code: code }, "totp_verify", totpBtn, res);
     });
     var disBtn = $("secTotpDisableBtn");
     if (disBtn) disBtn.addEventListener("click", function () {
       var res = $("secTotpDisableResult");
       var val = $("secTotpDisableInput") ? $("secTotpDisableInput").value.trim() : "";
       if (!val) { if (res) res.textContent = t("sec_totp_disable_error"); return; }
-      var payload = /^\d{6}$/.test(val)
-        ? { action: "totp_disable", code: val }
-        : { action: "totp_disable", password: val };
-      var sent = sendToBot(payload, res);
-      if (!sent) return;
-      haptic("medium");
-      if (res) res.textContent = t("sec_password_sent");
+      /* v12 (D25): the input used to route purely by shape, so a
+         6-digit password could never disable Authenticator via
+         password. The mode toggle below decides; shape is only the
+         fallback when the mode is "code" and the value is not a code. */
+      var payload = (totpDisableMode === "password" || !/^\d{6}$/.test(val))
+        ? { action: "totp_disable", password: val }
+        : { action: "totp_disable", code: val };
+      accountSend(payload, "totp_disable", disBtn, res);
+    });
+    document.querySelectorAll("[data-disable-mode]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        totpDisableMode = b.getAttribute("data-disable-mode");
+        document.querySelectorAll("[data-disable-mode]").forEach(function (x) { x.classList.toggle("active", x === b); });
+      });
+    });
+  }
+
+  /* ---------- v12 Account Center ----------
+     ONE "My account" tab, fixed order: Overview → Verification →
+     Security → My details → Activity & Sessions. Every state renders
+     from the v12 snapshot only — never from local data, never invented.
+     Missing v12 fields fall back to the honest empty state (chip "—"
+     is never shown as a value; the section shows the no-snapshot
+     prompt instead). Chips use ONLY the spec §5.2 vocabulary. */
+  function acctLocale() { return lang === "ar" ? "ar-EG" : (lang === "fr" ? "fr-FR" : "en-GB"); }
+  function fmtShortDate(iso) {
+    if (!iso) return "";
+    var d = new Date(iso + (typeof iso === "string" && iso.length === 10 ? "T00:00:00Z" : ""));
+    if (isNaN(d.getTime())) return "";
+    try { return d.toLocaleDateString(acctLocale(), { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return iso; }
+  }
+  function fmtActivityTime(tsSeconds) {
+    if (typeof tsSeconds !== "number") return "";
+    var d = new Date(tsSeconds * 1000); /* seconds, like snap.ts */
+    if (isNaN(d.getTime())) return "";
+    try {
+      return d.toLocaleDateString(acctLocale(), { day: "numeric", month: "short" }) + ", " +
+        d.toLocaleTimeString(acctLocale(), { hour: "2-digit", minute: "2-digit" });
+    } catch (e) { return ""; }
+  }
+  function chipHtml(text, kind) {
+    return '<span class="acct-chip acct-chip-' + kind + '">' + esc(text) + '</span>';
+  }
+  function verificationState() {
+    var v = (userSnap && userSnap.verification) || {};
+    return {
+      level: (typeof v.level === "number") ? v.level : 0,
+      status: v.status || "none",
+      reason: v.reason || "",
+      retryAfterHours: (typeof v.retry_after_hours === "number") ? v.retry_after_hours : 0,
+      submittedAt: v.submitted_at || null,
+      reviewedAt: v.reviewed_at || null
+    };
+  }
+  function securityState() {
+    var s = (userSnap && userSnap.security) || {};
+    return {
+      passwordSet: s.password_set === true,
+      emailVerified: s.email_verified === true,
+      totpEnabled: s.totp_enabled === true,
+      antiphishSet: s.anti_phishing_set === true,
+      whitelistEnabled: s.whitelist_enabled === true,
+      recoveryLeft: (typeof s.recovery_codes_left === "number") ? s.recovery_codes_left : 0,
+      score: (typeof s.score === "number") ? s.score : 0,
+      level: s.level || "low",
+      onCount: (typeof s.on_count === "number") ? s.on_count : 0,
+      frozen: s.frozen === true
+    };
+  }
+  function whitelistState() {
+    var w = (userSnap && userSnap.whitelist) || {};
+    return { enabled: w.enabled === true, entries: Array.isArray(w.entries) ? w.entries : [] };
+  }
+  function rejectReasonText(code) {
+    var map = { blurry: "acct_reject_blurry", cropped: "acct_reject_cropped", expired: "acct_reject_expired", mismatch: "acct_reject_mismatch" };
+    return t(map[code] || "acct_reject_other");
+  }
+  function renderAccountCenter() {
+    var hasSnap = snapState === "ok" && !!userSnap;
+    var noSnap = $("acctNoSnap");
+    if (noSnap) noSnap.classList.toggle("hidden", hasSnap);
+    var frozen = hasSnap && securityState().frozen;
+    var banner = $("acctFrozenBanner");
+    if (banner) banner.classList.toggle("hidden", !frozen);
+    /* --- Overview --- */
+    var ver = verificationState();
+    var sec = securityState();
+    var email = (userSnap && userSnap.profile && userSnap.profile.email) || "";
+    var oe = $("acctOverviewEmail");
+    if (oe) oe.textContent = hasSnap ? (email || t("acct_email_not_added")) : "—";
+    var oeAdd = $("acctOverviewEmailAdd");
+    if (oeAdd) oeAdd.classList.toggle("hidden", !(hasSnap && !email));
+    var vc = $("acctOverviewVerifyChip");
+    if (vc) {
+      vc.innerHTML = !hasSnap ? "—" : (ver.level === 1
+        ? chipHtml(t("acct_level1_name") + " · " + t("acct_status_verified"), "gold")
+        : chipHtml(t("acct_level0_name"), "outline"));
+    }
+    var fill = $("acctScoreFill");
+    if (fill) fill.style.width = hasSnap ? Math.max(0, Math.min(100, sec.score)) + "%" : "0%";
+    var sl = $("acctSecurityLevel");
+    if (sl) sl.textContent = !hasSnap ? "—" : t(sec.level === "high" ? "acct_level_high" : (sec.level === "medium" ? "acct_level_medium" : "acct_level_low"));
+    var po = $("acctProtectionsOn");
+    if (po) po.textContent = !hasSnap ? "—" : (sec.onCount + " " + t("acct_protections_on"));
+    var ms = $("acctMemberSince");
+    if (ms) ms.textContent = !hasSnap ? "—" : (fmtShortDate(userSnap.member_since) || "—");
+    var un = $("acctUnlocks");
+    if (un) un.textContent = !hasSnap ? "" : t(ver.level === 1 ? "acct_unlocks_l1" : "acct_unlocks_l0");
+    /* --- Verification --- */
+    var chip = $("acctVerifyChip");
+    if (chip) {
+      if (!hasSnap) chip.innerHTML = "—";
+      else if (ver.status === "pending") chip.innerHTML = chipHtml(t("acct_status_pending"), "gold-outline");
+      else if (ver.status === "verified") chip.innerHTML = chipHtml(t("acct_status_verified"), "gold");
+      else if (ver.status === "rejected") chip.innerHTML = chipHtml(t("acct_status_rejected"), "red-outline");
+      else chip.innerHTML = chipHtml(t("acct_status_not_verified"), "outline");
+    }
+    var l0 = $("acctVerifyLevel0"), l1 = $("acctVerifyLevel1");
+    if (l0) l0.classList.toggle("acct-current", hasSnap && ver.level === 0);
+    if (l1) l1.classList.toggle("acct-current", hasSnap && ver.level === 1);
+    var note = $("acctVerifyNote");
+    if (note) {
+      if (!hasSnap) note.textContent = t("acct_no_snapshot");
+      else if (ver.status === "pending") note.textContent = t("acct_verify_pending_note") + (ver.submittedAt ? " " + t("acct_verify_submitted_on") + " " + fmtShortDate(ver.submittedAt) : "");
+      else if (ver.status === "verified") note.textContent = t("acct_verify_verified_note") + " " + fmtShortDate(ver.reviewedAt);
+      else if (ver.status === "rejected") note.textContent = t("acct_verify_rejected_reason") + " " + rejectReasonText(ver.reason) + (ver.retryAfterHours > 0 ? " " + t("acct_verify_retry_in") + " " + ver.retryAfterHours + " " + t("acct_verify_hours") : "");
+      else note.textContent = "";
+    }
+    var ben = $("acctVerifyBenefit");
+    if (ben) ben.classList.toggle("hidden", !(hasSnap && ver.status === "none"));
+    var startBtn = $("pfVerifyBtn");
+    if (startBtn) {
+      var showStart = hasSnap && (ver.status === "none" || (ver.status === "rejected" && ver.retryAfterHours <= 0));
+      startBtn.classList.toggle("hidden", !showStart);
+      var lbl = startBtn.querySelector("span");
+      if (lbl) lbl.textContent = t(ver.status === "rejected" ? "acct_verify_submit_again" : "acct_verify_start_btn");
+    }
+    var waitBtn = $("acctVerifyWaitingBtn");
+    if (waitBtn) waitBtn.classList.toggle("hidden", !(hasSnap && ver.status === "pending"));
+    var detBtn = $("pfVerifyStatusBtn");
+    if (detBtn) {
+      detBtn.classList.toggle("hidden", !(hasSnap && ver.status === "verified"));
+      var dl = detBtn.querySelector("span");
+      if (dl) dl.textContent = t("acct_verify_details_btn");
+    }
+    /* --- Security summary chips --- */
+    var ap = $("acctAntiphishChip");
+    if (ap) ap.innerHTML = !hasSnap ? "—" : chipHtml(t(sec.antiphishSet ? "acct_on" : "acct_off"), sec.antiphishSet ? "gold" : "outline");
+    var wl = $("acctWlChip");
+    if (wl) wl.innerHTML = !hasSnap ? "—" : chipHtml(t(sec.whitelistEnabled ? "acct_on" : "acct_off"), sec.whitelistEnabled ? "gold" : "outline");
+    var apNote = $("acctAntiphishSetNote");
+    if (apNote) apNote.classList.toggle("hidden", !sec.antiphishSet);
+    var apSetBtn = $("acctAntiphishSetBtn");
+    if (apSetBtn) {
+      var apLbl = apSetBtn.querySelector("span");
+      if (apLbl) apLbl.textContent = t(sec.antiphishSet ? "acct_change" : "acct_antiphish_set_btn");
+    }
+    var wlState = whitelistState();
+    var wlToggle = $("acctWlToggleBtn");
+    if (wlToggle) {
+      var wlLbl = wlToggle.querySelector("span");
+      if (wlLbl) wlLbl.textContent = t(wlState.enabled ? "acct_disable" : "acct_enable");
+    }
+    renderWhitelistEntries();
+    /* --- Freeze --- */
+    var fForm = $("acctFreezeForm"), uForm = $("acctUnfreezeForm");
+    if (fForm) fForm.classList.toggle("hidden", frozen);
+    if (uForm) uForm.classList.toggle("hidden", !frozen);
+    renderActivity();
+    var sess = $("acctSessionSince");
+    if (sess) {
+      var since = (userSnap && userSnap.sessions && userSnap.sessions.telegram && userSnap.sessions.telegram.active_since) || (userSnap && userSnap.member_since) || "";
+      sess.textContent = !hasSnap ? "—" : (fmtShortDate(since) || "—");
+    }
+  }
+  function renderWhitelistEntries() {
+    var list = $("acctWlEntries");
+    if (!list) return;
+    var wlState = whitelistState();
+    var empty = $("acctWlEmpty");
+    if (empty) empty.classList.toggle("hidden", wlState.entries.length > 0);
+    list.innerHTML = wlState.entries.map(function (e) {
+      var cooling = false, hoursLeft = 0;
+      if (e.status === "cooling" && e.active_at) {
+        hoursLeft = Math.ceil((Date.parse(e.active_at) - Date.now()) / 3600000);
+        cooling = hoursLeft > 0;
+      }
+      var chip = cooling
+        ? chipHtml(t("acct_wl_cooling") + " " + hoursLeft + " " + t("acct_verify_hours"), "gold-outline")
+        : chipHtml(t(e.status === "active" ? "acct_wl_active" : "acct_on"), "gold");
+      return '<li class="acct-wl-entry"><div><b>' + esc(e.label || e.type || "") + '</b> <span class="hint">' + esc(e.type || "") + ' · ' + esc(e.masked || "••••") + '</span></div>' +
+        '<div class="acct-wl-actions">' + chip +
+        ' <button type="button" data-wl-remove="' + esc(e.id || "") + '">' + esc(t("acct_wl_remove")) + '</button></div></li>';
+    }).join("");
+    list.querySelectorAll("[data-wl-remove]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var code = $("acctWlCode") ? $("acctWlCode").value.trim() : "";
+        var payload = { action: "whitelist_remove", id: b.getAttribute("data-wl-remove") };
+        if (code) payload.code = code;
+        accountSend(payload, "whitelist_remove", b, $("acctWlResult"));
+      });
+    });
+    var addBtn = $("acctWlAddBtn");
+    if (addBtn) addBtn.disabled = wlState.entries.length >= 10;
+    var maxNote = $("acctWlMaxNote");
+    if (maxNote) maxNote.classList.toggle("hidden", wlState.entries.length < 10);
+  }
+  function renderActivity() {
+    var list = $("acctActivityList");
+    if (!list) return;
+    var acts = (userSnap && Array.isArray(userSnap.activity)) ? userSnap.activity.slice(0, 10) : [];
+    var empty = $("acctActivityEmpty");
+    if (empty) empty.classList.toggle("hidden", acts.length > 0);
+    list.innerHTML = acts.map(function (a) {
+      var label = t("act_" + a.event);
+      if (label === "act_" + a.event) label = a.event;
+      return '<li><span>' + esc(label) + (a.detail ? ' <span class="hint">' + esc(a.detail) + '</span>' : '') + '</span>' +
+        '<span class="hint">' + esc(fmtActivityTime(a.ts)) + '</span></li>';
+    }).join("");
+  }
+
+  /* ---------- v12 rev handshake (spec §4) ----------
+     sendData is one-way and closes the WebApp: the app can never get
+     a live reply. So every mutating action stores a pending marker
+     {action, rev_sent} in sessionStorage (no sensitive value, just
+     the snapshot rev at send time). On reopen with a fresh snapshot,
+     rev > rev_sent proves the save landed (one-time "Saved ✓" toast);
+     rev == rev_sent means it is still in flight ("Still saving — tap
+     Refresh"). A 3 s watchdog fires only when the app is still open
+     after sending — a loud "check the chat" line, never a dead button. */
+  var PENDING_KEY = "yuanswap_pending_save";
+  function readPending() {
+    try { return JSON.parse(sessionStorage.getItem(PENDING_KEY) || "null"); } catch (e) { return null; }
+  }
+  function storePending(action) {
+    try {
+      sessionStorage.setItem(PENDING_KEY, JSON.stringify({
+        action: action,
+        rev_sent: (userSnap && typeof userSnap.rev === "number") ? userSnap.rev : 0,
+        at: Date.now()
+      }));
+    } catch (e) {}
+  }
+  function clearPending() { try { sessionStorage.removeItem(PENDING_KEY); } catch (e) {} }
+  function accountSend(payload, action, btn, resEl) {
+    if (btn) btn.disabled = true;
+    storePending(action);
+    var sent = sendToBot(payload, resEl);
+    if (!sent) {
+      if (btn) btn.disabled = false;
+      clearPending();
+      return false;
+    }
+    haptic("medium");
+    if (resEl) resEl.textContent = t("acct_saving");
+    setTimeout(function () {
+      if (btn) btn.disabled = false;
+      if (resEl) resEl.innerHTML = esc(t("acct_sent_check_chat")) + ' <a href="' + BOT_URL + '" target="_blank" rel="noopener">' + esc(t("acct_open_chat")) + '</a>';
+    }, 3000);
+    return true;
+  }
+  function checkPendingSave() {
+    var p = readPending();
+    if (!p) return;
+    if (snapState !== "ok" || !userSnap || typeof userSnap.rev !== "number") return; /* no fresh snapshot yet — the marker waits */
+    var toast = $("acctToast");
+    if (!toast) { clearPending(); return; }
+    if (userSnap.rev > p.rev_sent) {
+      clearPending();
+      toast.textContent = t("acct_saved_toast");
+      toast.classList.remove("hidden");
+      setTimeout(function () { toast.classList.add("hidden"); }, 4000);
+    } else {
+      toast.innerHTML = esc(t("acct_still_saving")) + ' <button type="button" id="acctToastRefresh">' + esc(t("acct_refresh_btn")) + '</button>';
+      toast.classList.remove("hidden");
+      var rb = $("acctToastRefresh");
+      if (rb) rb.addEventListener("click", function () { sendToBot({ action: "get_state" }, toast); });
+    }
+  }
+  function copyDisplayId(btn) {
+    var id = displayId();
+    if (!id || !btn) return;
+    var done = function () {
+      var original = t("acct_copy_id");
+      btn.textContent = t("acct_copied");
+      setTimeout(function () { btn.textContent = original; }, 2000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(id).then(done, function () { fallbackCopy(id, done); });
+    } else fallbackCopy(id, done);
+  }
+  function fallbackCopy(text, done) {
+    var ok = false;
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+    } catch (e) {}
+    if (!ok) {
+      var el = $("pfDisplayId");
+      if (el) {
+        try {
+          var r = document.createRange(); r.selectNodeContents(el);
+          var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        } catch (e2) {}
+      }
+    }
+    done();
+  }
+  function openVerifyInBot(resEl) {
+    var url = "https://t.me/YuanSwapbot?start=verify";
+    if (isInTelegram() && tg.openTelegramLink) {
+      try { tg.openTelegramLink(url); return true; } catch (e) { /* fall through */ }
+    }
+    /* Outside Telegram (or no link API): the chat handoff is the
+       only path — the bot starts /verify there. */
+    var sent = sendToBot({ action: "verify" }, resEl);
+    if (sent && resEl) resEl.textContent = t("profile_verify_open");
+    return sent;
+  }
+  var wlType = "alipay";
+  var totpDisableMode = "code";
+  function bindAccountCenter() {
+    var copyBtn = $("acctCopyIdBtn");
+    if (copyBtn) copyBtn.addEventListener("click", function () { copyDisplayId(copyBtn); });
+    var ovChip = $("acctOverviewVerifyChip");
+    if (ovChip) ovChip.addEventListener("click", function () {
+      var card = $("acctVerifyCard");
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    var scoreBar = $("acctScoreBar");
+    if (scoreBar) scoreBar.addEventListener("click", function () {
+      var card = $("pfSecurityCard");
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    var oeAdd = $("acctOverviewEmailAdd");
+    if (oeAdd) oeAdd.addEventListener("click", function () {
+      var card = $("pfSecurityCard");
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+      var em = $("secEmail");
+      if (em) setTimeout(function () { try { em.focus(); } catch (e) {} }, 400);
+    });
+    var sessBtn = $("acctSessionManageBtn");
+    if (sessBtn) sessBtn.addEventListener("click", function () {
+      var n = $("acctSessionManageNote");
+      if (n) n.classList.toggle("hidden");
+    });
+    /* Anti-phishing */
+    var apSet = $("acctAntiphishSetBtn");
+    if (apSet) apSet.addEventListener("click", function () {
+      var res = $("acctAntiphishResult");
+      var code = $("acctAntiphishCode") ? $("acctAntiphishCode").value.trim() : "";
+      if (!/^[A-Za-z0-9_]{4,20}$/.test(code)) { if (res) res.textContent = t("acct_antiphish_error"); return; }
+      accountSend({ action: "anti_phishing_set", code: code }, "anti_phishing_set", apSet, res);
+    });
+    var apShow = $("acctAntiphishShowBtn");
+    if (apShow) apShow.addEventListener("click", function () {
+      var res = $("acctAntiphishResult");
+      var sent = sendToBot({ action: "anti_phishing_show" }, res);
+      if (sent && res) res.textContent = t("acct_sent_check_chat");
+    });
+    var apRemove = $("acctAntiphishRemoveBtn");
+    if (apRemove) apRemove.addEventListener("click", function () {
+      var res = $("acctAntiphishResult");
+      var code = $("acctAntiphishRemoveCode") ? $("acctAntiphishRemoveCode").value.trim() : "";
+      var payload = { action: "anti_phishing_remove" };
+      if (code) payload.code = code;
+      accountSend(payload, "anti_phishing_remove", apRemove, res);
+    });
+    /* Whitelist */
+    document.querySelectorAll("#acctWlTypeSeg [data-wl-type]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        wlType = b.getAttribute("data-wl-type");
+        document.querySelectorAll("#acctWlTypeSeg [data-wl-type]").forEach(function (x) { x.classList.toggle("active", x === b); });
+      });
+    });
+    var wlAdd = $("acctWlAddBtn");
+    if (wlAdd) wlAdd.addEventListener("click", function () {
+      var res = $("acctWlResult");
+      var label = $("acctWlLabel") ? $("acctWlLabel").value.trim() : "";
+      var value = $("acctWlValue") ? $("acctWlValue").value.trim() : "";
+      if (!label || !value || value.length < 2 || value.length > 100) { if (res) res.textContent = t("wallet_withdraw_error_dest"); return; }
+      var code = $("acctWlCode") ? $("acctWlCode").value.trim() : "";
+      var payload = { action: "whitelist_add", type: wlType, label: label, value: value };
+      if (code) payload.code = code;
+      accountSend(payload, "whitelist_add", wlAdd, res);
+    });
+    var wlToggle = $("acctWlToggleBtn");
+    if (wlToggle) wlToggle.addEventListener("click", function () {
+      var res = $("acctWlResult");
+      var code = $("acctWlCode") ? $("acctWlCode").value.trim() : "";
+      var payload = { action: "whitelist_toggle", enabled: !whitelistState().enabled };
+      if (code) payload.code = code;
+      accountSend(payload, "whitelist_toggle", wlToggle, res);
+    });
+    /* Freeze / unfreeze */
+    var frz = $("acctFreezeBtn");
+    if (frz) frz.addEventListener("click", function () {
+      var res = $("acctFreezeResult");
+      var sec = securityState();
+      var code = $("acctFreezeCode") ? $("acctFreezeCode").value.trim() : "";
+      if ((sec.passwordSet || sec.totpEnabled) && !code) { if (res) res.textContent = t("acct_freeze_code_label"); return; }
+      var payload = { action: "freeze_account", confirm: true };
+      if (code) payload.code = code;
+      accountSend(payload, "freeze_account", frz, res);
+    });
+    var unfrz = $("acctUnfreezeBtn");
+    if (unfrz) unfrz.addEventListener("click", function () {
+      var res = $("acctFreezeResult");
+      var code = $("acctUnfreezeCode") ? $("acctUnfreezeCode").value.trim() : "";
+      if (!code) { if (res) res.textContent = t("acct_unfreeze_code_label"); return; }
+      accountSend({ action: "unfreeze_account", code: code }, "unfreeze_account", unfrz, res);
+    });
+    var unfrzReq = $("acctUnfreezeRequestBtn");
+    if (unfrzReq) unfrzReq.addEventListener("click", function () {
+      var res = $("acctFreezeResult");
+      var sent = sendToBot({ action: "unfreeze_request" }, res);
+      if (sent && res) res.textContent = t("acct_sent_check_chat");
     });
   }
 
@@ -3458,13 +4484,14 @@ var REG_STRINGS = {
     bindVisaService();
     bindQr("alipayScanBtn", "alipayUploadBtn", "alipayQrScan", "alipayQrUpload", "alipayQrPreview", "alipayQrImg", "alipayQrNote", "alipay");
     bindQr("wechatScanBtn", "wechatUploadBtn", "wechatQrScan", "wechatQrUpload", "wechatQrPreview", "wechatQrImg", "wechatQrNote", "wechat");
-    bindMarket(); bindCreate(); bindOrders(); bindAgents(); bindProfile(); bindSecurity(); bindFeed();
+    bindMarket(); bindCreate(); bindOrders(); bindAgents(); bindProfile(); bindSecurity(); bindAccountCenter(); bindFeed();
     bindRegistration(); bindRefresh(); bindHomeScreen(); bindMoreSheetSwipe();
     placeInput(); setRail("alipay"); setPayCurrency("DZD");
     parseSnapshot();
     updateActivationUI();
     fillProfileForm();
     applyLang();
+    checkPendingSave();
     var params = new URLSearchParams(location.search);
     var startParam = (tg.initDataUnsafe && tg.initDataUnsafe.start_param) || "";
     if (params.get("reg") === "done" || startParam === "reg_done") {
