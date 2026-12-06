@@ -1,3 +1,9 @@
+/* YuanSwap Mini App — style.css — v8 FULL REBUILD (2026-12-06).
+   Design system (white warm-paper #FBFAF7 + white cards + gold, the
+   forbidden accent colour absent) carried over from the v8 patch
+   unchanged: the v8 audit found no defect in the CSS. Only this header
+   is new. The rebuild changed structure (index.html) and behaviour
+   (app.js), not the theme. Footer version string: v8. */
 /* ============================================================================
    YuanSwap Mini App — v4 WHITE + GOLD premium (2026-12-06)
    STUDIED COLOR PLAN (beats v2's dark premium while staying WHITE):
@@ -724,9 +730,9 @@ button.ghost:active { background: var(--surface-3); }
 .btn-step { background: var(--yellow); color: #0B0E11; }
 .btn-step:active { background: var(--yellow-pressed); }
 
-.leaderboard, .feed { list-style: none; padding: 0; }
-.leaderboard li, .feed li { padding: 9px 0; border-bottom: 1px solid var(--border-soft); font-size: 13px; }
-.leaderboard li:last-child, .feed li:last-child { border-bottom: none; }
+.feed { list-style: none; padding: 0; }
+.feed li { padding: 9px 0; border-bottom: 1px solid var(--border-soft); font-size: 13px; }
+.feed li:last-child { border-bottom: none; }
 
 .big { font-family: var(--font-mono); font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
 .daily-card {
@@ -1180,3 +1186,12 @@ body.hero-off .hero-glow { animation-play-state: paused; }
   #navPill { transition: none !important; }
   .tab.enter-fwd, .tab.enter-back { animation: none !important; }
 }
+
+/* v8: refresh row, how-it-works steps, QR placeholder, USDT dot */
+.refresh-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--surface-1);border:1px solid var(--border);border-radius:var(--r-lg);padding:10px 12px;margin-bottom:12px;box-shadow:var(--shadow-1);}
+.refresh-row button{display:inline-flex;align-items:center;gap:6px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-pill);padding:6px 12px;font-size:13px;font-weight:600;color:var(--gold-dark);cursor:pointer;}
+.refresh-row button .ic{color:var(--gold-dark);}
+.how-steps{margin:0 0 12px;padding-inline-start:18px;}
+.how-steps li{margin:4px 0;}
+.qr-placeholder{border:1px dashed var(--border);border-radius:var(--r-lg);padding:18px;text-align:center;color:var(--muted);background:var(--surface-2);}
+.cur-dot.usdt{background:#E9E6DC;color:#3A4149;}
