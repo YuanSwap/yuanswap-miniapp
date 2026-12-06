@@ -1216,3 +1216,11 @@ body.hero-off .hero-glow { animation-play-state: paused; }
 /* POLISH: the DZD dot carries the label alone ("دج" / "DZD") — 9px keeps
    the 3-letter code inside the 24px chip dot. */
 .conv-cur-chip .cur-dot.dzd { font-size: 9px; }
+
+/* v11 (2026-12-06): unified balance + profile details — white+gold, no green. */
+#walletFreeRow b { color: var(--text); font-family: var(--font-mono); font-weight: 600; }
+#walletSnapInfo b { color: var(--text); }
+.sec-row { display: flex; justify-content: space-between; gap: 10px; }
+.sec-row b { color: var(--text); font-weight: 600; }
+#pfDisplayId { font-weight: 700; }
+#walletDepositMethodSeg, #walletWithdrawCurSeg { margin: 8px 0; }

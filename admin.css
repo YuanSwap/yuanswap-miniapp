@@ -93,6 +93,16 @@ h2 { font-size: 16px; margin: 18px 0 8px; }
 
 /* v10: per-user page — label/value rows + section titles */
 .user-head { font-size: 18px; font-weight: 800; margin: 10px 0 2px; }
+/* v11: prominent display ID (gold-tinted) + not-provided state */
+.display-id {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  background: var(--yellow-tint); border: 1px solid var(--yellow-deep);
+  border-radius: 10px; padding: 10px 12px; margin: 4px 0 8px;
+}
+.display-id-label { color: var(--gold-dark); font-size: 12px; font-weight: 700; }
+.display-id-value { font-size: 17px; font-weight: 800; letter-spacing: .4px; }
+.btn-copy { padding: 5px 12px; font-size: 12.5px; margin-inline-start: auto; }
+.not-provided { color: var(--muted-3); font-style: italic; }
 .kv { display: flex; gap: 8px; flex-wrap: wrap; font-size: 13.5px; padding: 3px 0; }
 .kv b { min-width: 130px; color: var(--muted); font-weight: 600; }
 .sec { margin-top: 16px; }

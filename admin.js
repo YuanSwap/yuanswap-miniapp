@@ -11,6 +11,11 @@
    P-4a). Per-user page (v10): SNAP.user_detail carries one member's
    full account; actions from that page carry from_user so the bot's
    fresh link re-opens the same page.
+   v11: the per-user page also shows the account profile (display ID,
+   email, wilaya, daira, commune, residence) and the security state
+   (password set / email verified / TOTP) from user_detail.profile
+   and user_detail.security; the members list shows the display ID
+   (members row index 12) alongside the name.
    No secrets, no payment details, no verification photos ever render
    here. No demo/trial wording. No green text. */
 (function () {
@@ -43,7 +48,7 @@
       stat_wallet_p: "طلبات محفظة معلّقة", stat_refq: "إحالات معلّقة",
       stat_banned: "محظورون", stat_alipay_p: "طلبات Alipay معلّقة", stat_visa_p: "طلبات Visa معلّقة",
       rates_title: "الأسعار (سعر الشركة)",
-      rates_body: "أقل من ¥1,000: 40.80 دج/¥ · من ¥1,000 إلى ¥4,999: 40.50 دج/¥ · ¥5,000 فأكثر: 40.30 دج/¥. الحد الأقصى ¥5,000 للطلب، 205,000 دج/يوم. أول طلب مجاني = ¥1 لكل إحالة.",
+      rates_body: "أقل من ¥1,000: 40.80 دج/¥ · من ¥1,000 إلى ¥4,999: 40.50 دج/¥ · ¥5,000: 40.30 دج/¥. الحد الأقصى ¥5,000 للطلب، 205,000 دج/يوم. أول طلب مجاني = ¥1 لكل إحالة.",
       how_title: "كيف تعمل اللوحة؟",
       how_body: "البيانات في هذه الصفحة لقطة من البوت وقت إرسال الرابط. كل زر يرسل الأمر إلى البوت، والبوت ينفّذه ويرسل لك تأكيداً ورابطاً جديداً بالبيانات المحدّثة في المحادثة. لا شيء يُحفظ في هذه الصفحة.",
       orders_pending: "طلبيات معلّقة", orders_recent: "آخر الطلبيات المنتهية",
@@ -118,13 +123,22 @@
       sec_escrow: "الضمان (P2P)", sec_alipay: "طلبات Alipay", sec_visa: "طلبات Visa",
       sec_notes: "ملاحظات admin", sec_audit: "سجل هذا المستخدم",
       sec_actions: "إجراءات",
+      sec_security: "الأمان",
+      f_display_id: "المعرّف", f_email: "البريد الإلكتروني",
+      f_wilaya: "الولاية", f_daira: "الدائرة",
+      f_commune: "البلدية", f_residence: "مكان الإقامة",
+      f_password_set: "كلمة السر مضبوطة",
+      f_email_verified: "البريد الإلكتروني موثّق",
+      f_totp: "التحقق بخطوتين (TOTP)",
+      not_provided: "غير مقدَّم",
+      copy: "نسخ", copied: "تم النسخ",
       f_lang: "اللغة", f_contact: "البريد / الهاتف",
       f_contact_status: "حالة التواصل", f_referred_by: "دعاه",
       f_first_seen: "أول ظهور", f_ban_reason: "سبب الحظر",
       f_banned_at: "حُظر في", f_orders_total: "مجموع الطلبات",
       f_completed: "طلبات مكتملة", f_dzd_today: "دج مستخدم اليوم",
-      bal_trial: "يوان تجريبي", bal_trial_vested: "تجريبي متاح",
-      bal_trial_pending: "تجريبي معلّق", bal_reserved: "محجوز (CNY)",
+      bal_trial: "يوان مجاني", bal_trial_vested: "مجاني متاح",
+      bal_trial_pending: "مجاني معلّق", bal_reserved: "محجوز (CNY)",
       bal_withdrawable: "قابل للسحب", bal_deposited_today: "أُودع اليوم",
       bal_withdrawn_today: "سُحب اليوم",
       v_submitted: "أُرسل في", v_reviewed: "رُوجع في",
@@ -171,7 +185,7 @@
       stat_wallet_p: "Wallet requests pending", stat_refq: "Referrals pending",
       stat_banned: "Banned", stat_alipay_p: "Alipay requests pending", stat_visa_p: "Visa requests pending",
       rates_title: "Prices (company rate)",
-      rates_body: "Under ¥1,000: 40.80 DZD/¥ · ¥1,000–¥4,999: 40.50 DZD/¥ · ¥5,000+: 40.30 DZD/¥. Max ¥5,000 per order, 205,000 DZD/day. First free order = ¥1 per referral.",
+      rates_body: "Under ¥1,000: 40.80 DZD/¥ · ¥1,000–¥4,999: 40.50 DZD/¥ · ¥5,000: 40.30 DZD/¥. Max ¥5,000 per order, 205,000 DZD/day. First free order = ¥1 per referral.",
       how_title: "How does the panel work?",
       how_body: "The data on this page is a snapshot from the bot taken when the link was sent. Every button sends the command to the bot, the bot executes it and sends you a confirmation plus a fresh link with updated data in chat. Nothing is stored on this page.",
       orders_pending: "Pending orders", orders_recent: "Recent finished orders",
@@ -246,13 +260,22 @@
       sec_escrow: "Escrow (P2P)", sec_alipay: "Alipay requests", sec_visa: "Visa requests",
       sec_notes: "admin notes", sec_audit: "This user's log",
       sec_actions: "Actions",
+      sec_security: "Security",
+      f_display_id: "Display ID", f_email: "Email",
+      f_wilaya: "Wilaya", f_daira: "Daira",
+      f_commune: "Commune", f_residence: "Residence",
+      f_password_set: "Password set",
+      f_email_verified: "Email verified",
+      f_totp: "Two-step verification (TOTP)",
+      not_provided: "Not provided",
+      copy: "Copy", copied: "Copied",
       f_lang: "Language", f_contact: "Email / phone",
       f_contact_status: "Contact status", f_referred_by: "Referred by",
       f_first_seen: "First seen", f_ban_reason: "Ban reason",
       f_banned_at: "Banned at", f_orders_total: "Total orders",
       f_completed: "Completed orders", f_dzd_today: "DZD used today",
-      bal_trial: "Trial CNY", bal_trial_vested: "Trial vested",
-      bal_trial_pending: "Trial pending", bal_reserved: "Reserved (CNY)",
+      bal_trial: "Free CNY", bal_trial_vested: "Free available",
+      bal_trial_pending: "Free pending", bal_reserved: "Reserved (CNY)",
       bal_withdrawable: "Withdrawable", bal_deposited_today: "Deposited today",
       bal_withdrawn_today: "Withdrawn today",
       v_submitted: "Submitted", v_reviewed: "Reviewed",
@@ -299,7 +322,7 @@
       stat_wallet_p: "Demandes de portefeuille en attente", stat_refq: "Parrainages en attente",
       stat_banned: "Bannis", stat_alipay_p: "Demandes Alipay en attente", stat_visa_p: "Demandes Visa en attente",
       rates_title: "Tarifs (tarif de l'entreprise)",
-      rates_body: "Moins de ¥1 000 : 40,80 DZD/¥ · ¥1 000–¥4 999 : 40,50 DZD/¥ · ¥5 000+ : 40,30 DZD/¥. Max ¥5 000 par commande, 205 000 DZD/jour. Première commande gratuite = ¥1 par parrainage.",
+      rates_body: "Moins de ¥1 000 : 40,80 DZD/¥ · ¥1 000–¥4 999 : 40,50 DZD/¥ · ¥5 000 : 40,30 DZD/¥. Max ¥5 000 par commande, 205 000 DZD/jour. Première commande gratuite = ¥1 par parrainage.",
       how_title: "Comment fonctionne le panneau ?",
       how_body: "Les données de cette page sont un instantané du bot pris au moment de l'envoi du lien. Chaque bouton envoie la commande au bot, le bot l'exécute et t'envoie une confirmation plus un nouveau lien avec les données à jour dans la conversation. Rien n'est stocké sur cette page.",
       orders_pending: "Commandes en attente", orders_recent: "Dernières commandes terminées",
@@ -374,13 +397,22 @@
       sec_escrow: "Séquestre (P2P)", sec_alipay: "Demandes Alipay", sec_visa: "Demandes Visa",
       sec_notes: "Notes admin", sec_audit: "Journal de cet utilisateur",
       sec_actions: "Actions",
+      sec_security: "Sécurité",
+      f_display_id: "ID affiché", f_email: "Email",
+      f_wilaya: "Wilaya", f_daira: "Daïra",
+      f_commune: "Commune", f_residence: "Résidence",
+      f_password_set: "Mot de passe défini",
+      f_email_verified: "Email vérifié",
+      f_totp: "Vérification en deux étapes (TOTP)",
+      not_provided: "Non fourni",
+      copy: "Copier", copied: "Copié",
       f_lang: "Langue", f_contact: "Email / téléphone",
       f_contact_status: "Statut du contact", f_referred_by: "Parrainé par",
       f_first_seen: "Première visite", f_ban_reason: "Motif du ban",
       f_banned_at: "Banni le", f_orders_total: "Total des commandes",
       f_completed: "Commandes terminées", f_dzd_today: "DZD utilisés aujourd'hui",
-      bal_trial: "CNY d'essai", bal_trial_vested: "Essai disponible",
-      bal_trial_pending: "Essai en attente", bal_reserved: "Réservé (CNY)",
+      bal_trial: "CNY gratuit", bal_trial_vested: "Gratuit disponible",
+      bal_trial_pending: "Gratuit en attente", bal_reserved: "Réservé (CNY)",
       bal_withdrawable: "Retirable", bal_deposited_today: "Déposé aujourd'hui",
       bal_withdrawn_today: "Retiré aujourd'hui",
       v_submitted: "Envoyé le", v_reviewed: "Examiné le",
@@ -669,13 +701,17 @@
     var shown = 0;
     var html = "";
     list.forEach(function (m) {
-      var hay = String(m[0]) + " " + String(m[1]).toLowerCase();
+      /* v11: members row index 12 is the display ID ("YS-" + id);
+         older snapshots have no index 12 — derive it the same way. */
+      var dispId = m[12] || ("YS-" + m[0]);
+      var hay = String(m[0]) + " " + String(m[1]).toLowerCase()
+        + " " + String(dispId).toLowerCase();
       if (q && hay.indexOf(q) === -1) return;
       shown++;
       var badges = "";
       if (m[11]) badges += " " + badge(t("badge_banned"), "red");
       if (m[4] === "approved") badges += " " + badge(t("badge_verified"), "gold");
-      html += '<div class="row"><div class="title">' + esc(m[1]) + " (" + esc(m[0]) + ")" + badges + "</div>"
+      html += '<div class="row"><div class="title">' + esc(m[1]) + " (" + esc(m[0]) + ") · " + esc(dispId) + badges + "</div>"
         + '<div class="meta">' + esc(m[3] ? t("reg_yes") : t("reg_no")) + " · "
         + esc(t("status")) + ": " + esc(st(m[4] === "approved" ? "approved" : (m[4] === "rejected" ? "rejected" : "pending"))) + " · "
         + "DZD " + fmt(m[5]) + " · CNY " + fmt(m[6]) + " · USDT " + fmt(m[7]) + "<br>"
@@ -729,6 +765,23 @@
   }
   function sec(title, inner) {
     return '<div class="card sec"><h3>' + esc(title) + "</h3>" + inner + "</div>";
+  }
+  /* v11: copy the display ID to the clipboard (client-side only —
+     no bot action, no sendData). Falls back to execCommand where
+     the Clipboard API is unavailable. */
+  function copyText(text, btn) {
+    function done() { if (btn) btn.textContent = t("copied"); }
+    function fallback() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); document.body.removeChild(ta);
+      } catch (e) {}
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(); done(); });
+    } else { fallback(); done(); }
   }
   function verifyLabel(status) {
     if (status === "approved") return st("approved");
@@ -824,7 +877,23 @@
       contact = esc(u.contact.method) + ": " + esc(u.contact.contact) + " · "
         + esc(u.contact.status === "verified" ? t("contact_verified") : t("contact_claimed"));
     }
-    var prof = kv(t("f_lang"), esc(u.lang))
+    /* v11 profile: display ID (prominent, copyable) + the saved
+       account fields. Empty fields show an explicit "not provided"
+       state — values are never invented. Older snapshots have no
+       u.profile — every read falls back the same way as the bot. */
+    var profRec = u.profile || {};
+    var dispId = profRec.display_id || ("YS-" + u.uid);
+    function profVal(v) {
+      return v ? esc(v) : '<span class="not-provided">' + esc(t("not_provided")) + "</span>";
+    }
+    var prof = '<div class="display-id"><span class="display-id-label">' + esc(t("f_display_id")) + '</span><span class="display-id-value">' + esc(dispId) + "</span>"
+      + '<button type="button" class="btn btn-copy" data-act="copy-display-id" data-id="' + esc(dispId) + '">' + esc(t("copy")) + "</button></div>"
+      + kv(t("f_email"), profVal(profRec.email))
+      + kv(t("f_wilaya"), profVal(profRec.wilaya))
+      + kv(t("f_daira"), profVal(profRec.daira))
+      + kv(t("f_commune"), profVal(profRec.commune))
+      + kv(t("f_residence"), profVal(profRec.residence))
+      + kv(t("f_lang"), esc(u.lang))
       + kv(t("user"), esc(u.registered ? t("reg_yes") : t("reg_no")))
       + kv(t("f_contact"), contact)
       + kv(t("ref_code"), esc(u.ref_code || "—"))
@@ -839,6 +908,14 @@
         + kv(t("f_ban_reason"), esc(u.ban_reason || "—"));
     }
     html += sec(t("sec_profile"), prof);
+
+    /* v11 security state: booleans only — the snapshot never carries
+       a password value, TOTP secret or key. */
+    var secRec = u.security || {};
+    var secHtml = kv(t("f_password_set"), esc(t(secRec.password_set ? "yes" : "no")))
+      + kv(t("f_email_verified"), esc(t(secRec.email_verified ? "yes" : "no")))
+      + kv(t("f_totp"), esc(t(secRec.totp_enabled ? "yes" : "no")));
+    html += sec(t("sec_security"), secHtml);
 
     var b = u.balances || {};
     var wd = b.withdrawable || {};
@@ -1056,6 +1133,10 @@
         var ubAmt = $("ub-amount");
         if (ubAmt) ubAmt.focus();
       }
+      return;
+    }
+    if (act === "copy-display-id") {
+      copyText(id, btn);
       return;
     }
     var payload = { action: act };

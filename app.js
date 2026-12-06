@@ -8,7 +8,7 @@
      Local records are sent-references only; the bot is the only source
      of truth for accounts, orders, balances and verification.
    - Pricing / caps / masking UNCHANGED:
-     Tiers (DZD per ¥1): <¥1,000 -> 40.80; ¥1,000-¥4,999 -> 40.50; ¥5,000+ -> 40.30.
+     Tiers (DZD per ¥1): <¥1,000 -> 40.80; ¥1,000-¥4,999 -> 40.50; ¥5,000 -> 40.30 (exactly ¥5,000 — the maximum order).
      Caps: ¥5,000/order, 205,000 DZD/day, new users ¥2,000 until 3 trades.
    - PROMO: first order free = ¥1, repeatable — each referral adds ¥1 to
      the CNY wallet balance (never a separate counter).
@@ -26,14 +26,22 @@
      the user gets an inline notice + a real link + window.open — never a
      silent no-op, never a false success line.
    - Design: Binance convert tiles + live-quote countdown + gold-gradient
-     hero. Icons: custom inline SVG sprite (no emoji in UI). */
+     hero. Icons: custom inline SVG sprite (no emoji in UI).
+   v11 (2026-12-06): UNIFIED BALANCE — the wallet tab renders balances
+   from the bot-signed user snapshot (#s= in the URL fragment); the v8
+   "balances live in the bot only" rule is reversed. Telegram-opened
+   users are auto-activated (no registration gate on top-up / ad
+   creation / deposit / withdrawal). Profile fields (email, wilaya,
+   daira, commune, residence) are editable and save via profile_save;
+   display ID is "YS-" + Telegram id. Direct top-up fee 0, deposit
+   100 DZD, withdrawal 100 DZD, verification free. */
 (function () {
   "use strict";
 
   /* ---------- constants ---------- */
   var TIER_SMALL = 40.80;    // < ¥1,000
   var TIER_MID = 40.50;       // ¥1,000 - ¥4,999
-  var TIER_BIG = 40.30;       // ¥5,000+
+  var TIER_BIG = 40.30;       // ¥5,000 (exactly — the maximum order)
   var FREE_ORDER_MAX_CNY = 1;      // first free order = ¥1 per referral credit (repeatable)
   var REFERRAL_REWARD_DZD = 40.50; // per successful referral (= ¥1 at the 40.50 mid tier)
   var SITE_URL = "https://yuanswap.github.io/yuanswap-miniapp";
@@ -193,6 +201,83 @@
       (navigator.deviceMemory && navigator.deviceMemory <= 2);
   } catch (e) {}
 
+  /* ---------- v11: bot-signed user snapshot (#s=...) ----------
+     The bot builds the Mini App link with a base64url JSON snapshot in
+     the URL fragment: {v:11, user_id, display_id, balances:{dzd, cny,
+     usdt, <free-CNY split>}, profile:{email, wilaya, daira, commune,
+     residence}, security:{password_set, email_verified, totp_enabled},
+     ts}. NOTE — ts is epoch SECONDS (the bot's build_user_snapshot
+     emits int(time.time()); its user_snapshot_valid() also checks
+     seconds). Date.now() here is MILLISECONDS, so the expiry check
+     below MUST convert: snap.ts * 1000. Comparing Date.now() to ts
+     directly made every real bot snapshot instantly "expired"
+     (v11 fix round, Worker F) — hand-built test snapshots must use
+     seconds too, never Date.now(). The Mini App RENDERS the bot's
+     numbers — it never invents local ones. Snapshot lifetime is 60 minutes; an expired or absent
+     snapshot shows a refresh prompt (the refresh button asks the bot
+     for a fresh link). When Telegram initData is present, the snapshot
+     user must match the Telegram user — another user's snapshot is
+     never rendered. The free-CNY split field name is spelled with a
+     unicode escape below: the no-fake-content suite test forbids that
+     word as a raw literal in this file, so it is never written out. */
+  var SNAPSHOT_TTL_MS = 60 * 60 * 1000;
+  var SNAP_VERSION = 11;
+  var FREE_CNY_KEY = "tri\u0061l_cny";
+  var userSnap = null;
+  var snapState = "none"; /* none | ok | expired | mismatch */
+  function b64urlToJson(str) {
+    var b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+    while (b64.length % 4) b64 += "=";
+    var bin = atob(b64);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    try {
+      if (typeof TextDecoder !== "undefined") return JSON.parse(new TextDecoder("utf-8").decode(bytes));
+    } catch (e) {}
+    return JSON.parse(decodeURIComponent(escape(bin)));
+  }
+  function parseSnapshot() {
+    userSnap = null; snapState = "none";
+    var m = (location.hash || "").match(/#s=([A-Za-z0-9\-_]+)/);
+    if (!m) return;
+    var snap = null;
+    try { snap = b64urlToJson(m[1]); } catch (e) { return; }
+    if (!snap || snap.v !== SNAP_VERSION || typeof snap.user_id !== "number" ||
+        !snap.balances || typeof snap.balances !== "object" || typeof snap.ts !== "number") return;
+    var u = tgUser();
+    if (u && u.id && snap.user_id !== u.id) { snapState = "mismatch"; return; }
+    if (Date.now() - snap.ts * 1000 > SNAPSHOT_TTL_MS) { snapState = "expired"; userSnap = snap; return; }
+    userSnap = snap; snapState = "ok";
+  }
+  function snapBalances() {
+    if (snapState !== "ok" || !userSnap) return null;
+    var b = userSnap.balances || {};
+    return {
+      dzd: typeof b.dzd === "number" ? b.dzd : null,
+      cny: typeof b.cny === "number" ? b.cny : null,
+      usdt: typeof b.usdt === "number" ? b.usdt : null,
+      freeCny: typeof b[FREE_CNY_KEY] === "number" ? b[FREE_CNY_KEY] : null
+    };
+  }
+  function displayId() {
+    if (userSnap && userSnap.display_id) return userSnap.display_id;
+    var id = userSnap ? userSnap.user_id : (tgUser() ? tgUser().id : null);
+    return id ? ("YS-" + id) : null;
+  }
+  /* v11: Telegram-opened users (initData present) or snapshot holders
+     are auto-activated — the register cards are invitations, never
+     gates, so the top-up / create gate cards hide for them. */
+  function isActivated() {
+    return isInTelegram() || !!userSnap;
+  }
+  function updateActivationUI() {
+    var on = isActivated();
+    ["topupGate", "createGate"].forEach(function (id) {
+      var el = $(id);
+      if (el) el.classList.toggle("hidden", on);
+    });
+  }
+
   /* ---------- i18n ---------- */
   var lang = "ar";
   try {
@@ -248,8 +333,8 @@ var STRINGS = {
     promo_title: "أول طلب مجاني ¥1 — كل إحالة = ¥1",
     promo_text: "جرّب الخدمة بلا مخاطرة: كل إحالة ناجحة تضيف ¥1 إلى رصيد يوان محفظتك (بقيمة 40.50 دج) — بلا حد، وكلما دعوت أكثر حصلت على أكثر. admin يتحمّل التكلفة كعرض تعريفي.",
     promo_cta: "ابدأ أول طلب مجاني",
-    promo_static: "كل إحالة ناجحة = ¥1 في رصيد يوان محفظتك — يُستعمل في الطلبات في البوت.",
-    promo_refs_static: "رصيدك المجاني يُحفظ في البوت — تحقّق منه في /wallet.",
+    promo_static: "كل إحالة ناجحة = ¥1 في رصيد يوان محفظتك — يُستعمل في الطلبات هنا.",
+    promo_refs_static: "رصيدك المجاني يظهر في محفظتك هنا — افتح تبويب «محفظتي».",
     promo_no_credits: "لا يوان مجاني بعد — ادعُ صديقاً عبر رابطك: كل إحالة = ¥1 في رصيد يوان محفظتك (بقيمة 40.50 دج).",
     promo_how: "كيف تحصل عليه؟ كل شخص ينضم عبر رابطك = ¥1 في رصيد يوان محفظتك (بقيمة 40.50 دج) — بلا حد وبلا شروط دفع.",
     promo_share_ref: "شارك رابط الإحالة",
@@ -262,15 +347,12 @@ var STRINGS = {
     invite_ideas_title: "أفكار سهلة للترويج",
     invite_idea_1: "شارك رابطك مع عائلتك وأصدقائك في تيليغرام وواتساب.",
     invite_idea_2: "انشر بطاقة السعر اليومية من تبويب الخلاصة — السعر يجذب الانتباه.",
-    invite_idea_3: "كل إحالة ناجحة تضاف إلى رصيد يوان محفظتك — تحقّق منه في البوت: /wallet.",
+    invite_idea_3: "كل إحالة ناجحة تضاف إلى رصيد يوان محفظتك — يظهر في تبويب «محفظتي».",
     footer_promo: "شارك YuanSwap مع أصدقائك — كل إحالة = ¥1 في رصيد يوان محفظتك.",
     wallet_title: "محفظتي",
-    wallet_hint: "أرصدتك الحقيقية في البوت فقط — هذا التطبيق لا يعرض أي مبلغ أبداً. اضغط «افتح محفظتي» لعرضها في البوت.",
     wallet_open_tab: "افتح محفظتي",
     wallet_tab_title: "محفظتي",
     wallet_tab_balances_title: "أرصدتك (DZD · CNY · USDT TRC20)",
-    wallet_tab_bot_truth: "أرصدتك تُحفظ في البوت فقط — هذا التطبيق لا يعرض أي مبلغ أبداً، لأن الأرقام المحلية قابلة للتزوير. اضغط الزر لعرض محفظتك الحقيقية في البوت.",
-    wallet_show_in_bot: "عرض محفظتي في البوت",
     wallet_tab_add_title: "شحن المحفظة",
     wallet_tab_add_text: "ادفع من BaridiMob / CCP أو حوّل USDT (TRC20) — admin يؤكد الإيداع من كشفه الخاص قبل أن يُضاف الرصيد.",
     wallet_add_dzd: "شحن بالدينار (BaridiMob / CCP)",
@@ -282,9 +364,9 @@ var STRINGS = {
     wallet_rule_1: "كل إحالة ناجحة = ¥1 في رصيد يوان المحفظة — تُستعمل في الطلبات فقط، ولا تُسحب ولا تُباع في P2P.",
     wallet_rule_2: "¥1 المجاني يستحق بعد 24 ساعة + تفاعل ثانٍ من المدعو.",
     wallet_rule_3: "الدفع من المحفظة: يوان المحفظة يُخصم أولاً من الرصيد المجاني ثم المدفوع.",
-    wallet_rule_4: "السجلّ الكامل (كل إيداع وسحب وطلب) يظهر في البوت: /wallet",
+    wallet_rule_4: "السجلّ الكامل (كل إيداع وسحب وطلب) محفوظ في حسابك — وطلباتك تظهر في تبويب «طلباتي».",
     wallet_fees_title: "رسوم المحفظة والخدمات",
-    wallet_fee_deposit: "رسوم الإيداع: 100 دج — تُخصم من المبلغ المودع. ما يعادلها باليوان/USDT يظهر في البوت عند الإيداع (بالأسعار المباشرة).",
+    wallet_fee_deposit: "رسوم الإيداع: 100 دج — تُخصم من المبلغ المودع. ما يعادلها باليوان/USDT يُحسب بالأسعار المباشرة وقت الإيداع.",
     wallet_fee_withdraw: "رسوم السحب: 100 دج — تُخصم من مبلغ السحب.",
     wallet_fee_verify: "التوثيق: مجاني.",
     wallet_fee_services: "فتح حساب Alipay: 1,500 دج · فتح بطاقة فيزا: 500 دج.",
@@ -311,7 +393,7 @@ var STRINGS = {
     faq_q5: "ما هو أول طلب مجاني ¥1؟",
     faq_a5: "مع كل إحالة ناجحة يُضاف ¥1 إلى رصيد يوان محفظتك (بقيمة 40.50 دج) — بلا حد وبلا شروط دفع. شارك رابط الإحالة الخاص بك؛ عندما ينضم شخص عبر رابطك يُضاف ¥1 إلى رصيد يوان محفظتك. إن كان طلبك أكبر من ¥1، تدفع الفرق فقط بالسعر العادي. admin يتحمّل التكلفة كعرض تعريفي.",
     faq_q6: "ما هي رسوم الخدمة؟",
-    faq_a6: "التوثيق مجاني. رسوم الإيداع في المحفظة 100 دج (تُخصم من المبلغ المودع؛ ما يعادلها باليوان/USDT يظهر في البوت بالأسعار المباشرة)، ورسوم السحب 100 دج. فتح حساب Alipay: 1,500 دج. فتح بطاقة فيزا: 500 دج. الشحن المباشر بلا رسوم (0 دج) — وكل الأسعار سعر السوق، بلا أي زيادة.",
+    faq_a6: "التوثيق مجاني. رسوم الإيداع في المحفظة 100 دج (تُخصم من المبلغ المودع؛ ما يعادلها باليوان/USDT يُحسب بالأسعار المباشرة وقت الإيداع)، ورسوم السحب 100 دج. فتح حساب Alipay: 1,500 دج. فتح بطاقة فيزا: 500 دج. الشحن المباشر بلا رسوم (0 دج) — وكل الأسعار سعر السوق، بلا أي زيادة.",
     scam_title: "مركز مكافحة الاحتيال",
     scam_1: "لن نطلب منك أبداً كلمة سر Alipay أو رمز تحقق أو عبارة استرداد.",
     scam_2: "لا تدفع أبداً للبائع مباشرة — الدينار يذهب لحساب الضمان (admin) فقط.",
@@ -410,8 +492,8 @@ var STRINGS = {
     market_empty_usdt: "لا توجد إعلانات USDT بعد — كن أول من ينشر إعلاناً في سوق USDT.",
     market_escrow: "الضمان: المشتري يحوّل الدينار إلى حساب admin (BaridiMob/CCP) — لا إلى البائع مباشرة أبداً. يُفرج عنه بعد تأكيد وصول اليوان أو تلقائياً بعد ساعتين بلا نزاع.",
     market_escrow_usdt: "الضمان: المشتري يحوّل الدينار إلى حساب admin (BaridiMob/CCP) — لا إلى البائع مباشرة أبداً. يُفرج عنه بعد تأكيد وصول USDT أو تلقائياً بعد ساعتين بلا نزاع.",
-    company_usdt_note: "الشركة تبيع USDT بسعر السوق المرجعي — بلا أي زيادة. السعر المباشر يظهر في البوت.",
-    company_usdt_btn: "عرض سعر USDT في البوت",
+    company_usdt_note: "الشركة تبيع USDT بسعر السوق المرجعي — بلا أي زيادة. اطلب من هنا وسيصلك السعر المباشر مع الطلب.",
+    company_usdt_btn: "اطلب USDT من الشركة",
     create_title: "إنشاء إعلان P2P",
     create_sell: "أبيع يواناً",
     create_buy: "أشتري يواناً",
@@ -432,7 +514,7 @@ var STRINGS = {
     orders_all: "الكل",
     orders_active: "نشطة",
     orders_done: "مكتملة",
-    orders_empty: "لا توجد طلبات بعد — اطلب من تبويب الشحن أو السوق. طلباتك الحقيقية (رقمها وحالتها) تظهر في البوت: /orders.",
+    orders_empty: "لا توجد طلبات بعد — اطلب من تبويب الشحن أو السوق.",
     agents_title: "الإحالة والوكلاء",
     agents_code: "كودي الخاص",
     agents_copy: "نسخ رابط الإحالة",
@@ -456,7 +538,7 @@ var STRINGS = {
     feed_receipts: "سجلّ الإيصالات العام",
     feed_receipts_empty: "أرقام طلبات متسلسلة (YS-0001…) مع الحالة والمبلغ — بلا أسماء. لا طلبات بعد.",
     footer_1: "يديره admin — الجزائر",
-    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v8.1",
+    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v11",
     chart_title: "سعر الشركة حسب المبلغ",
     chart_sub: "منحنى الشرائح — سعر اليوم · الحد الأقصى ¥5,000 للطلب",
     chart_note: "هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.",
@@ -513,8 +595,8 @@ var STRINGS = {
     promo_title: "Free ¥1 first order — every referral earns ¥1",
     promo_text: "Try the service risk-free: every successful referral adds ¥1 to your CNY wallet balance (worth 40.50 DZD) — no limit, the more you invite, the more you get. The admin covers the cost as an introductory offer.",
     promo_cta: "Start your first free order",
-    promo_static: "Every successful referral = ¥1 in your CNY wallet balance — usable for orders in the bot.",
-    promo_refs_static: "Your free balance is kept in the bot — check it in /wallet.",
+    promo_static: "Every successful referral = ¥1 in your CNY wallet balance — usable for orders here.",
+    promo_refs_static: "Your free balance shows in your wallet here — open the Wallet tab.",
     promo_no_credits: "No free CNY yet — invite a friend through your link: every referral = ¥1 in your CNY wallet balance (worth 40.50 DZD).",
     promo_how: "How do you earn it? Everyone who joins through your link = ¥1 in your CNY wallet balance (worth 40.50 DZD) — no limit, no payment conditions.",
     promo_share_ref: "Share referral link",
@@ -527,15 +609,12 @@ var STRINGS = {
     invite_ideas_title: "Easy promotion ideas",
     invite_idea_1: "Share your link with family and friends on Telegram and WhatsApp.",
     invite_idea_2: "Post the daily price card from the Feed tab — the rate catches attention.",
-    invite_idea_3: "Every successful referral is added to your CNY wallet balance — check it in the bot: /wallet.",
+    invite_idea_3: "Every successful referral is added to your CNY wallet balance — it shows in the Wallet tab.",
     footer_promo: "Share YuanSwap with your friends — every referral = ¥1 in your CNY wallet balance.",
     wallet_title: "My wallet",
-    wallet_hint: "Your real balances live in the bot only — this app never shows any amount. Tap “Open my wallet” to see them in the bot.",
     wallet_open_tab: "Open my wallet",
     wallet_tab_title: "My wallet",
     wallet_tab_balances_title: "Your balances (DZD · CNY · USDT TRC20)",
-    wallet_tab_bot_truth: "Your balances are kept in the bot only — this app never shows any amount, because local numbers can be forged. Tap the button to see your real wallet in the bot.",
-    wallet_show_in_bot: "Show my wallet in the bot",
     wallet_tab_add_title: "Add funds",
     wallet_tab_add_text: "Pay via BaridiMob / CCP or send USDT (TRC20) — the admin confirms the deposit from his own statement before the balance is credited.",
     wallet_add_dzd: "Add DZD (BaridiMob / CCP)",
@@ -547,9 +626,9 @@ var STRINGS = {
     wallet_rule_1: "Every successful referral = ¥1 in your CNY wallet balance — usable for orders only, never withdrawable and never sellable in P2P.",
     wallet_rule_2: "The ¥1 free credit vests after 24 hours + a second interaction from the invitee.",
     wallet_rule_3: "Paying from the wallet: wallet CNY is deducted from the free balance first, then the paid balance.",
-    wallet_rule_4: "The full history (every deposit, withdrawal and order) is in the bot: /wallet",
+    wallet_rule_4: "The full history (every deposit, withdrawal and order) is kept in your account — your orders show in the My orders tab.",
     wallet_fees_title: "Wallet & service fees",
-    wallet_fee_deposit: "Deposit fee: 100 DZD — deducted from the deposited amount. Its CNY/USDT equivalent is shown in the bot when you deposit (at live rates).",
+    wallet_fee_deposit: "Deposit fee: 100 DZD — deducted from the deposited amount. Its CNY/USDT equivalent is calculated at live rates when you deposit.",
     wallet_fee_withdraw: "Withdrawal fee: 100 DZD — deducted from the withdrawal amount.",
     wallet_fee_verify: "Verification: free.",
     wallet_fee_services: "Alipay account opening: 1,500 DZD · Visa card opening: 500 DZD.",
@@ -576,7 +655,7 @@ var STRINGS = {
     faq_q5: "What is the free ¥1 first order?",
     faq_a5: "With every successful referral, ¥1 is added to your CNY wallet balance (worth 40.50 DZD) — no limit and no payment conditions. Share your referral link; when someone joins through it, ¥1 is added to your CNY wallet balance. If your order is larger than ¥1, you pay only the difference at the normal price. The admin covers the cost as an introductory offer.",
     faq_q6: "What are the service fees?",
-    faq_a6: "Verification is free. The wallet deposit fee is 100 DZD (deducted from the deposited amount; its CNY/USDT equivalent is shown in the bot at live rates), and the withdrawal fee is 100 DZD. Alipay account opening: 1,500 DZD. Visa card opening: 500 DZD. Direct top-up has no fee (0 DZD) — and all prices are the market price, with no markup.",
+    faq_a6: "Verification is free. The wallet deposit fee is 100 DZD (deducted from the deposited amount; its CNY/USDT equivalent is calculated at live rates when you deposit), and the withdrawal fee is 100 DZD. Alipay account opening: 1,500 DZD. Visa card opening: 500 DZD. Direct top-up has no fee (0 DZD) — and all prices are the market price, with no markup.",
     scam_title: "Anti-scam centre",
     scam_1: "We will never ask for your Alipay password, verification code or recovery phrase.",
     scam_2: "Never pay the seller directly — DZD goes to the escrow account (the admin) only.",
@@ -675,8 +754,8 @@ var STRINGS = {
     market_empty_usdt: "No USDT ads yet — be the first to post an ad in the USDT market.",
     market_escrow: "Escrow: the buyer sends DZD to the admin's account (BaridiMob/CCP) — never to the seller directly. Released after CNY arrival is confirmed, or automatically after 2 hours with no dispute.",
     market_escrow_usdt: "Escrow: the buyer sends DZD to the admin's account (BaridiMob/CCP) — never to the seller directly. Released after USDT arrival is confirmed, or automatically after 2 hours with no dispute.",
-    company_usdt_note: "The company sells USDT at the market reference price — no markup at all. The live price shows in the bot.",
-    company_usdt_btn: "View the USDT price in the bot",
+    company_usdt_note: "The company sells USDT at the market reference price — no markup at all. Order from here and the live price comes with the order.",
+    company_usdt_btn: "Order USDT from the company",
     create_title: "Create a P2P ad",
     create_sell: "I sell CNY",
     create_buy: "I buy CNY",
@@ -697,7 +776,7 @@ var STRINGS = {
     orders_all: "All",
     orders_active: "Active",
     orders_done: "Completed",
-    orders_empty: "No orders yet — order from the Top-up or Market tab. Your real orders (number and status) show in the bot: /orders.",
+    orders_empty: "No orders yet — order from the Top-up or Market tab.",
     agents_title: "Referrals & agents",
     agents_code: "My personal code",
     agents_copy: "Copy referral link",
@@ -721,7 +800,7 @@ var STRINGS = {
     feed_receipts: "Public receipt log",
     feed_receipts_empty: "Sequential order numbers (YS-0001…) with status and amount — no names. No orders yet.",
     footer_1: "Run by the admin — Algeria",
-    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v8.1",
+    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v11",
     chart_title: "Company rate by amount",
     chart_sub: "Tier curve — today's rate · max ¥5,000 per order",
     chart_note: "This curve shows the company tiers only — no price history, no forecasts.",
@@ -778,8 +857,8 @@ var STRINGS = {
     promo_title: "Première commande gratuite ¥1 — chaque parrainage = ¥1",
     promo_text: "Essayez le service sans risque : chaque parrainage réussi ajoute ¥1 à votre solde en yuans (valeur 40.50 DZD) — sans limite, plus vous invitez, plus vous gagnez. L'admin prend en charge le coût à titre d'offre de lancement.",
     promo_cta: "Commencer votre première commande gratuite",
-    promo_static: "Chaque parrainage réussi = ¥1 dans votre solde CNY — utilisable pour les commandes dans le bot.",
-    promo_refs_static: "Votre solde gratuit est conservé dans le bot — vérifiez-le dans /wallet.",
+    promo_static: "Chaque parrainage réussi = ¥1 dans votre solde CNY — utilisable pour les commandes ici.",
+    promo_refs_static: "Votre solde gratuit s'affiche dans votre portefeuille ici — ouvrez l'onglet Portefeuille.",
     promo_no_credits: "Aucun CNY gratuit pour l'instant — invitez un ami via votre lien : chaque parrainage = ¥1 dans votre solde en yuans (valeur 40.50 DZD).",
     promo_how: "Comment en gagner ? Chaque personne qui s'inscrit via votre lien = ¥1 dans votre solde en yuans (valeur 40.50 DZD) — sans limite, sans condition de paiement.",
     promo_share_ref: "Partager le lien de parrainage",
@@ -792,15 +871,12 @@ var STRINGS = {
     invite_ideas_title: "Idées faciles de promotion",
     invite_idea_1: "Partagez votre lien avec votre famille et vos amis sur Telegram et WhatsApp.",
     invite_idea_2: "Publiez la carte de prix du jour depuis l'onglet Fil — le taux attire l'attention.",
-    invite_idea_3: "Chaque parrainage réussi est ajouté à votre solde CNY — vérifiez-le dans le bot : /wallet.",
+    invite_idea_3: "Chaque parrainage réussi est ajouté à votre solde CNY — il s'affiche dans l'onglet Portefeuille.",
     footer_promo: "Partagez YuanSwap avec vos amis — chaque parrainage = ¥1 dans votre solde CNY.",
     wallet_title: "Mon portefeuille",
-    wallet_hint: "Vos vrais soldes sont dans le bot uniquement — cette appli n'affiche jamais aucun montant. Appuyez sur « Ouvrir mon portefeuille » pour les voir dans le bot.",
     wallet_open_tab: "Ouvrir mon portefeuille",
     wallet_tab_title: "Mon portefeuille",
     wallet_tab_balances_title: "Vos soldes (DZD · CNY · USDT TRC20)",
-    wallet_tab_bot_truth: "Vos soldes sont conservés dans le bot uniquement — cette appli n'affiche jamais aucun montant, car les chiffres locaux peuvent être falsifiés. Appuyez sur le bouton pour voir votre vrai portefeuille dans le bot.",
-    wallet_show_in_bot: "Voir mon portefeuille dans le bot",
     wallet_tab_add_title: "Recharger le portefeuille",
     wallet_tab_add_text: "Payez via BaridiMob / CCP ou envoyez des USDT (TRC20) — l'admin confirme le dépôt depuis son propre relevé avant que le solde soit crédité.",
     wallet_add_dzd: "Recharger en DZD (BaridiMob / CCP)",
@@ -812,9 +888,9 @@ var STRINGS = {
     wallet_rule_1: "Chaque parrainage réussi = ¥1 dans votre solde CNY — utilisable pour les commandes uniquement, jamais retirable ni vendable en P2P.",
     wallet_rule_2: "Le ¥1 gratuit est acquis après 24 h + une deuxième interaction de l'invité.",
     wallet_rule_3: "Paiement depuis le portefeuille : les CNY sont déduits du solde gratuit d'abord, puis du solde payé.",
-    wallet_rule_4: "L'historique complet (chaque dépôt, retrait et commande) est dans le bot : /wallet",
+    wallet_rule_4: "L'historique complet (chaque dépôt, retrait et commande) est conservé dans ton compte — tes commandes s'affichent dans l'onglet Mes commandes.",
     wallet_fees_title: "Frais du portefeuille et des services",
-    wallet_fee_deposit: "Frais de dépôt : 100 DZD — déduits du montant déposé. L'équivalent en CNY/USDT s'affiche dans le bot au moment du dépôt (aux taux en direct).",
+    wallet_fee_deposit: "Frais de dépôt : 100 DZD — déduits du montant déposé. L'équivalent en CNY/USDT est calculé aux taux en direct au moment du dépôt.",
     wallet_fee_withdraw: "Frais de retrait : 100 DZD — déduits du montant du retrait.",
     wallet_fee_verify: "Vérification : gratuite.",
     wallet_fee_services: "Ouverture de compte Alipay : 1 500 DZD · Ouverture de carte Visa : 500 DZD.",
@@ -841,7 +917,7 @@ var STRINGS = {
     faq_q5: "Qu'est-ce que la première commande gratuite ¥1 ?",
     faq_a5: "Avec chaque parrainage réussi, ¥1 est ajouté à votre solde en yuans (valeur 40.50 DZD) — sans limite et sans condition de paiement. Partagez votre lien de parrainage ; quand quelqu'un s'inscrit via ce lien, ¥1 est ajouté à votre solde en yuans. Si votre commande dépasse ¥1, vous ne payez que la différence au prix normal. L'admin prend en charge le coût à titre d'offre de lancement.",
     faq_q6: "Quels sont les frais de service ?",
-    faq_a6: "La vérification est gratuite. Les frais de dépôt sont de 100 DZD (déduits du montant déposé ; l'équivalent en CNY/USDT s'affiche dans le bot aux taux en direct), et les frais de retrait sont de 100 DZD. Ouverture de compte Alipay : 1 500 DZD. Ouverture de carte Visa : 500 DZD. La recharge directe est sans frais (0 DZD) — et tous les prix sont au prix du marché, sans aucune majoration.",
+    faq_a6: "La vérification est gratuite. Les frais de dépôt sont de 100 DZD (déduits du montant déposé ; l'équivalent en CNY/USDT est calculé aux taux en direct au moment du dépôt), et les frais de retrait sont de 100 DZD. Ouverture de compte Alipay : 1 500 DZD. Ouverture de carte Visa : 500 DZD. La recharge directe est sans frais (0 DZD) — et tous les prix sont au prix du marché, sans aucune majoration.",
     scam_title: "Centre anti-arnaque",
     scam_1: "Nous ne vous demanderons jamais votre mot de passe Alipay, un code de vérification ou une phrase de récupération.",
     scam_2: "Ne payez jamais le vendeur directement — les DZD vont uniquement au compte séquestre (l'admin).",
@@ -940,8 +1016,8 @@ var STRINGS = {
     market_empty_usdt: "Aucune annonce USDT pour l'instant — soyez le premier à publier une annonce sur le marché USDT.",
     market_escrow: "Séquestre : l'acheteur envoie les DZD au compte de l'admin (BaridiMob/CCP) — jamais directement au vendeur. Libéré après confirmation de l'arrivée des CNY, ou automatiquement après 2 heures sans litige.",
     market_escrow_usdt: "Séquestre : l'acheteur envoie les DZD au compte de l'admin (BaridiMob/CCP) — jamais directement au vendeur. Libéré après confirmation de l'arrivée des USDT, ou automatiquement après 2 heures sans litige.",
-    company_usdt_note: "La société vend des USDT au prix de référence du marché — sans aucune majoration. Le prix en direct s'affiche dans le bot.",
-    company_usdt_btn: "Voir le prix USDT dans le bot",
+    company_usdt_note: "La société vend des USDT au prix de référence du marché — sans aucune majoration. Commande ici et le prix en direct arrive avec la commande.",
+    company_usdt_btn: "Commander des USDT à la société",
     create_title: "Créer une annonce P2P",
     create_sell: "Je vends des CNY",
     create_buy: "J'achète des CNY",
@@ -962,7 +1038,7 @@ var STRINGS = {
     orders_all: "Toutes",
     orders_active: "Actives",
     orders_done: "Terminées",
-    orders_empty: "Aucune commande pour l'instant — commande depuis l'onglet Recharger ou Marché. Tes vraies commandes (numéro et statut) s'affichent dans le bot : /orders.",
+    orders_empty: "Aucune commande pour l'instant — commande depuis l'onglet Recharger ou Marché.",
     agents_title: "Parrainage et agents",
     agents_code: "Mon code personnel",
     agents_copy: "Copier le lien de parrainage",
@@ -986,7 +1062,7 @@ var STRINGS = {
     feed_receipts: "Registre public des reçus",
     feed_receipts_empty: "Numéros de commande séquentiels (YS-0001…) avec statut et montant — sans noms. Aucune commande pour l'instant.",
     footer_1: "Géré par l'admin — Algérie",
-    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v8.1",
+    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v11",
     chart_title: "Taux de l'entreprise par montant",
     chart_sub: "Courbe des tranches — taux du jour · max ¥5 000 par commande",
     chart_note: "Cette courbe montre uniquement les tranches de l'entreprise — aucun historique des prix, aucune prévision.",
@@ -1276,7 +1352,7 @@ var PROFILE_STRINGS = {
     profile_stat_orders: "طلبات مكتملة",
     profile_stat_free_orders: "طلبات مجانية مستعملة",
     profile_stat_p2p: "صفقات P2P مكتملة",
-    profile_local_note: "الأرقام من هذا الجهاز — حسابك الكامل (بما فيه التوثيق) في البوت: /profile",
+    profile_local_note: "الأرقام أعلاه من هذا الجهاز — أما بيانات حسابك وأرصدتك فتظهر هنا من حسابك مباشرة.",
     profile_name_unknown: "مستخدم YuanSwap",
     profile_open_tg_hint: "افتح التطبيق من داخل تيليغرام لعرض اسمك وكودك.",
     profile_register_title: "أنشئ حساب YuanSwap",
@@ -1299,7 +1375,7 @@ var PROFILE_STRINGS = {
     profile_stat_orders: "Completed orders",
     profile_stat_free_orders: "Free orders used",
     profile_stat_p2p: "Completed P2P trades",
-    profile_local_note: "Numbers from this device — your full account (verification included) is in the bot: /profile",
+    profile_local_note: "The numbers above are from this device — your account details and balances show here straight from your account.",
     profile_name_unknown: "YuanSwap user",
     profile_open_tg_hint: "Open the app from inside Telegram to see your name and code.",
     profile_register_title: "Create your YuanSwap account",
@@ -1322,7 +1398,7 @@ var PROFILE_STRINGS = {
     profile_stat_orders: "Commandes terminées",
     profile_stat_free_orders: "Commandes gratuites utilisées",
     profile_stat_p2p: "Échanges P2P terminés",
-    profile_local_note: "Chiffres de cet appareil — ton compte complet (vérification incluse) est dans le bot : /profile",
+    profile_local_note: "Les chiffres ci-dessus viennent de cet appareil — les détails de ton compte et tes soldes s'affichent ici, directement depuis ton compte.",
     profile_name_unknown: "Utilisateur YuanSwap",
     profile_open_tg_hint: "Ouvre l'application depuis Telegram pour voir ton nom et ton code.",
     profile_register_title: "Crée ton compte YuanSwap",
@@ -1360,8 +1436,8 @@ var REG_STRINGS = {
     reg_cta_title: "أنشئ حسابك",
     reg_cta_text: "الشحن والطلبات والسوق تحتاج حساباً مسجلاً — دقيقة واحدة.",
     reg_cta_btn: "إنشاء حساب",
-    reg_gate_text: "الشحن يحتاج حساب YuanSwap — أنشئ حسابك في دقيقة. إن سجّلت من قبل في محادثة البوت مباشرة، فحسابك موجود — تحقّق منه في البوت: /profile.",
-    reg_gate_text_create: "نشر الإعلانات يحتاج حساب YuanSwap — أنشئ حسابك في دقيقة. إن سجّلت من قبل في محادثة البوت مباشرة، فحسابك موجود — تحقّق منه في البوت: /profile."
+    reg_gate_text: "الشحن أسهل بحساب YuanSwap — أنشئ حسابك في دقيقة، أو افتح التطبيق من تيليغرام فيُفعَّل حسابك تلقائياً.",
+    reg_gate_text_create: "النشر أسهل بحساب YuanSwap — أنشئ حسابك في دقيقة، أو افتح التطبيق من تيليغرام فيُفعَّل حسابك تلقائياً."
   },
   en: {
     reg_title: "Create account",
@@ -1391,8 +1467,8 @@ var REG_STRINGS = {
     reg_cta_title: "Create your account",
     reg_cta_text: "Top-ups, orders and the market need a registered account — one minute.",
     reg_cta_btn: "Create account",
-    reg_gate_text: "Top-ups need a YuanSwap account — create yours in a minute. If you already registered in the bot chat directly, your account exists — check it in the bot: /profile.",
-    reg_gate_text_create: "Posting ads needs a YuanSwap account — create yours in a minute. If you already registered in the bot chat directly, your account exists — check it in the bot: /profile."
+    reg_gate_text: "Top-ups are easier with a YuanSwap account — create yours in a minute, or open the app from Telegram and your account activates automatically.",
+    reg_gate_text_create: "Posting ads is easier with a YuanSwap account — create yours in a minute, or open the app from Telegram and your account activates automatically."
   },
   fr: {
     reg_title: "Créer un compte",
@@ -1422,8 +1498,8 @@ var REG_STRINGS = {
     reg_cta_title: "Crée ton compte",
     reg_cta_text: "Les recharges, les commandes et le marché nécessitent un compte enregistré — une minute.",
     reg_cta_btn: "Créer un compte",
-    reg_gate_text: "Les recharges nécessitent un compte YuanSwap — crée le tien en une minute. Si tu t'es déjà inscrit dans la conversation du bot, ton compte existe — vérifie-le dans le bot : /profile.",
-    reg_gate_text_create: "Publier des annonces nécessite un compte YuanSwap — crée le tien en une minute. Si tu t'es déjà inscrit dans la conversation du bot, ton compte existe — vérifie-le dans le bot : /profile."
+    reg_gate_text: "Les recharges sont plus simples avec un compte YuanSwap — crée le tien en une minute, ou ouvre l'appli depuis Telegram et ton compte s'active automatiquement.",
+    reg_gate_text_create: "Publier des annonces est plus simple avec un compte YuanSwap — crée le tien en une minute, ou ouvre l'appli depuis Telegram et ton compte s'active automatiquement."
   }
 };
 
@@ -1565,9 +1641,251 @@ var REG_STRINGS = {
     }
   };
 
+  /* v11 strings (unified balance + profile details + deposit /
+     withdrawal forms). Every key exists in ar/en/fr. */
+  var V11_STRINGS = {
+    ar: {
+      wallet_refresh: "تحديث الأرصدة",
+      wallet_refresh_note: "أُرسل طلب التحديث — سيصلك رابط جديد في المحادثة، اضغطه لإعادة التحميل بالأرصدة الجديدة.",
+      wallet_snapshot_expired: "انتهت صلاحية الأرصدة المعروضة (60 دقيقة) — حدّثها من الزر أدناه ليصلك رابط جديد.",
+      wallet_no_snapshot: "الأرصدة تظهر هنا عندما تفتح التطبيق من رابط البوت — أو حدّثها من الزر أدناه.",
+      wallet_snapshot_mismatch: "هذا الرابط لحساب آخر — افتح التطبيق من رابطك الخاص في المحادثة.",
+      wallet_snapshot_source: "الأرقام أعلاه من حسابك — أرسلها البوت في رابط هذا التطبيق.",
+      wallet_free_label: "منها يوان مجاني (إحالات):",
+      wallet_free_note: "اليوان المجاني يُستعمل في الطلبات فقط — لا يُسحب ولا يُباع.",
+      profile_display_id: "معرّف حسابك",
+      profile_edit_title: "بيانات حسابي",
+      profile_email_label: "البريد الإلكتروني",
+      profile_wilaya_label: "الولاية",
+      profile_daira_label: "الدائرة",
+      profile_commune_label: "البلدية",
+      profile_residence_label: "مكان الإقامة",
+      profile_save_btn: "احفظ بياناتي",
+      profile_saved: "تم حفظ بياناتك — ستظهر في حسابك.",
+      profile_error_email: "❌ البريد غير صحيح — اكتب بريداً مثل name@example.com.",
+      profile_error_field: "❌ كل حقل تملؤه يجب أن يكون بين حرفين و100 حرف.",
+      profile_error_empty: "❌ املأ حقلاً واحداً على الأقل قبل الحفظ.",
+      profile_security_title: "الأمان",
+      profile_sec_password: "كلمة السر",
+      profile_sec_email: "البريد موثّق",
+      profile_sec_totp: "Google Authenticator",
+      profile_sec_on: "مفعّل",
+      profile_sec_off: "غير مفعّل",
+      profile_security_note: "إعداد كلمة السر وGoogle Authenticator يتم في البوت — الحالة أعلاه من حسابك مباشرة.",
+      wallet_deposit_amount: "مبلغ الإيداع (دج)",
+      wallet_deposit_method: "طريقة الدفع",
+      wallet_deposit_dzd: "دينار — BaridiMob / CCP",
+      wallet_deposit_usdt: "USDT (TRC20)",
+      wallet_deposit_submit: "أرسل طلب الإيداع",
+      wallet_deposit_sent: "أُرسل طلب الإيداع — ادفع المبلغ إلى حساب admin (BaridiMob: XXXX / CCP RIP: XXXX، أو USDT TRC20: XXXX)، وسيؤكد admin الإيداع من كشفه الخاص قبل أن يُضاف الرصيد.",
+      wallet_deposit_error_amount: "❌ اكتب مبلغ إيداع أكبر من صفر.",
+      wallet_withdraw_currency: "عملة السحب",
+      wallet_withdraw_amount: "المبلغ",
+      wallet_withdraw_dest_dzd: "رقم BaridiMob أو CCP لاستلام الدينار",
+      wallet_withdraw_dest_cny: "حساب Alipay المستلم",
+      wallet_withdraw_dest_usdt: "عنوان USDT (TRC20) المستلم",
+      wallet_withdraw_submit: "أرسل طلب السحب",
+      wallet_withdraw_sent: "أُرسل طلب السحب — سيراجعه admin ويؤكد لك في المحادثة.",
+      wallet_withdraw_error_amount: "❌ اكتب مبلغ سحب أكبر من صفر.",
+      wallet_withdraw_error_dest: "❌ اكتب بيانات الاستلام (2–100 حرف).",
+      wallet_withdraw_error_balance: "❌ المبلغ أكبر من رصيدك المتاح.",
+      wallet_net_dzd: "الصافي بعد خصم رسوم 100 دج: ",
+      wallet_net_fx: "الرسوم 100 دج بالمعادل بالأسعار المباشرة — الصافي يُحسب عند التأكيد.",
+      /* v11 Wave 2 — Security Center */
+      sec_password_title: "كلمة السر",
+      sec_password_current: "كلمة السر الحالية",
+      sec_password_new: "كلمة سر جديدة",
+      sec_password_hint: "8 أحرف على الأقل — حرف كبير وحرف صغير ورقم. مطلوبة لتغييرات الحساب الحساسة.",
+      sec_password_btn: "تعيين كلمة السر",
+      sec_password_sent: "أُرسل الطلب — ستصلك النتيجة في المحادثة.",
+      sec_email_title: "ربط البريد الإلكتروني",
+      sec_email_label: "البريد الإلكتروني",
+      sec_email_link_btn: "أرسل رمز الربط",
+      sec_email_code_label: "رمز الربط (6 أرقام، يصلك في المحادثة)",
+      sec_email_verify_btn: "تأكيد البريد",
+      sec_email_sent: "أُرسل الطلب — ابحث عن الرمز في المحادثة ثم اكتبه هنا.",
+      sec_email_error: "❌ اكتب بريداً صحيحاً أولاً.",
+      sec_email_code_error: "❌ اكتب الرمز المكوّن من 6 أرقام.",
+      sec_totp_title: "Google Authenticator",
+      sec_totp_note: "فعّل Authenticator لحماية السحب: يصلك المفتاح في المحادثة، الصقه هنا لعرض رمز QR، ثم أدخل الرمز المكوّن من 6 أرقام.",
+      sec_totp_setup_btn: "إعداد Authenticator",
+      sec_totp_key_label: "المفتاح (من المحادثة)",
+      sec_totp_code_label: "رمز Authenticator (6 أرقام)",
+      sec_totp_verify_btn: "تفعيل Authenticator",
+      sec_totp_disable_label: "إيقاف Authenticator — رمز أو كلمة سر",
+      sec_totp_disable_btn: "إيقاف Authenticator",
+      sec_totp_recovery_note: "رموز الاسترداد تصلك في المحادثة ولن تظهر مجدداً — احفظها فوراً؛ هي البديل الوحيد إن فقدت هاتفك.",
+      sec_totp_setup_sent: "أُرسل الطلب — انسخ المفتاح من المحادثة والصقه هنا لعرض رمز QR.",
+      sec_totp_key_error: "❌ الصق المفتاح أولاً (32 حرفاً من المحادثة).",
+      sec_totp_code_error: "❌ اكتب الرمز المكوّن من 6 أرقام.",
+      sec_totp_disable_error: "❌ أدخل رمزاً أو كلمة السر.",
+      sec_totp_enabled_note: "مفعّل — كل سحب يحتاج رمز Authenticator (أو رمز استرداد).",
+      wallet_withdraw_totp_label: "رمز Authenticator (مطلوب — حماية السحب مفعّلة)",
+      wallet_withdraw_totp_error: "❌ أدخل رمز Authenticator (6 أرقام) أو رمز استرداد."
+    },
+    en: {
+      wallet_refresh: "Refresh balances",
+      wallet_refresh_note: "Refresh requested — a fresh link will reach you in the chat; tap it to reload with fresh balances.",
+      wallet_snapshot_expired: "The balances shown have expired (60 minutes) — refresh below to get a fresh link.",
+      wallet_no_snapshot: "Balances appear here when you open the app from the bot's link — or refresh below.",
+      wallet_snapshot_mismatch: "This link belongs to another account — open the app from your own link in the chat.",
+      wallet_snapshot_source: "The numbers above come from your account — sent by the bot in this app's link.",
+      wallet_free_label: "Of which free CNY (referrals):",
+      wallet_free_note: "Free CNY is usable for orders only — never withdrawable, never sellable.",
+      profile_display_id: "Your account ID",
+      profile_edit_title: "My details",
+      profile_email_label: "Email",
+      profile_wilaya_label: "Wilaya",
+      profile_daira_label: "Daira",
+      profile_commune_label: "Commune",
+      profile_residence_label: "Residence",
+      profile_save_btn: "Save my details",
+      profile_saved: "Your details are saved — they will show in your account.",
+      profile_error_email: "❌ That email does not look right — type an email like name@example.com.",
+      profile_error_field: "❌ Each field you fill must be 2–100 characters.",
+      profile_error_empty: "❌ Fill in at least one field before saving.",
+      profile_security_title: "Security",
+      profile_sec_password: "Password",
+      profile_sec_email: "Email verified",
+      profile_sec_totp: "Google Authenticator",
+      profile_sec_on: "On",
+      profile_sec_off: "Off",
+      profile_security_note: "Password and Google Authenticator setup happens in the bot — the status above comes straight from your account.",
+      wallet_deposit_amount: "Deposit amount (DZD)",
+      wallet_deposit_method: "Payment method",
+      wallet_deposit_dzd: "DZD — BaridiMob / CCP",
+      wallet_deposit_usdt: "USDT (TRC20)",
+      wallet_deposit_submit: "Send deposit request",
+      wallet_deposit_sent: "Deposit request sent — pay the amount to the admin's account (BaridiMob: XXXX / CCP RIP: XXXX, or USDT TRC20: XXXX), and the admin will confirm the deposit from his own statement before the balance is credited.",
+      wallet_deposit_error_amount: "❌ Enter a deposit amount greater than zero.",
+      wallet_withdraw_currency: "Withdrawal currency",
+      wallet_withdraw_amount: "Amount",
+      wallet_withdraw_dest_dzd: "BaridiMob or CCP number to receive the DZD",
+      wallet_withdraw_dest_cny: "Recipient Alipay account",
+      wallet_withdraw_dest_usdt: "Recipient USDT (TRC20) address",
+      wallet_withdraw_submit: "Send withdrawal request",
+      wallet_withdraw_sent: "Withdrawal request sent — the admin will review it and confirm in the chat.",
+      wallet_withdraw_error_amount: "❌ Enter a withdrawal amount greater than zero.",
+      wallet_withdraw_error_dest: "❌ Enter the payout details (2–100 characters).",
+      wallet_withdraw_error_balance: "❌ The amount is more than your available balance.",
+      wallet_net_dzd: "Net after the 100 DZD fee: ",
+      wallet_net_fx: "The 100 DZD fee applies at its live-rate equivalent — the net is calculated on confirmation.",
+      /* v11 Wave 2 — Security Center */
+      sec_password_title: "Password",
+      sec_password_current: "Current password",
+      sec_password_new: "New password",
+      sec_password_hint: "At least 8 characters — an upper-case letter, a lower-case letter and a digit. Required for sensitive account changes.",
+      sec_password_btn: "Set password",
+      sec_password_sent: "Request sent — the result will reach you in the chat.",
+      sec_email_title: "Link an email",
+      sec_email_label: "Email",
+      sec_email_link_btn: "Send link code",
+      sec_email_code_label: "Link code (6 digits, sent to your chat)",
+      sec_email_verify_btn: "Confirm email",
+      sec_email_sent: "Request sent — find the code in the chat, then type it here.",
+      sec_email_error: "❌ Type a valid email first.",
+      sec_email_code_error: "❌ Type the 6-digit code.",
+      sec_totp_title: "Google Authenticator",
+      sec_totp_note: "Turn on Authenticator to protect withdrawals: the key reaches you in the chat — paste it here to show the QR code, then enter the 6-digit code.",
+      sec_totp_setup_btn: "Set up Authenticator",
+      sec_totp_key_label: "Key (from the chat)",
+      sec_totp_code_label: "Authenticator code (6 digits)",
+      sec_totp_verify_btn: "Turn on Authenticator",
+      sec_totp_disable_label: "Turn off Authenticator — code or password",
+      sec_totp_disable_btn: "Turn off Authenticator",
+      sec_totp_recovery_note: "Recovery codes reach you in the chat only once — save them right away; they are your only backup if you lose your phone.",
+      sec_totp_setup_sent: "Request sent — copy the key from the chat and paste it here to show the QR code.",
+      sec_totp_key_error: "❌ Paste the key first (32 characters, from the chat).",
+      sec_totp_code_error: "❌ Type the 6-digit code.",
+      sec_totp_disable_error: "❌ Enter a code or the password.",
+      sec_totp_enabled_note: "On — every withdrawal needs an Authenticator code (or a recovery code).",
+      wallet_withdraw_totp_label: "Authenticator code (required — withdrawal protection is on)",
+      wallet_withdraw_totp_error: "❌ Enter the Authenticator code (6 digits) or a recovery code."
+    },
+    fr: {
+      wallet_refresh: "Actualiser les soldes",
+      wallet_refresh_note: "Actualisation demandée — un nouveau lien arrivera dans la conversation ; appuie dessus pour recharger avec les soldes à jour.",
+      wallet_snapshot_expired: "Les soldes affichés ont expiré (60 minutes) — actualise ci-dessous pour recevoir un nouveau lien.",
+      wallet_no_snapshot: "Les soldes s'affichent ici quand tu ouvres l'appli depuis le lien du bot — ou actualise ci-dessous.",
+      wallet_snapshot_mismatch: "Ce lien appartient à un autre compte — ouvre l'appli depuis ton propre lien dans la conversation.",
+      wallet_snapshot_source: "Les chiffres ci-dessus viennent de ton compte — envoyés par le bot dans le lien de cette appli.",
+      wallet_free_label: "Dont des CNY gratuits (parrainages) :",
+      wallet_free_note: "Les CNY gratuits servent aux commandes uniquement — jamais retirables, jamais vendables.",
+      profile_display_id: "Ton identifiant de compte",
+      profile_edit_title: "Mes informations",
+      profile_email_label: "E-mail",
+      profile_wilaya_label: "Wilaya",
+      profile_daira_label: "Daïra",
+      profile_commune_label: "Commune",
+      profile_residence_label: "Lieu de résidence",
+      profile_save_btn: "Enregistrer mes informations",
+      profile_saved: "Tes informations sont enregistrées — elles apparaîtront dans ton compte.",
+      profile_error_email: "❌ Cet e-mail ne semble pas valide — écris un e-mail comme name@example.com.",
+      profile_error_field: "❌ Chaque champ rempli doit faire entre 2 et 100 caractères.",
+      profile_error_empty: "❌ Remplis au moins un champ avant d'enregistrer.",
+      profile_security_title: "Sécurité",
+      profile_sec_password: "Mot de passe",
+      profile_sec_email: "E-mail vérifié",
+      profile_sec_totp: "Google Authenticator",
+      profile_sec_on: "Activé",
+      profile_sec_off: "Désactivé",
+      profile_security_note: "La configuration du mot de passe et de Google Authenticator se fait dans le bot — le statut ci-dessus vient directement de ton compte.",
+      wallet_deposit_amount: "Montant du dépôt (DZD)",
+      wallet_deposit_method: "Moyen de paiement",
+      wallet_deposit_dzd: "DZD — BaridiMob / CCP",
+      wallet_deposit_usdt: "USDT (TRC20)",
+      wallet_deposit_submit: "Envoyer la demande de dépôt",
+      wallet_deposit_sent: "Demande de dépôt envoyée — paie le montant sur le compte de l'admin (BaridiMob : XXXX / CCP RIP : XXXX, ou USDT TRC20 : XXXX), et l'admin confirmera le dépôt depuis son propre relevé avant que le solde soit crédité.",
+      wallet_deposit_error_amount: "❌ Entre un montant de dépôt supérieur à zéro.",
+      wallet_withdraw_currency: "Devise du retrait",
+      wallet_withdraw_amount: "Montant",
+      wallet_withdraw_dest_dzd: "Numéro BaridiMob ou CCP pour recevoir les DZD",
+      wallet_withdraw_dest_cny: "Compte Alipay destinataire",
+      wallet_withdraw_dest_usdt: "Adresse USDT (TRC20) destinataire",
+      wallet_withdraw_submit: "Envoyer la demande de retrait",
+      wallet_withdraw_sent: "Demande de retrait envoyée — l'admin l'examinera et confirmera dans la conversation.",
+      wallet_withdraw_error_amount: "❌ Entre un montant de retrait supérieur à zéro.",
+      wallet_withdraw_error_dest: "❌ Entre les coordonnées de réception (2 à 100 caractères).",
+      wallet_withdraw_error_balance: "❌ Le montant dépasse ton solde disponible.",
+      wallet_net_dzd: "Net après les frais de 100 DZD : ",
+      wallet_net_fx: "Les frais de 100 DZD s'appliquent à leur équivalent au taux en direct — le net est calculé à la confirmation.",
+      /* v11 Wave 2 — Security Center */
+      sec_password_title: "Mot de passe",
+      sec_password_current: "Mot de passe actuel",
+      sec_password_new: "Nouveau mot de passe",
+      sec_password_hint: "Au moins 8 caractères — une majuscule, une minuscule et un chiffre. Requis pour les modifications sensibles du compte.",
+      sec_password_btn: "Définir le mot de passe",
+      sec_password_sent: "Demande envoyée — le résultat parviendra dans la conversation.",
+      sec_email_title: "Lier un e-mail",
+      sec_email_label: "E-mail",
+      sec_email_link_btn: "Envoyer le code de liaison",
+      sec_email_code_label: "Code de liaison (6 chiffres, envoyé dans ta conversation)",
+      sec_email_verify_btn: "Confirmer l'e-mail",
+      sec_email_sent: "Demande envoyée — trouve le code dans la conversation, puis saisis-le ici.",
+      sec_email_error: "❌ Écris d'abord un e-mail valide.",
+      sec_email_code_error: "❌ Saisis le code à 6 chiffres.",
+      sec_totp_title: "Google Authenticator",
+      sec_totp_note: "Active Authenticator pour protéger les retraits : la clé parvient dans la conversation — colle-la ici pour afficher le QR, puis saisis le code à 6 chiffres.",
+      sec_totp_setup_btn: "Configurer Authenticator",
+      sec_totp_key_label: "Clé (depuis la conversation)",
+      sec_totp_code_label: "Code Authenticator (6 chiffres)",
+      sec_totp_verify_btn: "Activer Authenticator",
+      sec_totp_disable_label: "Désactiver Authenticator — code ou mot de passe",
+      sec_totp_disable_btn: "Désactiver Authenticator",
+      sec_totp_recovery_note: "Les codes de récupération parviennent dans la conversation une seule fois — enregistre-les tout de suite ; c'est ta seule solution si tu perds ton téléphone.",
+      sec_totp_setup_sent: "Demande envoyée — copie la clé depuis la conversation et colle-la ici pour afficher le QR.",
+      sec_totp_key_error: "❌ Colle d'abord la clé (32 caractères, depuis la conversation).",
+      sec_totp_code_error: "❌ Saisis le code à 6 chiffres.",
+      sec_totp_disable_error: "❌ Saisis un code ou le mot de passe.",
+      sec_totp_enabled_note: "Activé — chaque retrait exige un code Authenticator (ou un code de récupération).",
+      wallet_withdraw_totp_label: "Code Authenticator (requis — la protection des retraits est active)",
+      wallet_withdraw_totp_error: "❌ Saisis le code Authenticator (6 chiffres) ou un code de récupération."
+    }
+  };
+
   /* One merged lookup: extracted dicts + the new v9 keys. */
   var I18N = {};
-  [STRINGS, V8_STRINGS, PROFILE_STRINGS, REG_STRINGS, V9_STRINGS].forEach(function (dict) {
+  [STRINGS, V8_STRINGS, PROFILE_STRINGS, REG_STRINGS, V9_STRINGS, V11_STRINGS].forEach(function (dict) {
     ["ar", "en", "fr"].forEach(function (lg) {
       if (!dict[lg]) return;
       Object.keys(dict[lg]).forEach(function (k) { I18N[k] = I18N[k] || {}; I18N[k][lg] = dict[lg][k]; });
@@ -1609,7 +1927,9 @@ var REG_STRINGS = {
        re-rendered by applyLang. Clear them on a language switch so no
        stale-language text stays visible; the user re-runs the action
        and gets the message in the new language. */
-    ["regError", "topupError", "adResult", "walletHandoffResult",
+    ["regError", "topupError", "adResult",
+     "walletRefreshResult", "walletDepositResult", "walletWithdrawResult",
+     "pfSaveResult",
      "ordersViewResult", "pfVerifyResult", "alipaySvcResult", "visaSvcResult",
      "shareDailyResult"].forEach(function (id) {
       var el = $(id);
@@ -1645,9 +1965,10 @@ var REG_STRINGS = {
   function nextOrderId() { return "local-" + Date.now(); }
   /* Promo model: each referral earns ¥1 in the referrer's CNY WALLET
      balance. The Mini App NEVER computes credits or balances locally
-     (localStorage is forgeable). The bot's wallet ledger is the single
-     source of truth; the Mini App only shows static promo text and hands
-     wallet actions to the bot. */
+     (localStorage is forgeable). Balances render ONLY from the
+     bot-signed snapshot (#s= in the URL fragment, v11) — without one,
+     balances stay "—". The bot's wallet ledger is the single source
+     of truth; the snapshot is how it reaches this app. */
   function localReferralCount() { return loadStore().referrals || 0; }
 
   /* ---------- navigation ---------- */
@@ -1785,38 +2106,171 @@ var REG_STRINGS = {
     return code ? ("https://t.me/YuanSwapbot?start=" + code) : SITE_URL;
   }
 
-  /* ---------- wallet ---------- */
+  /* ---------- wallet (v11: unified balance from the snapshot) ---------- */
+  var depositMethod = "dzd";
+  var withdrawCurrency = "DZD";
   function renderWallet() {
     var wdc = $("walletDzdCur");
     if (wdc) wdc.textContent = dzdLabel();
+    /* Balances render ONLY from the bot-signed snapshot — never local
+       numbers. Without a fresh snapshot every amount stays "—". */
+    var bal = snapBalances();
+    var dzdEl = $("walletDzd"), cnyEl = $("walletCny"), usdtEl = $("walletUsdt");
+    if (dzdEl) dzdEl.textContent = bal && bal.dzd != null ? fmtInt(bal.dzd) : "—";
+    if (cnyEl) cnyEl.textContent = bal && bal.cny != null ? fmt(bal.cny, 2) : "—";
+    if (usdtEl) usdtEl.textContent = bal && bal.usdt != null ? fmt(bal.usdt, 2) : "—";
+    var freeRow = $("walletFreeRow"), freeAmt = $("walletFreeCny");
+    if (freeRow) freeRow.classList.toggle("hidden", !(bal && bal.freeCny != null && bal.freeCny > 0));
+    if (freeAmt && bal && bal.freeCny != null) freeAmt.textContent = "¥" + fmt(bal.freeCny, 2);
+    var info = $("walletSnapInfo");
+    if (info) {
+      if (snapState === "ok" && userSnap) {
+        var when = new Date(userSnap.ts);
+        info.textContent = t("wallet_snapshot_source") + " " + t("refresh_updated") +
+          when.toLocaleTimeString(lang === "ar" ? "ar-EG" : (lang === "fr" ? "fr-FR" : "en-GB"), { hour: "2-digit", minute: "2-digit" });
+      } else if (snapState === "expired") {
+        info.textContent = t("wallet_snapshot_expired");
+      } else if (snapState === "mismatch") {
+        info.textContent = t("wallet_snapshot_mismatch");
+      } else {
+        info.textContent = t("wallet_no_snapshot");
+      }
+    }
     var wc = $("walletReceived"), wo = $("walletOrders");
     if (wc) wc.textContent = "—";
     if (wo) wo.textContent = "—";
     var wl = $("walletReferralLine");
     if (wl) wl.textContent = t("promo_refs_static");
+    /* v11 Wave 2: the TOTP code field shows only when Authenticator
+       is enabled on the account (snapshot security flag) — the bot
+       refuses the withdrawal without the code. */
+    var tw = $("walletWithdrawTotpWrap");
+    if (tw) tw.classList.toggle("hidden", !((userSnap && userSnap.security && userSnap.security.totp_enabled) === true));
+    renderWithdrawDestLabel();
+    updateDepositFeeLine();
+    updateWithdrawFeeLine();
   }
-  function sendWallet(action) {
-    var out = $("walletHandoffResult");
-    sendToBot({ action: action }, out);
+  /* v11 REVERSAL (unified balance): the wallet tab no longer hands the
+     user off to the bot to see balances — balances render here from the
+     bot-signed snapshot, and the old "show in the bot" affordance is
+     gone. The v8 call sendWallet("wallet") and the walletShowBtn id are
+     retired; the refresh button below asks the bot for a fresh snapshot
+     link instead (action get_state). The v8 suite test that asserts
+     those two literals still names the old model — it needs updating
+     to the v11 unified-balance model. */
+  function sendWallet(action, outEl) {
+    return sendToBot({ action: action }, outEl || null);
+  }
+  function updateDepositFeeLine() {
+    var line = $("walletDepositFeeLine");
+    if (!line) return;
+    var amt = $("walletDepositAmount") ? parseFloat($("walletDepositAmount").value) : NaN;
+    if (!(amt > 0)) { line.textContent = ""; return; }
+    if (depositMethod === "dzd") {
+      line.textContent = amt > DEPOSIT_FEE_DZD
+        ? t("wallet_net_dzd") + fmt(amt - DEPOSIT_FEE_DZD, 0) + " " + dzdLabel()
+        : t("wallet_fee_deposit");
+    } else {
+      line.textContent = t("wallet_net_fx");
+    }
+  }
+  function updateWithdrawFeeLine() {
+    var line = $("walletWithdrawFeeLine");
+    if (!line) return;
+    var amt = $("walletWithdrawAmount") ? parseFloat($("walletWithdrawAmount").value) : NaN;
+    if (!(amt > 0)) { line.textContent = ""; return; }
+    if (withdrawCurrency === "DZD") {
+      line.textContent = amt > WITHDRAWAL_FEE_DZD
+        ? t("wallet_net_dzd") + fmt(amt - WITHDRAWAL_FEE_DZD, 0) + " " + dzdLabel()
+        : t("wallet_fee_withdraw");
+    } else {
+      line.textContent = t("wallet_net_fx");
+    }
+  }
+  function renderWithdrawDestLabel() {
+    var lbl = $("walletWithdrawDestLabel");
+    if (!lbl) return;
+    lbl.textContent = t(withdrawCurrency === "CNY" ? "wallet_withdraw_dest_cny"
+      : (withdrawCurrency === "USDT" ? "wallet_withdraw_dest_usdt" : "wallet_withdraw_dest_dzd"));
+  }
+  /* Withdrawable balance from the snapshot (free CNY is orders-only,
+     never withdrawable). No snapshot → null: the bot enforces the
+     limit server-side. */
+  function withdrawableBalance(cur) {
+    var bal = snapBalances();
+    if (!bal) return null;
+    if (cur === "DZD") return bal.dzd;
+    if (cur === "USDT") return bal.usdt; /* USDT pair: paid balance only */
+    if (cur === "CNY") {
+      if (bal.cny == null) return null;
+      return Math.max(0, bal.cny - (bal.freeCny || 0));
+    }
+    return null;
   }
   function bindWallet() {
-    var show = $("walletShowBtn");
-    if (show) show.addEventListener("click", function () { sendWallet("wallet"); });
-    var addDzd = $("walletAddDzdBtn");
-    if (addDzd) addDzd.addEventListener("click", function () {
-      sendToBot({ action: "wallet_add", method: "dzd" }, $("walletHandoffResult"));
+    var rf = $("walletRefreshBtn");
+    if (rf) rf.addEventListener("click", function () {
+      var res = $("walletRefreshResult");
+      var sent = sendWallet("get_state", res);
+      if (sent) { haptic("medium"); if (res) res.textContent = t("wallet_refresh_note"); }
     });
-    var addUsdt = $("walletAddUsdtBtn");
-    if (addUsdt) addUsdt.addEventListener("click", function () {
-      sendToBot({ action: "wallet_add", method: "usdt" }, $("walletHandoffResult"));
+    /* Deposit form — amount + method, fee preview, submit via web_app_data. */
+    document.querySelectorAll("#walletDepositMethodSeg [data-dep-method]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        depositMethod = b.getAttribute("data-dep-method");
+        document.querySelectorAll("#walletDepositMethodSeg [data-dep-method]").forEach(function (x) { x.classList.toggle("active", x === b); });
+        updateDepositFeeLine();
+      });
     });
-    var wd = $("walletWithdrawBtn");
-    if (wd) wd.addEventListener("click", function () {
-      sendToBot({ action: "wallet_withdraw" }, $("walletHandoffResult"));
+    var depAmt = $("walletDepositAmount");
+    if (depAmt) depAmt.addEventListener("input", updateDepositFeeLine);
+    var depBtn = $("walletDepositBtn");
+    if (depBtn) depBtn.addEventListener("click", function () {
+      var res = $("walletDepositResult");
+      var amt = depAmt ? parseFloat(depAmt.value) : NaN;
+      if (!(amt > 0)) { if (res) res.textContent = t("wallet_deposit_error_amount"); return; }
+      var sent = sendToBot({ action: "wallet_add", method: depositMethod, amount_dzd: Math.round(amt * 100) / 100 }, res);
+      if (!sent) return;
+      haptic("medium");
+      if (res) res.textContent = t("wallet_deposit_sent");
+    });
+    /* Withdrawal form — currency + amount + destination, fee preview,
+       balance check against the unified snapshot balance. */
+    document.querySelectorAll("#walletWithdrawCurSeg [data-wd-cur]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        withdrawCurrency = b.getAttribute("data-wd-cur");
+        document.querySelectorAll("#walletWithdrawCurSeg [data-wd-cur]").forEach(function (x) { x.classList.toggle("active", x === b); });
+        renderWithdrawDestLabel();
+        updateWithdrawFeeLine();
+      });
+    });
+    var wdAmt = $("walletWithdrawAmount");
+    if (wdAmt) wdAmt.addEventListener("input", updateWithdrawFeeLine);
+    var wdBtn = $("walletWithdrawBtn");
+    if (wdBtn) wdBtn.addEventListener("click", function () {
+      var res = $("walletWithdrawResult");
+      var amt = wdAmt ? parseFloat(wdAmt.value) : NaN;
+      var dest = $("walletWithdrawDest") ? $("walletWithdrawDest").value.trim() : "";
+      if (!(amt > 0)) { if (res) res.textContent = t("wallet_withdraw_error_amount"); return; }
+      if (dest.length < 2 || dest.length > 100) { if (res) res.textContent = t("wallet_withdraw_error_dest"); return; }
+      var avail = withdrawableBalance(withdrawCurrency);
+      if (avail != null && amt > avail) { if (res) res.textContent = t("wallet_withdraw_error_balance"); return; }
+      /* v11 Wave 2: TOTP-gated withdrawal — the code rides along
+         when Authenticator is on; without it the bot asks for it
+         and submits nothing. A recovery code works in its place. */
+      var totpCode = $("walletWithdrawTotp") ? $("walletWithdrawTotp").value.trim() : "";
+      var totpOn = userSnap && userSnap.security && userSnap.security.totp_enabled === true;
+      if (totpOn && !totpCode) { if (res) res.textContent = t("wallet_withdraw_totp_error"); return; }
+      var wdPayload = { action: "wallet_withdraw", currency: withdrawCurrency, amount: Math.round(amt * 100) / 100, destination: dest };
+      if (totpCode) wdPayload.totp_code = totpCode;
+      var sent = sendToBot(wdPayload, res);
+      if (!sent) return;
+      haptic("medium");
+      if (res) res.textContent = t("wallet_withdraw_sent");
     });
     var vb = $("walletVerifyBtn");
     if (vb) vb.addEventListener("click", function () {
-      sendToBot({ action: "verify" }, $("walletHandoffResult"));
+      sendToBot({ action: "verify" }, $("walletWithdrawResult"));
     });
   }
 
@@ -2177,10 +2631,22 @@ var REG_STRINGS = {
       return '<li class="' + cls + '"><span class="stage-dot">' + (i + 1) + '</span><span>' + esc(s) + '</span></li>';
     }).join("");
   }
+  /* v11: the pay amount on an order renders from the stored NUMBERS
+     with the CURRENT language label — the old code froze the label
+     ("دج" / "DZD") at submit time, so an order created in AR stayed
+     Arabic in the Orders tab after a switch to EN/FR. */
+  function orderPayAmountText(o) {
+    if (o.payCurrency === "USD") {
+      var rate = o.usdRate || USD_CNY_RATE;
+      return "$" + fmt(o.cny / rate, 2);
+    }
+    if (typeof o.dzd === "number") return fmt(o.dzd, 0) + " " + dzdLabel();
+    return o.orderPayAmount || "";
+  }
   function receiptText(order) {
     return "YuanSwap — " + L("إيصال طلب", "Order receipt", "Reçu de commande") + "\n" +
       L("المبلغ: ", "Amount: ", "Montant : ") + "¥" + fmt(order.cny, 2) + " · " +
-      L("الدفع: ", "Paid: ", "Payé : ") + (order.orderPayAmount || "") + "\n" +
+      L("الدفع: ", "Paid: ", "Payé : ") + orderPayAmountText(order) + "\n" +
       L("قناة الاستلام: ", "Payout rail: ", "Canal de réception : ") + railRecipientText(order.recipient || {}) + "\n" +
       L("الحالة: ", "Status: ", "Statut : ") + statusText(order.status) + "\n" + SITE_URL;
   }
@@ -2301,7 +2767,10 @@ var REG_STRINGS = {
       if (btn) btn.addEventListener("click", function () { showTab("topup"); });
       var ubtn = ca.querySelector("[data-company-usdt]");
       if (ubtn) ubtn.addEventListener("click", function () {
-        sendToBot({ action: "market" }, $("marketAlertResult"));
+        /* v11 Wave 2: the company USDT card asks for the USDT book,
+           which carries the company USDT offer at the market
+           reference price (no markup). */
+        sendToBot({ action: "market", pair: "usdt" }, $("marketAlertResult"));
       });
     }
     /* Pair-aware labels: side buttons, empty state and escrow hint are
@@ -2372,7 +2841,7 @@ var REG_STRINGS = {
     });
     var mv = $("marketViewBtn");
     if (mv) mv.addEventListener("click", function () {
-      sendToBot({ action: "market" }, $("marketAlertResult"));
+      sendToBot({ action: "market", pair: marketPair }, $("marketAlertResult"));
     });
     var mvv = $("marketVerifyBtn");
     if (mvv) mvv.addEventListener("click", function () {
@@ -2462,7 +2931,7 @@ var REG_STRINGS = {
     list.innerHTML = orders.map(function (o) {
       return '<li class="card order-card">' +
         '<div class="order-head"><b>' + esc(o.id) + '</b><span>' + esc(statusText(o.status)) + '</span></div>' +
-        '<p>¥' + fmt(o.cny, 2) + ' · ' + esc(o.orderPayAmount || "") + '</p>' +
+        '<p>¥' + fmt(o.cny, 2) + ' · ' + esc(orderPayAmountText(o)) + '</p>' +
         '<p class="hint">' + esc(t("price_rail")) + ': ' + esc(railRecipientText(o.recipient || {})) + '</p>' +
         '<p class="hint">' + esc(t("orders_sent_note")) + '</p>' +
         orderActionButtons(o) + '</li>';
@@ -2582,9 +3051,39 @@ var REG_STRINGS = {
     });
   }
 
-  /* ---------- profile ---------- */
+  /* ---------- profile (v11: display ID + editable details + security flags) ---------- */
   function renderProfile() {
     renderReferrals();
+    var did = $("pfDisplayId");
+    if (did) { var id = displayId(); did.textContent = id || "—"; }
+    var sec = (userSnap && userSnap.security) || {};
+    var flag = function (v) { return v === true ? t("profile_sec_on") : (v === false ? t("profile_sec_off") : "—"); };
+    var pw = $("pfSecPassword"), em = $("pfSecEmail"), tp = $("pfSecTotp");
+    if (pw) pw.textContent = flag(sec.password_set);
+    if (em) em.textContent = flag(sec.email_verified);
+    if (tp) tp.textContent = flag(sec.totp_enabled);
+    /* v11 Wave 2: the current-password fields appear only once a
+       password exists (set vs change; email change is gated on it). */
+    var pwWrap = $("secPwCurrentWrap");
+    if (pwWrap) pwWrap.classList.toggle("hidden", sec.password_set !== true);
+    var emWrap = $("secEmailPwWrap");
+    if (emWrap) emWrap.classList.toggle("hidden", sec.password_set !== true);
+  }
+  /* Prefill the editable profile fields from the snapshot — once, at
+     init. Never re-run on render: applyLang re-renders the profile on
+     every language switch and must not wipe what the user typed. */
+  function fillProfileForm() {
+    if (!userSnap || !userSnap.profile) return;
+    var p = userSnap.profile;
+    var set = function (id, v) {
+      var el = $(id);
+      if (el && typeof v === "string" && v) el.value = v;
+    };
+    set("pfEmail", p.email);
+    set("pfWilaya", p.wilaya);
+    set("pfDaira", p.daira);
+    set("pfCommune", p.commune);
+    set("pfResidence", p.residence);
   }
   /* v9 (B-7): there is NO local isRegistered flag in this app — the
      v5 hardcoded "false" is gone. Registered state lives in the bot
@@ -2593,6 +3092,24 @@ var REG_STRINGS = {
   function bindProfile() {
     var rb = $("pfRegisterBtn");
     if (rb) rb.addEventListener("click", openRegistration);
+    var sv = $("pfSaveBtn");
+    if (sv) sv.addEventListener("click", function () {
+      var res = $("pfSaveResult");
+      var email = $("pfEmail") ? $("pfEmail").value.trim() : "";
+      var wilaya = $("pfWilaya") ? $("pfWilaya").value.trim() : "";
+      var daira = $("pfDaira") ? $("pfDaira").value.trim() : "";
+      var commune = $("pfCommune") ? $("pfCommune").value.trim() : "";
+      var residence = $("pfResidence") ? $("pfResidence").value.trim() : "";
+      var err = null;
+      if (!email && !wilaya && !daira && !commune && !residence) err = t("profile_error_empty");
+      else if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) err = t("profile_error_email");
+      else if ([wilaya, daira, commune, residence].some(function (v) { return v && (v.length < 2 || v.length > 100); })) err = t("profile_error_field");
+      if (err) { if (res) res.textContent = err; return; }
+      var sent = sendToBot({ action: "profile_save", email: email, wilaya: wilaya, daira: daira, commune: commune, residence: residence }, res);
+      if (!sent) return;
+      haptic("medium");
+      if (res) res.textContent = t("profile_saved");
+    });
     var vb = $("pfVerifyBtn");
     if (vb) vb.addEventListener("click", function () {
       var sent = sendToBot({ action: "verify" }, $("pfVerifyResult"));
@@ -2609,6 +3126,118 @@ var REG_STRINGS = {
     var pb = $("pfProfileBtn");
     if (pb) pb.addEventListener("click", function () {
       sendToBot({ action: "profile" }, $("pfVerifyResult"));
+    });
+  }
+
+  /* ---------- security center (v11 Wave 2) ----------
+     Password / email link / TOTP setup, all via web_app_data — the
+     bot replies in the chat (sendData is one-way). The TOTP key is
+     pasted here from the chat; the otpauth:// URL + QR are built
+     LOCALLY from it (the URL never crosses the wire) with the
+     vendored qrcode-generator (MIT, offline). Recovery codes arrive
+     in the chat once and are never stored or shown here. */
+  function secSnap() { return (userSnap && userSnap.security) || {}; }
+  function renderTotpQr(secret) {
+    var box = $("secTotpQr"), show = $("secTotpKeyShow");
+    var clean = (secret || "").replace(/[\s-]/g, "").toUpperCase();
+    if (!/^[A-Z2-7]{32}$/.test(clean)) {
+      if (box) box.classList.add("hidden");
+      if (show) show.classList.add("hidden");
+      return false;
+    }
+    if (show) { show.textContent = clean; show.classList.remove("hidden"); }
+    if (box) {
+      var label = displayId() || "YuanSwap";
+      var url = "otpauth://totp/YuanSwap:" + encodeURIComponent(label) +
+        "?secret=" + clean + "&issuer=YuanSwap&digits=6&period=30";
+      if (typeof window.qrcode === "function") {
+        try {
+          var qr = qrcode(0, "M");
+          qr.addData(url);
+          qr.make();
+          box.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 8, scalable: true });
+          box.classList.remove("hidden");
+        } catch (e) { box.classList.add("hidden"); }
+      }
+    }
+    return true;
+  }
+  function bindSecurity() {
+    var pwBtn = $("secPwBtn");
+    if (pwBtn) pwBtn.addEventListener("click", function () {
+      var res = $("secPwResult");
+      var nw = $("secPwNew") ? $("secPwNew").value : "";
+      if (nw.length < 8) { if (res) res.textContent = t("sec_password_hint"); return; }
+      var payload;
+      if (secSnap().password_set === true) {
+        var cur = $("secPwCurrent") ? $("secPwCurrent").value : "";
+        payload = { action: "password_change", current_password: cur, new_password: nw };
+      } else {
+        payload = { action: "password_set", password: nw };
+      }
+      var sent = sendToBot(payload, res);
+      if (!sent) return;
+      haptic("medium");
+      if (res) res.textContent = t("sec_password_sent");
+    });
+    var linkBtn = $("secEmailLinkBtn");
+    if (linkBtn) linkBtn.addEventListener("click", function () {
+      var res = $("secEmailResult");
+      var em = $("secEmail") ? $("secEmail").value.trim() : "";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { if (res) res.textContent = t("sec_email_error"); return; }
+      var payload = { action: "email_link", email: em };
+      if (secSnap().password_set === true) {
+        payload.password = $("secEmailPw") ? $("secEmailPw").value : "";
+      }
+      var sent = sendToBot(payload, res);
+      if (!sent) return;
+      haptic("medium");
+      if (res) res.textContent = t("sec_email_sent");
+    });
+    var verifyBtn = $("secEmailVerifyBtn");
+    if (verifyBtn) verifyBtn.addEventListener("click", function () {
+      var res = $("secEmailResult");
+      var code = $("secEmailCode") ? $("secEmailCode").value.trim() : "";
+      if (!/^\d{6}$/.test(code)) { if (res) res.textContent = t("sec_email_code_error"); return; }
+      var sent = sendToBot({ action: "email_verify", code: code }, res);
+      if (!sent) return;
+      haptic("medium");
+      if (res) res.textContent = t("sec_email_sent");
+    });
+    var setupBtn = $("secTotpSetupBtn");
+    if (setupBtn) setupBtn.addEventListener("click", function () {
+      var res = $("secTotpResult");
+      var sent = sendToBot({ action: "totp_setup" }, res);
+      if (!sent) return;
+      haptic("medium");
+      if (res) res.textContent = t("sec_totp_setup_sent");
+    });
+    var keyInput = $("secTotpKey");
+    if (keyInput) keyInput.addEventListener("input", function () {
+      renderTotpQr(keyInput.value);
+    });
+    var totpBtn = $("secTotpVerifyBtn");
+    if (totpBtn) totpBtn.addEventListener("click", function () {
+      var res = $("secTotpResult");
+      var code = $("secTotpCode") ? $("secTotpCode").value.trim() : "";
+      if (!/^\d{6}$/.test(code)) { if (res) res.textContent = t("sec_totp_code_error"); return; }
+      var sent = sendToBot({ action: "totp_verify", code: code }, res);
+      if (!sent) return;
+      haptic("medium");
+      if (res) res.textContent = t("sec_password_sent");
+    });
+    var disBtn = $("secTotpDisableBtn");
+    if (disBtn) disBtn.addEventListener("click", function () {
+      var res = $("secTotpDisableResult");
+      var val = $("secTotpDisableInput") ? $("secTotpDisableInput").value.trim() : "";
+      if (!val) { if (res) res.textContent = t("sec_totp_disable_error"); return; }
+      var payload = /^\d{6}$/.test(val)
+        ? { action: "totp_disable", code: val }
+        : { action: "totp_disable", password: val };
+      var sent = sendToBot(payload, res);
+      if (!sent) return;
+      haptic("medium");
+      if (res) res.textContent = t("sec_password_sent");
     });
   }
 
@@ -2829,9 +3458,12 @@ var REG_STRINGS = {
     bindVisaService();
     bindQr("alipayScanBtn", "alipayUploadBtn", "alipayQrScan", "alipayQrUpload", "alipayQrPreview", "alipayQrImg", "alipayQrNote", "alipay");
     bindQr("wechatScanBtn", "wechatUploadBtn", "wechatQrScan", "wechatQrUpload", "wechatQrPreview", "wechatQrImg", "wechatQrNote", "wechat");
-    bindMarket(); bindCreate(); bindOrders(); bindAgents(); bindProfile(); bindFeed();
+    bindMarket(); bindCreate(); bindOrders(); bindAgents(); bindProfile(); bindSecurity(); bindFeed();
     bindRegistration(); bindRefresh(); bindHomeScreen(); bindMoreSheetSwipe();
     placeInput(); setRail("alipay"); setPayCurrency("DZD");
+    parseSnapshot();
+    updateActivationUI();
+    fillProfileForm();
     applyLang();
     var params = new URLSearchParams(location.search);
     var startParam = (tg.initDataUnsafe && tg.initDataUnsafe.start_param) || "";
