@@ -4,6 +4,8 @@
    Tiers (DZD per ¥1): <¥1,000 -> 40.80; ¥1,000-¥4,999 -> 40.50; ¥5,000+ -> 40.30.
    Caps: ¥5,000/order, 200,000 DZD/day, new users ¥2,000 until 3 trades.
    PROMO v6 (2026-12-06): FIRST ORDER FREE = ¥1, REPEATABLE — no freeOrder wording anywhere user-visible.
+   v7 (2026-12-06 14:20): wallet/pay-chip currency labels de-duplicated (dot already shows the
+   symbol, label is now the ISO code only); profile avatar fallback is "Y" instead of "؟".
    Each REFERRAL (new user joins via your link) earns ONE free ¥1 order
    (worth 40 DZD at the company rate) — no one-ever limit, no payment
    condition to activate. Promo wording ("first order free" / "أول طلب مجاني")
@@ -902,7 +904,7 @@
     var btn = $("dirPayBtn");
     if (btn) btn.textContent = payCurrency === "USD" ? t("dir_pay_usd") : t("dir_pay");
     var chip = $("payCurName");
-    if (chip) chip.textContent = payCurrency === "USD" ? "$ USD" : "دج DZD";
+    if (chip) chip.textContent = payCurrency === "USD" ? "USD" : "DZD";
     var dot = document.querySelector("#payCurChip .cur-dot");
     if (dot) {
       dot.className = "cur-dot " + (payCurrency === "USD" ? "usd" : "dzd");
@@ -1979,7 +1981,7 @@ function renderProfile() {
   var nameEl = $("pfName");
   if (nameEl) nameEl.textContent = name;
   var avatarEl = $("pfAvatar");
-  if (avatarEl) avatarEl.textContent = (name || "?").trim().charAt(0) || "?";
+  if (avatarEl) avatarEl.textContent = (name || "Y").trim().charAt(0) || "Y";
   var langEl = $("pfLang");
   if (langEl) langEl.textContent = L("العربية", "English", "Français");
 
