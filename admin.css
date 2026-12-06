@@ -1,4 +1,4 @@
-/* YuanSwap admin control panel — v9.
+/* YuanSwap admin control panel — v10.
    Same white+gold theme as the user Mini App (style.css :root):
    warm paper page, pure-white cards, dark text, gold accents.
    No green text anywhere. */
@@ -81,6 +81,23 @@ h2 { font-size: 16px; margin: 18px 0 8px; }
   font-size: 13px; font-weight: 600; cursor: pointer;
 }
 .tab.active { background: var(--text); color: #fff; border-color: var(--text); }
+
+/* v10: filter chips (orders / wallet tabs) */
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 4px; }
+.chip {
+  border: 1px solid var(--border); background: var(--surface-1);
+  color: var(--text-2); border-radius: 999px; padding: 6px 12px;
+  font-size: 12.5px; font-weight: 600; cursor: pointer;
+}
+.chip.active { background: var(--text); color: #fff; border-color: var(--text); }
+
+/* v10: per-user page — label/value rows + section titles */
+.user-head { font-size: 18px; font-weight: 800; margin: 10px 0 2px; }
+.kv { display: flex; gap: 8px; flex-wrap: wrap; font-size: 13.5px; padding: 3px 0; }
+.kv b { min-width: 130px; color: var(--muted); font-weight: 600; }
+.sec { margin-top: 16px; }
+.sec > h3 { font-size: 15px; margin: 0 0 6px; }
+.note-line { color: var(--muted); font-size: 12.5px; padding: 2px 0; }
 .tab .count {
   display: inline-block; min-width: 18px; text-align: center;
   background: var(--yellow); color: #14181D; border-radius: 999px;

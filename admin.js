@@ -1,4 +1,4 @@
-/* YuanSwap admin control panel — v9.
+/* YuanSwap admin control panel — v10.
    Static page, bot-as-backend: all data arrives as a snapshot in the
    URL fragment (#s= base64url JSON, sent by the bot); every action
    goes to the bot via tg.sendData and the bot confirms + sends a fresh
@@ -7,7 +7,10 @@
    Owner-gated: the Telegram user id must match the snapshot owner
    (snap.owner, set by the bot — never hardcoded here). The
    client-side gate is UI only — the bot re-checks the owner id on
-   every action.
+   every action. Snapshots older than 60 minutes are refused (v9.1
+   P-4a). Per-user page (v10): SNAP.user_detail carries one member's
+   full account; actions from that page carry from_user so the bot's
+   fresh link re-opens the same page.
    No secrets, no payment details, no verification photos ever render
    here. No demo/trial wording. No green text. */
 (function () {
@@ -55,7 +58,7 @@
       addbal_reason: "السبب (مطلوب، 3–200 حرف)",
       addbal_reason_ph: "مثال: إيداع مؤكد من كشف الحساب",
       addbal_submit: "إضافة الرصيد",
-      audit_title: "سجل إجراءات admin (آخر 15)",
+      audit_title: "سجل إجراءات admin (آخر 30)",
       empty: "لا شيء هنا.",
       accept: "قبول", decline: "رفض", confirm_pay: "تأكيد الدفع", complete: "إكمال",
       confirm: "تأكيد", reject: "رفض", approve: "موافقة",
@@ -94,7 +97,46 @@
       err_amount: "المبلغ غير صحيح.",
       err_reason: "السبب مطلوب (3–200 حرف).",
       err_user: "رقم المستخدم غير صحيح.",
-      footer_1: "يديره admin — الجزائر"
+      footer_1: "يديره admin — الجزائر",
+      back_members: "← الأعضاء",
+      user_open_hint: "اضغط «التفاصيل» على أي عضو لفتح صفحته الكاملة — سيصلك رابط جديد في المحادثة يفتح الصفحة مباشرة.",
+      user_title: "صفحة المستخدم",
+      sec_profile: "الملف الشخصي", sec_balances: "الأرصدة",
+      sec_verify: "التوثيق", sec_orders: "الطلبات",
+      sec_deposits: "الإيداعات", sec_withdrawals: "السحوبات",
+      sec_moves: "آخر حركات المحفظة", sec_ads: "إعلانات P2P",
+      sec_escrow: "الضمان (P2P)", sec_alipay: "طلبات Alipay",
+      sec_notes: "ملاحظات admin", sec_audit: "سجل هذا المستخدم",
+      sec_actions: "إجراءات",
+      f_lang: "اللغة", f_contact: "البريد / الهاتف",
+      f_contact_status: "حالة التواصل", f_referred_by: "دعاه",
+      f_first_seen: "أول ظهور", f_ban_reason: "سبب الحظر",
+      f_banned_at: "حُظر في", f_orders_total: "مجموع الطلبات",
+      f_completed: "طلبات مكتملة", f_dzd_today: "دج مستخدم اليوم",
+      bal_trial: "يوان تجريبي", bal_trial_vested: "تجريبي متاح",
+      bal_trial_pending: "تجريبي معلّق", bal_reserved: "محجوز (CNY)",
+      bal_withdrawable: "قابل للسحب", bal_deposited_today: "أُودع اليوم",
+      bal_withdrawn_today: "سُحب اليوم",
+      v_submitted: "أُرسل في", v_reviewed: "رُوجع في",
+      v_reason: "السبب", v_photos: "الصور موجودة",
+      v_none: "غير موثّق", v_submissions: "محاولات الإرسال",
+      unverify: "إزالة التوثيق",
+      confirm_unverify: "إزالة التوثيق عن هذا المستخدم؟ سيحتاج لإعادة إرسال وثائقه.",
+      o_proof: "إثبات الدفع مُرسل", o_proof_text: "الإثبات",
+      o_recipient: "بيانات الاستلام", o_pay: "المستحق",
+      wd_destination: "الوجهة",
+      ad_side_sell: "بيع", ad_side_buy: "شراء", ad_trades: "صفقات",
+      esc_role_buyer: "مشترٍ", esc_role_seller: "بائع",
+      esc_fee: "الرسوم", esc_dispute: "نزاع",
+      note_add: "أضف ملاحظة", note_ph: "ملاحظة عن هذا المستخدم…",
+      note_empty: "لا ملاحظات بعد.",
+      filter_all: "الكل", filter_deposits: "إيداعات",
+      filter_withdrawals: "سحوبات", filter_referral: "إحالات",
+      ban_reason_prompt: "سبب الحظر؟ (اتركه فارغاً إن لم يكن هناك سبب)",
+      confirm_note: "إضافة هذه الملاحظة؟",
+      err_note: "الملاحظة مطلوبة (3–500 حرف).",
+      contact_verified: "موثّق", contact_claimed: "غير مؤكّد بعد",
+      yes: "نعم", no: "لا"
     },
     en: {
       admin_badge: "admin control panel",
@@ -134,7 +176,7 @@
       addbal_reason: "Reason (required, 3–200 characters)",
       addbal_reason_ph: "Example: deposit confirmed from the statement",
       addbal_submit: "Add balance",
-      audit_title: "admin action log (last 15)",
+      audit_title: "admin action log (last 30)",
       empty: "Nothing here.",
       accept: "Accept", decline: "Decline", confirm_pay: "Confirm payment", complete: "Complete",
       confirm: "Confirm", reject: "Reject", approve: "Approve",
@@ -173,7 +215,46 @@
       err_amount: "The amount is not valid.",
       err_reason: "A reason is required (3–200 characters).",
       err_user: "The user id is not valid.",
-      footer_1: "Run by admin — Algeria"
+      footer_1: "Run by admin — Algeria",
+      back_members: "← Members",
+      user_open_hint: "Tap «Details» on any member to open their full page — a fresh link will arrive in chat and open the page directly.",
+      user_title: "User page",
+      sec_profile: "Profile", sec_balances: "Balances",
+      sec_verify: "Verification", sec_orders: "Orders",
+      sec_deposits: "Deposits", sec_withdrawals: "Withdrawals",
+      sec_moves: "Recent wallet moves", sec_ads: "P2P ads",
+      sec_escrow: "Escrow (P2P)", sec_alipay: "Alipay requests",
+      sec_notes: "admin notes", sec_audit: "This user's log",
+      sec_actions: "Actions",
+      f_lang: "Language", f_contact: "Email / phone",
+      f_contact_status: "Contact status", f_referred_by: "Referred by",
+      f_first_seen: "First seen", f_ban_reason: "Ban reason",
+      f_banned_at: "Banned at", f_orders_total: "Total orders",
+      f_completed: "Completed orders", f_dzd_today: "DZD used today",
+      bal_trial: "Trial CNY", bal_trial_vested: "Trial vested",
+      bal_trial_pending: "Trial pending", bal_reserved: "Reserved (CNY)",
+      bal_withdrawable: "Withdrawable", bal_deposited_today: "Deposited today",
+      bal_withdrawn_today: "Withdrawn today",
+      v_submitted: "Submitted", v_reviewed: "Reviewed",
+      v_reason: "Reason", v_photos: "Photos present",
+      v_none: "Not verified", v_submissions: "Submissions",
+      unverify: "Remove verification",
+      confirm_unverify: "Remove verification for this user? They will need to resubmit documents.",
+      o_proof: "Payment proof sent", o_proof_text: "Proof",
+      o_recipient: "Payout details", o_pay: "Amount due",
+      wd_destination: "Destination",
+      ad_side_sell: "Sell", ad_side_buy: "Buy", ad_trades: "Trades",
+      esc_role_buyer: "Buyer", esc_role_seller: "Seller",
+      esc_fee: "Fee", esc_dispute: "Dispute",
+      note_add: "Add note", note_ph: "A note about this user…",
+      note_empty: "No notes yet.",
+      filter_all: "All", filter_deposits: "Deposits",
+      filter_withdrawals: "Withdrawals", filter_referral: "Referrals",
+      ban_reason_prompt: "Ban reason? (leave empty for none)",
+      confirm_note: "Add this note?",
+      err_note: "A note is required (3–500 characters).",
+      contact_verified: "Verified", contact_claimed: "Not confirmed yet",
+      yes: "Yes", no: "No"
     },
     fr: {
       admin_badge: "panneau de contrôle admin",
@@ -213,7 +294,7 @@
       addbal_reason: "Motif (obligatoire, 3–200 caractères)",
       addbal_reason_ph: "Exemple : dépôt confirmé sur le relevé",
       addbal_submit: "Ajouter le solde",
-      audit_title: "Journal des actions admin (15 dernières)",
+      audit_title: "Journal des actions admin (30 dernières)",
       empty: "Rien ici.",
       accept: "Accepter", decline: "Refuser", confirm_pay: "Confirmer le paiement", complete: "Terminer",
       confirm: "Confirmer", reject: "Refuser", approve: "Approuver",
@@ -252,7 +333,46 @@
       err_amount: "Le montant n'est pas valide.",
       err_reason: "Un motif est requis (3–200 caractères).",
       err_user: "L'id de l'utilisateur n'est pas valide.",
-      footer_1: "Géré par admin — Algérie"
+      footer_1: "Géré par admin — Algérie",
+      back_members: "← Membres",
+      user_open_hint: "Touche « Détails » sur un membre pour ouvrir sa page complète — un nouveau lien arrivera dans la conversation et ouvrira la page directement.",
+      user_title: "Page utilisateur",
+      sec_profile: "Profil", sec_balances: "Soldes",
+      sec_verify: "Vérification", sec_orders: "Commandes",
+      sec_deposits: "Dépôts", sec_withdrawals: "Retraits",
+      sec_moves: "Derniers mouvements du portefeuille", sec_ads: "Annonces P2P",
+      sec_escrow: "Séquestre (P2P)", sec_alipay: "Demandes Alipay",
+      sec_notes: "Notes admin", sec_audit: "Journal de cet utilisateur",
+      sec_actions: "Actions",
+      f_lang: "Langue", f_contact: "Email / téléphone",
+      f_contact_status: "Statut du contact", f_referred_by: "Parrainé par",
+      f_first_seen: "Première visite", f_ban_reason: "Motif du ban",
+      f_banned_at: "Banni le", f_orders_total: "Total des commandes",
+      f_completed: "Commandes terminées", f_dzd_today: "DZD utilisés aujourd'hui",
+      bal_trial: "CNY d'essai", bal_trial_vested: "Essai disponible",
+      bal_trial_pending: "Essai en attente", bal_reserved: "Réservé (CNY)",
+      bal_withdrawable: "Retirable", bal_deposited_today: "Déposé aujourd'hui",
+      bal_withdrawn_today: "Retiré aujourd'hui",
+      v_submitted: "Envoyé le", v_reviewed: "Examiné le",
+      v_reason: "Motif", v_photos: "Photos présentes",
+      v_none: "Non vérifié", v_submissions: "Envois",
+      unverify: "Retirer la vérification",
+      confirm_unverify: "Retirer la vérification de cet utilisateur ? Il devra renvoyer ses documents.",
+      o_proof: "Preuve de paiement envoyée", o_proof_text: "Preuve",
+      o_recipient: "Détails de réception", o_pay: "Montant dû",
+      wd_destination: "Destination",
+      ad_side_sell: "Vente", ad_side_buy: "Achat", ad_trades: "Échanges",
+      esc_role_buyer: "Acheteur", esc_role_seller: "Vendeur",
+      esc_fee: "Frais", esc_dispute: "Litige",
+      note_add: "Ajouter une note", note_ph: "Une note sur cet utilisateur…",
+      note_empty: "Aucune note pour l'instant.",
+      filter_all: "Tout", filter_deposits: "Dépôts",
+      filter_withdrawals: "Retraits", filter_referral: "Parrainages",
+      ban_reason_prompt: "Motif du ban ? (laisser vide si aucun)",
+      confirm_note: "Ajouter cette note ?",
+      err_note: "Une note est requise (3–500 caractères).",
+      contact_verified: "Vérifié", contact_claimed: "Pas encore confirmé",
+      yes: "Oui", no: "Non"
     }
   };
 
@@ -264,6 +384,8 @@
 
   var LANG = "ar";
   var SNAP = null;
+  var ORDER_FILTER = "all";
+  var WALLET_FILTER = "all";
 
   var tg = (window.Telegram && window.Telegram.WebApp) || null;
 
@@ -332,7 +454,7 @@
       while (b64.length % 4) b64 += "=";
       var json = decodeURIComponent(escape(window.atob(b64)));
       var data = JSON.parse(json);
-      if (!data || data.v !== 9) return null;
+      if (!data || data.v !== 10) return null;
       /* v9.1 P-4a: snapshots older than 60 minutes must NOT render —
          the owner requests a fresh link from the bot instead (the
          "request a fresh link" state). A missing or unparsable
@@ -429,7 +551,9 @@
   }
 
   function renderOrders() {
-    var list = SNAP.orders || [];
+    var list = (SNAP.orders || []).filter(function (o) {
+      return ORDER_FILTER === "all" || o[7] === ORDER_FILTER;
+    });
     var html = "";
     if (!list.length) html = emptyHtml();
     list.forEach(function (o) {
@@ -453,7 +577,12 @@
   }
 
   function renderWallet() {
-    var list = SNAP.wallet || [];
+    var list = (SNAP.wallet || []).filter(function (e) {
+      if (WALLET_FILTER === "all") return true;
+      if (WALLET_FILTER === "deposit") return e[3] !== "withdrawal_request";
+      if (WALLET_FILTER === "withdrawal") return e[3] === "withdrawal_request";
+      return false;
+    });
     var html = "";
     if (!list.length) html = emptyHtml();
     list.forEach(function (e) {
@@ -469,7 +598,8 @@
         + "</div></div>";
     });
     $("wallet-list").innerHTML = html;
-    var q = SNAP.refq || [];
+    var q = (WALLET_FILTER === "all" || WALLET_FILTER === "referral")
+      ? (SNAP.refq || []) : [];
     var qh = "";
     if (!q.length) qh = emptyHtml();
     q.forEach(function (e) {
@@ -520,9 +650,11 @@
         + "DZD " + fmt(m[5]) + " · CNY " + fmt(m[6]) + " · USDT " + fmt(m[7]) + "<br>"
         + esc(t("ref_code")) + ": " + esc(m[8]) + " · " + esc(t("invited")) + ": " + esc(m[9]) + " · " + esc(m[10]) + "</div>"
         + '<div class="actions">'
-        + '<button type="button" class="btn" data-act="admin_member_detail" data-id="' + esc(m[0]) + '">' + esc(t("details")) + "</button>"
+        + '<button type="button" class="btn" data-act="admin_get_user" data-id="' + esc(m[0]) + '">' + esc(t("details")) + "</button>"
         + '<button type="button" class="btn" data-act="fill-balance" data-id="' + esc(m[0]) + '">' + esc(t("add_balance")) + "</button>"
-        + (m[4] === "approved" ? "" : '<button type="button" class="btn btn-gold" data-act="admin_mark_verified" data-id="' + esc(m[0]) + '">' + esc(t("mark_verified")) + "</button>")
+        + (m[4] === "approved"
+          ? '<button type="button" class="btn" data-act="admin_unverify" data-id="' + esc(m[0]) + '">' + esc(t("unverify")) + "</button>"
+          : '<button type="button" class="btn btn-gold" data-act="admin_mark_verified" data-id="' + esc(m[0]) + '">' + esc(t("mark_verified")) + "</button>")
         + (m[11]
           ? '<button type="button" class="btn" data-act="admin_unban" data-id="' + esc(m[0]) + '">' + esc(t("unban")) + "</button>"
           : '<button type="button" class="btn btn-danger" data-act="admin_ban" data-id="' + esc(m[0]) + '">' + esc(t("ban")) + "</button>")
@@ -537,31 +669,7 @@
     var list = SNAP.alipay || [];
     var html = "";
     if (!list.length) html = emptyHtml();
-    list.forEach(function (r) {
-      var notes = (r[8] || []).map(function (n) {
-        return "<div>• " + esc(n[0]) + " — " + esc(n[1]) + "</div>";
-      }).join("");
-      var b = "";
-      if (r[6] === "pending") {
-        b += '<button type="button" class="btn btn-gold" data-act="admin_alipay_approve" data-id="' + esc(r[0]) + '">' + esc(t("alipay_approve")) + "</button>";
-        b += '<button type="button" class="btn btn-danger" data-act="admin_alipay_reject" data-id="' + esc(r[0]) + '">' + esc(t("alipay_reject")) + "</button>";
-      } else if (r[6] === "approved") {
-        b += '<button type="button" class="btn btn-gold" data-act="admin_alipay_complete" data-id="' + esc(r[0]) + '">' + esc(t("alipay_complete")) + "</button>";
-        b += '<button type="button" class="btn btn-danger" data-act="admin_alipay_reject" data-id="' + esc(r[0]) + '">' + esc(t("alipay_reject")) + "</button>";
-      }
-      html += '<div class="row"><div class="title">' + esc(r[0]) + " " + badge(st(r[6]), r[6] === "pending" ? "gold" : (r[6] === "rejected" ? "red" : "")) + "</div>"
-        + '<div class="meta">' + esc(t("user")) + ": " + esc(r[2]) + " (" + esc(r[1]) + ") · "
-        + '<a href="tg://user?id=' + esc(r[1]) + '">' + esc(t("contact")) + "</a><br>"
-        + esc(t("alipay_name")) + ": " + esc(r[2]) + " · " + esc(t("alipay_phone")) + ": " + esc(r[3])
-        + (r[4] ? " · " + esc(t("alipay_wechat")) + ": " + esc(r[4]) : "")
-        + (r[5] ? "<br>" + esc(t("alipay_cnote")) + ": " + esc(r[5]) : "")
-        + "<br>" + esc(t("created")) + ": " + esc(r[7]) + "</div>"
-        + (notes ? '<div class="meta"><b>' + esc(t("alipay_admin_notes")) + ":</b>" + notes + "</div>" : "")
-        + '<div class="actions">' + b
-        + '<input type="text" class="input note-input" data-rid="' + esc(r[0]) + '" placeholder="' + esc(t("alipay_note_ph")) + '" style="max-width:220px">'
-        + '<button type="button" class="btn" data-act="admin_alipay_note" data-id="' + esc(r[0]) + '">' + esc(t("alipay_add_note")) + "</button>"
-        + "</div></div>";
-    });
+    list.forEach(function (r) { html += alipayRowHtml(r); });
     $("alipay-list").innerHTML = html;
   }
 
@@ -574,6 +682,255 @@
         + "<br>" + esc(a[0]) + (a[3] ? " — " + esc(a[3]) : "") + "</div></div>";
     });
     $("audit-list").innerHTML = html;
+  }
+
+  /* ---------- per-user full page (v10) ---------- */
+  function kv(label, value) {
+    return '<div class="kv"><b>' + esc(label) + "</b><span>" + value + "</span></div>";
+  }
+  function sec(title, inner) {
+    return '<div class="card sec"><h3>' + esc(title) + "</h3>" + inner + "</div>";
+  }
+  function verifyLabel(status) {
+    if (status === "approved") return st("approved");
+    if (status === "rejected") return st("rejected");
+    if (status === "pending") return st("pending");
+    return t("v_none");
+  }
+  function userOrderButtons(o) {
+    var b = "";
+    if (o.status === "pending") {
+      b += '<button type="button" class="btn btn-gold" data-act="admin_order_accept" data-id="' + esc(o.id) + '">' + esc(t("accept")) + "</button>";
+      b += '<button type="button" class="btn btn-danger" data-act="admin_order_decline" data-id="' + esc(o.id) + '">' + esc(t("decline")) + "</button>";
+    } else if (o.status === "accepted") {
+      b += '<button type="button" class="btn btn-gold" data-act="admin_order_confirm_pay" data-id="' + esc(o.id) + '">' + esc(t("confirm_pay")) + "</button>";
+      if (o.trial || o.wallet) {
+        b += '<button type="button" class="btn" data-act="admin_order_complete" data-id="' + esc(o.id) + '">' + esc(t("complete")) + "</button>";
+      }
+    } else if (o.status === "proof_sent") {
+      b += '<button type="button" class="btn btn-gold" data-act="admin_order_confirm_pay" data-id="' + esc(o.id) + '">' + esc(t("confirm_pay")) + "</button>";
+    } else if (o.status === "paid") {
+      b += '<button type="button" class="btn btn-gold" data-act="admin_order_complete" data-id="' + esc(o.id) + '">' + esc(t("complete")) + "</button>";
+    }
+    return b;
+  }
+  function alipayRowHtml(r) {
+    var notes = (r[8] || []).map(function (n) {
+      return "<div>• " + esc(n[0]) + " — " + esc(n[1]) + "</div>";
+    }).join("");
+    var b = "";
+    if (r[6] === "pending") {
+      b += '<button type="button" class="btn btn-gold" data-act="admin_alipay_approve" data-id="' + esc(r[0]) + '">' + esc(t("alipay_approve")) + "</button>";
+      b += '<button type="button" class="btn btn-danger" data-act="admin_alipay_reject" data-id="' + esc(r[0]) + '">' + esc(t("alipay_reject")) + "</button>";
+    } else if (r[6] === "approved") {
+      b += '<button type="button" class="btn btn-gold" data-act="admin_alipay_complete" data-id="' + esc(r[0]) + '">' + esc(t("alipay_complete")) + "</button>";
+      b += '<button type="button" class="btn btn-danger" data-act="admin_alipay_reject" data-id="' + esc(r[0]) + '">' + esc(t("alipay_reject")) + "</button>";
+    }
+    return '<div class="row"><div class="title">' + esc(r[0]) + " " + badge(st(r[6]), r[6] === "pending" ? "gold" : (r[6] === "rejected" ? "red" : "")) + "</div>"
+      + '<div class="meta">' + esc(t("user")) + ": " + esc(r[2]) + " (" + esc(r[1]) + ") · "
+      + '<a href="tg://user?id=' + esc(r[1]) + '">' + esc(t("contact")) + "</a><br>"
+      + esc(t("alipay_name")) + ": " + esc(r[2]) + " · " + esc(t("alipay_phone")) + ": " + esc(r[3])
+      + (r[4] ? " · " + esc(t("alipay_wechat")) + ": " + esc(r[4]) : "")
+      + (r[5] ? "<br>" + esc(t("alipay_cnote")) + ": " + esc(r[5]) : "")
+      + "<br>" + esc(t("created")) + ": " + esc(r[7]) + "</div>"
+      + (notes ? '<div class="meta"><b>' + esc(t("alipay_admin_notes")) + ":</b>" + notes + "</div>" : "")
+      + '<div class="actions">' + b
+      + '<input type="text" class="input note-input" data-rid="' + esc(r[0]) + '" placeholder="' + esc(t("alipay_note_ph")) + '" style="max-width:220px">'
+      + '<button type="button" class="btn" data-act="admin_alipay_note" data-id="' + esc(r[0]) + '">' + esc(t("alipay_add_note")) + "</button>"
+      + "</div></div>";
+  }
+
+  function renderUserPage() {
+    var u = SNAP.user_detail;
+    if (!u) { $("user-detail").innerHTML = ""; return; }
+    var html = "";
+    var badges = "";
+    if (u.banned) badges += " " + badge(t("badge_banned"), "red");
+    if (u.verify.status === "approved") badges += " " + badge(t("badge_verified"), "gold");
+    html += '<div class="user-head">' + esc(u.name) + " (" + esc(u.uid) + ")" + badges + "</div>";
+    html += '<p class="muted">' + esc(t("user_title")) + "</p>";
+
+    var contact = "—";
+    if (u.contact) {
+      contact = esc(u.contact.method) + ": " + esc(u.contact.contact) + " · "
+        + esc(u.contact.status === "verified" ? t("contact_verified") : t("contact_claimed"));
+    }
+    var prof = kv(t("f_lang"), esc(u.lang))
+      + kv(t("user"), esc(u.registered ? t("reg_yes") : t("reg_no")))
+      + kv(t("f_contact"), contact)
+      + kv(t("ref_code"), esc(u.ref_code || "—"))
+      + kv(t("f_referred_by"), u.referred_by ? esc(u.referred_by_name) + " (" + esc(u.referred_by) + ")" : "—")
+      + kv(t("invited"), fmt(u.invited, 0))
+      + kv(t("f_first_seen"), esc(u.first_seen || "—"))
+      + kv(t("f_orders_total"), fmt(u.orders_total, 0))
+      + kv(t("f_completed"), fmt(u.completed, 0))
+      + kv(t("f_dzd_today"), fmt(u.dzd_today) + " DZD");
+    if (u.banned) {
+      prof += kv(t("f_banned_at"), esc(u.banned_at || "—"))
+        + kv(t("f_ban_reason"), esc(u.ban_reason || "—"));
+    }
+    html += sec(t("sec_profile"), prof);
+
+    var b = u.balances || {};
+    var wd = b.withdrawable || {};
+    var balHtml = kv("DZD", fmt(b.dzd) + " DZD")
+      + kv("CNY", "¥" + fmt(b.cny))
+      + kv("USDT", fmt(b.usdt) + " USDT")
+      + kv(t("bal_trial"), "¥" + fmt(b.trial_cny) + " · " + esc(t("bal_trial_vested")) + " ¥" + fmt(b.trial_vested) + " · " + esc(t("bal_trial_pending")) + " ¥" + fmt(b.trial_pending))
+      + kv(t("bal_reserved"), "¥" + fmt(b.reserved_cny))
+      + kv(t("bal_withdrawable"), Object.keys(wd).map(function (c) { return c + " " + fmt(wd[c]); }).join(" · ") || "—")
+      + kv(t("bal_deposited_today"), Object.keys(b.deposited_today || {}).map(function (c) { return c + " " + fmt(b.deposited_today[c]); }).join(" · ") || "—")
+      + kv(t("bal_withdrawn_today"), Object.keys(b.withdrawn_today || {}).map(function (c) { return c + " " + fmt(b.withdrawn_today[c]); }).join(" · ") || "—");
+    html += sec(t("sec_balances"), balHtml);
+
+    var v = u.verify || {};
+    var vHtml = kv(t("status"), badge(verifyLabel(v.status), v.status === "pending" ? "gold" : (v.status === "approved" ? "gold" : (v.status === "rejected" ? "red" : ""))))
+      + kv(t("v_submitted"), esc(v.submitted || "—"))
+      + kv(t("v_reviewed"), esc(v.reviewed || "—"))
+      + (v.reason ? kv(t("v_reason"), esc((REASON_LABELS[LANG] || REASON_LABELS.ar)[v.reason] || v.reason)) : "")
+      + kv(t("v_photos"), esc(t(v.has_photos && v.has_photos.front ? "yes" : "no")) + " / " + esc(t(v.has_photos && v.has_photos.back ? "yes" : "no")) + " / " + esc(t(v.has_photos && v.has_photos.selfie ? "yes" : "no")))
+      + kv(t("v_submissions"), fmt(v.submissions, 0));
+    var vBtns = "";
+    if (v.status === "pending") {
+      var opts = REJECT_REASONS.map(function (r) {
+        return '<option value="' + r + '">' + esc((REASON_LABELS[LANG] || REASON_LABELS.ar)[r]) + "</option>";
+      }).join("");
+      vBtns = '<div class="row"><div class="actions">'
+        + '<button type="button" class="btn btn-gold" data-act="admin_verify_approve" data-id="' + esc(u.uid) + '">' + esc(t("approve")) + "</button>"
+        + '<select class="input reason-sel" data-uid="' + esc(u.uid) + '" style="max-width:170px">' + opts + "</select>"
+        + '<button type="button" class="btn btn-danger" data-act="admin_verify_reject" data-id="' + esc(u.uid) + '">' + esc(t("reject")) + "</button>"
+        + "</div></div>";
+    }
+    if (v.status !== "approved") {
+      vBtns += '<div class="row"><div class="actions">'
+        + '<button type="button" class="btn btn-gold" data-act="admin_mark_verified" data-id="' + esc(u.uid) + '">' + esc(t("mark_verified")) + "</button>"
+        + "</div></div>";
+    }
+    if (v.status !== "none") {
+      vBtns += '<div class="row"><div class="actions">'
+        + '<button type="button" class="btn btn-danger" data-act="admin_unverify" data-id="' + esc(u.uid) + '">' + esc(t("unverify")) + "</button>"
+        + "</div></div>";
+    }
+    html += sec(t("sec_verify"), vHtml + vBtns);
+
+    var oh = "";
+    if (!u.orders.length) oh = emptyHtml();
+    u.orders.forEach(function (o) {
+      var recip = "";
+      if (o.rail === "wechat") recip = esc(o.recipient.wechat_id) + (o.recipient.wechat_name ? " (" + esc(o.recipient.wechat_name) + ")" : "");
+      else if (o.rail === "bank") recip = esc(o.recipient.bank_name) + " · " + esc(o.recipient.bank_account) + (o.recipient.bank_bankname ? " · " + esc(o.recipient.bank_bankname) : "");
+      else recip = esc(o.recipient.alipay_id) + (o.recipient.alipay_name ? " (" + esc(o.recipient.alipay_name) + ")" : "");
+      oh += '<div class="row"><div class="title">' + esc(o.id) + " " + badge(st(o.status), o.status === "pending" ? "gold" : (o.status === "completed" ? "gold" : (o.status === "declined" ? "red" : ""))) + "</div>"
+        + '<div class="meta">¥' + fmt(o.cny) + " · " + fmt(o.dzd) + " DZD · " + esc(t("rate")) + " " + fmt(o.rate) + " · " + esc(t("rail")) + ": " + esc(o.rail)
+        + " · " + esc(o.pay_currency) + (o.pay_amount ? " " + fmt(o.pay_amount) : "")
+        + (o.trial ? " " + badge(t("badge_free"), "gold") : "") + (o.wallet ? " " + badge(t("badge_wallet"), "") : "")
+        + (o.proof ? " " + badge(t("o_proof"), "gold") : "")
+        + "<br>" + esc(t("o_recipient")) + ": " + recip
+        + (o.proof && o.proof_text ? "<br>" + esc(t("o_proof_text")) + ": " + esc(o.proof_text) : "")
+        + "<br>" + esc(t("created")) + ": " + esc(o.created) + "</div>"
+        + '<div class="actions">' + userOrderButtons(o) + "</div></div>";
+    });
+    html += sec(t("sec_orders") + " (" + u.orders.length + ")", oh);
+
+    function walletRows(list, isWithdrawal) {
+      var h = "";
+      if (!list.length) return emptyHtml();
+      list.forEach(function (e) {
+        var kindLabel = e.kind === "withdrawal_request" ? t("kind_withdraw")
+          : (e.kind === "usdt_deposit" ? t("kind_usdt") : t("kind_deposit"));
+        h += '<div class="row"><div class="title">' + esc(kindLabel) + " " + esc(e.id) + " " + badge(st(e.status), e.status === "pending" ? "gold" : (e.status === "completed" ? "gold" : (e.status === "rejected" ? "red" : ""))) + "</div>"
+          + '<div class="meta">' + esc(t("amount")) + ": " + fmt(e.amount) + " " + esc(e.currency)
+          + (e.method ? " · " + esc(t("method")) + ": " + esc(e.method) : "")
+          + (isWithdrawal && e.destination ? " · " + esc(t("wd_destination")) + ": " + esc(e.destination) : "")
+          + "<br>" + esc(e.at) + "</div>";
+        if (e.status === "pending") {
+          h += '<div class="actions">'
+            + '<button type="button" class="btn btn-gold" data-act="admin_wallet_confirm" data-id="' + esc(e.id) + '">' + esc(t("confirm")) + "</button>"
+            + '<button type="button" class="btn btn-danger" data-act="admin_wallet_reject" data-id="' + esc(e.id) + '">' + esc(t("reject")) + "</button>"
+            + "</div>";
+        }
+        h += "</div>";
+      });
+      return h;
+    }
+    html += sec(t("sec_deposits") + " (" + u.deposits.length + ")", walletRows(u.deposits, false));
+    html += sec(t("sec_withdrawals") + " (" + u.withdrawals.length + ")", walletRows(u.withdrawals, true));
+
+    var mh = "";
+    if (!u.moves.length) mh = emptyHtml();
+    u.moves.forEach(function (e) {
+      mh += '<div class="row"><div class="meta">' + esc(e.id) + " · " + esc(e.kind) + " " + (e.delta >= 0 ? "+" : "") + fmt(e.delta) + " " + esc(e.currency) + " · " + esc(e.status) + "<br>" + esc(e.at) + "</div></div>";
+    });
+    html += sec(t("sec_moves"), mh);
+
+    var ah = "";
+    if (!u.ads.length) ah = emptyHtml();
+    u.ads.forEach(function (a) {
+      ah += '<div class="row"><div class="title">' + esc(a.id) + " " + badge(a.side === "sell" ? t("ad_side_sell") : t("ad_side_buy"), a.side === "sell" ? "gold" : "") + "</div>"
+        + '<div class="meta">' + esc(t("rate")) + ": " + fmt(a.price) + " · " + esc(t("amount")) + ": ¥" + fmt(a.amount_cny) + " · " + fmt(a.min_cny) + "–" + fmt(a.max_cny) + " · " + esc(t("ad_trades")) + ": " + fmt(a.trades, 0) + "</div></div>";
+    });
+    html += sec(t("sec_ads") + " (" + u.ads.length + ")", ah);
+
+    var eh = "";
+    if (!u.escrow.length) eh = emptyHtml();
+    u.escrow.forEach(function (o) {
+      eh += '<div class="row"><div class="title">' + esc(o.id) + " " + badge(st(o.status), o.status === "released" ? "gold" : (o.status === "disputed" ? "red" : "")) + "</div>"
+        + '<div class="meta">' + esc(o.role === "buyer" ? t("esc_role_buyer") : t("esc_role_seller")) + " · " + esc(t("user")) + ": " + esc(o.other) + " · ¥" + fmt(o.cny) + " · " + fmt(o.dzd) + " DZD · " + esc(t("esc_fee")) + ": " + fmt(o.fee) + " DZD"
+        + (o.dispute ? "<br>" + esc(t("esc_dispute")) + ": " + esc(o.dispute) : "")
+        + "<br>" + esc(o.created) + "</div></div>";
+    });
+    html += sec(t("sec_escrow") + " (" + u.escrow.length + ")", eh);
+
+    var alh = "";
+    if (!u.alipay.length) alh = emptyHtml();
+    u.alipay.forEach(function (r) { alh += alipayRowHtml(r); });
+    html += sec(t("sec_alipay") + " (" + u.alipay.length + ")", alh);
+
+    var nh = "";
+    if (!u.notes.length) nh = '<p class="empty">' + esc(t("note_empty")) + "</p>";
+    u.notes.slice().reverse().forEach(function (n) {
+      nh += '<div class="note-line">• ' + esc(n[0]) + " — " + esc(n[1]) + "</div>";
+    });
+    nh += '<div class="actions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'
+      + '<input type="text" class="input user-note-input" placeholder="' + esc(t("note_ph")) + '" style="max-width:280px">'
+      + '<button type="button" class="btn btn-gold" data-act="admin_note" data-id="' + esc(u.uid) + '">' + esc(t("note_add")) + "</button>"
+      + "</div>";
+    html += sec(t("sec_notes"), nh);
+
+    var auh = "";
+    if (!u.audit.length) auh = emptyHtml();
+    u.audit.forEach(function (a) {
+      auh += '<div class="row"><div class="meta"><b>' + esc(a[1]) + "</b> · " + esc(a[2])
+        + "<br>" + esc(a[0]) + (a[3] ? " — " + esc(a[3]) : "") + "</div></div>";
+    });
+    html += sec(t("sec_audit"), auh);
+
+    var acts = '<div class="row"><div class="actions">'
+      + '<button type="button" class="btn" data-act="fill-balance-user" data-id="' + esc(u.uid) + '">' + esc(t("add_balance")) + "</button>"
+      + (u.banned
+        ? '<button type="button" class="btn" data-act="admin_unban" data-id="' + esc(u.uid) + '">' + esc(t("unban")) + "</button>"
+        : '<button type="button" class="btn btn-danger" data-act="admin_ban" data-id="' + esc(u.uid) + '">' + esc(t("ban")) + "</button>")
+      + '<a class="btn" href="tg://user?id=' + esc(u.uid) + '">' + esc(t("contact")) + "</a>"
+      + "</div>"
+      + '<label class="field"><span>' + esc(t("addbal_currency")) + '</span><select id="ub-currency" class="input"><option value="DZD">DZD — دينار</option><option value="CNY">CNY — يوان</option><option value="USDT">USDT</option></select></label>'
+      + '<label class="field"><span>' + esc(t("addbal_amount")) + '</span><input id="ub-amount" type="text" inputmode="decimal" class="input" placeholder="5000"></label>'
+      + '<label class="field"><span>' + esc(t("addbal_reason")) + '</span><input id="ub-reason" type="text" class="input" placeholder="' + esc(t("addbal_reason_ph")) + '"></label>'
+      + '<button type="button" id="btn-user-add-balance" class="btn btn-gold" data-act="user-add-balance" data-id="' + esc(u.uid) + '">' + esc(t("addbal_submit")) + "</button>"
+      + '<p id="ub-out" class="out" aria-live="polite"></p></div>';
+    html += sec(t("sec_actions"), acts);
+
+    $("user-detail").innerHTML = html;
+  }
+
+  function showUserPage() {
+    var tabs = document.querySelectorAll(".tab");
+    tabs.forEach(function (tab) { tab.classList.remove("active"); });
+    ["overview", "orders", "wallet", "verify", "members", "audit", "alipay"].forEach(function (k) {
+      var el = $("tab-" + k);
+      if (el) el.hidden = true;
+    });
+    $("user-page").hidden = false;
+    renderUserPage();
   }
 
   function renderTabCounts() {
@@ -602,6 +959,7 @@
     renderAlipay();
     renderAudit();
     renderTabCounts();
+    if (SNAP.user_detail) showUserPage();
   }
 
   /* ---------- actions ---------- */
@@ -613,13 +971,23 @@
   function onActionButton(btn) {
     var act = btn.getAttribute("data-act");
     var id = btn.getAttribute("data-id");
-    if (act === "fill-balance") {
-      $("ab-user").value = id;
-      switchTab("members");
-      $("ab-user").focus();
+    if (act === "fill-balance" || act === "fill-balance-user") {
+      if (act === "fill-balance") {
+        $("ab-user").value = id;
+        switchTab("members");
+        $("ab-user").focus();
+      } else {
+        var ubAmt = $("ub-amount");
+        if (ubAmt) ubAmt.focus();
+      }
       return;
     }
     var payload = { action: act };
+    /* v10: actions taken on the per-user page carry from_user, so
+       the bot's fresh link re-opens the same user page. */
+    if (SNAP.user_detail && btn.closest && btn.closest("#user-page")) {
+      payload.from_user = SNAP.user_detail.uid;
+    }
     if (act === "admin_order_accept" || act === "admin_order_decline" ||
         act === "admin_order_confirm_pay" || act === "admin_order_complete") {
       payload.order_id = id;
@@ -640,8 +1008,14 @@
     } else if (act === "admin_member_detail") {
       payload.user_id = parseInt(id, 10);
       doAction(payload, null);
+    } else if (act === "admin_get_user") {
+      payload.user_id = parseInt(id, 10);
+      doAction(payload, null);
     } else if (act === "admin_ban") {
       payload.user_id = parseInt(id, 10);
+      var reason = window.prompt(t("ban_reason_prompt"), "");
+      if (reason === null) return;
+      payload.reason = (reason || "").trim();
       doAction(payload, "confirm_ban");
     } else if (act === "admin_unban") {
       payload.user_id = parseInt(id, 10);
@@ -649,15 +1023,42 @@
     } else if (act === "admin_mark_verified") {
       payload.user_id = parseInt(id, 10);
       doAction(payload, "confirm_verify");
+    } else if (act === "admin_unverify") {
+      payload.user_id = parseInt(id, 10);
+      doAction(payload, "confirm_unverify");
+    } else if (act === "admin_note") {
+      var rowN = btn.closest(".sec") || btn.closest(".row");
+      var inp = rowN ? rowN.querySelector(".user-note-input") : null;
+      payload.user_id = parseInt(id, 10);
+      payload.note = inp ? inp.value : "";
+      if (!payload.note || payload.note.trim().length < 3) {
+        $("out").textContent = t("err_note");
+        return;
+      }
+      doAction(payload, "confirm_note");
+    } else if (act === "user-add-balance") {
+      var out = $("ub-out");
+      var uid = parseInt(id, 10);
+      var amount = parseFloat(($("ub-amount").value || "").trim());
+      var ubReason = ($("ub-reason").value || "").trim();
+      if (!uid || uid <= 0) { out.textContent = t("err_user"); return; }
+      if (isNaN(amount) || amount === 0 || !isFinite(amount) || Math.abs(amount) > 10000000) {
+        out.textContent = t("err_amount"); return;
+      }
+      if (ubReason.length < 3 || ubReason.length > 200) { out.textContent = t("err_reason"); return; }
+      payload = { action: "admin_add_balance", user_id: uid,
+                  currency: $("ub-currency").value, amount: amount,
+                  reason: ubReason, from_user: uid };
+      doAction(payload, "confirm_addbal");
     } else if (act === "admin_alipay_approve" || act === "admin_alipay_complete" ||
                act === "admin_alipay_reject") {
       payload.request_id = id;
       doAction(payload, "confirm_alipay");
     } else if (act === "admin_alipay_note") {
-      var rowN = btn.closest(".row");
-      var inp = rowN ? rowN.querySelector(".note-input") : null;
+      var rowA = btn.closest(".row");
+      var inpA = rowA ? rowA.querySelector(".note-input") : null;
       payload.request_id = id;
-      payload.note = inp ? inp.value : "";
+      payload.note = inpA ? inpA.value : "";
       if (!payload.note || payload.note.trim().length < 3) {
         $("out").textContent = t("err_reason");
         return;
@@ -675,6 +1076,8 @@
       var el = $("tab-" + k);
       if (el) el.hidden = (k !== key);
     });
+    var up = $("user-page");
+    if (up) up.hidden = true;
   }
 
   /* ---------- boot ---------- */
@@ -696,6 +1099,25 @@
     document.querySelectorAll(".tab").forEach(function (tab) {
       tab.addEventListener("click", function () { switchTab(tab.getAttribute("data-tab")); });
     });
+    document.querySelectorAll("[data-ofilter]").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        ORDER_FILTER = chip.getAttribute("data-ofilter");
+        document.querySelectorAll("[data-ofilter]").forEach(function (c) {
+          c.classList.toggle("active", c === chip);
+        });
+        renderOrders();
+      });
+    });
+    document.querySelectorAll("[data-wfilter]").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        WALLET_FILTER = chip.getAttribute("data-wfilter");
+        document.querySelectorAll("[data-wfilter]").forEach(function (c) {
+          c.classList.toggle("active", c === chip);
+        });
+        renderWallet();
+      });
+    });
+    $("btn-back-members").addEventListener("click", function () { switchTab("members"); });
     document.addEventListener("click", function (ev) {
       var btn = ev.target.closest ? ev.target.closest("[data-act]") : null;
       if (btn) onActionButton(btn);
