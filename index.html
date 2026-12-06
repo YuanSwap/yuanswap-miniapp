@@ -94,7 +94,7 @@
         <span class="mq-item" data-i18n="mq_1">¥1 = 40.50 دج · سعر الشركة</span><span class="mq-sep">◆</span>
         <span class="mq-item" data-i18n="mq_2">أسعار الشركة: 40.80 / 40.50 / 40.30 حسب المبلغ</span><span class="mq-sep">◆</span>
         <span class="mq-item" data-i18n="mq_3">أسعار السوق المباشرة في البوت — /rates</span><span class="mq-sep">◆</span>
-        <span class="mq-item" data-i18n="mq_4">طلب تجريبي مجاني ¥1 — كل إحالة = ¥1 مجاني</span><span class="mq-sep">◆</span>
+        <span class="mq-item" data-i18n="mq_4">أول طلب مجاني ¥1 — كل إحالة = ¥1 مجاني</span><span class="mq-sep">◆</span>
         <span class="mq-item" data-i18n="mq_5">ادفع بالدينار عبر BaridiMob / CCP — واستلم اليوان على Alipay أو WeChat Pay أو بنك صيني</span><span class="mq-sep">◆</span>
         <span class="mq-item" data-i18n="mq_6">الضمان: الدينار عند admin حتى وصول اليوان</span><span class="mq-sep">◆</span>
       </div>
@@ -150,21 +150,21 @@
          coordinator fills data-v5-slot="social-proof" — never invented counts. -->
     <div class="card hidden" id="socialProofSlot" data-v5-slot="social-proof" aria-hidden="true"></div>
 
-    <!-- FREE ¥1 TRIAL ORDER banner (repeatable: each referral = one free ¥1 order) -->
-    <div class="card trial-card" id="trialBanner" data-v5-slot="first-try-cta">
-      <h3><svg class="ic"><use href="#i-gift"/></svg><span data-i18n="trial_title">طلب تجريبي مجاني ¥1 — كل إحالة = ¥1</span></h3>
-      <div class="gift-row"><span class="gift-amount">¥1</span><span class="hint" data-i18n="trial_text">جرّب الخدمة بلا مخاطرة: كل إحالة ناجحة تمنحك طلباً تجريبياً ¥1 مجانياً (بقيمة 40 دج) — بلا حد، وكلما دعوت أكثر حصلت على أكثر. admin يتحمّل التكلفة كعرض تعريفي.</span></div>
-      <p class="hint" id="trialStatus" data-i18n="trial_no_credits">لا يوان تجريبي بعد — ادعُ صديقاً عبر رابطك: كل إحالة = ¥1 في رصيد يوان محفظتك (بقيمة 40 دج).</p>
-      <div class="trial-gate" id="trialGate">
-        <p class="hint" data-i18n="trial_how">كيف تحصل عليه؟ كل شخص ينضم عبر رابطك = طلب تجريبي ¥1 مجاني لك (بقيمة 40 دج) — بلا حد وبلا شروط دفع.</p>
-        <div class="trial-share-row">
-          <button type="button" class="primary-qr" id="trialShareRefBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="trial_share_ref">شارك رابط الإحالة</span></button>
-          <button type="button" id="trialShareSiteBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="trial_share_site">شارك رابط الموقع</span></button>
+    <!-- FREE ¥1 FIRST ORDER banner (repeatable: each referral = one free ¥1 order) -->
+    <div class="card promo-card" id="promoBanner" data-v5-slot="first-try-cta">
+      <h3><svg class="ic"><use href="#i-gift"/></svg><span data-i18n="promo_title">أول طلب مجاني ¥1 — كل إحالة = ¥1</span></h3>
+      <div class="gift-row"><span class="gift-amount">¥1</span><span class="hint" data-i18n="promo_text">جرّب الخدمة بلا مخاطرة: كل إحالة ناجحة تمنحك أول طلب مجاني ¥1 (بقيمة 40 دج) — بلا حد، وكلما دعوت أكثر حصلت على أكثر. admin يتحمّل التكلفة كعرض تعريفي.</span></div>
+      <p class="hint" id="promoStatus" data-i18n="promo_no_credits">لا يوان مجاني بعد — ادعُ صديقاً عبر رابطك: كل إحالة = ¥1 في رصيد يوان محفظتك (بقيمة 40 دج).</p>
+      <div class="promo-gate" id="promoGate">
+        <p class="hint" data-i18n="promo_how">كيف تحصل عليه؟ كل شخص ينضم عبر رابطك = أول طلب مجاني ¥1 لك (بقيمة 40 دج) — بلا حد وبلا شروط دفع.</p>
+        <div class="promo-share-row">
+          <button type="button" class="primary-qr" id="promoShareRefBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="promo_share_ref">شارك رابط الإحالة</span></button>
+          <button type="button" id="promoShareSiteBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="promo_share_site">شارك رابط الموقع</span></button>
         </div>
-        <p class="hint" id="trialRefCount"></p>
-        <p class="hint" id="trialShareResult"></p>
+        <p class="hint" id="promoRefCount"></p>
+        <p class="hint" id="promoShareResult"></p>
       </div>
-      <button class="primary" id="trialCtaBtn" data-goto="topup"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="trial_cta">ابدأ طلبك التجريبي</span></button>
+      <button class="primary" id="promoCtaBtn" data-goto="topup"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="promo_cta">ابدأ أول طلب مجاني</span></button>
     </div>
 
     <!-- Market snapshot — honest numbers only -->
@@ -190,7 +190,7 @@
       <details><summary><span data-i18n="faq_q2">من يدير YuanSwap هنا؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a2">يديره admin من الجزائر — شحن مباشر وسوق P2P. للدعم: راسل admin عبر البوت.</p></details>
       <details><summary><span data-i18n="faq_q3">هل المال هنا حقيقي؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a3">نعم — هذه نسخة حقيقية: الطلبات تصل إلى admin، والدفع دينار حقيقي (أو دولار USDT TRC20)، واليوان يصل إلى حساب الاستلام الذي اخترته فعلاً. لا ترسل مالاً إلا بعد قبول admin للطلب وظهور بيانات الدفع في البوت.</p></details>
       <details><summary><span data-i18n="faq_q4">ما هي حدود الطلب؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a4">بلا حد أدنى — اطلب بأي مبلغ. الحد الأقصى ¥5,000 للطلب (≈ 200,000 دج) و200,000 دج في اليوم. المستخدم الجديد: ¥2,000 للطلب حتى 3 صفقات مكتملة.</p></details>
-      <details><summary><span data-i18n="faq_q5">ما هو الطلب التجريبي المجاني ¥1؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a5">مع كل إحالة ناجحة تحصل على طلب تجريبي ¥1 مجاني (بقيمة 40 دج) — بلا حد وبلا شروط دفع. شارك رابط الإحالة الخاص بك؛ عندما ينضم شخص عبر رابطك يُضاف طلب تجريبي ¥1 مجاني إلى رصيدك. إن كان طلبك أكبر من ¥1، تدفع الفرق فقط بالسعر العادي. admin يتحمّل التكلفة كعرض تعريفي.</p></details>
+      <details><summary><span data-i18n="faq_q5">ما هو أول طلب مجاني ¥1؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a5">مع كل إحالة ناجحة يُضاف ¥1 إلى رصيد يوان محفظتك (بقيمة 40 دج) — بلا حد وبلا شروط دفع. شارك رابط الإحالة الخاص بك؛ عندما ينضم شخص عبر رابطك يُضاف ¥1 إلى رصيد يوان محفظتك. إن كان طلبك أكبر من ¥1، تدفع الفرق فقط بالسعر العادي. admin يتحمّل التكلفة كعرض تعريفي.</p></details>
       <h4 id="scamBlock"><svg class="ic"><use href="#i-shield"/></svg><span data-i18n="scam_title">مركز مكافحة الاحتيال</span></h4>
       <ul>
         <li data-i18n="scam_1">لن نطلب منك أبداً كلمة سر Alipay أو رمز تحقق أو عبارة استرداد.</li>
@@ -225,6 +225,35 @@
     <!-- v5 WALLET HOOK: USDT balance + add-funds (BaridiMob/CCP) + history list
          are the wallet agent's work — this slot is wired by the coordinator. -->
     <div class="card hidden" id="walletExtraSlot" data-v5-slot="wallet-usdt-history" aria-hidden="true"></div>
+
+    <!-- v6: merged from the duplicate #tab-wallet section (W-H7) — it was never displayed -->
+  <div class="card">
+    <h3><svg class="ic"><use href="#i-wallet"/></svg><span data-i18n="wallet_tab_balances_title">أرصدتك (DZD · CNY · USDT)</span></h3>
+    <p class="hint" data-i18n="wallet_tab_bot_truth">أرصدتك تُحفظ في البوت فقط — هذا التطبيق لا يعرض أي مبلغ أبداً، لأن الأرقام المحلية قابلة للتزوير. اضغط الزر لعرض محفظتك الحقيقية في البوت.</p>
+    <button id="walletShowBtn" class="primary"><svg class="ic ic-sm"><use href="#i-wallet"/></svg><span data-i18n="wallet_show_in_bot">عرض محفظتي في البوت</span></button>
+  </div>
+  <div class="card">
+    <h3><svg class="ic"><use href="#i-plus"/></svg><span data-i18n="wallet_tab_add_title">شحن المحفظة</span></h3>
+    <p class="hint" data-i18n="wallet_tab_add_text">ادفع من BaridiMob / CCP أو حوّل USDT (TRC20) — admin يؤكد الإيداع من كشفه الخاص قبل أن يُضاف الرصيد.</p>
+    <div class="promo-share-row">
+      <button type="button" id="walletAddDzdBtn" class="primary-qr"><svg class="ic ic-sm"><use href="#i-plus"/></svg><span data-i18n="wallet_add_dzd">شحن بالدينار (BaridiMob / CCP)</span></button>
+      <button type="button" id="walletAddUsdtBtn"><svg class="ic ic-sm"><use href="#i-plus"/></svg><span data-i18n="wallet_add_usdt">شحن USDT (TRC20)</span></button>
+    </div>
+  </div>
+  <div class="card">
+    <h3><svg class="ic"><use href="#i-swap"/></svg><span data-i18n="wallet_tab_withdraw_title">سحب من المحفظة</span></h3>
+    <p class="hint" data-i18n="wallet_tab_withdraw_text">السحب من الأموال المدفوعة فقط وبعد تأكيد التوثيق — رصيد ¥1 المجاني يُستعمل في الطلبات فقط ولا يُسحب أبداً.</p>
+    <button id="walletWithdrawBtn" class="primary"><svg class="ic ic-sm"><use href="#i-swap"/></svg><span data-i18n="wallet_withdraw">طلب سحب</span></button>
+  </div>
+  <div class="card">
+    <h3><svg class="ic"><use href="#i-box"/></svg><span data-i18n="wallet_tab_rules_title">قواعد المحفظة</span></h3>
+    <ul>
+      <li data-i18n="wallet_rule_1">كل إحالة ناجحة = ¥1 في رصيد يوان المحفظة — تُستعمل في الطلبات فقط، ولا تُسحب ولا تُباع في P2P.</li>
+      <li data-i18n="wallet_rule_2">¥1 المجاني يستحق بعد 24 ساعة + تفاعل ثانٍ من المدعو.</li>
+      <li data-i18n="wallet_rule_3">الدفع من المحفظة: يوان المحفظة يُخصم أولاً من الرصيد المجاني ثم المدفوع.</li>
+      <li data-i18n="wallet_rule_4">السجلّ الكامل (كل إيداع وسحب وطلب) يظهر في البوت: /wallet</li>
+    </ul>
+  </div>
   </section>
 
   <!-- ===== TOP-UP (direct DZD -> CNY, real) ===== -->
@@ -252,7 +281,7 @@
       <div class="tier active" data-tier="40.50" data-amount="1000"><span>¥1,000 – ¥4,999</span><b>40.50</b><span class="tier-tag" data-i18n="tier_tag_2">الأكثر شيوعاً</span></div>
       <div class="tier" data-tier="40.30" data-amount="5000"><span>¥5,000+</span><b>40.30</b><span class="tier-tag" data-i18n="tier_tag_3">أفضل سعر</span></div>
     </div>
-    <p class="hint" data-i18n="tier_hint">السعر يتغيّر تلقائياً حسب المبلغ. كل إحالة = طلب تجريبي ¥1 مجاني (بقيمة 40 دج).</p>
+    <p class="hint" data-i18n="tier_hint">السعر يتغيّر تلقائياً حسب المبلغ. كل إحالة = أول طلب مجاني ¥1 (بقيمة 40 دج).</p>
 
     <!-- Pay currency -->
     <p class="field-label"><svg class="ic ic-sm"><use href="#i-wallet"/></svg><span data-i18n="pay_currency_label">عملة الدفع — بأي عملة تدفع؟</span></p>
@@ -286,7 +315,7 @@
         </div>
         <div class="conv-amount-row hidden" id="receiveInputWrap"></div>
         <div class="conv-amount-big" id="receiveAmountRow"><span id="receiveAmount">—</span><small>¥</small></div>
-        <div class="conv-sub"><span data-i18n="conv_receive_on">على</span> <b id="receiveRailName" style="color:var(--text)">Alipay</b><span id="receiveTrialTag" class="free-tag hidden" data-i18n="conv_free_tag">أول طلب مجاني</span></div>
+        <div class="conv-sub"><span data-i18n="conv_receive_on">على</span> <b id="receiveRailName" style="color:var(--text)">Alipay</b><span id="receiveFreeTag" class="free-tag hidden" data-i18n="conv_free_tag">أول طلب مجاني</span></div>
       </div>
 
       <div class="conv-rate-line">
@@ -448,21 +477,21 @@
   <section id="tab-market" class="tab">
     <h2 class="screen-title"><svg class="ic" style="vertical-align:-4px;color:var(--yellow)"><use href="#i-users"/></svg> <span data-i18n="market_title">سوق P2P — شراء وبيع اليوان</span></h2>
     <p class="screen-sub" data-i18n="market_note">الترتيب بالسعر دائماً. عرض الشركة مثبّت في الأعلى وموسوم بوضوح. السوق يبدأ فارغاً بصدق — الإعلانات هنا حقيقية فقط.</p>
-    <!-- ¥1 TRIAL ORDER promo card — same repeatable promo as Home, for P2P visitors -->
-    <div class="card trial-card" id="marketPromoCard">
-      <h3><svg class="ic"><use href="#i-gift"/></svg><span data-i18n="trial_title">طلب تجريبي مجاني ¥1 — كل إحالة = ¥1</span></h3>
-      <div class="gift-row"><span class="gift-amount">¥1</span><span class="hint" data-i18n="trial_text">جرّب الخدمة بلا مخاطرة: كل إحالة ناجحة تمنحك طلباً تجريبياً ¥1 مجانياً (بقيمة 40 دج) — بلا حد، وكلما دعوت أكثر حصلت على أكثر. admin يتحمّل التكلفة كعرض تعريفي.</span></div>
-      <p class="hint" id="marketTrialStatus" data-i18n="trial_no_credits">لا يوان تجريبي بعد — ادعُ صديقاً عبر رابطك: كل إحالة = ¥1 في رصيد يوان محفظتك (بقيمة 40 دج).</p>
-      <div class="trial-gate" id="marketTrialGate">
-        <p class="hint" data-i18n="trial_how">كيف تحصل عليه؟ كل شخص ينضم عبر رابطك = طلب تجريبي ¥1 مجاني لك (بقيمة 40 دج) — بلا حد وبلا شروط دفع.</p>
-        <div class="trial-share-row">
-          <button type="button" class="primary-qr" id="marketShareRefBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="trial_share_ref">شارك رابط الإحالة</span></button>
-          <button type="button" id="marketShareSiteBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="trial_share_site">شارك رابط الموقع</span></button>
+    <!-- ¥1 FIRST ORDER promo card — same repeatable promo as Home, for P2P visitors -->
+    <div class="card promo-card" id="marketPromoCard">
+      <h3><svg class="ic"><use href="#i-gift"/></svg><span data-i18n="promo_title">أول طلب مجاني ¥1 — كل إحالة = ¥1</span></h3>
+      <div class="gift-row"><span class="gift-amount">¥1</span><span class="hint" data-i18n="promo_text">جرّب الخدمة بلا مخاطرة: كل إحالة ناجحة تمنحك أول طلب مجاني ¥1 (بقيمة 40 دج) — بلا حد، وكلما دعوت أكثر حصلت على أكثر. admin يتحمّل التكلفة كعرض تعريفي.</span></div>
+      <p class="hint" id="marketPromoStatus" data-i18n="promo_no_credits">لا يوان مجاني بعد — ادعُ صديقاً عبر رابطك: كل إحالة = ¥1 في رصيد يوان محفظتك (بقيمة 40 دج).</p>
+      <div class="promo-gate" id="marketPromoGate">
+        <p class="hint" data-i18n="promo_how">كيف تحصل عليه؟ كل شخص ينضم عبر رابطك = أول طلب مجاني ¥1 لك (بقيمة 40 دج) — بلا حد وبلا شروط دفع.</p>
+        <div class="promo-share-row">
+          <button type="button" class="primary-qr" id="marketShareRefBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="promo_share_ref">شارك رابط الإحالة</span></button>
+          <button type="button" id="marketShareSiteBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="promo_share_site">شارك رابط الموقع</span></button>
         </div>
         <p class="hint" id="marketRefCount"></p>
         <p class="hint" id="marketShareResult"></p>
       </div>
-      <button class="primary" id="marketTrialCtaBtn" data-goto="topup"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="trial_cta">ابدأ طلبك التجريبي</span></button>
+      <button class="primary" id="marketPromoCtaBtn" data-goto="topup"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="promo_cta">ابدأ أول طلب مجاني</span></button>
     </div>
     <div class="seg">
       <button data-side="buy" class="side active buy-side"><svg class="ic"><use href="#i-trend"/></svg><span data-i18n="market_buy">شراء يوان</span></button>
@@ -539,22 +568,22 @@
         <div><span class="counter-num" id="refActive">0</span><span class="counter-label" data-i18n="agents_active">أكملوا أول طلب</span></div>
         <div><span class="counter-num" id="refEarned">0 دج</span><span class="counter-label" data-i18n="agents_earned">مكافأة مستحقة</span></div>
       </div>
-      <p class="hint" data-i18n="agents_levels">المستويات: كل إحالة = طلب تجريبي ¥1 مجاني (بقيمة 40 دج) · نشط (10 مدعوين) 150 دج + 0.1% لـ 90 يوماً · وكيل (50 مدعواً + موافقة admin) 0.3% حجم + 200 دج/نشط.</p>
+      <p class="hint" data-i18n="agents_levels">كل إحالة ناجحة = ¥1 في رصيد يوان محفظتك. مستويات الوكلاء والعمولات تُعلن لاحقاً من admin في البوت — لا أرقام هنا بعد.</p>
     </div>
     <!-- Invite friends — self-promotion: every referral = one free ¥1 order -->
-    <div class="card trial-card" id="inviteCard">
+    <div class="card promo-card" id="inviteCard">
       <h3><svg class="ic"><use href="#i-share"/></svg><span data-i18n="invite_title">ادعُ أصدقاءك</span></h3>
-      <p data-i18n="invite_text">كل صديق ينضم عبر رابطك = طلب تجريبي ¥1 مجاني لك (بقيمة 40 دج) — بلا حد. شارك رابطك في كل مكان.</p>
-      <div class="trial-share-row">
+      <p data-i18n="invite_text">كل صديق ينضم عبر رابطك = ¥1 في رصيد يوان محفظتك (بقيمة 40 دج) — بلا حد. يستحق بعد 24 ساعة + تفاعل ثانٍ، ويُستعمل في الطلبات فقط. شارك رابطك في كل مكان.</p>
+      <div class="promo-share-row">
         <button type="button" class="primary-qr" id="inviteShareRefBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="invite_share">شارك رابط الدعوة</span></button>
-        <button type="button" id="inviteShareSiteBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="trial_share_site">شارك رابط الموقع</span></button>
+        <button type="button" id="inviteShareSiteBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="promo_share_site">شارك رابط الموقع</span></button>
       </div>
       <p class="hint" id="inviteShareResult"></p>
       <h4><svg class="ic"><use href="#i-users"/></svg><span data-i18n="invite_ideas_title">أفكار سهلة للترويج</span></h4>
       <ul>
         <li data-i18n="invite_idea_1">شارك رابطك مع عائلتك وأصدقائك في تيليغرام وواتساب.</li>
         <li data-i18n="invite_idea_2">انشر بطاقة السعر اليومية من تبويب الخلاصة — السعر يجذب الانتباه.</li>
-        <li data-i18n="invite_idea_3">كل إحالة ناجحة تظهر في رصيدك التجريبي فوراً — تابع تقدّمك هنا.</li>
+        <li data-i18n="invite_idea_3">كل إحالة ناجحة تضاف إلى رصيد يوان محفظتك — تحقّق منه في البوت: /wallet.</li>
       </ul>
     </div>
     <div class="card">
@@ -571,39 +600,6 @@
     </div>
   </section>
 
-<!-- ===== WALLET (W-H7: the Mini App shows NO balances — balances
-     live in the bot only; this tab explains the rules and hands off to
-     the bot via tg.sendData) ===== -->
-<section id="tab-wallet" class="tab">
-  <h2 class="screen-title"><svg class="ic" style="vertical-align:-4px;color:var(--yellow)"><use href="#i-wallet"/></svg> <span data-i18n="wallet_tab_title">محفظتي</span></h2>
-  <div class="card">
-    <h3><svg class="ic"><use href="#i-wallet"/></svg><span data-i18n="wallet_tab_balances_title">أرصدتك (DZD · CNY · USDT)</span></h3>
-    <p class="hint" data-i18n="wallet_tab_bot_truth">أرصدتك تُحفظ في البوت فقط — هذا التطبيق لا يعرض أي مبلغ أبداً، لأن الأرقام المحلية قابلة للتزوير. اضغط الزر لعرض محفظتك الحقيقية في البوت.</p>
-    <button id="walletShowBtn" class="primary"><svg class="ic ic-sm"><use href="#i-wallet"/></svg><span data-i18n="wallet_show_in_bot">عرض محفظتي في البوت</span></button>
-  </div>
-  <div class="card">
-    <h3><svg class="ic"><use href="#i-plus"/></svg><span data-i18n="wallet_tab_add_title">شحن المحفظة</span></h3>
-    <p class="hint" data-i18n="wallet_tab_add_text">ادفع من BaridiMob / CCP أو حوّل USDT (TRC20) — admin يؤكد الإيداع من كشفه الخاص قبل أن يُضاف الرصيد.</p>
-    <div class="trial-share-row">
-      <button type="button" id="walletAddDzdBtn" class="primary-qr"><svg class="ic ic-sm"><use href="#i-plus"/></svg><span data-i18n="wallet_add_dzd">شحن بالدينار (BaridiMob / CCP)</span></button>
-      <button type="button" id="walletAddUsdtBtn"><svg class="ic ic-sm"><use href="#i-plus"/></svg><span data-i18n="wallet_add_usdt">شحن USDT (TRC20)</span></button>
-    </div>
-  </div>
-  <div class="card">
-    <h3><svg class="ic"><use href="#i-swap"/></svg><span data-i18n="wallet_tab_withdraw_title">سحب من المحفظة</span></h3>
-    <p class="hint" data-i18n="wallet_tab_withdraw_text">السحب من الأموال المدفوعة فقط وبعد تأكيد التوثيق — رصيد ¥1 التجريبي يُستعمل في الطلبات فقط ولا يُسحب أبداً.</p>
-    <button id="walletWithdrawBtn" class="primary"><svg class="ic ic-sm"><use href="#i-swap"/></svg><span data-i18n="wallet_withdraw">طلب سحب</span></button>
-  </div>
-  <div class="card">
-    <h3><svg class="ic"><use href="#i-box"/></svg><span data-i18n="wallet_tab_rules_title">قواعد المحفظة</span></h3>
-    <ul>
-      <li data-i18n="wallet_rule_1">كل إحالة ناجحة = ¥1 في رصيد يوان المحفظة — تُستعمل في الطلبات فقط، ولا تُسحب ولا تُباع في P2P.</li>
-      <li data-i18n="wallet_rule_2">¥1 التجريبي يستحق بعد 24 ساعة + تفاعل ثانٍ من المدعو.</li>
-      <li data-i18n="wallet_rule_3">الدفع من المحفظة: يوان المحفظة يُخصم أولاً من الرصيد التجريبي ثم المدفوع.</li>
-      <li data-i18n="wallet_rule_4">السجلّ الكامل (كل إيداع وسحب وطلب) يظهر في البوت: /wallet</li>
-    </ul>
-  </div>
-</section>
 
 <section id="tab-profile" class="tab">
   <h2 class="screen-title"><svg class="ic" style="vertical-align:-4px;color:var(--yellow)"><use href="#i-user"/></svg> <span data-i18n="profile_title">حسابي</span></h2>
@@ -641,8 +637,8 @@
     <h3><svg class="ic"><use href="#i-gift"/></svg><span data-i18n="profile_referral_title">كود الإحالة</span></h3>
     <p class="big"><span id="pfRefCode" class="mono">—</span></p>
     <p class="hint">t.me/YuanSwapbot?start=<span id="pfRefLink">—</span></p>
-    <p class="hint" data-i18n="profile_referral_hint">كل صديق ينضم عبر رابطك = طلب تجريبي ¥1 مجاني (بقيمة 40 دج) — بلا حد.</p>
-    <div class="trial-share-row">
+    <p class="hint" data-i18n="profile_referral_hint">كل صديق ينضم عبر رابطك = ¥1 في رصيد يوان محفظتك (بقيمة 40 دج) — بلا حد.</p>
+    <div class="promo-share-row">
       <button type="button" class="primary-qr" id="pfCopyBtn"><svg class="ic ic-sm"><use href="#i-copy"/></svg><span data-i18n="profile_copy">نسخ رابط الإحالة</span></button>
       <button type="button" id="pfShareBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="profile_share">شارك رابط الدعوة</span></button>
     </div>
@@ -658,7 +654,7 @@
       <div><span class="counter-num" id="pfOrders">0</span><span class="counter-label" data-i18n="profile_stat_orders">طلبات مكتملة</span></div>
     </div>
     <div class="counter-grid" style="grid-template-columns:repeat(2,1fr);margin-top:8px">
-      <div><span class="counter-num" id="pfTrials">0</span><span class="counter-label" data-i18n="profile_stat_trials">طلبات تجريبية مستعملة</span></div>
+      <div><span class="counter-num" id="pfFreeOrders">0</span><span class="counter-label" data-i18n="profile_stat_free_orders">طلبات مجانية مستعملة</span></div>
       <div><span class="counter-num" id="pfP2p">0</span><span class="counter-label" data-i18n="profile_stat_p2p">صفقات P2P مكتملة</span></div>
     </div>
     <p class="hint" data-i18n="profile_local_note">الأرقام من هذا الجهاز — حسابك الكامل (بما فيه التوثيق) في البوت: /profile</p>
@@ -739,7 +735,7 @@
 
   <footer id="appFooter">
     <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/Saif_Farah_bot">@Saif_Farah_bot</a></p>
-    <p data-i18n="footer_promo">شارك YuanSwap مع أصدقائك — كل إحالة = طلب تجريبي ¥1 مجاني (بقيمة 40 دج).</p>
+    <p data-i18n="footer_promo">شارك YuanSwap مع أصدقائك — كل إحالة = ¥1 في رصيد يوان محفظتك.</p>
     <p data-i18n="footer_2">Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp</p>
   </footer>
 </div>

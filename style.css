@@ -10,7 +10,7 @@
    - Up = gold, down = red — nothing else in the semantic palette.
    DEPTH SYSTEM: layered shadows (ambient + gold-tinted key light), hero 3D
    tilt + translateZ layers + floating coins on separate depth planes,
-   stacked convert tiles, gold-frame trial card, gradient primary buttons
+   stacked convert tiles, gold-frame promo card, gradient primary buttons
    with inset top highlight. Motion budget unchanged (transform + opacity).
    Design language (inspiration only — no third-party logos, names or assets):
    - Binance: one rationed yellow, sans words / mono numbers, convert tiles +
@@ -304,16 +304,16 @@ h2.screen-title { font-size: 20px; font-weight: 700; margin: 4px 0 4px; letter-s
 .btn-sell { background: rgba(255,255,255,0.35); color: #0B0E11; box-shadow: inset 0 0 0 1.5px #0B0E11, 0 4px 12px rgba(16,24,40,0.10); }
 .btn-sell:active { background: rgba(255,255,255,0.55); }
 
-/* Trial / gift card — solid gold frame (gradient border), layered gold glow */
-.trial-card {
+/* Promo / gift card — solid gold frame (gradient border), layered gold glow */
+.promo-card {
   border: 1px solid transparent;
   background: linear-gradient(180deg, #FFFDF3, #FFF8DC) padding-box,
               linear-gradient(135deg, #F7C948, #F0B90B 45%, #D9A400) border-box;
   box-shadow: 0 8px 22px rgba(217,164,0,0.20), 0 1px 3px rgba(16,24,40,0.06);
 }
-.trial-card h3 .ic { color: var(--gold-dark); }
-.trial-card .gift-row { display: flex; align-items: baseline; gap: 8px; }
-.trial-card .gift-amount {
+.promo-card h3 .ic { color: var(--gold-dark); }
+.promo-card .gift-row { display: flex; align-items: baseline; gap: 8px; }
+.promo-card .gift-amount {
   font-family: var(--font-mono); font-size: 26px; font-weight: 700; color: var(--gold-dark); letter-spacing: -0.02em;
   background: linear-gradient(135deg, #B8860B, #7A5C00);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
@@ -948,18 +948,18 @@ footer .foot-link { color: var(--gold-dark); font-weight: 600; text-decoration: 
 .orders li.just-completed { animation: orderDonePop 200ms var(--ease); border-color: var(--yellow); }
 .orders li.just-completed .order-status.completed .dot { animation: livePulse 1.8s ease-out infinite; }
 
-/* ---- Trial promo gate (v4 promo): share row + disabled CTA state ---- */
-.trial-gate { margin-top: 10px; }
-.trial-share-row { display: flex; gap: 8px; margin: 8px 0; }
-.trial-share-row button {
+/* ---- Promo gate (v4 promo): share row + disabled CTA state ---- */
+.promo-gate { margin-top: 10px; }
+.promo-share-row { display: flex; gap: 8px; margin: 8px 0; }
+.promo-share-row button {
   flex: 1; padding: 11px 6px; border-radius: var(--r-md); cursor: pointer; font-size: 13px; font-weight: 700;
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
   transition: background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
 }
-.trial-share-row button:active { background: var(--surface-3); transform: scale(0.98); }
-.trial-share-row button.primary-qr { background: var(--gold-grad); border-color: var(--yellow); color: #0B0E11; box-shadow: var(--shadow-gold-soft), inset 0 1px 0 rgba(255,255,255,0.5); }
-.trial-share-row button.primary-qr:active { background: var(--yellow-pressed); }
+.promo-share-row button:active { background: var(--surface-3); transform: scale(0.98); }
+.promo-share-row button.primary-qr { background: var(--gold-grad); border-color: var(--yellow); color: #0B0E11; box-shadow: var(--shadow-gold-soft), inset 0 1px 0 rgba(255,255,255,0.5); }
+.promo-share-row button.primary-qr:active { background: var(--yellow-pressed); }
 
 /* ---- Low-end degrade: kill 3D/marquee/sheen, keep the app fast ---- */
 body.low-end .marquee-track, body.low-end .coin, body.low-end .hero::before,
