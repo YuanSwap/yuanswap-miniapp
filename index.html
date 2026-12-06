@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>YuanSwap — سوق اليوان P2P</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+<div id="app">
+
+  <!-- ===== TOP TICKER BAR (Binance-style) ===== -->
+  <div id="ticker" class="ticker">
+    <div class="ticker-item">
+      <span class="ticker-label" data-i18n="ticker_company">🏢 الشركة</span>
+      <span class="ticker-value">40.50 <small>دج/¥</small></span>
+      <span class="ticker-change up">▲ +0.30</span>
+    </div>
+    <div class="ticker-item">
+      <span class="ticker-label" data-i18n="ticker_p2p">🤝 أفضل P2P</span>
+      <span class="ticker-value">40.20 <small>دج/¥</small></span>
+      <span class="ticker-change up">▲ +0.10</span>
+    </div>
+    <div class="ticker-item">
+      <span class="ticker-label" data-i18n="ticker_ref">📊 المرجع</span>
+      <span class="ticker-value">39.35–40.68</span>
+      <span class="ticker-change down">▼ −0.15</span>
+    </div>
+    <span class="ticker-date">2026-12-05 · <span data-i18n="ticker_src">لقطة أسعار حقيقية</span></span>
+  </div>
+
+  <header>
+    <div class="brand-row">
+      <h1>YuanSwap</h1>
+      <button id="langToggle" class="lang-btn" type="button">EN 🌐</button>
+    </div>
+    <p class="real-note">✅ <span data-i18n="real_note">نسخة حقيقية — طلباتك تصل إلى سيف مباشرة، والدفع دينار حقيقي (BaridiMob/CCP) أو دولار (USDT TRC20)، واليوان يصل إلى حساب الاستلام الذي تختاره (Alipay / WeChat Pay / بنك صيني).</span></p>
+  </header>
+
+  <!-- ===== HOME ===== -->
+  <section id="tab-home" class="tab active">
+    <div class="hero card-yellow">
+      <div class="hero-price">
+        <span class="hero-label" data-i18n="hero_label">سعر اليوم — ¥1 =</span>
+        <span class="hero-value">40.50 <small data-i18n="hero_cur">دج</small></span>
+        <span class="hero-sub" data-i18n="hero_sub">الشركة · سعر مثبّت 30 دقيقة · إلغاء مجاني قبل الدفع</span>
+      </div>
+      <div class="hero-cta">
+        <button class="btn-buy" data-goto="topup" data-i18n="cta_topup">💱 اشحن يوان</button>
+        <button class="btn-sell" data-goto="market" data-i18n="cta_market">🤝 سوق P2P</button>
+      </div>
+    </div>
+
+    <!-- FREE FIRST ORDER banner -->
+    <div class="card trial-card" id="trialBanner">
+      <h3 data-i18n="trial_title">🎁 أول طلب حتى ¥50 مجاناً — مرة واحدة</h3>
+      <p data-i18n="trial_text">جرّب الخدمة بلا مخاطرة: أول طلب لك حتى ¥50 مجاني تماماً، مرة واحدة لكل مستخدم. سيف يتحمّل تكلفتها كعرض تعريفي.</p>
+      <button class="primary" data-goto="topup" data-i18n="trial_cta">ابدأ طلبك المجاني</button>
+      <p class="hint" id="trialStatus" data-i18n="trial_available">أول طلب مجاني متاح لك — لم تستعمله بعد.</p>
+    </div>
+
+    <!-- Wallet (real state — 0 until you trade) -->
+    <div class="card" id="walletCard">
+      <h3 data-i18n="wallet_title">💰 محفظتي</h3>
+      <div class="wallet-row">
+        <div class="wallet-bal"><span class="wallet-cur">دج DZD</span><span class="wallet-amount" id="walletDzd">0.00</span></div>
+        <div class="wallet-bal"><span class="wallet-cur">¥ CNY</span><span class="wallet-amount" id="walletCny">0.00</span></div>
+      </div>
+      <p class="hint" data-i18n="wallet_hint">أرصدتك هنا 0 حتى تكمل أول طلب — اليوان يصل مباشرة إلى حساب الاستلام الذي تختاره (Alipay / WeChat Pay / بنك صيني)، والدينار لا يُحفظ هنا.</p>
+      <p class="hint"><span data-i18n="wallet_received">يوان مستلم حتى الآن: </span><b id="walletReceived">¥0</b> · <span data-i18n="wallet_orders">طلبات مكتملة: </span><b id="walletOrders">0</b></p>
+    </div>
+
+    <!-- Live counters — honest zeros -->
+    <div class="card counters">
+      <h3 data-i18n="counters_title">📊 السوق الآن</h3>
+      <div class="counter-grid">
+        <div><span class="counter-num" id="counterOrders">0</span><span class="counter-label" data-i18n="counter_orders">طلبات مكتملة</span></div>
+        <div><span class="counter-num">¥0</span><span class="counter-label" data-i18n="counter_volume">يوان منقول</span></div>
+        <div><span class="counter-num">—</span><span class="counter-label" data-i18n="counter_time">متوسط التنفيذ</span></div>
+      </div>
+      <p class="hint" data-i18n="counters_hint">0 طلبات مكتملة — كن الأول. لا أرقام مختلقة أبداً.</p>
+    </div>
+
+    <div class="card">
+      <h3 data-i18n="escrow_title">🛡️ الضمان — يُقال نصاً</h3>
+      <p data-i18n="escrow_text">الضمان: سيف فرح (الجزائر) يحمل مبلغ الدينار في حسابه حتى تأكيد وصول اليوان. ليس بنكاً ولا شركة مرخّصة ولا وسيطاً محايداً بالمعنى القانوني — بل شخص معلوم يمكن الوصول إليه ومحاسبته.</p>
+    </div>
+
+    <div class="card">
+      <h3 data-i18n="faq_title">❓ الأسئلة الشائعة</h3>
+      <details><summary data-i18n="faq_q1">كيف يعمل الشحن المباشر؟</summary><p data-i18n="faq_a1">تطلب المبلغ وتختار قناة الاستلام (Alipay أو WeChat Pay أو بنك صيني) وعملة الدفع (دينار أو دولار)، يقبل سيف الطلب بعد تأكيد مخزون اليوان، تدفع (BaridiMob/CCP للدينار، USDT TRC20 للدولار) وترفع إثبات الدفع، فيصل اليوان إلى حساب الاستلام الذي اخترته في الجزائر. بلا حد أدنى، والحد الأقصى ¥5,000 للطلب الواحد.</p></details>
+      <details><summary data-i18n="faq_q2">من يدير YuanSwap هنا؟</summary><p data-i18n="faq_a2">يديره سيف فرح من الجزائر — شحن مباشر وسوق P2P. للدعم: @Saif_Farah_bot.</p></details>
+      <details><summary data-i18n="faq_q3">هل المال هنا حقيقي؟</summary><p data-i18n="faq_a3">نعم — هذه نسخة حقيقية: الطلبات تصل إلى سيف، والدفع دينار حقيقي (أو دولار USDT TRC20)، واليوان يصل إلى حساب الاستلام الذي اخترته فعلاً. لا ترسل مالاً إلا بعد قبول سيف للطلب وظهور بيانات الدفع في البوت.</p></details>
+      <details><summary data-i18n="faq_q4">ما هي حدود الطلب؟</summary><p data-i18n="faq_a4">بلا حد أدنى — اطلب بأي مبلغ. الحد الأقصى ¥5,000 للطلب (≈ 200,000 دج) و200,000 دج في اليوم. المستخدم الجديد: ¥2,000 للطلب حتى 3 صفقات مكتملة.</p></details>
+      <details><summary data-i18n="faq_q5">ما هو أول طلب مجاني؟</summary><p data-i18n="faq_a5">أول طلب لك حتى ¥50 مجاني تماماً — مرة واحدة لكل مستخدم. إن كان طلبك أكبر من ¥50، تدفع الفرق فقط بالسعر العادي. سيف يتحمّل التكلفة كعرض تعريفي.</p></details>
+      <h4 data-i18n="scam_title">🛡️ مركز مكافحة الاحتيال</h4>
+      <ul>
+        <li data-i18n="scam_1">لن نطلب منك أبداً كلمة سر Alipay أو رمز تحقق أو عبارة استرداد.</li>
+        <li data-i18n="scam_2">لا تدفع أبداً للبائع مباشرة — الدينار يذهب لحساب الضمان (سيف) فقط.</li>
+        <li data-i18n="scam_3">تأكد دائماً أن البوت هو @YuanSwapbot بالضبط.</li>
+        <li data-i18n="scam_4">لا توجد «رسوم تحرير» ولا «دفعة ثانية» — أي طلب كهذا احتيال.</li>
+        <li data-i18n="scam_5">شككت في شيء؟ تواصل مع سيف: @Saif_Farah_bot</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== TOP-UP (direct DZD -> CNY, real) ===== -->
+  <section id="tab-topup" class="tab">
+    <h2 data-i18n="topup_title">💱 شحن مباشر — ادفع بالدينار أو الدولار، واستلم يوان</h2>
+    <div class="tier-table">
+      <div class="tier" data-tier="40.80"><span data-i18n="tier_small">أقل من ¥1,000</span><b>40.80</b></div>
+      <div class="tier active" data-tier="40.50"><span>¥1,000 – ¥4,999</span><b>40.50</b></div>
+      <div class="tier" data-tier="40.30"><span>¥5,000+</span><b>40.30</b></div>
+    </div>
+    <p class="hint" data-i18n="tier_hint">السعر يتغيّر تلقائياً حسب المبلغ. أول طلب حتى ¥50 مجاني — مرة واحدة.</p>
+
+    <!-- Pay currency: DZD (BaridiMob/CCP) or USD (USDT TRC20, pending Saif's confirmation) -->
+    <p class="field-label" data-i18n="pay_currency_label">💵 عملة الدفع — بأي عملة تدفع؟</p>
+    <div class="seg" id="payCurrencySeg">
+      <button data-pay="DZD" class="pay-cur active">💵 دينار DZD — BaridiMob/CCP</button>
+      <button data-pay="USD" class="pay-cur">$ دولار USD — USDT (TRC20)</button>
+    </div>
+    <p class="hint" id="usdRailNote" data-i18n="usd_rail_note">⚠️ مسار الدولار قيد التأكيد من سيف — الخيار الافتراضي USDT (TRC20)، والعنوان XXXX حتى يؤكده سيف. سعر الدولار المرجعي: 1 USD = ‏6.67 CNY (لقطة 2026-12-05) — السعر النهائي يثبّته سيف عند قبول الطلب.</p>
+
+    <label><span data-i18n="topup_amount">المبلغ باليوان (¥)</span>
+      <input id="topupCny" type="number" min="0" step="any" value="50" inputmode="decimal">
+    </label>
+    <div class="seg">
+      <button data-dir="CNY" class="dir active">🇨🇳 يوان CNY</button>
+      <button data-dir="PAY" class="dir" id="dirPayBtn">💵 دج DZD</button>
+    </div>
+
+    <!-- Payout rail picker (Binance-style segmented control) -->
+    <p class="field-label" data-i18n="rail_label">📥 قناة الاستلام — أين يصلك اليوان؟</p>
+    <div class="seg" id="railSeg">
+      <button data-rail="alipay" class="rail active">🅰️ Alipay</button>
+      <button data-rail="wechat" class="rail">💬 WeChat Pay</button>
+      <button data-rail="bank" class="rail">🏦 بنك صيني</button>
+    </div>
+
+    <!-- Alipay fields -->
+    <div id="railFieldsAlipay" class="rail-fields">
+      <label><span data-i18n="topup_alipay">حساب Alipay المستلم (ID أو رقم الهاتف)</span>
+        <input id="alipayId" type="text" placeholder="مثال: 138****1234 أو alipay ID" autocomplete="off">
+      </label>
+      <label><span data-i18n="topup_name">الاسم الحقيقي على حساب Alipay</span>
+        <input id="alipayName" type="text" placeholder="يجب أن يطابق اسم الحساب الموثّق" autocomplete="off">
+      </label>
+    </div>
+
+    <!-- WeChat Pay fields -->
+    <div id="railFieldsWechat" class="rail-fields hidden">
+      <label><span data-i18n="topup_wechat">حساب WeChat Pay المستلم (WeChat ID أو رقم الهاتف)</span>
+        <input id="wechatId" type="text" placeholder="مثال: WeChat ID أو رقم الهاتف" autocomplete="off">
+      </label>
+      <label><span data-i18n="topup_wechat_name">الاسم الحقيقي على حساب WeChat</span>
+        <input id="wechatName" type="text" placeholder="يجب أن يطابق اسم الحساب الموثّق" autocomplete="off">
+      </label>
+    </div>
+
+    <!-- Chinese bank fields -->
+    <div id="railFieldsBank" class="rail-fields hidden">
+      <label><span data-i18n="topup_bank_name">الاسم القانوني لصاحب الحساب البنكي</span>
+        <input id="bankName" type="text" placeholder="الاسم الكامل كما في البنك" autocomplete="off">
+      </label>
+      <label><span data-i18n="topup_bank_account">رقم الحساب البنكي</span>
+        <input id="bankAccount" type="text" placeholder="رقم الحساب" autocomplete="off" inputmode="numeric">
+      </label>
+      <label><span data-i18n="topup_bank_bank">اسم البنك</span>
+        <input id="bankBankName" type="text" placeholder="مثال: Bank of China" autocomplete="off">
+      </label>
+      <label><span data-i18n="topup_bank_swift">SWIFT / BIC</span>
+        <input id="bankSwift" type="text" placeholder="مثال: BKCHCNBJ" autocomplete="off">
+      </label>
+      <label><span data-i18n="topup_bank_cnaps">CNAPS (رمز المقاصة الصيني)</span>
+        <input id="bankCnaps" type="text" placeholder="رمز CNAPS للفرع" autocomplete="off" inputmode="numeric">
+      </label>
+    </div>
+    <button id="calcTopupBtn" class="primary" data-i18n="topup_calc">احسب — Calculate</button>
+    <div id="topupCard" class="card hidden"></div>
+    <button id="startTopupBtn" class="primary hidden" data-i18n="topup_start">📩 أرسل الطلب إلى سيف</button>
+
+    <!-- Real order tracking: pending accept -> pay -> proof -> complete -->
+    <div id="topupTrack" class="hidden">
+      <h3 data-i18n="track_title">📦 تتبّع الطلب</h3>
+      <p id="topupOrderId"></p>
+      <ol id="topupStages" class="stages"></ol>
+      <p class="hint" data-i18n="track_note">سيف يؤكد الطلب في محادثة البوت (@YuanSwapbot) بعد التحقق من مخزون اليوان — لا تدفع أي دينار قبل ظهور بيانات الدفع هناك.</p>
+      <div class="card pay-details" id="payDetailsMasked">
+        <h4 data-i18n="pay_details_title">💳 بيانات الدفع — تُستبدل بالقيم الحقيقية عندما يجهّزها سيف</h4>
+        <p>BaridiMob: <b>XXXX</b> · CCP RIP: <b>XXXX</b></p>
+        <p>USDT (TRC20): <b>XXXX</b> <span data-i18n="pay_details_usd_flag">— مسار الدولار قيد التأكيد من سيف.</span></p>
+        <p class="hint" data-i18n="pay_details_hint">لا ترسل أي مبلغ قبل أن يؤكد سيف الطلب وتظهر بيانات الدفع الحقيقية في البوت.</p>
+      </div>
+      <div id="topupReceipt" class="card hidden"></div>
+      <button id="shareReceiptBtn" class="primary hidden" data-i18n="receipt_share">📤 شارك الإيصال</button>
+      <p id="shareResult" class="hint"></p>
+    </div>
+  </section>
+
+  <!-- ===== MARKET (P2P order book — starts empty) ===== -->
+  <section id="tab-market" class="tab">
+    <h2 data-i18n="market_title">🤝 سوق P2P — شراء وبيع اليوان</h2>
+    <div class="seg">
+      <button data-side="buy" class="side active buy-side" data-i18n="market_buy">🟢 شراء يوان</button>
+      <button data-side="sell" class="side sell-side" data-i18n="market_sell">🔴 بيع يوان</button>
+    </div>
+    <div class="seg filters">
+      <button data-filter="cheapest" class="filter active" data-i18n="filter_cheapest">الأرخص أولاً</button>
+      <button data-filter="verified" class="filter" data-i18n="filter_verified">الموثّقون فقط</button>
+      <button data-filter="all" class="filter" data-i18n="filter_all">الكل</button>
+    </div>
+    <p class="hint" data-i18n="market_note">الترتيب بالسعر دائماً. عرض الشركة مثبّت في الأعلى وموسوم بوضوح. السوق يبدأ فارغاً بصدق — الإعلانات هنا حقيقية فقط.</p>
+    <div id="companyAd" class="ad company-ad"></div>
+    <div id="orderBook" class="order-book"></div>
+    <div id="marketEmpty" class="card" data-i18n="market_empty">لا توجد إعلانات بعد — كن أول من ينشر إعلاناً في السوق.</div>
+    <button class="primary" data-goto="create" data-i18n="market_create">＋ انشر إعلاناً</button>
+    <p class="hint" data-i18n="market_escrow">الضمان: المشتري يحوّل الدينار إلى حساب سيف (BaridiMob/CCP) — لا إلى البائع مباشرة أبداً. يُفرج عنه بعد تأكيد وصول اليوان أو تلقائياً بعد ساعتين بلا نزاع.</p>
+  </section>
+
+  <!-- ===== CREATE AD ===== -->
+  <section id="tab-create" class="tab">
+    <h2 data-i18n="create_title">＋ إنشاء إعلان P2P</h2>
+    <div class="seg">
+      <button data-adtype="sell" class="adtype active" data-i18n="create_sell">أبيع يواناً</button>
+      <button data-adtype="buy" class="adtype" data-i18n="create_buy">أشتري يواناً</button>
+    </div>
+    <label><span data-i18n="create_price">السعر (دج / ¥1)</span>
+      <input id="adPrice" type="number" min="0" step="0.01" value="40.20" inputmode="decimal">
+    </label>
+    <label><span data-i18n="create_amount">الكمية المتاحة (¥)</span>
+      <input id="adAmount" type="number" min="0" step="any" value="1000" inputmode="decimal">
+    </label>
+    <label><span data-i18n="create_min">الحد الأدنى للصفقة (¥)</span>
+      <input id="adMin" type="number" min="0" step="any" value="100" inputmode="decimal">
+    </label>
+    <label><span data-i18n="create_max">الحد الأقصى للصفقة (¥)</span>
+      <input id="adMax" type="number" min="0" step="any" value="5000" inputmode="decimal">
+    </label>
+    <p class="hint" data-i18n="create_ref">السعر المرجعي اليوم: الشركة 40.50 · نطاق Binance P2P ‏39.35–40.68 · رسم المنفّذ 0.5% (50–500 دج)، الصانع 0%.</p>
+    <button id="publishAdBtn" class="primary" data-i18n="create_publish">📢 انشر إعلاني</button>
+    <div id="adResult" class="card hidden"></div>
+  </section>
+
+  <!-- ===== MY ORDERS ===== -->
+  <section id="tab-order" class="tab">
+    <h2 data-i18n="orders_title">📦 طلباتي</h2>
+    <div class="seg">
+      <button data-ostatus="all" class="ofilter active" data-i18n="orders_all">الكل</button>
+      <button data-ostatus="active" class="ofilter" data-i18n="orders_active">نشطة</button>
+      <button data-ostatus="completed" class="ofilter" data-i18n="orders_done">مكتملة</button>
+    </div>
+    <div id="ordersEmpty" class="card" data-i18n="orders_empty">لا توجد طلبات بعد — اطلب من تبويب الشحن أو السوق. طلباتك الحقيقية تظهر هنا مع التتبّع.</div>
+    <ul id="ordersList" class="orders"></ul>
+  </section>
+
+  <!-- ===== AGENTS / REFERRAL ===== -->
+  <section id="tab-agents" class="tab">
+    <h2 data-i18n="agents_title">🎁 الإحالة والوكلاء</h2>
+    <div class="card">
+      <h3 data-i18n="agents_code">كودي الخاص</h3>
+      <p class="big"><span id="myRefCode">—</span></p>
+      <p class="hint">t.me/YuanSwapbot?start=<span id="myRefLink">—</span></p>
+      <p class="hint" data-i18n="agents_code_hint">افتح التطبيق من داخل تيليغرام لعرض كود الإحالة الخاص بك.</p>
+      <button id="copyRefBtn" class="primary" data-i18n="agents_copy">📋 نسخ رابط الإحالة</button>
+      <p id="copyResult" class="hint"></p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="agents_stats">إحالاتي (أرقام حقيقية فقط)</h3>
+      <div class="counter-grid">
+        <div><span class="counter-num" id="refInvited">0</span><span class="counter-label" data-i18n="agents_invited">مدعوون</span></div>
+        <div><span class="counter-num" id="refActive">0</span><span class="counter-label" data-i18n="agents_active">أكملوا أول طلب</span></div>
+        <div><span class="counter-num" id="refEarned">0 دج</span><span class="counter-label" data-i18n="agents_earned">مكافأة مستحقة</span></div>
+      </div>
+      <p class="hint" data-i18n="agents_levels">المستويات: مُحيل 100 دج/مدعو نشط · نشط (10 مدعوين) 150 دج + 0.1% لـ 90 يوماً · وكيل (50 مدعواً + موافقة سيف) 0.3% حجم + 200 دج/نشط.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="agents_board">🏆 لوحة المتصدرين (أسبوعية)</h3>
+      <p class="hint" data-i18n="agents_board_empty">لا متصدرين بعد — تُعرض هنا أرقام حقيقية فقط من السجلّ. لا أرقام مختلقة أبداً.</p>
+      <ol id="leaderboard" class="leaderboard"></ol>
+    </div>
+    <div class="card">
+      <h3 data-i18n="agents_apply">🤝 قدّم كوكيل</h3>
+      <p data-i18n="agents_apply_text">وكلاء التسويق (أفراد وشركات) يجلبون المستخدمين مقابل عمولة. سيف يوافق على كل وكيل فردياً.</p>
+      <button id="applyAgentBtn" class="primary" data-i18n="agents_apply_btn">قدّم طلب وكيل</button>
+      <p id="applyResult" class="hint"></p>
+      <p class="hint" data-i18n="agents_rules">قواعد الوكيل: ممنوع الوعود الكاذبة («اربح»، «مضمون 100%»)، ممنوع الرسائل الجماعية العشوائية، ممنوع انتحال صفة الشركة. مخالفة واحدة مثبتة = إيقاف العمولة + إلغاء الوكالة.</p>
+    </div>
+  </section>
+
+  <!-- ===== FEED ===== -->
+  <section id="tab-feed" class="tab">
+    <h2 data-i18n="feed_title">📰 الخلاصة — الطلبات العامة</h2>
+    <div class="card">
+      <h3 data-i18n="feed_card">بطاقة السعر اليومية — قابلة للمشاركة</h3>
+      <p id="dailyCard" class="daily-card">¥1 = 40.50 دج (الشركة) | أفضل P2P: 40.20 | المرجع: 39.35–40.68 | ▲ +0.30 عن الأمس — 2026-12-05</p>
+      <button id="shareDailyBtn" class="primary" data-i18n="feed_share">📤 شارك بطاقة اليوم</button>
+      <p id="shareDailyResult" class="hint"></p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="feed_list">خلاصة الطلبات العامة</h3>
+      <p class="hint" data-i18n="feed_empty">لا طلبات عامة بعد — تُنشر هنا الطلبات بموافقة صريحة من أصحابها فقط (الاسم الأول + أول حرف فقط). كن الأول.</p>
+      <ul id="feedList" class="feed"></ul>
+    </div>
+    <div class="card">
+      <h3 data-i18n="feed_receipts">سجلّ الإيصالات العام</h3>
+      <p class="hint" data-i18n="feed_receipts_empty">أرقام طلبات متسلسلة (YS-0001…) مع الحالة والمبلغ — بلا أسماء. لا طلبات بعد.</p>
+      <ul id="receiptLog" class="feed"></ul>
+    </div>
+  </section>
+
+  <footer>
+    <p data-i18n="footer_1">يديره سيف فرح — الجزائر | @Saif_Farah_bot</p>
+    <p data-i18n="footer_2">Mini App حقيقية — النسخة الجديدة (Binance-style) · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp</p>
+  </footer>
+</div>
+
+<!-- ===== BOTTOM NAV (Binance-style) ===== -->
+<nav id="bottomNav">
+  <button data-tab="home" class="active">🏠<span data-i18n="nav_home">الرئيسية</span></button>
+  <button data-tab="market">🤝<span data-i18n="nav_market">السوق</span></button>
+  <button data-tab="topup" class="nav-cta">💱<span data-i18n="nav_topup">اشحن</span></button>
+  <button data-tab="order">📦<span data-i18n="nav_orders">طلباتي</span></button>
+  <button data-tab="agents">🎁<span data-i18n="nav_agents">الوكلاء</span></button>
+  <button id="moreBtn">⋯<span data-i18n="nav_more">المزيد</span></button>
+</nav>
+
+<!-- More sheet: feed + create -->
+<div id="moreSheet" class="hidden">
+  <button data-tab="feed">📰 <span data-i18n="nav_feed">الخلاصة</span></button>
+  <button data-tab="create">＋ <span data-i18n="nav_create">انشر إعلاناً</span></button>
+  <button id="moreClose">✕ <span data-i18n="nav_close">إغلاق</span></button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
