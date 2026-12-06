@@ -9,7 +9,7 @@
    condition to activate. Promo wording ("trial order" / "طلب تجريبي")
    is the promo's own wording — the PLATFORM itself is never presented
    as a test version.
-   USD rate 1 USD = 6.67 CNY (snapshot 2026-12-05, provisional until the admin confirms).
+   USD rate 1 USD = 6.67 CNY (provisional reference until the admin confirms).
    MASKING RULE: The admin's payment details are the literal placeholder "XXXX".
    QR top-up: The admin's payment QR is a labelled PLACEHOLDER in the HTML —
    never a real or invented payment QR. User QR uploads are attached to the
@@ -46,7 +46,7 @@
     bank: ["bankName", "bankAccount", "bankBankName", "bankSwift", "bankCnaps"],
   };
 
-  var USD_CNY_RATE = 6.67;      // 1 USD = 6.67 CNY, mid-market snapshot 2026-12-05
+  var USD_CNY_RATE = 6.67;      // 1 USD = 6.67 CNY, provisional reference
   var USD_RATE_CONFIRMED = false; // provisional until the admin confirms the USD rail
   var USDT_TRC20_ADDRESS = "XXXX"; // masked placeholder — the admin provides the real address
   var ADMIN_BARIDIMOB = "XXXX";   // masked placeholder — the admin provides the real number
@@ -81,7 +81,30 @@
   ];
 
   var tg = (window.Telegram && window.Telegram.WebApp) || null;
-  if (tg) { try { tg.ready(); tg.expand(); } catch (e) { /* outside Telegram */ } }
+  /* Mini Apps 2.0 (Bot API 8.0): fullscreen best-effort on launch.
+     requestFullscreen() is guarded (old clients lack it); if it fails
+     or the app reports fullscreenFailed, fall back to expand(). The
+     header/background colours match the app background (#FBFAF7) so
+     the top blends in fullscreen; #app's top padding already honours
+     env(safe-area-inset-top). */
+  function applyFullscreenChrome() {
+    try { if (tg && typeof tg.setHeaderColor === "function") tg.setHeaderColor("#FBFAF7"); } catch (e) { /* optional */ }
+    try { if (tg && typeof tg.setBackgroundColor === "function") tg.setBackgroundColor("#FBFAF7"); } catch (e) { /* optional */ }
+  }
+  if (tg) {
+    try {
+      tg.ready();
+      if (typeof tg.onEvent === "function") {
+        tg.onEvent("fullscreenFailed", function () { try { tg.expand(); } catch (e) { /* noop */ } });
+      }
+      if (typeof tg.requestFullscreen === "function") {
+        try { tg.requestFullscreen(); } catch (e) { try { tg.expand(); } catch (e2) { /* noop */ } }
+        applyFullscreenChrome();
+      } else {
+        tg.expand();
+      }
+    } catch (e) { /* outside Telegram */ }
+  }
 
   function $(id) { return document.getElementById(id); }
   function fmt(n) { return Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
@@ -102,41 +125,53 @@
   var STRINGS = {
     ar: {
       nav_home: "الرئيسية", nav_market: "السوق", nav_topup: "اشحن", nav_orders: "طلباتي",
-      nav_agents: "الوكلاء", nav_more: "المزيد",
+      nav_agents: "الوكلاء", nav_wallet: "محفظتي", nav_more: "المزيد",
+      wallet_tab_sub: "أرصدتك وتاريخ طلباتك — اليوان يصل مباشرة إلى حساب الاستلام الذي تختاره.", trust_1: "الدينار عند admin حتى وصول اليوان", trust_2: "نسخة حقيقية — طلباتك تصل إلى admin", trust_3: "إلغاء مجاني قبل الدفع", more_faq: "الأسئلة الشائعة", more_antiscam: "مكافحة الاحتيال", more_language: "اللغة", more_about: "عن YuanSwap", more_homescreen: "أضف إلى الشاشة الرئيسية", homescreen_added: "تمت الإضافة إلى الشاشة الرئيسية ✓", homescreen_unsupported: "إضافة إلى الشاشة الرئيسية غير مدعومة في هذا التطبيق — افتح التطبيق من تيليغرام.",
       nav_feed: "الخلاصة", nav_create: "انشر إعلاناً", nav_close: "إغلاق",
       brand_sub: "سوق اليوان P2P · الجزائر",
       real_note: "نسخة حقيقية — طلباتك تصل إلى admin مباشرة، والدفع دينار حقيقي (BaridiMob/CCP) أو دولار (USDT TRC20)، واليوان يصل إلى حساب الاستلام الذي تختاره (Alipay / WeChat Pay / بنك صيني).",
-      ticker_company: "الشركة", ticker_p2p: "أفضل P2P", ticker_ref: "المرجع",
-      ticker_src: "لقطة أسعار حقيقية",
+      ticker_company: "الشركة",
+      ticker_live: "أسعار السوق المباشرة في البوت: /rates",
       mq_1: "¥1 = 40.50 دج · سعر الشركة",
-      mq_2: "أفضل P2P: 40.20 دج/¥",
-      mq_3: "المرجع: 39.35–40.68",
+      mq_2: "أسعار الشركة: 40.80 / 40.50 / 40.30 حسب المبلغ",
+      mq_3: "أسعار السوق المباشرة في البوت — /rates",
       mq_4: "طلب تجريبي مجاني ¥1 — كل إحالة = ¥1 مجاني",
       mq_5: "ادفع بالدينار عبر BaridiMob / CCP — واستلم اليوان على Alipay أو WeChat Pay أو بنك صيني",
       mq_6: "الضمان: الدينار عند admin حتى وصول اليوان",
       hero_label: "سعر اليوم — ¥1 =", hero_cur: "دج", hero_sub: "الشركة · سعر مثبّت 30 دقيقة · إلغاء مجاني قبل الدفع",
       cta_topup: "اشحن يوان", cta_market: "سوق P2P",
       trial_title: "طلب تجريبي مجاني ¥1 — كل إحالة = ¥1",
-      trial_text: "جرّب الخدمة بلا مخاطرة: كل إحالة ناجحة تمنحك طلباً تجريبياً ¥1 مجانياً (بقيمة 40 دج) — بلا حد، وكلما دعوت أكثر حصلت على أكثر. admin يتحمّل التكلفة كعرض تعريفي.",
+      trial_text: "جرّب الخدمة بلا مخاطرة: كل إحالة ناجحة تضيف ¥1 إلى رصيد يوان محفظتك (بقيمة 40 دج) — بلا حد، وكلما دعوت أكثر حصلت على أكثر. admin يتحمّل التكلفة كعرض تعريفي.",
       trial_cta: "ابدأ طلبك التجريبي",
-      trial_credits: "لديك {n} طلب تجريبي مجاني ¥1 — ابدأ طلبك الآن.",
-      trial_no_credits: "لا طلبات تجريبية بعد — ادعُ صديقاً عبر رابطك: كل إحالة = طلب تجريبي ¥1 مجاني (بقيمة 40 دج).",
-      trial_how: "كيف تحصل عليه؟ كل شخص ينضم عبر رابطك = طلب تجريبي ¥1 مجاني لك (بقيمة 40 دج) — بلا حد وبلا شروط دفع.",
+      trial_static: "كل إحالة ناجحة = ¥1 في رصيد يوان محفظتك — يُستعمل في الطلبات في البوت.",
+      trial_refs_static: "رصيدك التجريبي يُحفظ في البوت — تحقّق منه في /wallet.",
+      trial_no_credits: "لا يوان تجريبي بعد — ادعُ صديقاً عبر رابطك: كل إحالة = ¥1 في رصيد يوان محفظتك (بقيمة 40 دج).",
+      trial_how: "كيف تحصل عليه؟ كل شخص ينضم عبر رابطك = ¥1 في رصيد يوان محفظتك (بقيمة 40 دج) — بلا حد وبلا شروط دفع.",
       trial_share_ref: "شارك رابط الإحالة",
       trial_share_site: "شارك رابط الموقع",
-      trial_refs: "إحالات ناجحة: {n} · طلبات تجريبية مجانية: {r}",
       trial_shared: "تمت مشاركة الرابط — شكراً لنشرك YuanSwap!",
       trial_share_no_code: "افتح التطبيق من داخل تيليغرام أولاً لعرض رابط الإحالة الخاص بك — أو شارك رابط الموقع.",
-      wallet_referral: "رصيدك التجريبي: {r} × ¥1 مجاني (بقيمة {v} دج) — 40 دج لكل إحالة",
       invite_title: "ادعُ أصدقاءك",
-      invite_text: "كل صديق ينضم عبر رابطك = طلب تجريبي ¥1 مجاني لك (بقيمة 40 دج) — بلا حد. شارك رابطك في كل مكان.",
+      invite_text: "كل صديق ينضم عبر رابطك = ¥1 في رصيد يوان محفظتك (بقيمة 40 دج) — بلا حد. يستحق بعد 24 ساعة + تفاعل ثانٍ، ويُستعمل في الطلبات فقط. شارك رابطك في كل مكان.",
       invite_share: "شارك رابط الدعوة",
       invite_ideas_title: "أفكار سهلة للترويج",
       invite_idea_1: "شارك رابطك مع عائلتك وأصدقائك في تيليغرام وواتساب.",
       invite_idea_2: "انشر بطاقة السعر اليومية من تبويب الخلاصة — السعر يجذب الانتباه.",
-      invite_idea_3: "كل إحالة ناجحة تظهر في رصيدك التجريبي فوراً — تابع تقدّمك هنا.",
-      footer_promo: "شارك YuanSwap مع أصدقائك — كل إحالة = طلب تجريبي ¥1 مجاني (بقيمة 40 دج).",
-      wallet_title: "محفظتي", wallet_hint: "أرصدتك هنا 0 حتى تكمل أول طلب — اليوان يصل مباشرة إلى حساب الاستلام الذي تختاره (Alipay / WeChat Pay / بنك صيني)، والدينار لا يُحفظ هنا.",
+      invite_idea_3: "كل إحالة ناجحة تضاف إلى رصيد يوان محفظتك — تحقّق منه في البوت: /wallet.",
+      footer_promo: "شارك YuanSwap مع أصدقائك — كل إحالة = ¥1 في رصيد يوان محفظتك.",
+      wallet_title: "محفظتي", wallet_hint: "أرصدتك الحقيقية في البوت فقط — هذا التطبيق لا يعرض أي مبلغ أبداً. اضغط «افتح محفظتي» لعرضها في البوت.",
+      wallet_open_tab: "افتح محفظتي",
+      wallet_tab_title: "محفظتي", wallet_tab_balances_title: "أرصدتك (DZD · CNY · USDT TRC20)",
+      wallet_tab_bot_truth: "أرصدتك تُحفظ في البوت فقط — هذا التطبيق لا يعرض أي مبلغ أبداً، لأن الأرقام المحلية قابلة للتزوير. اضغط الزر لعرض محفظتك الحقيقية في البوت.",
+      wallet_show_in_bot: "عرض محفظتي في البوت",
+      wallet_tab_add_title: "شحن المحفظة", wallet_tab_add_text: "ادفع من BaridiMob / CCP أو حوّل USDT (TRC20) — admin يؤكد الإيداع من كشفه الخاص قبل أن يُضاف الرصيد.",
+      wallet_add_dzd: "شحن بالدينار (BaridiMob / CCP)", wallet_add_usdt: "شحن USDT (TRC20)",
+      wallet_tab_withdraw_title: "سحب من المحفظة", wallet_tab_withdraw_text: "السحب من الأموال المدفوعة فقط وبعد تأكيد التوثيق — رصيد ¥1 التجريبي يُستعمل في الطلبات فقط ولا يُسحب أبداً.",
+      wallet_withdraw: "طلب سحب", wallet_tab_rules_title: "قواعد المحفظة",
+      wallet_rule_1: "كل إحالة ناجحة = ¥1 في رصيد يوان المحفظة — تُستعمل في الطلبات فقط، ولا تُسحب ولا تُباع في P2P.",
+      wallet_rule_2: "¥1 التجريبي يستحق بعد 24 ساعة + تفاعل ثانٍ من المدعو.",
+      wallet_rule_3: "الدفع من المحفظة: يوان المحفظة يُخصم أولاً من الرصيد التجريبي ثم المدفوع.",
+      wallet_rule_4: "السجلّ الكامل (كل إيداع وسحب وطلب) يظهر في البوت: /wallet",
       wallet_received: "يوان مستلم حتى الآن: ", wallet_orders: "طلبات مكتملة: ",
       counters_title: "السوق الآن", counter_orders: "طلبات مكتملة", counter_volume: "يوان منقول", counter_time: "متوسط التنفيذ",
       counters_best_buy: "أفضل شراء P2P", counters_best_sell: "أفضل بيع P2P",
@@ -148,7 +183,7 @@
       faq_q2: "من يدير YuanSwap هنا؟", faq_a2: "يديره admin من الجزائر — شحن مباشر وسوق P2P. للدعم: راسل admin عبر البوت.",
       faq_q3: "هل المال هنا حقيقي؟", faq_a3: "نعم — هذه نسخة حقيقية: الطلبات تصل إلى admin، والدفع دينار حقيقي (أو دولار USDT TRC20)، واليوان يصل إلى حساب الاستلام الذي اخترته فعلاً. لا ترسل مالاً إلا بعد قبول admin للطلب وظهور بيانات الدفع في البوت.",
       faq_q4: "ما هي حدود الطلب؟", faq_a4: "بلا حد أدنى — اطلب بأي مبلغ. الحد الأقصى ¥5,000 للطلب (≈ 200,000 دج) و200,000 دج في اليوم. المستخدم الجديد: ¥2,000 للطلب حتى 3 صفقات مكتملة.",
-      faq_q5: "ما هو الطلب التجريبي المجاني ¥1؟", faq_a5: "مع كل إحالة ناجحة تحصل على طلب تجريبي ¥1 مجاني (بقيمة 40 دج) — بلا حد وبلا شروط دفع. شارك رابط الإحالة الخاص بك؛ عندما ينضم شخص عبر رابطك يُضاف طلب تجريبي ¥1 مجاني إلى رصيدك. إن كان طلبك أكبر من ¥1، تدفع الفرق فقط بالسعر العادي. admin يتحمّل التكلفة كعرض تعريفي.",
+      faq_q5: "ما هو الطلب التجريبي المجاني ¥1؟", faq_a5: "مع كل إحالة ناجحة يُضاف ¥1 إلى رصيد يوان محفظتك (بقيمة 40 دج) — بلا حد وبلا شروط دفع. شارك رابط الإحالة الخاص بك؛ عندما ينضم شخص عبر رابطك يُضاف ¥1 إلى رصيد يوان محفظتك. إن كان طلبك أكبر من ¥1، تدفع الفرق فقط بالسعر العادي. admin يتحمّل التكلفة كعرض تعريفي.",
       scam_title: "مركز مكافحة الاحتيال",
       scam_1: "لن نطلب منك أبداً كلمة سر Alipay أو رمز تحقق أو عبارة استرداد.",
       scam_2: "لا تدفع أبداً للبائع مباشرة — الدينار يذهب لحساب الضمان (admin) فقط.",
@@ -163,7 +198,7 @@
       tier_tag_1: "البداية", tier_tag_2: "الأكثر شيوعاً", tier_tag_3: "أفضل سعر",
       pay_currency_label: "عملة الدفع — بأي عملة تدفع؟",
       pay_dzd: "دينار DZD — BaridiMob / CCP", pay_usd: "دولار USD — USDT (TRC20)",
-      usd_rail_note: "مسار الدولار قيد التأكيد من admin — الخيار الافتراضي USDT (TRC20)، والعنوان XXXX حتى يؤكده admin. سعر الدولار المرجعي: 1 USD = ‏6.67 CNY (لقطة 2026-12-05) — السعر النهائي يثبّته admin عند قبول الطلب.",
+      usd_rail_note: "مسار الدولار قيد التأكيد من admin — الخيار الافتراضي USDT (TRC20)، والعنوان XXXX حتى يؤكده admin. سعر الدولار المرجعي: 1 USD = ‏6.67 CNY — السعر النهائي يثبّته admin عند قبول الطلب.",
       conv_from: "تدفع", conv_to: "تستلم",
       conv_pay_hint: "اكتب المبلغ — أو اختر مبلغاً سريعاً بالأسفل",
       conv_receive_on: "على", conv_rate: "السعر:", conv_fee: "رسوم 0 دج",
@@ -208,20 +243,20 @@
       market_buy: "شراء يوان", market_sell: "بيع يوان",
       filter_cheapest: "الأرخص أولاً", filter_all: "الكل",
       market_note: "الترتيب بالسعر دائماً. عرض الشركة مثبّت في الأعلى وموسوم بوضوح. السوق يبدأ فارغاً بصدق — الإعلانات هنا حقيقية فقط.",
-      market_create: "انشر إعلاناً",
+      market_create: "انشر إعلاناً", market_alert: "تنبيه سعر",
       market_empty: "لا توجد إعلانات بعد — كن أول من ينشر إعلاناً في السوق.",
       market_escrow: "الضمان: المشتري يحوّل الدينار إلى حساب admin (BaridiMob/CCP) — لا إلى البائع مباشرة أبداً. يُفرج عنه بعد تأكيد وصول اليوان أو تلقائياً بعد ساعتين بلا نزاع.",
       create_title: "إنشاء إعلان P2P", create_sell: "أبيع يواناً", create_buy: "أشتري يواناً",
       create_price: "السعر (دج / ¥1)", create_amount: "الكمية المتاحة (¥)",
       create_min: "الحد الأدنى للصفقة (¥)", create_max: "الحد الأقصى للصفقة (¥)",
-      create_ref: "السعر المرجعي اليوم: الشركة 40.50 · نطاق Binance P2P ‏39.35–40.68 · رسم المنفّذ 0.5% (50–500 دج)، الصانع 0%.",
+      create_ref: "أسعار الشركة: 40.80 / 40.50 / 40.30 حسب المبلغ · رسم المنفّذ 0.5% (50–500 دج)، الصانع 0% — أسعار السوق المباشرة في البوت: /rates.",
       create_publish: "انشر إعلاني",
       orders_title: "طلباتي", orders_all: "الكل", orders_active: "نشطة", orders_done: "مكتملة",
       orders_empty: "لا توجد طلبات بعد — اطلب من تبويب الشحن أو السوق. طلباتك الحقيقية تظهر هنا مع التتبّع.",
       agents_title: "الإحالة والوكلاء", agents_code: "كودي الخاص", agents_copy: "نسخ رابط الإحالة",
       agents_code_hint: "افتح التطبيق من داخل تيليغرام لعرض كود الإحالة الخاص بك.",
       agents_stats: "إحالاتي (أرقام حقيقية فقط)", agents_invited: "مدعوون", agents_active: "أكملوا أول طلب", agents_earned: "مكافأة مستحقة",
-      agents_levels: "المستويات: كل إحالة = طلب تجريبي ¥1 مجاني (بقيمة 40 دج) · نشط (10 مدعوين) 150 دج + 0.1% لـ 90 يوماً · وكيل (50 مدعواً + موافقة admin) 0.3% حجم + 200 دج/نشط.",
+      agents_levels: "كل إحالة ناجحة = ¥1 في رصيد يوان محفظتك. مستويات الوكلاء والعمولات تُعلن لاحقاً من admin في البوت — لا أرقام هنا بعد.",
       agents_board: "لوحة المتصدرين (أسبوعية)",
       agents_board_empty: "لا متصدرين بعد — تُعرض هنا أرقام حقيقية فقط من السجلّ. لا أرقام مختلقة أبداً.",
       agents_apply: "قدّم كوكيل", agents_apply_text: "وكلاء التسويق (أفراد وشركات) يجلبون المستخدمين مقابل عمولة. admin يوافق على كل وكيل فردياً.",
@@ -238,41 +273,53 @@
     },
     en: {
       nav_home: "Home", nav_market: "Market", nav_topup: "Top up", nav_orders: "My orders",
-      nav_agents: "Agents", nav_more: "More",
+      nav_agents: "Agents", nav_wallet: "My wallet", nav_more: "More",
+      wallet_tab_sub: "Your balances and order history — CNY goes straight to the payout account you choose.", trust_1: "Your DZD stays with the admin until the CNY arrives", trust_2: "Real version — your orders reach the admin", trust_3: "Free cancel before payment", more_faq: "FAQ", more_antiscam: "Anti-scam centre", more_language: "Language", more_about: "About YuanSwap", more_homescreen: "Add to home screen", homescreen_added: "Added to your home screen ✓", homescreen_unsupported: "Add to home screen isn't supported in this app — open the app from Telegram.",
       nav_feed: "Feed", nav_create: "Post an ad", nav_close: "Close",
       brand_sub: "CNY P2P market · Algeria",
       real_note: "Real version — your orders go straight to the admin; payment is real DZD (BaridiMob/CCP) or USD (USDT TRC20), and CNY arrives in the payout account you choose (Alipay / WeChat Pay / Chinese bank).",
-      ticker_company: "Company", ticker_p2p: "Best P2P", ticker_ref: "Reference",
-      ticker_src: "real price snapshot",
+      ticker_company: "Company",
+      ticker_live: "Live market prices in the bot: /rates",
       mq_1: "¥1 = 40.50 DZD · Company rate",
-      mq_2: "Best P2P: 40.20 DZD/¥",
-      mq_3: "Reference: 39.35–40.68",
+      mq_2: "Company rates: 40.80 / 40.50 / 40.30 by amount",
+      mq_3: "Live market prices in the bot — /rates",
       mq_4: "Free ¥1 trial order — every referral earns ¥1 free",
       mq_5: "Pay in DZD via BaridiMob / CCP — receive CNY on Alipay, WeChat Pay or a Chinese bank",
       mq_6: "Escrow: your DZD stays with the admin until the CNY arrives",
       hero_label: "Today's rate — ¥1 =", hero_cur: "DZD", hero_sub: "Company · price locked 30 min · free cancel before payment",
       cta_topup: "Top up CNY", cta_market: "P2P Market",
       trial_title: "Free ¥1 trial order — every referral earns ¥1",
-      trial_text: "Try the service risk-free: every successful referral earns you one free ¥1 trial order (worth 40 DZD) — no limit, the more you invite, the more you get. The admin covers the cost as an introductory offer.",
+      trial_text: "Try the service risk-free: every successful referral adds ¥1 to your CNY wallet balance (worth 40 DZD) — no limit, the more you invite, the more you get. The admin covers the cost as an introductory offer.",
       trial_cta: "Start your trial order",
-      trial_credits: "You have {n} free ¥1 trial orders — start your order now.",
-      trial_no_credits: "No trial orders yet — invite a friend through your link: every referral = one free ¥1 trial order (worth 40 DZD).",
-      trial_how: "How do you earn it? Everyone who joins through your link = one free ¥1 trial order for you (worth 40 DZD) — no limit, no payment conditions.",
+      trial_static: "Every successful referral = ¥1 in your CNY wallet balance — usable for orders in the bot.",
+      trial_refs_static: "Your trial balance is kept in the bot — check it in /wallet.",
+      trial_no_credits: "No trial CNY yet — invite a friend through your link: every referral = ¥1 in your CNY wallet balance (worth 40 DZD).",
+      trial_how: "How do you earn it? Everyone who joins through your link = ¥1 in your CNY wallet balance (worth 40 DZD) — no limit, no payment conditions.",
       trial_share_ref: "Share referral link",
       trial_share_site: "Share site link",
-      trial_refs: "Successful referrals: {n} · free trial orders: {r}",
       trial_shared: "Link shared — thank you for spreading YuanSwap!",
       trial_share_no_code: "Open the app from inside Telegram first to see your referral link — or share the site link.",
-      wallet_referral: "Your trial balance: {r} × ¥1 free (worth {v} DZD) — 40 DZD per referral",
       invite_title: "Invite your friends",
-      invite_text: "Every friend who joins through your link = one free ¥1 trial order for you (worth 40 DZD) — no limit. Share your link everywhere.",
+      invite_text: "Every friend who joins through your link = ¥1 in your CNY wallet balance (worth 40 DZD) — no limit. It vests after 24 hours + a second interaction, and is usable for orders only. Share your link everywhere.",
       invite_share: "Share invite link",
       invite_ideas_title: "Easy promotion ideas",
       invite_idea_1: "Share your link with family and friends on Telegram and WhatsApp.",
       invite_idea_2: "Post the daily price card from the Feed tab — the rate catches attention.",
-      invite_idea_3: "Every successful referral shows in your trial balance right away — track your progress here.",
-      footer_promo: "Share YuanSwap with your friends — every referral = one free ¥1 trial order (worth 40 DZD).",
-      wallet_title: "My wallet", wallet_hint: "Your balances here are 0 until your first completed order — CNY goes straight to the payout account you choose (Alipay / WeChat Pay / Chinese bank), and no DZD is held here.",
+      invite_idea_3: "Every successful referral is added to your CNY wallet balance — check it in the bot: /wallet.",
+      footer_promo: "Share YuanSwap with your friends — every referral = ¥1 in your CNY wallet balance.",
+      wallet_title: "My wallet", wallet_hint: "Your real balances live in the bot only — this app never shows any amount. Tap “Open my wallet” to see them in the bot.",
+      wallet_open_tab: "Open my wallet",
+      wallet_tab_title: "My wallet", wallet_tab_balances_title: "Your balances (DZD · CNY · USDT TRC20)",
+      wallet_tab_bot_truth: "Your balances are kept in the bot only — this app never shows any amount, because local numbers can be forged. Tap the button to see your real wallet in the bot.",
+      wallet_show_in_bot: "Show my wallet in the bot",
+      wallet_tab_add_title: "Add funds", wallet_tab_add_text: "Pay via BaridiMob / CCP or send USDT (TRC20) — the admin confirms the deposit from his own statement before the balance is credited.",
+      wallet_add_dzd: "Add DZD (BaridiMob / CCP)", wallet_add_usdt: "Add USDT (TRC20)",
+      wallet_tab_withdraw_title: "Withdraw from wallet", wallet_tab_withdraw_text: "Withdrawals come from paid funds only and after verification — the ¥1 trial balance is usable for orders only and can never be withdrawn.",
+      wallet_withdraw: "Request withdrawal", wallet_tab_rules_title: "Wallet rules",
+      wallet_rule_1: "Every successful referral = ¥1 in your CNY wallet balance — usable for orders only, never withdrawable and never sellable in P2P.",
+      wallet_rule_2: "The ¥1 trial vests after 24 hours + a second interaction from the invitee.",
+      wallet_rule_3: "Paying from the wallet: wallet CNY is deducted from the trial balance first, then the paid balance.",
+      wallet_rule_4: "The full history (every deposit, withdrawal and order) is in the bot: /wallet",
       wallet_received: "CNY received so far: ", wallet_orders: "Completed orders: ",
       counters_title: "Market now", counter_orders: "Completed orders", counter_volume: "CNY moved", counter_time: "Avg. execution",
       counters_best_buy: "Best P2P buy", counters_best_sell: "Best P2P sell",
@@ -284,7 +331,7 @@
       faq_q2: "Who runs YuanSwap here?", faq_a2: "Run by the admin from Algeria — direct top-ups and a P2P market. Support: message the admin in the bot.",
       faq_q3: "Is the money here real?", faq_a3: "Yes — this is the real version: orders go to the admin, payment is real DZD (or USD via USDT TRC20), and CNY really arrives in the payout account you chose. Never send money before the admin accepts the order and payment details appear in the bot.",
       faq_q4: "What are the order limits?", faq_a4: "No minimum — order any amount. Max ¥5,000 per order (≈ 200,000 DZD) and 200,000 DZD per day. New users: ¥2,000 per order until 3 completed trades.",
-      faq_q5: "What is the free ¥1 trial order?", faq_a5: "With every successful referral you earn one free ¥1 trial order (worth 40 DZD) — no limit and no payment conditions. Share your referral link; when someone joins through it, one free ¥1 trial order is added to your balance. If your order is larger than ¥1, you pay only the difference at the normal price. The admin covers the cost as an introductory offer.",
+      faq_q5: "What is the free ¥1 trial order?", faq_a5: "With every successful referral, ¥1 is added to your CNY wallet balance (worth 40 DZD) — no limit and no payment conditions. Share your referral link; when someone joins through it, ¥1 is added to your CNY wallet balance. If your order is larger than ¥1, you pay only the difference at the normal price. The admin covers the cost as an introductory offer.",
       scam_title: "Anti-scam centre",
       scam_1: "We will never ask for your Alipay password, verification code or recovery phrase.",
       scam_2: "Never pay the seller directly — DZD goes to the escrow account (the admin) only.",
@@ -299,7 +346,7 @@
       tier_tag_1: "Starter", tier_tag_2: "Most popular", tier_tag_3: "Best rate",
       pay_currency_label: "Pay currency — how do you pay?",
       pay_dzd: "DZD — BaridiMob / CCP", pay_usd: "USD — USDT (TRC20)",
-      usd_rail_note: "The USD rail is pending the admin's confirmation — the default option is USDT (TRC20), address XXXX until the admin confirms it. Reference USD rate: 1 USD = 6.67 CNY (snapshot 2026-12-05) — The admin fixes the final rate when accepting the order.",
+      usd_rail_note: "The USD rail is pending the admin's confirmation — the default option is USDT (TRC20), address XXXX until the admin confirms it. Reference USD rate: 1 USD = 6.67 CNY — The admin fixes the final rate when accepting the order.",
       conv_from: "You pay", conv_to: "You receive",
       conv_pay_hint: "Enter the amount — or pick a quick amount below",
       conv_receive_on: "on", conv_rate: "Rate:", conv_fee: "0 DZD fee",
@@ -344,20 +391,20 @@
       market_buy: "Buy CNY", market_sell: "Sell CNY",
       filter_cheapest: "Cheapest first", filter_all: "All",
       market_note: "Always sorted by price. The company ad is pinned on top and clearly labelled. The market starts empty, honestly — only real ads appear here.",
-      market_create: "Post an ad",
+      market_create: "Post an ad", market_alert: "Price alert",
       market_empty: "No ads yet — be the first to post an ad in the market.",
       market_escrow: "Escrow: the buyer sends DZD to the admin's account (BaridiMob/CCP) — never to the seller directly. Released after CNY arrival is confirmed, or automatically after 2 hours with no dispute.",
       create_title: "Create a P2P ad", create_sell: "I sell CNY", create_buy: "I buy CNY",
       create_price: "Price (DZD / ¥1)", create_amount: "Available amount (¥)",
       create_min: "Minimum per trade (¥)", create_max: "Maximum per trade (¥)",
-      create_ref: "Today's reference: Company 40.50 · Binance P2P range 39.35–40.68 · taker fee 0.5% (50–500 DZD), maker 0%.",
+      create_ref: "Company rates: 40.80 / 40.50 / 40.30 by amount · taker fee 0.5% (50–500 DZD), maker 0% — live market prices in the bot: /rates.",
       create_publish: "Publish my ad",
       orders_title: "My orders", orders_all: "All", orders_active: "Active", orders_done: "Completed",
       orders_empty: "No orders yet — order from the Top-up or Market tab. Your real orders appear here with tracking.",
       agents_title: "Referrals & agents", agents_code: "My personal code", agents_copy: "Copy referral link",
       agents_code_hint: "Open the app from inside Telegram to see your referral code.",
       agents_stats: "My referrals (real numbers only)", agents_invited: "Invited", agents_active: "Completed first order", agents_earned: "Reward due",
-      agents_levels: "Levels: every referral = one free ¥1 trial order (worth 40 DZD) · active (10 invitees) 150 DZD + 0.1% for 90 days · agent (50 invitees + the admin's approval) 0.3% volume + 200 DZD/active.",
+      agents_levels: "Every successful referral = ¥1 in your CNY wallet balance. Agent levels and commissions will be announced later by the admin in the bot — no numbers here yet.",
       agents_board: "Leaderboard (weekly)",
       agents_board_empty: "No leaders yet — only real numbers from the ledger are shown here. No fictional leaders.",
       agents_apply: "Apply as an agent", agents_apply_text: "Marketing agents (people & companies) bring users for commission. The admin approves each agent individually.",
@@ -374,41 +421,53 @@
     },
     fr: {
       nav_home: "Accueil", nav_market: "Marché", nav_topup: "Recharger", nav_orders: "Mes commandes",
-      nav_agents: "Agents", nav_more: "Plus",
+      nav_agents: "Agents", nav_wallet: "Mon portefeuille", nav_more: "Plus",
+      wallet_tab_sub: "Vos soldes et l'historique de vos commandes — les CNY arrivent directement sur le compte de réception choisi.", trust_1: "Vos DZD restent chez l'admin jusqu'à l'arrivée des CNY", trust_2: "Version réelle — vos commandes arrivent à l'admin", trust_3: "Annulation gratuite avant paiement", more_faq: "FAQ", more_antiscam: "Centre anti-arnaque", more_language: "Langue", more_about: "À propos de YuanSwap", more_homescreen: "Ajouter à l'écran d'accueil", homescreen_added: "Ajouté à votre écran d'accueil ✓", homescreen_unsupported: "L'ajout à l'écran d'accueil n'est pas pris en charge dans cette application — ouvrez l'application depuis Telegram.",
       nav_feed: "Fil", nav_create: "Publier une annonce", nav_close: "Fermer",
       brand_sub: "Marché du yuan P2P · Algérie",
       real_note: "Version réelle — vos commandes vont directement à l'admin ; le paiement se fait en DZD réel (BaridiMob/CCP) ou en USD (USDT TRC20), et les CNY arrivent sur le compte de réception que vous choisissez (Alipay / WeChat Pay / banque chinoise).",
-      ticker_company: "Société", ticker_p2p: "Meilleur P2P", ticker_ref: "Référence",
-      ticker_src: "relevé de prix réel",
+      ticker_company: "Société",
+      ticker_live: "Prix du marché en direct dans le bot : /rates",
       mq_1: "¥1 = 40,50 DZD · Taux de la société",
-      mq_2: "Meilleur P2P : 40,20 DZD/¥",
-      mq_3: "Référence : 39,35–40,68",
+      mq_2: "Tarifs de la société : 40,80 / 40,50 / 40,30 selon le montant",
+      mq_3: "Prix du marché en direct dans le bot — /rates",
       mq_4: "Commande d'essai gratuite ¥1 — chaque parrainage = ¥1 gratuit",
       mq_5: "Payez en DZD via BaridiMob / CCP — recevez des CNY sur Alipay, WeChat Pay ou une banque chinoise",
       mq_6: "Séquestre : vos DZD restent chez l'admin jusqu'à l'arrivée des CNY",
       hero_label: "Taux du jour — ¥1 =", hero_cur: "DZD", hero_sub: "Société · prix bloqué 30 min · annulation gratuite avant paiement",
       cta_topup: "Recharger en CNY", cta_market: "Marché P2P",
       trial_title: "Commande d'essai gratuite ¥1 — chaque parrainage = ¥1",
-      trial_text: "Essayez le service sans risque : chaque parrainage réussi vous donne une commande d'essai de ¥1, entièrement gratuite (valeur 40 DZD) — sans limite, plus vous invitez, plus vous gagnez. L'admin prend en charge le coût à titre d'offre de lancement.",
+      trial_text: "Essayez le service sans risque : chaque parrainage réussi ajoute ¥1 à votre solde en yuans (valeur 40 DZD) — sans limite, plus vous invitez, plus vous gagnez. L'admin prend en charge le coût à titre d'offre de lancement.",
       trial_cta: "Commencer votre commande d'essai",
-      trial_credits: "Vous avez {n} commandes d'essai gratuites ¥1 — commencez votre commande.",
-      trial_no_credits: "Aucune commande d'essai pour l'instant — invitez un ami via votre lien : chaque parrainage = une commande d'essai gratuite ¥1 (valeur 40 DZD).",
-      trial_how: "Comment en gagner ? Chaque personne qui s'inscrit via votre lien = une commande d'essai gratuite ¥1 pour vous (valeur 40 DZD) — sans limite, sans condition de paiement.",
+      trial_static: "Chaque parrainage réussi = ¥1 dans votre solde CNY — utilisable pour les commandes dans le bot.",
+      trial_refs_static: "Votre solde d'essai est conservé dans le bot — vérifiez-le dans /wallet.",
+      trial_no_credits: "Aucun CNY d'essai pour l'instant — invitez un ami via votre lien : chaque parrainage = ¥1 dans votre solde en yuans (valeur 40 DZD).",
+      trial_how: "Comment en gagner ? Chaque personne qui s'inscrit via votre lien = ¥1 dans votre solde en yuans (valeur 40 DZD) — sans limite, sans condition de paiement.",
       trial_share_ref: "Partager le lien de parrainage",
       trial_share_site: "Partager le lien du site",
-      trial_refs: "Parrainages réussis : {n} · commandes d'essai gratuites : {r}",
       trial_shared: "Lien partagé — merci de faire connaître YuanSwap !",
       trial_share_no_code: "Ouvrez l'application depuis Telegram pour voir votre lien de parrainage — ou partagez le lien du site.",
-      wallet_referral: "Votre solde d'essai : {r} × ¥1 gratuit (valeur {v} DZD) — 40 DZD par parrainage",
       invite_title: "Invitez vos amis",
-      invite_text: "Chaque ami qui s'inscrit via votre lien = une commande d'essai gratuite ¥1 pour vous (valeur 40 DZD) — sans limite. Partagez votre lien partout.",
+      invite_text: "Chaque ami qui rejoint via votre lien = ¥1 dans votre solde CNY (valeur 40 DZD) — sans limite. Il est acquis après 24 h + une deuxième interaction, et sert aux commandes uniquement. Partagez votre lien partout.",
       invite_share: "Partager le lien d'invitation",
       invite_ideas_title: "Idées faciles de promotion",
       invite_idea_1: "Partagez votre lien avec votre famille et vos amis sur Telegram et WhatsApp.",
       invite_idea_2: "Publiez la carte de prix du jour depuis l'onglet Fil — le taux attire l'attention.",
-      invite_idea_3: "Chaque parrainage réussi apparaît immédiatement dans votre solde d'essai — suivez vos progrès ici.",
-      footer_promo: "Partagez YuanSwap avec vos amis — chaque parrainage = une commande d'essai gratuite ¥1 (valeur 40 DZD).",
-      wallet_title: "Mon portefeuille", wallet_hint: "Vos soldes ici sont à 0 jusqu'à votre première commande terminée — les CNY vont directement sur le compte de réception que vous choisissez (Alipay / WeChat Pay / banque chinoise), et aucun DZD n'est conservé ici.",
+      invite_idea_3: "Chaque parrainage réussi est ajouté à votre solde CNY — vérifiez-le dans le bot : /wallet.",
+      footer_promo: "Partagez YuanSwap avec vos amis — chaque parrainage = ¥1 dans votre solde CNY.",
+      wallet_title: "Mon portefeuille", wallet_hint: "Vos vrais soldes sont dans le bot uniquement — cette appli n'affiche jamais aucun montant. Appuyez sur « Ouvrir mon portefeuille » pour les voir dans le bot.",
+      wallet_open_tab: "Ouvrir mon portefeuille",
+      wallet_tab_title: "Mon portefeuille", wallet_tab_balances_title: "Vos soldes (DZD · CNY · USDT TRC20)",
+      wallet_tab_bot_truth: "Vos soldes sont conservés dans le bot uniquement — cette appli n'affiche jamais aucun montant, car les chiffres locaux peuvent être falsifiés. Appuyez sur le bouton pour voir votre vrai portefeuille dans le bot.",
+      wallet_show_in_bot: "Voir mon portefeuille dans le bot",
+      wallet_tab_add_title: "Recharger le portefeuille", wallet_tab_add_text: "Payez via BaridiMob / CCP ou envoyez des USDT (TRC20) — l'admin confirme le dépôt depuis son propre relevé avant que le solde soit crédité.",
+      wallet_add_dzd: "Recharger en DZD (BaridiMob / CCP)", wallet_add_usdt: "Recharger en USDT (TRC20)",
+      wallet_tab_withdraw_title: "Retirer du portefeuille", wallet_tab_withdraw_text: "Les retraits viennent des fonds payés uniquement et après vérification — le solde d'essai ¥1 sert aux commandes uniquement et ne peut jamais être retiré.",
+      wallet_withdraw: "Demander un retrait", wallet_tab_rules_title: "Règles du portefeuille",
+      wallet_rule_1: "Chaque parrainage réussi = ¥1 dans votre solde CNY — utilisable pour les commandes uniquement, jamais retirable ni vendable en P2P.",
+      wallet_rule_2: "Le ¥1 d'essai est acquis après 24 h + une deuxième interaction de l'invité.",
+      wallet_rule_3: "Paiement depuis le portefeuille : les CNY sont déduits du solde d'essai d'abord, puis du solde payé.",
+      wallet_rule_4: "L'historique complet (chaque dépôt, retrait et commande) est dans le bot : /wallet",
       wallet_received: "CNY reçus jusqu'à présent : ", wallet_orders: "Commandes terminées : ",
       counters_title: "Le marché en ce moment", counter_orders: "Commandes terminées", counter_volume: "CNY transférés", counter_time: "Exécution moyenne",
       counters_best_buy: "Meilleur achat P2P", counters_best_sell: "Meilleure vente P2P",
@@ -420,7 +479,7 @@
       faq_q2: "Qui gère YuanSwap ici ?", faq_a2: "Géré par l'admin depuis l'Algérie — recharges directes et marché P2P. Support : écrivez à l'admin dans le bot.",
       faq_q3: "L'argent ici est-il réel ?", faq_a3: "Oui — c'est la version réelle : les commandes vont à l'admin, le paiement se fait en DZD réel (ou en USD via USDT TRC20), et les CNY arrivent vraiment sur le compte de réception que vous avez choisi. N'envoyez jamais d'argent avant que l'admin ait accepté la commande et que les coordonnées de paiement apparaissent dans le bot.",
       faq_q4: "Quelles sont les limites de commande ?", faq_a4: "Aucun minimum — commandez n'importe quel montant. Max ¥5 000 par commande (≈ 200 000 DZD) et 200 000 DZD par jour. Nouveaux utilisateurs : ¥2 000 par commande jusqu'à 3 échanges terminés.",
-      faq_q5: "Qu'est-ce que la commande d'essai gratuite ¥1 ?", faq_a5: "Avec chaque parrainage réussi, vous gagnez une commande d'essai de ¥1, entièrement gratuite (valeur 40 DZD) — sans limite et sans condition de paiement. Partagez votre lien de parrainage ; quand quelqu'un s'inscrit via ce lien, une commande d'essai gratuite ¥1 est ajoutée à votre solde. Si votre commande dépasse ¥1, vous ne payez que la différence au prix normal. L'admin prend en charge le coût à titre d'offre de lancement.",
+      faq_q5: "Qu'est-ce que la commande d'essai gratuite ¥1 ?", faq_a5: "Avec chaque parrainage réussi, ¥1 est ajouté à votre solde en yuans (valeur 40 DZD) — sans limite et sans condition de paiement. Partagez votre lien de parrainage ; quand quelqu'un s'inscrit via ce lien, ¥1 est ajouté à votre solde en yuans. Si votre commande dépasse ¥1, vous ne payez que la différence au prix normal. L'admin prend en charge le coût à titre d'offre de lancement.",
       scam_title: "Centre anti-arnaque",
       scam_1: "Nous ne vous demanderons jamais votre mot de passe Alipay, un code de vérification ou une phrase de récupération.",
       scam_2: "Ne payez jamais le vendeur directement — les DZD vont uniquement au compte séquestre (l'admin).",
@@ -435,7 +494,7 @@
       tier_tag_1: "Débutant", tier_tag_2: "Le plus populaire", tier_tag_3: "Meilleur taux",
       pay_currency_label: "Devise de paiement — comment payez-vous ?",
       pay_dzd: "DZD — BaridiMob / CCP", pay_usd: "USD — USDT (TRC20)",
-      usd_rail_note: "Le moyen de paiement en USD attend la confirmation de l'admin — l'option par défaut est l'USDT (TRC20), adresse XXXX jusqu'à confirmation par l'admin. Taux USD de référence : 1 USD = 6,67 CNY (relevé du 2026-12-05) — L'admin fixe le taux final lors de l'acceptation de la commande.",
+      usd_rail_note: "Le moyen de paiement en USD attend la confirmation de l'admin — l'option par défaut est l'USDT (TRC20), adresse XXXX jusqu'à confirmation par l'admin. Taux USD de référence : 1 USD = 6,67 CNY — L'admin fixe le taux final lors de l'acceptation de la commande.",
       conv_from: "Vous payez", conv_to: "Vous recevez",
       conv_pay_hint: "Saisissez le montant — ou choisissez un montant rapide ci-dessous",
       conv_receive_on: "sur", conv_rate: "Taux :", conv_fee: "0 DZD de frais",
@@ -480,20 +539,20 @@
       market_buy: "Acheter des CNY", market_sell: "Vendre des CNY",
       filter_cheapest: "Moins cher d'abord", filter_all: "Tous",
       market_note: "Toujours trié par prix. L'annonce de la société est épinglée en haut et clairement étiquetée. Le marché commence vide, honnêtement — seules les annonces réelles y apparaissent.",
-      market_create: "Publier une annonce",
+      market_create: "Publier une annonce", market_alert: "Alerte de prix",
       market_empty: "Aucune annonce pour l'instant — soyez le premier à publier une annonce sur le marché.",
       market_escrow: "Séquestre : l'acheteur envoie les DZD au compte de l'admin (BaridiMob/CCP) — jamais directement au vendeur. Libéré après confirmation de l'arrivée des CNY, ou automatiquement après 2 heures sans litige.",
       create_title: "Créer une annonce P2P", create_sell: "Je vends des CNY", create_buy: "J'achète des CNY",
       create_price: "Prix (DZD / ¥1)", create_amount: "Montant disponible (¥)",
       create_min: "Minimum par échange (¥)", create_max: "Maximum par échange (¥)",
-      create_ref: "Référence du jour : Société 40,50 · fourchette Binance P2P 39,35–40,68 · frais du preneur 0,5 % (50–500 DZD), donneur 0 %.",
+      create_ref: "Tarifs de la société : 40,80 / 40,50 / 40,30 selon le montant · frais du preneur 0,5 % (50–500 DZD), donneur 0 % — prix du marché en direct dans le bot : /rates.",
       create_publish: "Publier mon annonce",
       orders_title: "Mes commandes", orders_all: "Toutes", orders_active: "Actives", orders_done: "Terminées",
       orders_empty: "Aucune commande pour l'instant — commandez depuis l'onglet Recharge ou Marché. Vos vraies commandes apparaissent ici avec le suivi.",
       agents_title: "Parrainage et agents", agents_code: "Mon code personnel", agents_copy: "Copier le lien de parrainage",
       agents_code_hint: "Ouvrez l'application depuis Telegram pour voir votre code de parrainage.",
       agents_stats: "Mes parrainages (chiffres réels uniquement)", agents_invited: "Invités", agents_active: "Première commande terminée", agents_earned: "Récompense due",
-      agents_levels: "Niveaux : chaque parrainage = une commande d'essai gratuite ¥1 (valeur 40 DZD) · actif (10 invités) 150 DZD + 0,1 % pendant 90 jours · agent (50 invités + approbation de l'admin) 0,3 % du volume + 200 DZD/actif.",
+      agents_levels: "Chaque parrainage réussi = ¥1 dans votre solde CNY. Les niveaux d'agent et les commissions seront annoncés plus tard par l'admin dans le bot — aucun chiffre ici pour l'instant.",
       agents_board: "Classement (hebdomadaire)",
       agents_board_empty: "Aucun leader pour l'instant — seuls les chiffres réels du registre sont affichés ici. Aucun leader fictif.",
       agents_apply: "Postuler comme agent", agents_apply_text: "Les agents marketing (personnes et entreprises) amènent des utilisateurs contre commission. L'admin approuve chaque agent individuellement.",
@@ -527,6 +586,7 @@
     renderOrders();
     renderWallet();
     previewTopup();
+    updateNavPill(); // v5: labels change width per language — re-seat the pill
   }
   $("langToggle").addEventListener("click", function () {
     lang = lang === "ar" ? "en" : lang === "en" ? "fr" : "ar"; // AR → EN → FR → AR
@@ -543,16 +603,15 @@
   function takerFee(dzd) {
     return Math.min(TAKER_FEE_MAX, Math.max(TAKER_FEE_MIN, Math.round(dzd * TAKER_FEE_RATE)));
   }
-  // Repeatable promo (corrected 2026-12-06): each referral earns ONE free ¥1
-  // order (worth 40 DZD). Credits = referrals − trial orders already used.
-  // No one-ever limit, no payment condition to activate.
-  function trialCredits() {
-    var s = loadStore();
-    return Math.max(0, (s.referrals || 0) - (s.trialOrdersUsed || 0));
-  }
-  function isTrialFree(cny) { return trialCredits() > 0 && cny > 0; }
-  function referralCount() { return loadStore().referrals || 0; }
-  function consumeTrialCredit() { var s = loadStore(); s.trialOrdersUsed = (s.trialOrdersUsed || 0) + 1; saveStore(s); }
+  // Promo model (v5, wallet-balance model — W-H7): each referral earns
+  // ¥1 in the referrer's CNY WALLET balance. The Mini App NEVER computes
+  // credits or balances locally (localStorage is forgeable — a local
+  // counter would be a self-serve money printer). The bot's wallet ledger
+  // is the single source of truth; the Mini App only shows static promo
+  // text and hands wallet actions to the bot via tg.sendData.
+  // NOTE: the local trial-credit helpers were REMOVED in v5 —
+  // do not re-add them.
+  function localReferralCount() { return loadStore().referrals || 0; }
 
   /* ---------- real store (localStorage, this device only) ---------- */
   function loadStore() {
@@ -574,7 +633,24 @@
   }
   function nextOrderId() { return "YS-" + String(getOrders().length + 1).padStart(4, "0"); }
 
-  /* ---------- navigation (7 screens: home, topup, market, create, order, agents, feed) ---------- */
+  /* ---------- navigation (v5: 6 main tabs — home, market, topup, wallet, order, profile;
+     agents/feed/create live in the More sheet; Profile is a MAIN tab, never hidden) ---------- */
+  var NAV_ORDER = ["home", "market", "topup", "wallet", "order", "profile"];
+  var currentTab = "home";
+  function updateNavPill() {
+    var pill = $("navPill");
+    var nav = $("bottomNav");
+    if (!pill || !nav) return;
+    var btn = nav.querySelector('button[data-tab].active');
+    if (!btn) { pill.style.opacity = "0"; return; }
+    var navRect = nav.getBoundingClientRect();
+    var btnRect = btn.getBoundingClientRect();
+    var w = Math.max(24, Math.min(56, btnRect.width * 0.55));
+    pill.style.opacity = "1";
+    pill.style.width = w.toFixed(0) + "px";
+    pill.style.transform = "translateX(" + (btnRect.left - navRect.left + (btnRect.width - w) / 2).toFixed(1) + "px)";
+  }
+  window.addEventListener("resize", updateNavPill);
   function closeMore() {
     $("moreSheet").classList.remove("show");
     $("moreScrim").classList.remove("show");
@@ -587,12 +663,29 @@
     return h;
   }
   function showTab(name) {
-    document.querySelectorAll("#bottomNav button[data-tab]").forEach(function (b) {
-      b.classList.toggle("active", b.getAttribute("data-tab") === name);
-    });
+    // v5: sheet tabs (agents/feed/create) are NOT main tabs — the last main
+    // tab stays highlighted (and the gold pill stays under it) while one is open.
+    if (NAV_ORDER.indexOf(name) !== -1) {
+      document.querySelectorAll("#bottomNav button[data-tab]").forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-tab") === name);
+      });
+    }
     document.querySelectorAll(".tab").forEach(function (sec) { sec.classList.remove("active"); });
     var el = $("tab-" + name);
-    if (el) el.classList.add("active");
+    if (el) {
+      el.classList.add("active");
+      // v5 directional slide: forward (later in NAV_ORDER) enters from the
+      // inline-end, back from the inline-start. Transform + opacity, 180ms.
+      // Skipped under reduced motion / low-end (CSS kills the animation).
+      var from = NAV_ORDER.indexOf(currentTab), to = NAV_ORDER.indexOf(name);
+      if (from !== -1 && to !== -1 && from !== to) {
+        el.classList.remove("enter-fwd", "enter-back");
+        void el.offsetWidth; // restart the animation
+        el.classList.add(to > from ? "enter-fwd" : "enter-back");
+      }
+    }
+    currentTab = NAV_ORDER.indexOf(name) !== -1 ? name : currentTab; // sheet tabs (agents/feed/create) keep the last main tab as the slide origin
+    updateNavPill();
     closeMore();
     if (name === "market") {
       $("orderBook").innerHTML = skeletonHtml();
@@ -600,7 +693,10 @@
     }
     if (name === "order") renderOrders();
     if (name === "profile") renderProfile();
+    if (name === "wallet") renderWallet();
     if (name === "home") { renderWallet(); renderPromo(); }
+    if (name === "topup" || name === "create" || name === "profile" ||
+        name === "register") updateRegGates();
     var mqTrack = $("marqueeTrack");
     if (mqTrack) mqTrack.style.animationPlayState = (name === "home" && !document.hidden) ? "" : "paused";
     haptic("select");
@@ -619,21 +715,82 @@
   });
   $("moreClose").addEventListener("click", closeMore);
   $("moreScrim").addEventListener("click", closeMore);
+  /* v5 More sheet: FAQ / anti-scam / About scroll to their Home anchors. */
+  document.querySelectorAll("#moreSheet [data-scroll]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var target = $(b.getAttribute("data-scroll"));
+      closeMore();
+      showTab("home");
+      if (target) setTimeout(function () {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 80);
+      haptic("select");
+    });
+  });
+  /* v5 More sheet: Language cycles AR → EN → FR, like the header toggle. */
+  var moreLangBtn = $("moreLangBtn");
+  if (moreLangBtn) moreLangBtn.addEventListener("click", function () {
+    lang = lang === "ar" ? "en" : lang === "en" ? "fr" : "ar"; // AR → EN → FR → AR
+    closeMore();
+    applyLang();
+    haptic("select");
+  });
+  /* Mini Apps 2.0 home-screen icon (Bot API 8.0): check the status,
+     then addToHomeScreen() when the app supports it. The result line
+     tells the user plainly; if already added, the button hides. */
+  var homeBtn = $("moreHomeBtn");
+  var homeResult = $("homeScreenResult");
+  function homeScreenNote(key) { if (homeResult) homeResult.textContent = t(key); }
+  if (homeBtn) {
+    homeBtn.addEventListener("click", function () {
+      haptic("impact");
+      if (!tg || typeof tg.addToHomeScreen !== "function") { homeScreenNote("homescreen_unsupported"); return; }
+      if (typeof tg.checkHomeScreenStatus === "function") {
+        try {
+          tg.checkHomeScreenStatus(function (status) {
+            if (status === "added") { homeBtn.classList.add("hidden"); homeScreenNote("homescreen_added"); }
+            else if (status === "unsupported") { homeScreenNote("homescreen_unsupported"); }
+            else { try { tg.addToHomeScreen(); } catch (e) { homeScreenNote("homescreen_unsupported"); } }
+          });
+          return;
+        } catch (e) { /* fall through to a direct call */ }
+      }
+      try { tg.addToHomeScreen(); } catch (e) { homeScreenNote("homescreen_unsupported"); }
+    });
+    if (tg && typeof tg.checkHomeScreenStatus === "function") {
+      try {
+        tg.checkHomeScreenStatus(function (status) {
+          if (status === "added") homeBtn.classList.add("hidden");
+        });
+      } catch (e) { /* status check optional */ }
+    }
+    if (tg && typeof tg.onEvent === "function") {
+      try {
+        tg.onEvent("homeScreenAdded", function () {
+          homeBtn.classList.add("hidden");
+          homeScreenNote("homescreen_added");
+        });
+      } catch (e) { /* event optional */ }
+    }
+  }
 
   /* ---------- ¥1 trial promo (repeatable) + referrals: each = 1 free ¥1 ---------- */
   function renderReferrals() {
-    var n = referralCount(), credits = trialCredits(), earned = credits * REFERRAL_REWARD_DZD;
+    // Device-local invited count only; earned trial CNY is NOT computed
+    // here (W-H7) — the bot's ledger is the source of truth.
+    var n = localReferralCount();
     if ($("refInvited")) $("refInvited").textContent = String(n);
-    if ($("refEarned")) $("refEarned").textContent = fmtInt(earned) + " " + L("دج", "DZD", "DZD");
+    if ($("refEarned")) $("refEarned").textContent = "—";
     var wl = $("walletReferralLine");
-    if (wl) wl.textContent = t("wallet_referral").replace("{r}", String(credits)).replace("{v}", fmtInt(earned));
+    if (wl) wl.textContent = t("invite_text");
   }
   function renderPromo() {
-    var credits = trialCredits();
-    var statusText = t(credits > 0 ? "trial_credits" : "trial_no_credits").replace("{n}", String(credits));
+    // Static promo text only — no local credit count (W-H7). The trial
+    // CTA buttons stay enabled: the BOT decides trial funding at order
+    // creation, from the wallet ledger.
+    var statusText = t("trial_static");
     ["trialStatus", "marketTrialStatus"].forEach(function (id) { var el = $(id); if (el) el.textContent = statusText; });
-    ["trialCtaBtn", "marketTrialCtaBtn"].forEach(function (id) { var el = $(id); if (el) el.disabled = credits === 0; });
-    var refs = t("trial_refs").replace("{n}", String(referralCount())).replace("{r}", String(credits));
+    var refs = t("trial_refs_static");
     ["trialRefCount", "marketRefCount"].forEach(function (id) { var el = $(id); if (el) el.textContent = refs; });
     renderReferrals();
   }
@@ -674,8 +831,11 @@
     var orders = getOrders();
     var completed = orders.filter(function (o) { return o.status === "completed"; });
     var received = completed.reduce(function (sum, o) { return sum + o.cny; }, 0);
-    $("walletDzd").textContent = "0.00";
-    $("walletCny").textContent = "0.00";
+    // W-H7: the Mini App NEVER renders balances — not even "0.00"
+    // (a local zero teaches users to trust local numbers). The bot's
+    // /wallet is the source of truth.
+    $("walletDzd").textContent = "—";
+    $("walletCny").textContent = "—";
     $("walletReceived").textContent = "¥" + fmtInt(received);
     $("walletOrders").textContent = String(completed.length);
     $("counterOrders").textContent = String(completed.length);
@@ -812,12 +972,10 @@
         pay = amount; cny = Math.round(pay / rate * 100) / 100;
       }
     }
-    var trial = isTrialFree(cny);
-    var trialFreeCny = trial ? Math.min(cny, TRIAL_MAX_CNY) : 0; // ¥1 free: pay only for the rest
-    if (trial) {
-      if (payCurrency === "USD") pay = Math.round(((cny - trialFreeCny) / USD_CNY_RATE) * 100) / 100;
-      else pay = Math.round((cny - trialFreeCny) * rate * 100) / 100;
-    }
+    // v5: NO local trial discount (W-H7). The Mini App shows the full
+    // price; the BOT applies wallet/trial funding at order creation from
+    // the ledger. trial is always false locally.
+    var trial = false, trialFreeCny = 0;
     var dzdEquiv = Math.round(cny * rate * 100) / 100; // daily-limit check, both currencies
     return { valid: true, cny: cny, pay: pay, rate: rate, tierName: tierName, trial: trial, trialFreeCny: trialFreeCny, dzdEquiv: dzdEquiv };
   }
@@ -1112,7 +1270,7 @@
       usdRateConfirmed: USD_RATE_CONFIRMED,
       status: "pending-accept", stages: stages, done: 1,
     };
-    if (lastTopup.trial) consumeTrialCredit();
+    // v5: no local credit consumption (W-H7) — the bot's ledger debits.
     addOrder(order);
     $("topupTrack").classList.remove("hidden");
     var pay = orderPayAmount(order);
@@ -1416,7 +1574,7 @@
    PASTE INSIDE the main IIFE in miniapp/app.js, after the referral/agents
    block (after the copyRefBtn / applyAgentBtn listeners) — see
    INTEGRATION.md §3. It MUST live inside the IIFE: it uses the IIFE-scoped
-   helpers $, t(), L(), lang, tg, refCode, referralCount(), trialCredits(),
+   helpers $, t(), L(), lang, tg, refCode, localReferralCount(),
    completedCount(), loadStore(), saveStore(), shareText(), openShareSheet(),
    haptic(), fmtInt, REFERRAL_REWARD_DZD and STRINGS. Do NOT load it as a
    separate <script> — those helpers are not globals.
@@ -1448,7 +1606,7 @@ var PROFILE_STRINGS = {
     profile_verify_sent: "فتحنا البوت — أكمل التوثيق هناك بالأمر /verify (صورة الهوية + سيلفي).",
     profile_verify_open: "افتح البوت من تيليغرام وأرسل /verify للتوثيق.",
     profile_referral_title: "كود الإحالة",
-    profile_referral_hint: "كل صديق ينضم عبر رابطك = طلب تجريبي ¥1 مجاني (بقيمة 40 دج) — بلا حد.",
+      profile_referral_hint: "كل صديق ينضم عبر رابطك = ¥1 في رصيد يوان محفظتك (بقيمة 40 دج) — بلا حد.",
     profile_copy: "نسخ رابط الإحالة",
     profile_share: "شارك رابط الدعوة",
     profile_stats_title: "حسابي بالأرقام",
@@ -1459,7 +1617,11 @@ var PROFILE_STRINGS = {
     profile_stat_p2p: "صفقات P2P مكتملة",
     profile_local_note: "الأرقام من هذا الجهاز — حسابك الكامل (بما فيه التوثيق) في البوت: /profile",
     profile_name_unknown: "مستخدم YuanSwap",
-    profile_open_tg_hint: "افتح التطبيق من داخل تيليغرام لعرض اسمك وكودك."
+    profile_open_tg_hint: "افتح التطبيق من داخل تيليغرام لعرض اسمك وكودك.",
+    profile_register_title: "أنشئ حساب YuanSwap",
+    profile_register_text: "حساب واحد يحفظ طلباتك ورصيدك وإحالاتك — بالبريد أو الهاتف، ثم توثيق اختياري لثقة أكبر وحدود أعلى.",
+    profile_register_btn: "سجّل الآن — بالبريد أو الهاتف",
+    profile_register_soon: "التسجيل يفتح قريباً هنا — تابع من تبويب حسابي، أو ابدأ طلبك الآن من تبويب الشحن."
   },
   en: {
     nav_profile: "Profile",
@@ -1470,7 +1632,7 @@ var PROFILE_STRINGS = {
     profile_verify_sent: "Opened the bot — finish verification there with /verify (ID photos + selfie).",
     profile_verify_open: "Open the bot from Telegram and send /verify to verify.",
     profile_referral_title: "Referral code",
-    profile_referral_hint: "Every friend who joins through your link = one free ¥1 trial order (worth 40 DZD) — no limit.",
+      profile_referral_hint: "Every friend who joins through your link = ¥1 in your CNY wallet balance (worth 40 DZD) — no limit.",
     profile_copy: "Copy referral link",
     profile_share: "Share invite link",
     profile_stats_title: "My account in numbers",
@@ -1481,7 +1643,11 @@ var PROFILE_STRINGS = {
     profile_stat_p2p: "Completed P2P trades",
     profile_local_note: "Numbers from this device — your full account (verification included) is in the bot: /profile",
     profile_name_unknown: "YuanSwap user",
-    profile_open_tg_hint: "Open the app from inside Telegram to see your name and code."
+    profile_open_tg_hint: "Open the app from inside Telegram to see your name and code.",
+    profile_register_title: "Create your YuanSwap account",
+    profile_register_text: "One account keeps your orders, balance and referrals — by email or phone, then optional verification for more trust and higher limits.",
+    profile_register_btn: "Register now — by email or phone",
+    profile_register_soon: "Registration opens here soon — check back in the Profile tab, or start your order now from the Top-up tab."
   },
   fr: {
     nav_profile: "Profil",
@@ -1492,7 +1658,7 @@ var PROFILE_STRINGS = {
     profile_verify_sent: "Bot ouvert — termine la vérification là-bas avec /verify (photos d'identité + selfie).",
     profile_verify_open: "Ouvre le bot depuis Telegram et envoie /verify pour vérifier.",
     profile_referral_title: "Code de parrainage",
-    profile_referral_hint: "Chaque ami venu via ton lien = une commande d'essai de ¥1 gratuite (d'une valeur de 40 DZD) — sans limite.",
+      profile_referral_hint: "Chaque ami qui rejoint via votre lien = ¥1 dans votre solde CNY (valeur 40 DZD) — sans limite.",
     profile_copy: "Copier le lien de parrainage",
     profile_share: "Partager le lien d'invitation",
     profile_stats_title: "Mon compte en chiffres",
@@ -1503,7 +1669,11 @@ var PROFILE_STRINGS = {
     profile_stat_p2p: "Échanges P2P terminés",
     profile_local_note: "Chiffres de cet appareil — ton compte complet (vérification incluse) est dans le bot : /profile",
     profile_name_unknown: "Utilisateur YuanSwap",
-    profile_open_tg_hint: "Ouvre l'application depuis Telegram pour voir ton nom et ton code."
+    profile_open_tg_hint: "Ouvre l'application depuis Telegram pour voir ton nom et ton code.",
+    profile_register_title: "Crée ton compte YuanSwap",
+    profile_register_text: "Un seul compte pour tes commandes, ton solde et tes parrainages — par e-mail ou téléphone, puis vérification facultative pour plus de confiance et des limites plus élevées.",
+    profile_register_btn: "S'inscrire — par e-mail ou téléphone",
+    profile_register_soon: "L'inscription ouvre bientôt ici — reviens dans l'onglet Profil, ou commence ta commande dans l'onglet Recharger."
   }
 };
 (function mergeProfileStrings() {
@@ -1514,10 +1684,294 @@ var PROFILE_STRINGS = {
   }
 })();
 
+/* ---------- registration strings (v5, W-H8 handoff) ---------- */
+var REG_STRINGS = {
+  ar: {
+    reg_title: "إنشاء حساب",
+    reg_sub: "حساب واحد في دقيقة — بريد أو هاتف، رمز تحقق، كلمة سر.",
+    reg_step1: "البريد/الهاتف",
+    reg_step2: "الرمز",
+    reg_step3: "كلمة السر",
+    reg_step4: "الشروط",
+    reg_step5: "جاهز",
+    reg_method_email: "📧 بالبريد الإلكتروني",
+    reg_method_phone: "📱 برقم الهاتف",
+    reg_contact_label: "البريد الإلكتروني أو رقم الهاتف",
+    reg_referral_label: "كود الإحالة (اختياري)",
+    reg_name_notice: "نعرض اسم تيليغرام الخاص بك في ملفك — ويمكنك حذفه في أي وقت من /profile.",
+    reg_handoff_note: "الرمز وكلمة السر والشروط تتم في محادثة البوت — التطبيق لا يملك خادماً يتحقق من كلمة السر.",
+    reg_send_btn: "أرسل لي الرمز في تيليغرام",
+    reg_error_email: "❌ البريد غير صحيح — اكتب بريداً مثل name@example.com.",
+    reg_error_phone: "❌ الرقم غير صحيح — اكتبه بصيغة دولية: + ثم رمز البلد ثم الرقم (مثال: +213555123456).",
+    reg_error_referral: "❌ كود الإحالة غير صحيح — يبدأ بـ YS ويليه أحرف وأرقام.",
+    reg_open_tg: "افتح التطبيق من داخل تيليغرام لإنشاء حسابك.",
+    reg_sent_title: "أُرسل الرمز — أكمل في المحادثة",
+    reg_sent_text: "وصل رمز التحقق إلى محادثة تيليغرام. اكتبه هناك، ثم اختر كلمة سر، ثم وافق على الشروط — وبعدها حسابك جاهز.",
+    reg_open_bot: "افتح محادثة البوت",
+    reg_sent_note: "الرمز يثبت حساب تيليغرام فقط — بريدك/هاتفك يبقى «مُدَّعى، غير موثَّق» حتى يصلك رمز بالبريد/الرسائل.",
+    reg_done_title: "حسابك جاهز — أهلاً بك!",
+    reg_done_text: "يمكنك الآن الشحن والبيع والشراء في السوق. التوثيق (/verify) اختياري — شارة «موثّق» وثقة أكبر.",
+    reg_done_verify: "وثّق حسابي في البوت",
+    reg_done_home: "عودة إلى الرئيسية",
+    reg_welcome_text: "أهلاً بك — شحن يوان إلى الصين من الجزائر، وسوق P2P بضمان. أنشئ حسابك في دقيقة (بريد أو هاتف + رمز تحقق + كلمة سر)، أو تصفح أولاً.",
+    reg_welcome_create: "إنشاء حساب",
+    reg_welcome_browse: "تصفح أولاً",
+    reg_cta_title: "أنشئ حسابك",
+    reg_cta_text: "الشحن والطلبات والسوق تحتاج حساباً مسجلاً — دقيقة واحدة.",
+    reg_cta_btn: "إنشاء حساب",
+    reg_gate_text: "الشحن يحتاج حساب YuanSwap — أنشئ حسابك في دقيقة.",
+    reg_gate_text_create: "نشر الإعلانات يحتاج حساب YuanSwap — أنشئ حسابك في دقيقة."
+  },
+  en: {
+    reg_title: "Create account",
+    reg_sub: "One account in a minute — email or phone, verification code, password.",
+    reg_step1: "Email/phone",
+    reg_step2: "Code",
+    reg_step3: "Password",
+    reg_step4: "Terms",
+    reg_step5: "Done",
+    reg_method_email: "📧 With email",
+    reg_method_phone: "📱 With phone number",
+    reg_contact_label: "Email address or phone number",
+    reg_referral_label: "Referral code (optional)",
+    reg_name_notice: "We show your Telegram display name on your profile — you can delete it any time from /profile.",
+    reg_handoff_note: "The code, password and Terms happen in the bot chat — the app has no server to check a password against.",
+    reg_send_btn: "Send me the code in Telegram",
+    reg_error_email: "❌ That email does not look right — type an email like name@example.com.",
+    reg_error_phone: "❌ That number does not look right — type it in international format: + then country code then number (e.g. +213555123456).",
+    reg_error_referral: "❌ That referral code does not look right — it starts with YS followed by letters and digits.",
+    reg_open_tg: "Open the app from inside Telegram to create your account.",
+    reg_sent_title: "Code sent — finish in the chat",
+    reg_sent_text: "The verification code reached your Telegram chat. Type it there, then choose a password, then agree to the Terms — and your account opens.",
+    reg_open_bot: "Open the bot chat",
+    reg_sent_note: "The code proves the Telegram account only — your email/phone stays «claimed, unverified» until a code reaches it by email/SMS.",
+    reg_done_title: "Your account is ready — welcome!",
+    reg_done_text: "You can now top up, buy and sell in the market. Verification (/verify) is optional — a «verified» badge and more trust.",
+    reg_done_verify: "Verify my account in the bot",
+    reg_done_home: "Back to Home",
+    reg_welcome_text: "Welcome — CNY top-ups to China from Algeria, and a P2P market with escrow. Create your account in a minute (email or phone + verification code + password), or browse first.",
+    reg_welcome_create: "Create account",
+    reg_welcome_browse: "Browse first",
+    reg_cta_title: "Create your account",
+    reg_cta_text: "Top-ups, orders and the market need a registered account — one minute.",
+    reg_cta_btn: "Create account",
+    reg_gate_text: "Top-ups need a YuanSwap account — create yours in a minute.",
+    reg_gate_text_create: "Posting ads needs a YuanSwap account — create yours in a minute."
+  },
+  fr: {
+    reg_title: "Créer un compte",
+    reg_sub: "Un compte en une minute — e-mail ou téléphone, code de vérification, mot de passe.",
+    reg_step1: "E-mail/tél.",
+    reg_step2: "Code",
+    reg_step3: "Mot de passe",
+    reg_step4: "Conditions",
+    reg_step5: "Prêt",
+    reg_method_email: "📧 Par e-mail",
+    reg_method_phone: "📱 Par numéro de téléphone",
+    reg_contact_label: "Adresse e-mail ou numéro de téléphone",
+    reg_referral_label: "Code de parrainage (facultatif)",
+    reg_name_notice: "Nous affichons ton nom Telegram sur ton profil — tu peux le supprimer à tout moment depuis /profile.",
+    reg_handoff_note: "Le code, le mot de passe et les conditions se font dans la conversation du bot — l'application n'a pas de serveur pour vérifier un mot de passe.",
+    reg_send_btn: "Envoie-moi le code sur Telegram",
+    reg_error_email: "❌ Cet e-mail ne semble pas valide — écris un e-mail comme name@example.com.",
+    reg_error_phone: "❌ Ce numéro ne semble pas valide — écris-le au format international : + puis l'indicatif du pays puis le numéro (ex. : +213555123456).",
+    reg_error_referral: "❌ Ce code de parrainage ne semble pas valide — il commence par YS suivi de lettres et de chiffres.",
+    reg_open_tg: "Ouvre l'application depuis Telegram pour créer ton compte.",
+    reg_sent_title: "Code envoyé — termine dans la conversation",
+    reg_sent_text: "Le code de vérification est arrivé dans ta conversation Telegram. Écris-le là-bas, puis choisis un mot de passe, puis accepte les conditions — et ton compte s'ouvrira.",
+    reg_open_bot: "Ouvrir la conversation du bot",
+    reg_sent_note: "Le code prouve uniquement le compte Telegram — ton e-mail/téléphone reste « déclaré, non vérifié » jusqu'à ce qu'un code lui parvienne par e-mail/SMS.",
+    reg_done_title: "Ton compte est prêt — bienvenue !",
+    reg_done_text: "Tu peux maintenant recharger, acheter et vendre sur le marché. La vérification (/verify) est facultative — un badge « vérifié » et plus de confiance.",
+    reg_done_verify: "Vérifier mon compte dans le bot",
+    reg_done_home: "Retour à l'accueil",
+    reg_welcome_text: "Bienvenue — des recharges en CNY vers la Chine depuis l'Algérie, et un marché P2P avec garantie. Crée ton compte en une minute (e-mail ou téléphone + code de vérification + mot de passe), ou navigue d'abord.",
+    reg_welcome_create: "Créer un compte",
+    reg_welcome_browse: "Naviguer d'abord",
+    reg_cta_title: "Crée ton compte",
+    reg_cta_text: "Les recharges, les commandes et le marché nécessitent un compte enregistré — une minute.",
+    reg_cta_btn: "Créer un compte",
+    reg_gate_text: "Les recharges nécessitent un compte YuanSwap — crée le tien en une minute.",
+    reg_gate_text_create: "Publier des annonces nécessite un compte YuanSwap — crée le tien en une minute."
+  }
+};
+(function mergeRegStrings() {
+  var l, k;
+  for (l in REG_STRINGS) {
+    if (!STRINGS[l]) STRINGS[l] = {};
+    for (k in REG_STRINGS[l]) STRINGS[l][k] = REG_STRINGS[l][k];
+  }
+})();
+
+/* ---------- registration (v5, W-H8 handoff) ----------
+   The Mini App collects ONLY the contact (+ optional referral) and hands
+   off to the bot via tg.sendData({action:"reg_start", ...}). The code,
+   the password and the Terms happen IN THE BOT CHAT — the Mini App has
+   no backend, so it cannot check a password and must never promise a
+   Mini App password login. The local flag ys_reg_done is UI ONLY (gate
+   banners, profile CTA, welcome): the bot enforces gating server-side.
+   No password, code or account data is ever stored in localStorage. */
+var regMethod = "email";
+function regDone() {
+  try { return localStorage.getItem("ys_reg_done") === "1"; } catch (e) { return false; }
+}
+function setRegDone() {
+  try { localStorage.setItem("ys_reg_done", "1"); } catch (e) { /* private mode */ }
+}
+function updateRegGates() {
+  var done = regDone();
+  var tg1 = $("topupGate"); if (tg1) tg1.classList.toggle("hidden", done);
+  var cg = $("createGate"); if (cg) cg.classList.toggle("hidden", done);
+}
+function setRegStep(n) {
+  document.querySelectorAll("#regSteps .reg-step").forEach(function (el) {
+    var i = parseInt(el.getAttribute("data-rstep"), 10);
+    el.classList.toggle("active", i === n);
+    el.classList.toggle("done", i < n);
+  });
+  var s1 = $("regStep1"), ss = $("regStepSent"), sd = $("regStepDone");
+  if (s1) s1.classList.toggle("hidden", n !== 1);
+  if (ss) ss.classList.toggle("hidden", n !== 2);
+  if (sd) sd.classList.toggle("hidden", n !== 5);
+}
+function openRegister(step) {
+  showTab("register");
+  setRegStep(step || 1);
+  updateRegGates();
+}
+function regStartParams() {
+  var q = {};
+  try {
+    (window.location.search || "").replace(/^\?/, "").split("&").forEach(function (kv) {
+      var p = kv.split("=");
+      if (p[0]) q[p[0]] = decodeURIComponent(p[1] || "");
+    });
+  } catch (e) { /* no query */ }
+  var sp = "";
+  try { sp = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || ""; } catch (e) { /* outside Telegram */ }
+  return { q: q, sp: sp };
+}
+function initRegistration() {
+  var rp = regStartParams();
+  // Referral prefill: ?ref=YS... in the URL, startapp ref_YS..., or the
+  // last referral entered on this device.
+  var ref = rp.q.ref || "";
+  if (!ref && rp.sp && rp.sp.indexOf("ref_") === 0) ref = rp.sp.slice(4);
+  try { if (!ref) ref = localStorage.getItem("ys_reg_referral") || ""; } catch (e) { /* private mode */ }
+  var refEl = $("regReferral");
+  if (refEl && ref) refEl.value = String(ref).toUpperCase();
+  // Method tabs (email / phone).
+  document.querySelectorAll("#regMethodSeg [data-regmethod]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      regMethod = b.getAttribute("data-regmethod");
+      document.querySelectorAll("#regMethodSeg [data-regmethod]").forEach(function (x) { x.classList.toggle("active", x === b); });
+      var cEl = $("regContact");
+      if (cEl) {
+        cEl.setAttribute("inputmode", regMethod === "email" ? "email" : "tel");
+        cEl.setAttribute("placeholder", regMethod === "email" ? "name@example.com" : "+213...");
+      }
+      var err = $("regError"); if (err) err.textContent = "";
+      haptic("select");
+    });
+  });
+  // Send: validate client-side (server re-validates), hand off to the bot.
+  var sendBtn = $("regSendBtn");
+  if (sendBtn) sendBtn.addEventListener("click", function () {
+    var errEl = $("regError");
+    var contactEl = $("regContact");
+    var contact = contactEl ? (contactEl.value || "").trim() : "";
+    var referral = refEl ? (refEl.value || "").trim().toUpperCase() : "";
+    var err = "";
+    if (regMethod === "email") {
+      if (!/^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/.test(contact)) err = t("reg_error_email");
+    } else {
+      var digits = contact.replace(/[\s\-()]/g, "");
+      if (/^\+\d{8,15}$/.test(digits)) contact = digits;
+      else err = t("reg_error_phone");
+    }
+    if (!err && referral && !/^YS[0-9A-Z]+$/.test(referral)) err = t("reg_error_referral");
+    if (err) { if (errEl) errEl.textContent = err; return; }
+    try { localStorage.setItem("ys_reg_referral", referral); } catch (e) { /* private mode */ }
+    if (tg && typeof tg.sendData === "function") {
+      try {
+        tg.sendData(JSON.stringify({ action: "reg_start", method: regMethod, contact: contact, referral: referral }));
+        // WebApp closes; the bot takes over in the chat.
+      } catch (e) { if (errEl) errEl.textContent = t("reg_open_tg"); return; }
+      setRegStep(2);
+    } else {
+      // Outside Telegram: show the "continue in the bot chat" panel.
+      setRegStep(2);
+      if (errEl) errEl.textContent = t("reg_open_tg");
+    }
+    haptic("success");
+  });
+  // Sent panel: open the bot chat.
+  var openBot = $("regOpenBotBtn");
+  if (openBot) openBot.addEventListener("click", function () {
+    var url = "https://t.me/YuanSwapbot";
+    if (tg && tg.openTelegramLink) { try { tg.openTelegramLink(url); return; } catch (e) { /* fall through */ } }
+    window.open(url, "_blank");
+  });
+  // Done panel: verify handoff (same pattern as the profile button) + home.
+  var verifyBtn = $("regVerifyBtn");
+  if (verifyBtn) verifyBtn.addEventListener("click", function () {
+    var done = false;
+    if (tg && typeof tg.sendData === "function") {
+      try { tg.sendData(JSON.stringify({ action: "verify" })); done = true; } catch (e) { done = false; }
+    }
+    if (!done) {
+      var url = "https://t.me/YuanSwapbot";
+      if (tg && tg.openTelegramLink) { try { tg.openTelegramLink(url); done = true; } catch (e) { done = false; } }
+      if (!done) window.open(url, "_blank");
+    }
+    haptic("success");
+  });
+  var homeBtn = $("regDoneHomeBtn");
+  if (homeBtn) homeBtn.addEventListener("click", function () { showTab("home"); });
+  // Gate-banner buttons open the wizard at step 1.
+  document.querySelectorAll("[data-goto='register']").forEach(function (b) {
+    b.addEventListener("click", function () { setRegStep(1); });
+  });
+  // First-run welcome (once; never again after dismiss or registration).
+  var seen = false;
+  try { seen = localStorage.getItem("ys_seen_welcome") === "1"; } catch (e) { /* private mode */ }
+  var welcome = $("regWelcome");
+  if (welcome && !seen && !regDone()) welcome.classList.remove("hidden");
+  var dismissWelcome = function () {
+    try { localStorage.setItem("ys_seen_welcome", "1"); } catch (e) { /* private mode */ }
+    if (welcome) welcome.classList.add("hidden");
+  };
+  var wCreate = $("regWelcomeCreate");
+  if (wCreate) wCreate.addEventListener("click", function () { dismissWelcome(); openRegister(1); });
+  var wBrowse = $("regWelcomeBrowse");
+  if (wBrowse) wBrowse.addEventListener("click", dismissWelcome);
+  // Deep link: ?reg=done / startapp reg_done (bot reopens after creation).
+  if (rp.q.reg === "done" || rp.sp === "reg_done") {
+    setRegDone();
+    openRegister(5);
+  } else if (rp.q.reg === "register" || rp.sp === "reg_register") {
+    openRegister(1);
+  }
+  updateRegGates();
+}
+
+/* ---------- v5 registration entry (hook for the registration agent) ----------
+   No account system exists yet: the entry card shows while the user is
+   unregistered. The registration agent wires window.YuanSwapProfile.isRegistered
+   to the real account state; the coordinator connects the button to the real
+   flow. Until then the button shows the honest "opens soon" note — never a
+   fake form, never a fake account. */
+function isRegisteredUser() {
+  return !!(window.YuanSwapProfile && window.YuanSwapProfile.isRegistered);
+}
+
 /* ---------- render ---------- */
 function renderProfile() {
   var el = $("tab-profile");
   if (!el) return; // HTML fragment not pasted yet — stay silent.
+  // v5: registration entry visible only while unregistered (default: visible).
+  var regCard = $("pfRegisterCard");
+  if (regCard) regCard.classList.toggle("hidden", isRegisteredUser());
   var user = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || null;
   var name = user
     ? [user.first_name, user.last_name].filter(Boolean).join(" ") || t("profile_name_unknown")
@@ -1537,10 +1991,10 @@ function renderProfile() {
   // Stats — device-local, same pattern as the agents tab.
   var s = loadStore();
   var set = function (id, v) { var n = $(id); if (n) n.textContent = String(v); };
-  set("pfCredits", trialCredits());
-  set("pfInvited", referralCount());
+  set("pfCredits", "—"); // trial CNY lives in the bot's wallet (W-H7)
+  set("pfInvited", localReferralCount());
   set("pfOrders", completedCount());
-  set("pfTrials", s.trialOrdersUsed || 0);
+  set("pfTrials", "—"); // trial orders used: bot-truth only (W-H7)
   set("pfP2p", s.p2pTrades || 0);
 
   // Verification: the Mini App NEVER renders a status badge (V-C28 —
@@ -1555,8 +2009,71 @@ function renderProfile() {
   }
 }
 
+/* ---------- wallet tab: hand off to the bot (W-H7 — no balances here) ---------- */
+(function bindWalletActions() {
+  function sendWallet(action, method) {
+    var done = false;
+    if (tg && typeof tg.sendData === "function") {
+      try {
+        var payload = { action: action };
+        if (method) payload.method = method;
+        tg.sendData(JSON.stringify(payload));
+        done = true; // WebApp closes; the bot receives web_app_data.
+      } catch (e) { done = false; }
+    }
+    if (!done) {
+      var url = "https://t.me/YuanSwapbot";
+      if (tg && tg.openTelegramLink) {
+        try { tg.openTelegramLink(url); done = true; } catch (e) { done = false; }
+      }
+      if (!done) window.open(url, "_blank");
+    }
+  }
+  var showBtn = $("walletShowBtn");
+  if (showBtn) showBtn.addEventListener("click", function () { sendWallet("wallet"); });
+  var dzdBtn = $("walletAddDzdBtn");
+  if (dzdBtn) dzdBtn.addEventListener("click", function () { sendWallet("wallet_add", "dzd"); });
+  var usdtBtn = $("walletAddUsdtBtn");
+  if (usdtBtn) usdtBtn.addEventListener("click", function () { sendWallet("wallet_add", "usdt"); });
+  var wdBtn = $("walletWithdrawBtn");
+  if (wdBtn) wdBtn.addEventListener("click", function () { sendWallet("wallet_withdraw"); });
+})();
+
+/* ---------- market tab: price alert handoff to the bot ---------- */
+(function bindMarketAlert() {
+  var btn = $("marketAlertBtn");
+  if (!btn) return;
+  btn.addEventListener("click", function () {
+    haptic("impact");
+    var done = false;
+    if (tg && typeof tg.sendData === "function") {
+      try { tg.sendData(JSON.stringify({ action: "alert" })); done = true; } catch (e) { done = false; }
+    }
+    if (!done) {
+      // Outside Telegram: open the bot chat so the user can /alert there.
+      var url = "https://t.me/YuanSwapbot";
+      if (tg && tg.openTelegramLink) { try { tg.openTelegramLink(url); done = true; } catch (e) { done = false; } }
+      if (!done) window.open(url, "_blank");
+    }
+  });
+})();
+
 /* ---------- verify button: hand off to the bot (no photos in Mini App) ---------- */
 (function bindProfileActions() {
+  // v5 registration entry: the registration agent assigns
+  // window.YuanSwapProfile.openRegistration to the real flow (email/phone
+  // tabs, code, password, Terms). Until wired, show the honest note.
+  var registerBtn = $("pfRegisterBtn");
+  if (registerBtn) registerBtn.addEventListener("click", function () {
+    var out = $("pfRegisterResult");
+    if (window.YuanSwapProfile && typeof window.YuanSwapProfile.openRegistration === "function") {
+      window.YuanSwapProfile.openRegistration();
+      return;
+    }
+    if (out) out.textContent = t("profile_register_soon");
+    haptic("select");
+  });
+
   var verifyBtn = $("pfVerifyBtn");
   if (verifyBtn) verifyBtn.addEventListener("click", function () {
     var out = $("pfVerifyResult");
@@ -1610,7 +2127,10 @@ function renderProfile() {
    (V-C28: the old status-writer bridge was forgeable from the dev
    console, so it is gone. Verification status lives in the bot.) */
 window.YuanSwapProfile = {
-  render: renderProfile
+  render: renderProfile,
+  isRegistered: false, // v5 hook: the registration agent sets this true once the account exists
+  openRegistration: function () { openRegister(1); }, // v5: wired at merge — opens the real registration wizard
+  showRegistrationEntry: function () { var c = $("pfRegisterCard"); if (c) c.classList.remove("hidden"); }
 };
 
   /* ---------- feed: daily card ---------- */
@@ -1704,7 +2224,7 @@ window.YuanSwapProfile = {
     }, { passive: true });
   }
   function initReveal() {
-    var els = document.querySelectorAll("#tab-home .card, #tab-topup .convert, #tab-market .card");
+    var els = document.querySelectorAll("#tab-home .card, #tab-topup .convert, #tab-market .card, #tab-wallet .card, #tab-profile .card");
     if (!els.length) return;
     if (prefersReducedMotion || isLowEnd || !("IntersectionObserver" in window)) {
       els.forEach(function (el) { el.classList.add("in"); });
@@ -1746,10 +2266,12 @@ window.YuanSwapProfile = {
   renderPromo();
   renderMarket();
   renderOrders();
+  initRegistration();
   initMarquee();
   initHeroTilt();
   initHeroParallax();
   initReveal();
   initSheetSwipe();
+  updateNavPill(); // v5: seat the gold pill under Home on first paint
   applyLang();
 })();
