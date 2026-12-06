@@ -266,6 +266,34 @@
       </div>
     </div>
 
+    <!-- NEW SERVICE (fees phase 2): open a Visa card — contact the admin.
+         Tapping opens the request form (name + phone + optional WeChat
+         + note); the request goes to the bot/admin via sendData, action
+         "visa_card_request", contract {name, phone, wechat?, note?}
+         (same shape as "alipay_account_request"). Fixed price 500 DZD. -->
+    <div class="card" id="visaSvcCard">
+      <h3><svg class="ic"><use href="#i-card"/></svg><span data-i18n="visa_svc_title">فتح بطاقة فيزا — بتواصل مع admin</span></h3>
+      <p class="hint" data-i18n="visa_svc_text">ما عندك بطاقة فيزا؟ admin يفتح لك بطاقة — أرسل طلبك هنا وسيتواصل معك في محادثة البوت.</p>
+      <p class="hint" data-i18n="visa_svc_price">السعر: 500 دج — يُدفع بعد قبول الطلب.</p>
+      <button class="primary" id="visaSvcBtn" type="button"><svg class="ic ic-sm"><use href="#i-plus"/></svg><span data-i18n="visa_svc_btn">اطلب فتح بطاقة فيزا</span></button>
+      <div id="visaSvcForm" class="hidden" style="margin-top:12px">
+        <label><span data-i18n="visa_svc_name_label">الاسم الكامل</span>
+          <input id="visaSvcName" type="text" data-i18n-ph="visa_svc_name_ph" placeholder="اكتب اسمك الكامل" autocomplete="off">
+        </label>
+        <label><span data-i18n="visa_svc_phone_label">رقم الهاتف</span>
+          <input id="visaSvcPhone" type="tel" data-i18n-ph="visa_svc_phone_ph" placeholder="مثال: 0550123456" autocomplete="off">
+        </label>
+        <label><span data-i18n="visa_svc_wechat_label">WeChat (اختياري)</span>
+          <input id="visaSvcWechat" type="text" data-i18n-ph="visa_svc_wechat_ph" placeholder="معرّف WeChat إن وجد" autocomplete="off">
+        </label>
+        <label><span data-i18n="visa_svc_note_label">ملاحظة (اختياري)</span>
+          <textarea id="visaSvcNote" rows="3" data-i18n-ph="visa_svc_note_ph" placeholder="مثال: أريد بطاقة فيزا باسمي للدفع عبر الإنترنت"></textarea>
+        </label>
+        <button class="primary" id="visaSvcSendBtn" type="button"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="visa_svc_send">أرسل الطلب إلى admin</span></button>
+        <p class="hint" id="visaSvcResult"></p>
+      </div>
+    </div>
+
     <!-- Market snapshot — honest numbers only -->
     <div class="card counters">
       <h3><svg class="ic"><use href="#i-chart"/></svg><span data-i18n="counters_title">السوق الآن</span></h3>
@@ -285,6 +313,7 @@
       <details><summary><span data-i18n="faq_q3">هل المال هنا حقيقي؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a3">نعم — هذه نسخة حقيقية: الطلبات تصل إلى admin، والدفع دينار حقيقي (أو دولار USDT TRC20)، واليوان يصل إلى حساب الاستلام الذي اخترته فعلاً. لا ترسل مالاً إلا بعد قبول admin للطلب وظهور بيانات الدفع في البوت.</p></details>
       <details><summary><span data-i18n="faq_q4">ما هي حدود الطلب؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a4">بلا حد أدنى — اطلب بأي مبلغ. الحد الأقصى ¥5,000 للطلب (≈ 205,000 دج) و205,000 دج في اليوم. المستخدم الجديد: ¥2,000 للطلب حتى 3 صفقات مكتملة.</p></details>
       <details><summary><span data-i18n="faq_q5">ما هو أول طلب مجاني ¥1؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a5">مع كل إحالة ناجحة يُضاف ¥1 إلى رصيد يوان محفظتك (بقيمة 40.50 دج) — بلا حد وبلا شروط دفع. شارك رابط الإحالة الخاص بك؛ عندما ينضم شخص عبر رابطك يُضاف ¥1 إلى رصيد يوان محفظتك. إن كان طلبك أكبر من ¥1، تدفع الفرق فقط بالسعر العادي. admin يتحمّل التكلفة كعرض تعريفي.</p></details>
+      <details><summary><span data-i18n="faq_q6">ما هي رسوم الخدمة؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a6">التوثيق مجاني. رسوم الإيداع في المحفظة 100 دج (تُخصم من المبلغ المودع؛ ما يعادلها باليوان/USDT يظهر في البوت بالأسعار المباشرة)، ورسوم السحب 100 دج. فتح حساب Alipay: 1,500 دج. فتح بطاقة فيزا: 500 دج. الشحن المباشر بلا رسوم (0 دج) — وكل الأسعار سعر السوق، بلا أي زيادة.</p></details>
       <h4 id="scamBlock"><svg class="ic"><use href="#i-shield"/></svg><span data-i18n="scam_title">مركز مكافحة الاحتيال</span></h4>
       <ul>
         <li data-i18n="scam_1">لن نطلب منك أبداً كلمة سر Alipay أو رمز تحقق أو عبارة استرداد.</li>
@@ -326,6 +355,15 @@
       <button type="button" id="walletAddDzdBtn" class="primary-qr"><svg class="ic ic-sm"><use href="#i-plus"/></svg><span data-i18n="wallet_add_dzd">شحن بالدينار (BaridiMob / CCP)</span></button>
       <button type="button" id="walletAddUsdtBtn"><svg class="ic ic-sm"><use href="#i-plus"/></svg><span data-i18n="wallet_add_usdt">شحن USDT (TRC20)</span></button>
     </div>
+  </div>
+  <div class="card" id="walletFeesCard">
+    <h3><svg class="ic"><use href="#i-info"/></svg><span data-i18n="wallet_fees_title">رسوم المحفظة والخدمات</span></h3>
+    <ul>
+      <li data-i18n="wallet_fee_deposit">رسوم الإيداع: 100 دج — تُخصم من المبلغ المودع. ما يعادلها باليوان/USDT يظهر في البوت عند الإيداع (بالأسعار المباشرة).</li>
+      <li data-i18n="wallet_fee_withdraw">رسوم السحب: 100 دج — تُخصم من مبلغ السحب.</li>
+      <li data-i18n="wallet_fee_verify">التوثيق: مجاني.</li>
+      <li data-i18n="wallet_fee_services">فتح حساب Alipay: 1,500 دج · فتح بطاقة فيزا: 500 دج.</li>
+    </ul>
   </div>
   <div class="card">
     <h3><svg class="ic"><use href="#i-swap"/></svg><span data-i18n="wallet_tab_withdraw_title">سحب من المحفظة</span></h3>
@@ -599,6 +637,10 @@
     <div class="seg">
       <button data-side="buy" class="side active buy-side"><svg class="ic"><use href="#i-trend"/></svg><span data-i18n="market_buy">شراء يوان</span></button>
       <button data-side="sell" class="side sell-side"><svg class="ic"><use href="#i-chart"/></svg><span data-i18n="market_sell">بيع يوان</span></button>
+    </div>
+    <div class="seg">
+      <button data-pair="CNY" class="filter active" data-i18n="market_pair_cny">يوان (CNY)</button>
+      <button data-pair="USDT" class="filter" data-i18n="market_pair_usdt">USDT</button>
     </div>
     <div class="seg filters">
       <button data-filter="cheapest" class="filter active" data-i18n="filter_cheapest">الأرخص أولاً</button>

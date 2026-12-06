@@ -43,6 +43,17 @@
   var TAKER_FEE_RATE = 0.005; // 0.5%, min 50 / max 500 DZD; maker 0%
   var TAKER_FEE_MIN = 50;
   var TAKER_FEE_MAX = 500;
+  /* Fees (2026-12-06 18:42 CET) — mirror config.py. The deposit
+     fee's CNY/USDT equivalents are computed by the bot at live rates
+     and shown in the bot chat — this app never invents a market rate. */
+  var VERIFICATION_FEE_DZD = 0;
+  var DEPOSIT_FEE_DZD = 100;
+  var WITHDRAWAL_FEE_DZD = 100;
+  var ALIPAY_ACCOUNT_FEE_DZD = 1500;
+  var VISA_CARD_FEE_DZD = 500;
+  /* P2P USDT ad price band (DZD per USDT) — mirror config.USDT_AD_PRICE_MIN_DZD / MAX_DZD. */
+  var USDT_AD_PRICE_MIN = 100;
+  var USDT_AD_PRICE_MAX = 1000;
   var COMPANY_STOCK_CNY = null; // unset until the admin confirms real stock — never invent
   var STORE_KEY = "yuanswap_real_v1";
   var REG_TERMS_VERSION = "v5.1"; // Terms version agreed by the Telegram-link tap
@@ -272,6 +283,11 @@ var STRINGS = {
     wallet_rule_2: "¥1 المجاني يستحق بعد 24 ساعة + تفاعل ثانٍ من المدعو.",
     wallet_rule_3: "الدفع من المحفظة: يوان المحفظة يُخصم أولاً من الرصيد المجاني ثم المدفوع.",
     wallet_rule_4: "السجلّ الكامل (كل إيداع وسحب وطلب) يظهر في البوت: /wallet",
+    wallet_fees_title: "رسوم المحفظة والخدمات",
+    wallet_fee_deposit: "رسوم الإيداع: 100 دج — تُخصم من المبلغ المودع. ما يعادلها باليوان/USDT يظهر في البوت عند الإيداع (بالأسعار المباشرة).",
+    wallet_fee_withdraw: "رسوم السحب: 100 دج — تُخصم من مبلغ السحب.",
+    wallet_fee_verify: "التوثيق: مجاني.",
+    wallet_fee_services: "فتح حساب Alipay: 1,500 دج · فتح بطاقة فيزا: 500 دج.",
     wallet_received: "يوان مستلم حتى الآن: ",
     wallet_orders: "طلبات مكتملة: ",
     counters_title: "السوق الآن",
@@ -294,6 +310,8 @@ var STRINGS = {
     faq_a4: "بلا حد أدنى — اطلب بأي مبلغ. الحد الأقصى ¥5,000 للطلب (≈ 205,000 دج) و205,000 دج في اليوم. المستخدم الجديد: ¥2,000 للطلب حتى 3 صفقات مكتملة.",
     faq_q5: "ما هو أول طلب مجاني ¥1؟",
     faq_a5: "مع كل إحالة ناجحة يُضاف ¥1 إلى رصيد يوان محفظتك (بقيمة 40.50 دج) — بلا حد وبلا شروط دفع. شارك رابط الإحالة الخاص بك؛ عندما ينضم شخص عبر رابطك يُضاف ¥1 إلى رصيد يوان محفظتك. إن كان طلبك أكبر من ¥1، تدفع الفرق فقط بالسعر العادي. admin يتحمّل التكلفة كعرض تعريفي.",
+    faq_q6: "ما هي رسوم الخدمة؟",
+    faq_a6: "التوثيق مجاني. رسوم الإيداع في المحفظة 100 دج (تُخصم من المبلغ المودع؛ ما يعادلها باليوان/USDT يظهر في البوت بالأسعار المباشرة)، ورسوم السحب 100 دج. فتح حساب Alipay: 1,500 دج. فتح بطاقة فيزا: 500 دج. الشحن المباشر بلا رسوم (0 دج) — وكل الأسعار سعر السوق، بلا أي زيادة.",
     scam_title: "مركز مكافحة الاحتيال",
     scam_1: "لن نطلب منك أبداً كلمة سر Alipay أو رمز تحقق أو عبارة استرداد.",
     scam_2: "لا تدفع أبداً للبائع مباشرة — الدينار يذهب لحساب الضمان (admin) فقط.",
@@ -376,24 +394,39 @@ var STRINGS = {
     pay_details_usd_flag: "— مسار الدولار قيد التأكيد من admin.",
     pay_details_hint: "لا ترسل أي مبلغ قبل أن يؤكد admin الطلب وتظهر بيانات الدفع الحقيقية في البوت.",
     receipt_share: "شارك الإيصال",
-    market_title: "سوق P2P — شراء وبيع اليوان",
+    market_title: "سوق P2P — شراء وبيع اليوان وUSDT",
     market_buy: "شراء يوان",
     market_sell: "بيع يوان",
+    market_buy_usdt: "شراء USDT",
+    market_sell_usdt: "بيع USDT",
+    market_pair_cny: "يوان (CNY)",
+    market_pair_usdt: "USDT",
     filter_cheapest: "الأرخص أولاً",
     filter_all: "الكل",
-    market_note: "الترتيب بالسعر دائماً. عرض الشركة مثبّت في الأعلى وموسوم بوضوح. السوق يبدأ فارغاً بصدق — الإعلانات هنا حقيقية فقط.",
+    market_note: "الترتيب بالسعر دائماً. اختر العملة (يوان أو USDT) — عرض الشركة مثبّت في الأعلى وموسوم بوضوح. السوق يبدأ فارغاً بصدق — الإعلانات هنا حقيقية فقط.",
     market_create: "انشر إعلاناً",
     market_alert: "تنبيه سعر",
     market_empty: "لا توجد إعلانات بعد — كن أول من ينشر إعلاناً في السوق.",
+    market_empty_usdt: "لا توجد إعلانات USDT بعد — كن أول من ينشر إعلاناً في سوق USDT.",
     market_escrow: "الضمان: المشتري يحوّل الدينار إلى حساب admin (BaridiMob/CCP) — لا إلى البائع مباشرة أبداً. يُفرج عنه بعد تأكيد وصول اليوان أو تلقائياً بعد ساعتين بلا نزاع.",
+    market_escrow_usdt: "الضمان: المشتري يحوّل الدينار إلى حساب admin (BaridiMob/CCP) — لا إلى البائع مباشرة أبداً. يُفرج عنه بعد تأكيد وصول USDT أو تلقائياً بعد ساعتين بلا نزاع.",
+    company_usdt_note: "الشركة تبيع USDT بسعر السوق المرجعي — بلا أي زيادة. السعر المباشر يظهر في البوت.",
+    company_usdt_btn: "عرض سعر USDT في البوت",
     create_title: "إنشاء إعلان P2P",
     create_sell: "أبيع يواناً",
     create_buy: "أشتري يواناً",
+    create_sell_usdt: "أبيع USDT",
+    create_buy_usdt: "أشتري USDT",
     create_price: "السعر (دج / ¥1)",
     create_amount: "الكمية المتاحة (¥)",
     create_min: "الحد الأدنى للصفقة (¥)",
     create_max: "الحد الأقصى للصفقة (¥)",
+    create_price_usdt: "السعر (دج / 1 USDT)",
+    create_amount_usdt: "الكمية المتاحة (USDT)",
+    create_min_usdt: "الحد الأدنى للصفقة (USDT)",
+    create_max_usdt: "الحد الأقصى للصفقة (USDT)",
     create_ref: "أسعار الشركة: 40.80 / 40.50 / 40.30 حسب المبلغ · رسم المنفّذ 0.5% (50–500 دج)، الصانع 0% — أسعار السوق المباشرة في البوت: /rates.",
+    create_ref_usdt: "أسعار USDT: السعر المرجعي للسوق (100–1,000 دج لكل USDT) · رسم المنفّذ 0.5% (50–500 دج)، الصانع 0% — أسعار السوق المباشرة في البوت: /rates.",
     create_publish: "انشر إعلاني",
     orders_title: "طلباتي",
     orders_all: "الكل",
@@ -428,7 +461,7 @@ var STRINGS = {
     chart_sub: "منحنى الشرائح — سعر اليوم · الحد الأقصى ¥5,000 للطلب",
     chart_note: "هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.",
     chart_today: "سعر اليوم: 40.50 — الشريحة الوسطى",
-    alipay_svc_price: "السعر يحدّده admin عند قبول الطلب — يُبلَّغ في البوت قبل الدفع.",
+    alipay_svc_price: "السعر: 1,500 دج — يُدفع بعد قبول الطلب.",
     market_alert_hint: "حدّد السعر المستهدف في البوت — تصلك رسالة عندما يصل السوق إليه.",
     ph_alipay_id: "مثال: 138****1234 أو Alipay ID",
     ph_alipay_name: "يجب أن يطابق اسم الحساب الموثّق",
@@ -515,6 +548,11 @@ var STRINGS = {
     wallet_rule_2: "The ¥1 free credit vests after 24 hours + a second interaction from the invitee.",
     wallet_rule_3: "Paying from the wallet: wallet CNY is deducted from the free balance first, then the paid balance.",
     wallet_rule_4: "The full history (every deposit, withdrawal and order) is in the bot: /wallet",
+    wallet_fees_title: "Wallet & service fees",
+    wallet_fee_deposit: "Deposit fee: 100 DZD — deducted from the deposited amount. Its CNY/USDT equivalent is shown in the bot when you deposit (at live rates).",
+    wallet_fee_withdraw: "Withdrawal fee: 100 DZD — deducted from the withdrawal amount.",
+    wallet_fee_verify: "Verification: free.",
+    wallet_fee_services: "Alipay account opening: 1,500 DZD · Visa card opening: 500 DZD.",
     wallet_received: "CNY received so far: ",
     wallet_orders: "Completed orders: ",
     counters_title: "Market now",
@@ -537,6 +575,8 @@ var STRINGS = {
     faq_a4: "No minimum — order any amount. Max ¥5,000 per order (≈ 205,000 DZD) and 205,000 DZD per day. New users: ¥2,000 per order until 3 completed trades.",
     faq_q5: "What is the free ¥1 first order?",
     faq_a5: "With every successful referral, ¥1 is added to your CNY wallet balance (worth 40.50 DZD) — no limit and no payment conditions. Share your referral link; when someone joins through it, ¥1 is added to your CNY wallet balance. If your order is larger than ¥1, you pay only the difference at the normal price. The admin covers the cost as an introductory offer.",
+    faq_q6: "What are the service fees?",
+    faq_a6: "Verification is free. The wallet deposit fee is 100 DZD (deducted from the deposited amount; its CNY/USDT equivalent is shown in the bot at live rates), and the withdrawal fee is 100 DZD. Alipay account opening: 1,500 DZD. Visa card opening: 500 DZD. Direct top-up has no fee (0 DZD) — and all prices are the market price, with no markup.",
     scam_title: "Anti-scam centre",
     scam_1: "We will never ask for your Alipay password, verification code or recovery phrase.",
     scam_2: "Never pay the seller directly — DZD goes to the escrow account (the admin) only.",
@@ -619,24 +659,39 @@ var STRINGS = {
     pay_details_usd_flag: "— the USD rail is pending the admin's confirmation.",
     pay_details_hint: "Do not send any amount before the admin confirms the order and the real payment details appear in the bot.",
     receipt_share: "Share receipt",
-    market_title: "P2P Market — buy & sell CNY",
+    market_title: "P2P Market — buy & sell CNY and USDT",
     market_buy: "Buy CNY",
     market_sell: "Sell CNY",
+    market_buy_usdt: "Buy USDT",
+    market_sell_usdt: "Sell USDT",
+    market_pair_cny: "CNY",
+    market_pair_usdt: "USDT",
     filter_cheapest: "Cheapest first",
     filter_all: "All",
-    market_note: "Always sorted by price. The company ad is pinned on top and clearly labelled. The market starts empty, honestly — only real ads appear here.",
+    market_note: "Always sorted by price. Pick the currency (CNY or USDT) — the company ad is pinned on top and clearly labelled. The market starts empty, honestly — only real ads appear here.",
     market_create: "Post an ad",
     market_alert: "Price alert",
     market_empty: "No ads yet — be the first to post an ad in the market.",
+    market_empty_usdt: "No USDT ads yet — be the first to post an ad in the USDT market.",
     market_escrow: "Escrow: the buyer sends DZD to the admin's account (BaridiMob/CCP) — never to the seller directly. Released after CNY arrival is confirmed, or automatically after 2 hours with no dispute.",
+    market_escrow_usdt: "Escrow: the buyer sends DZD to the admin's account (BaridiMob/CCP) — never to the seller directly. Released after USDT arrival is confirmed, or automatically after 2 hours with no dispute.",
+    company_usdt_note: "The company sells USDT at the market reference price — no markup at all. The live price shows in the bot.",
+    company_usdt_btn: "View the USDT price in the bot",
     create_title: "Create a P2P ad",
     create_sell: "I sell CNY",
     create_buy: "I buy CNY",
+    create_sell_usdt: "I sell USDT",
+    create_buy_usdt: "I buy USDT",
     create_price: "Price (DZD / ¥1)",
     create_amount: "Available amount (¥)",
     create_min: "Minimum per trade (¥)",
     create_max: "Maximum per trade (¥)",
+    create_price_usdt: "Price (DZD / 1 USDT)",
+    create_amount_usdt: "Available amount (USDT)",
+    create_min_usdt: "Minimum per trade (USDT)",
+    create_max_usdt: "Maximum per trade (USDT)",
     create_ref: "Company rates: 40.80 / 40.50 / 40.30 by amount · taker fee 0.5% (50–500 DZD), maker 0% — live market prices in the bot: /rates.",
+    create_ref_usdt: "USDT prices: market reference (100–1,000 DZD per USDT) · taker fee 0.5% (50–500 DZD), maker 0% — live market prices in the bot: /rates.",
     create_publish: "Publish my ad",
     orders_title: "My orders",
     orders_all: "All",
@@ -671,7 +726,7 @@ var STRINGS = {
     chart_sub: "Tier curve — today's rate · max ¥5,000 per order",
     chart_note: "This curve shows the company tiers only — no price history, no forecasts.",
     chart_today: "Today's rate: 40.50 — the middle tier",
-    alipay_svc_price: "The admin sets the price when the request is accepted — confirmed in the bot before you pay.",
+    alipay_svc_price: "Price: 1,500 DZD — paid after the request is accepted.",
     market_alert_hint: "Set your target price in the bot — you get a message when the market reaches it.",
     ph_alipay_id: "e.g. 138****1234 or Alipay ID",
     ph_alipay_name: "Must match the verified account name",
@@ -758,6 +813,11 @@ var STRINGS = {
     wallet_rule_2: "Le ¥1 gratuit est acquis après 24 h + une deuxième interaction de l'invité.",
     wallet_rule_3: "Paiement depuis le portefeuille : les CNY sont déduits du solde gratuit d'abord, puis du solde payé.",
     wallet_rule_4: "L'historique complet (chaque dépôt, retrait et commande) est dans le bot : /wallet",
+    wallet_fees_title: "Frais du portefeuille et des services",
+    wallet_fee_deposit: "Frais de dépôt : 100 DZD — déduits du montant déposé. L'équivalent en CNY/USDT s'affiche dans le bot au moment du dépôt (aux taux en direct).",
+    wallet_fee_withdraw: "Frais de retrait : 100 DZD — déduits du montant du retrait.",
+    wallet_fee_verify: "Vérification : gratuite.",
+    wallet_fee_services: "Ouverture de compte Alipay : 1 500 DZD · Ouverture de carte Visa : 500 DZD.",
     wallet_received: "CNY reçus jusqu'à présent : ",
     wallet_orders: "Commandes terminées : ",
     counters_title: "Le marché en ce moment",
@@ -780,6 +840,8 @@ var STRINGS = {
     faq_a4: "Aucun minimum — commandez n'importe quel montant. Max ¥5 000 par commande (≈ 205 000 DZD) et 205 000 DZD par jour. Nouveaux utilisateurs : ¥2 000 par commande jusqu'à 3 échanges terminés.",
     faq_q5: "Qu'est-ce que la première commande gratuite ¥1 ?",
     faq_a5: "Avec chaque parrainage réussi, ¥1 est ajouté à votre solde en yuans (valeur 40.50 DZD) — sans limite et sans condition de paiement. Partagez votre lien de parrainage ; quand quelqu'un s'inscrit via ce lien, ¥1 est ajouté à votre solde en yuans. Si votre commande dépasse ¥1, vous ne payez que la différence au prix normal. L'admin prend en charge le coût à titre d'offre de lancement.",
+    faq_q6: "Quels sont les frais de service ?",
+    faq_a6: "La vérification est gratuite. Les frais de dépôt sont de 100 DZD (déduits du montant déposé ; l'équivalent en CNY/USDT s'affiche dans le bot aux taux en direct), et les frais de retrait sont de 100 DZD. Ouverture de compte Alipay : 1 500 DZD. Ouverture de carte Visa : 500 DZD. La recharge directe est sans frais (0 DZD) — et tous les prix sont au prix du marché, sans aucune majoration.",
     scam_title: "Centre anti-arnaque",
     scam_1: "Nous ne vous demanderons jamais votre mot de passe Alipay, un code de vérification ou une phrase de récupération.",
     scam_2: "Ne payez jamais le vendeur directement — les DZD vont uniquement au compte séquestre (l'admin).",
@@ -862,24 +924,39 @@ var STRINGS = {
     pay_details_usd_flag: "— le moyen de paiement en USD attend la confirmation de l'admin.",
     pay_details_hint: "N'envoyez aucun montant avant que l'admin confirme la commande et que les vraies coordonnées de paiement apparaissent dans le bot.",
     receipt_share: "Partager le reçu",
-    market_title: "Marché P2P — acheter et vendre des CNY",
+    market_title: "Marché P2P — acheter et vendre des CNY et des USDT",
     market_buy: "Acheter des CNY",
     market_sell: "Vendre des CNY",
+    market_buy_usdt: "Acheter des USDT",
+    market_sell_usdt: "Vendre des USDT",
+    market_pair_cny: "Yuan (CNY)",
+    market_pair_usdt: "USDT",
     filter_cheapest: "Moins cher d'abord",
     filter_all: "Tous",
-    market_note: "Toujours trié par prix. L'annonce de la société est épinglée en haut et clairement étiquetée. Le marché commence vide, honnêtement — seules les annonces réelles y apparaissent.",
+    market_note: "Toujours trié par prix. Choisissez la devise (yuans ou USDT) — l'annonce de la société est épinglée en haut et clairement étiquetée. Le marché commence vide, honnêtement — seules les annonces réelles y apparaissent.",
     market_create: "Publier une annonce",
     market_alert: "Alerte de prix",
     market_empty: "Aucune annonce pour l'instant — soyez le premier à publier une annonce sur le marché.",
+    market_empty_usdt: "Aucune annonce USDT pour l'instant — soyez le premier à publier une annonce sur le marché USDT.",
     market_escrow: "Séquestre : l'acheteur envoie les DZD au compte de l'admin (BaridiMob/CCP) — jamais directement au vendeur. Libéré après confirmation de l'arrivée des CNY, ou automatiquement après 2 heures sans litige.",
+    market_escrow_usdt: "Séquestre : l'acheteur envoie les DZD au compte de l'admin (BaridiMob/CCP) — jamais directement au vendeur. Libéré après confirmation de l'arrivée des USDT, ou automatiquement après 2 heures sans litige.",
+    company_usdt_note: "La société vend des USDT au prix de référence du marché — sans aucune majoration. Le prix en direct s'affiche dans le bot.",
+    company_usdt_btn: "Voir le prix USDT dans le bot",
     create_title: "Créer une annonce P2P",
     create_sell: "Je vends des CNY",
     create_buy: "J'achète des CNY",
+    create_sell_usdt: "Je vends des USDT",
+    create_buy_usdt: "J'achète des USDT",
     create_price: "Prix (DZD / ¥1)",
     create_amount: "Montant disponible (¥)",
     create_min: "Minimum par échange (¥)",
+    create_price_usdt: "Prix (DZD / 1 USDT)",
+    create_amount_usdt: "Montant disponible (USDT)",
+    create_min_usdt: "Minimum par échange (USDT)",
     create_max: "Maximum par échange (¥)",
+    create_max_usdt: "Maximum par échange (USDT)",
     create_ref: "Tarifs de la société : 40,80 / 40,50 / 40,30 selon le montant · frais du preneur 0,5 % (50–500 DZD), donneur 0 % — prix du marché en direct dans le bot : /rates.",
+    create_ref_usdt: "Prix USDT : prix de référence du marché (100–1 000 DZD par USDT) · frais du preneur 0,5 % (50–500 DZD), donneur 0 % — prix du marché en direct dans le bot : /rates.",
     create_publish: "Publier mon annonce",
     orders_title: "Mes commandes",
     orders_all: "Toutes",
@@ -914,7 +991,7 @@ var STRINGS = {
     chart_sub: "Courbe des tranches — taux du jour · max ¥5 000 par commande",
     chart_note: "Cette courbe montre uniquement les tranches de l'entreprise — aucun historique des prix, aucune prévision.",
     chart_today: "Taux du jour : 40.50 — la tranche médiane",
-    alipay_svc_price: "L'admin fixe le prix à l'acceptation de la demande — confirmé dans le bot avant le paiement.",
+    alipay_svc_price: "Prix : 1 500 DZD — payé après l'acceptation de la demande.",
     market_alert_hint: "Fixez votre prix cible dans le bot — vous recevez un message quand le marché l'atteint.",
     ph_alipay_id: "p. ex. 138****1234 ou ID Alipay",
     ph_alipay_name: "Doit correspondre au nom du compte vérifié",
@@ -994,7 +1071,23 @@ var V8_STRINGS = {
     alipay_svc_send: "أرسل الطلب إلى admin",
     alipay_svc_sent: "أُرسل طلبك إلى البوت — سيتواصل معك admin في المحادثة.",
     alipay_svc_error_name: "اكتب اسمك الكامل أولاً.",
-    alipay_svc_error_phone: "اكتب رقم هاتف صحيح أولاً."
+    alipay_svc_error_phone: "اكتب رقم هاتف صحيح أولاً.",
+    visa_svc_title: "فتح بطاقة فيزا — بتواصل مع admin",
+    visa_svc_text: "ما عندك بطاقة فيزا؟ admin يفتح لك بطاقة — أرسل طلبك هنا وسيتواصل معك في محادثة البوت.",
+    visa_svc_price: "السعر: 500 دج — يُدفع بعد قبول الطلب.",
+    visa_svc_btn: "اطلب فتح بطاقة فيزا",
+    visa_svc_name_label: "الاسم الكامل",
+    visa_svc_name_ph: "اكتب اسمك الكامل",
+    visa_svc_phone_label: "رقم الهاتف",
+    visa_svc_phone_ph: "مثال: 0550123456",
+    visa_svc_wechat_label: "WeChat (اختياري)",
+    visa_svc_wechat_ph: "معرّف WeChat إن وجد",
+    visa_svc_note_label: "ملاحظة (اختياري)",
+    visa_svc_note_ph: "مثال: أريد بطاقة فيزا باسمي للدفع عبر الإنترنت",
+    visa_svc_send: "أرسل الطلب إلى admin",
+    visa_svc_sent: "أُرسل طلبك إلى البوت — سيتواصل معك admin في المحادثة.",
+    visa_svc_error_name: "اكتب اسمك الكامل أولاً.",
+    visa_svc_error_phone: "اكتب رقم هاتف صحيح أولاً."
   },
   en: {
     open_in_tg: "This button works inside Telegram — open the app from the @YuanSwapbot bot and try again. We opened the bot chat in a new tab:",
@@ -1062,7 +1155,23 @@ var V8_STRINGS = {
     alipay_svc_send: "Send the request to the admin",
     alipay_svc_sent: "Your request was sent to the bot — the admin will contact you in the chat.",
     alipay_svc_error_name: "Type your full name first.",
-    alipay_svc_error_phone: "Type a valid phone number first."
+    alipay_svc_error_phone: "Type a valid phone number first.",
+    visa_svc_title: "Open a Visa card — contact the admin",
+    visa_svc_text: "No Visa card yet? The admin opens one for you — send your request here and the admin will contact you in the bot chat.",
+    visa_svc_price: "Price: 500 DZD — paid after the request is accepted.",
+    visa_svc_btn: "Request a Visa card",
+    visa_svc_name_label: "Full name",
+    visa_svc_name_ph: "Type your full name",
+    visa_svc_phone_label: "Phone number",
+    visa_svc_phone_ph: "Example: 0550123456",
+    visa_svc_wechat_label: "WeChat (optional)",
+    visa_svc_wechat_ph: "Your WeChat ID if you have one",
+    visa_svc_note_label: "Note (optional)",
+    visa_svc_note_ph: "Example: I want a Visa card in my name for online payments",
+    visa_svc_send: "Send the request to the admin",
+    visa_svc_sent: "Your request was sent to the bot — the admin will contact you in the chat.",
+    visa_svc_error_name: "Type your full name first.",
+    visa_svc_error_phone: "Type a valid phone number first."
   },
   fr: {
     open_in_tg: "Ce bouton fonctionne dans Telegram — ouvre l'application depuis le bot @YuanSwapbot et recommence. On a ouvert la conversation du bot dans un nouvel onglet :",
@@ -1130,7 +1239,23 @@ var V8_STRINGS = {
     alipay_svc_send: "Envoyer la demande à l'admin",
     alipay_svc_sent: "Votre demande a été envoyée au bot — l'admin vous contactera dans la conversation.",
     alipay_svc_error_name: "Écrivez d'abord votre nom complet.",
-    alipay_svc_error_phone: "Écrivez d'abord un numéro de téléphone valide."
+    alipay_svc_error_phone: "Écrivez d'abord un numéro de téléphone valide.",
+    visa_svc_title: "Ouvrir une carte Visa — contactez l'admin",
+    visa_svc_text: "Pas encore de carte Visa ? L'admin en ouvre une pour vous — envoyez votre demande ici et l'admin vous contactera dans la conversation du bot.",
+    visa_svc_price: "Prix : 500 DZD — payé après l'acceptation de la demande.",
+    visa_svc_btn: "Demander une carte Visa",
+    visa_svc_name_label: "Nom complet",
+    visa_svc_name_ph: "Écrivez votre nom complet",
+    visa_svc_phone_label: "Numéro de téléphone",
+    visa_svc_phone_ph: "Exemple : 0550123456",
+    visa_svc_wechat_label: "WeChat (facultatif)",
+    visa_svc_wechat_ph: "Votre identifiant WeChat si vous en avez un",
+    visa_svc_note_label: "Note (facultative)",
+    visa_svc_note_ph: "Exemple : je veux une carte Visa à mon nom pour les paiements en ligne",
+    visa_svc_send: "Envoyer la demande à l'admin",
+    visa_svc_sent: "Votre demande a été envoyée au bot — l'admin vous contactera dans la conversation.",
+    visa_svc_error_name: "Écrivez d'abord votre nom complet.",
+    visa_svc_error_phone: "Écrivez d'abord un numéro de téléphone valide."
   }
 };
 
@@ -1331,6 +1456,8 @@ var REG_STRINGS = {
       ad_error_amount: "❌ الكمية غير صحيحة — اكتب كمية أكبر من صفر.",
       ad_error_min: "❌ الحد الأدنى غير صحيح — يجب أن يكون أكبر من صفر وأقل من الكمية أو مساوياً لها.",
       ad_error_max: "❌ الحد الأقصى غير صحيح — يجب أن يكون بين الحد الأدنى و¥5,000.",
+      ad_error_price_usdt: "❌ السعر خارج النطاق — بين 100 و1,000 دج لكل USDT.",
+      ad_error_max_usdt: "❌ الحد الأقصى غير صحيح — يجب أن يكون بين الحد الأدنى والكمية.",
       bad_amount: "❌ اكتب مبلغاً أكبر من صفر.",
       company_ad_label: "إعلان الشركة",
       copy_ok: "تم النسخ — شاركه أين شئت.",
@@ -1373,6 +1500,8 @@ var REG_STRINGS = {
       ad_error_amount: "Invalid amount — enter an amount greater than zero.",
       ad_error_min: "Invalid minimum — it must be greater than zero and no more than the amount.",
       ad_error_max: "Invalid maximum — it must be between the minimum and ¥5,000.",
+      ad_error_price_usdt: "Price out of range — between 100 and 1,000 DZD per USDT.",
+      ad_error_max_usdt: "Invalid maximum — it must be between the minimum and the amount.",
       bad_amount: "Enter an amount greater than zero.",
       company_ad_label: "Company ad",
       copy_ok: "Copied — share it anywhere.",
@@ -1415,6 +1544,8 @@ var REG_STRINGS = {
       ad_error_amount: "Quantité invalide — entre une quantité supérieure à zéro.",
       ad_error_min: "Minimum invalide — il doit être supérieur à zéro et ne pas dépasser la quantité.",
       ad_error_max: "Maximum invalide — il doit être entre le minimum et ¥5,000.",
+      ad_error_price_usdt: "Prix hors limites — entre 100 et 1 000 DZD par USDT.",
+      ad_error_max_usdt: "Maximum invalide — il doit être entre le minimum et le montant.",
       bad_amount: "Entre un montant supérieur à zéro.",
       company_ad_label: "Annonce de l'entreprise",
       copy_ok: "Copié — partage-le où tu veux.",
@@ -1468,7 +1599,7 @@ var REG_STRINGS = {
     document.title = t("app_title");
     placeInput();
     renderQuickChips();
-    renderPromo(); renderReferrals(); renderMarket(); renderOrders(); renderProfile(); refreshApp();
+    renderPromo(); renderReferrals(); renderMarket(); renderCreateLabels(); renderOrders(); renderProfile(); refreshApp();
     /* v8.1: the price card is rendered once by previewTopup — re-render
        it here from lastTopup so its labels follow the new language
        without resetting the 30-minute lock. */
@@ -1479,7 +1610,7 @@ var REG_STRINGS = {
        stale-language text stays visible; the user re-runs the action
        and gets the message in the new language. */
     ["regError", "topupError", "adResult", "walletHandoffResult",
-     "ordersViewResult", "pfVerifyResult", "alipaySvcResult",
+     "ordersViewResult", "pfVerifyResult", "alipaySvcResult", "visaSvcResult",
      "shareDailyResult"].forEach(function (id) {
       var el = $(id);
       if (el) el.textContent = "";
@@ -1546,6 +1677,7 @@ var REG_STRINGS = {
     currentTab = name;
     closeMore();
     if (name === "market") renderMarket();
+    if (name === "create") renderCreateLabels();
     if (name === "order") renderOrders();
     if (name === "profile") renderProfile();
     if (name === "wallet") renderWallet();
@@ -2104,6 +2236,7 @@ var REG_STRINGS = {
   /* ---------- market ---------- */
   var marketSide = "buy";
   var marketFilter = "cheapest";
+  var marketPair = "CNY"; // CNY | USDT — P2P pair toggle (fees phase 2).
   function statusText(s) {
     return {
       "pending-accept": L("بانتظار قبول admin", "Waiting for admin to accept", "En attente de l'admin"),
@@ -2123,11 +2256,31 @@ var REG_STRINGS = {
       '<button class="primary" data-company-topup>' + esc(t("company_topup_btn")) + '</button>' +
       '</div>';
   }
+  /* Company USDT offer (fees phase 2): the company sells USDT at the
+     market reference price — NO markup. This app has no live DZD/USDT
+     reference, so it NEVER prints a price: the live price is in the
+     bot (/market). The button hands off to the bot. */
+  function companyUsdtAdHtml() {
+    return '<div class="card company-ad">' +
+      '<div class="company-ad-head"><span class="company-badge">' + esc(t("company_ad_label")) + '</span>' +
+      '<span class="company-price">USDT</span></div>' +
+      '<p class="hint">' + esc(t("company_usdt_note")) + '</p>' +
+      '<button class="primary" data-company-usdt>' + esc(t("company_usdt_btn")) + '</button>' +
+      '</div>';
+  }
   function adCard(ad) {
+    var pair = ad.pair || "CNY";
+    var unit = pair === "USDT" ? "USDT" : "¥";
+    var priceUnit = pair === "USDT" ? "DZD/USDT" : dzdLabel() + "/¥";
+    var sideKey = ad.side === "sell"
+      ? (pair === "USDT" ? "create_sell_usdt" : "create_sell")
+      : (pair === "USDT" ? "create_buy_usdt" : "create_buy");
+    var minKey = pair === "USDT" ? "create_min_usdt" : "create_min";
+    var maxKey = pair === "USDT" ? "create_max_usdt" : "create_max";
     var fee = ad.side === "sell" ? takerFee(ad.price * ad.amount) : 0;
     var html = '<div class="card ad-card">' +
-      '<div class="ad-head"><b>' + fmt(ad.price) + ' ' + dzdLabel() + '/¥</b><span class="hint">' + esc(ad.side === "sell" ? t("create_sell") : t("create_buy")) + ' · ¥' + fmt(ad.amount, 0) + '</span></div>' +
-      '<p class="hint">' + esc(t("create_min")) + ': ¥' + fmt(ad.min, 0) + ' · ' + esc(t("create_max")) + ': ¥' + fmt(ad.max, 0) + '</p>' +
+      '<div class="ad-head"><b>' + fmt(ad.price) + ' ' + priceUnit + '</b><span class="hint">' + esc(t(sideKey)) + ' · ' + unit + fmt(ad.amount, 0) + '</span></div>' +
+      '<p class="hint">' + esc(t(minKey)) + ': ' + unit + fmt(ad.min, 0) + ' · ' + esc(t(maxKey)) + ': ' + unit + fmt(ad.max, 0) + '</p>' +
       '<p class="hint">' + esc(L("رسم المنفّذ: ", "Taker fee: ", "Frais du preneur : ")) + fmt(fee, 0) + ' ' + dzdLabel() + ' · ' + esc(L("الصانع 0%", "Maker 0%", "Créateur 0 %")) + '</p>';
     if (ad.bot_id) {
       html += '<div class="accept-row"><input type="number" min="0" step="any" class="num-input accept-amount" placeholder="' + esc(t("accept_amount_label")) + '">' +
@@ -2143,13 +2296,31 @@ var REG_STRINGS = {
   function renderMarket() {
     var ca = $("companyAd");
     if (ca) {
-      ca.innerHTML = companyAdHtml();
+      ca.innerHTML = marketPair === "USDT" ? companyUsdtAdHtml() : companyAdHtml();
       var btn = ca.querySelector("[data-company-topup]");
       if (btn) btn.addEventListener("click", function () { showTab("topup"); });
+      var ubtn = ca.querySelector("[data-company-usdt]");
+      if (ubtn) ubtn.addEventListener("click", function () {
+        sendToBot({ action: "market" }, $("marketAlertResult"));
+      });
     }
+    /* Pair-aware labels: side buttons, empty state and escrow hint are
+       data-i18n nodes, so applyLang resets them to the CNY text first —
+       renderMarket runs after applyLang and re-applies the pair text. */
+    var buySpan = document.querySelector('#tab-market [data-side="buy"] span');
+    var sellSpan = document.querySelector('#tab-market [data-side="sell"] span');
+    if (buySpan) buySpan.textContent = t(marketPair === "USDT" ? "market_buy_usdt" : "market_buy");
+    if (sellSpan) sellSpan.textContent = t(marketPair === "USDT" ? "market_sell_usdt" : "market_sell");
+    var emptyP = document.querySelector('#marketEmpty [data-i18n="market_empty"]');
+    if (emptyP) emptyP.textContent = t(marketPair === "USDT" ? "market_empty_usdt" : "market_empty");
+    var escP = document.querySelector('#tab-market [data-i18n="market_escrow"]');
+    if (escP) escP.textContent = t(marketPair === "USDT" ? "market_escrow_usdt" : "market_escrow");
+    document.querySelectorAll("#tab-market [data-pair]").forEach(function (x) {
+      x.classList.toggle("active", x.getAttribute("data-pair") === marketPair);
+    });
     var book = $("orderBook");
     var empty = $("marketEmpty");
-    var ads = getMyAds().filter(function (a) { return a.side === (marketSide === "buy" ? "sell" : "buy"); });
+    var ads = getMyAds().filter(function (a) { return (a.pair || "CNY") === marketPair && a.side === (marketSide === "buy" ? "sell" : "buy"); });
     if (marketFilter === "cheapest") ads = ads.slice().sort(function (a, b) { return a.price - b.price; });
     if (book) book.innerHTML = ads.map(adCard).join("");
     if (empty) empty.classList.toggle("hidden", ads.length > 0);
@@ -2182,6 +2353,14 @@ var REG_STRINGS = {
         renderMarket();
       });
     });
+    document.querySelectorAll("#tab-market [data-pair]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        marketPair = b.getAttribute("data-pair");
+        document.querySelectorAll("#tab-market [data-pair]").forEach(function (x) { x.classList.toggle("active", x === b); });
+        renderMarket();
+        renderCreateLabels();
+      });
+    });
     var ab = $("marketAlertBtn");
     if (ab) ab.addEventListener("click", function () {
       var sent = sendToBot({ action: "alert" }, $("marketAlertResult"));
@@ -2203,6 +2382,23 @@ var REG_STRINGS = {
 
   /* ---------- create ad ---------- */
   var adType = "sell";
+  /* Create-ad labels follow the P2P pair (CNY vs USDT). Called from
+     showTab("create"), applyLang and the pair toggle — the labels are
+     data-i18n nodes, so applyLang resets them to the CNY text first. */
+  function renderCreateLabels() {
+    var usdt = marketPair === "USDT";
+    var set = function (key, usdtKey) {
+      var el = document.querySelector('#tab-create [data-i18n="' + key + '"]');
+      if (el) el.textContent = t(usdt ? usdtKey : key);
+    };
+    set("create_sell", "create_sell_usdt");
+    set("create_buy", "create_buy_usdt");
+    set("create_price", "create_price_usdt");
+    set("create_amount", "create_amount_usdt");
+    set("create_min", "create_min_usdt");
+    set("create_max", "create_max_usdt");
+    set("create_ref", "create_ref_usdt");
+  }
   function publishAd() {
     var res = $("adResult");
     if (res) { res.classList.add("hidden"); res.textContent = ""; }
@@ -2211,16 +2407,25 @@ var REG_STRINGS = {
     var min = parseFloat($("adMin").value);
     var max = parseFloat($("adMax").value);
     var err = null;
-    if (!(price >= 30 && price <= 50)) err = t("ad_error_price");
-    else if (!(amount > 0)) err = t("ad_error_amount");
-    else if (!(min > 0) || min > amount) err = t("ad_error_min");
-    else if (!(max > 0) || max > MAX_ORDER_CNY || max < min) err = t("ad_error_max");
+    if (marketPair === "USDT") {
+      /* USDT band mirrors calculator.validate_ad (pair-aware):
+         100–1,000 DZD per USDT (USDT_AD_PRICE_MIN/MAX); amounts in USDT. */
+      if (!(price >= USDT_AD_PRICE_MIN && price <= USDT_AD_PRICE_MAX)) err = t("ad_error_price_usdt");
+      else if (!(amount > 0)) err = t("ad_error_amount");
+      else if (!(min > 0) || min > amount) err = t("ad_error_min");
+      else if (!(max > 0) || max > amount || max < min) err = t("ad_error_max_usdt");
+    } else {
+      if (!(price >= 30 && price <= 50)) err = t("ad_error_price");
+      else if (!(amount > 0)) err = t("ad_error_amount");
+      else if (!(min > 0) || min > amount) err = t("ad_error_min");
+      else if (!(max > 0) || max > MAX_ORDER_CNY || max < min) err = t("ad_error_max");
+    }
     if (err) { if (res) { res.classList.remove("hidden"); res.textContent = err; } return; }
-    var payload = { action: "ad_create", price: price, amount: amount, min: min, max: max, side: adType };
+    var payload = { action: "ad_create", price: price, amount: amount, min: min, max: max, side: adType, pair: marketPair };
     var sent = sendToBot(payload, res);
     if (!sent) return;
     haptic("medium");
-    addMyAd({ id: nextOrderId(), side: adType, price: price, amount: amount, min: min, max: max, bot_id: null, createdAt: Date.now() });
+    addMyAd({ id: nextOrderId(), side: adType, pair: marketPair, price: price, amount: amount, min: min, max: max, bot_id: null, createdAt: Date.now() });
     if (res) { res.classList.remove("hidden"); res.textContent = t("ad_sent_note"); }
     renderMarket();
   }
@@ -2345,6 +2550,35 @@ var REG_STRINGS = {
       if (!sent) return;
       haptic("medium");
       if (res) res.textContent = t("alipay_svc_sent");
+    });
+  }
+
+  /* ---------- NEW SERVICE (fees phase 2): open a Visa card ----------
+     Same pattern as the Alipay service: card on Home, form (name +
+     phone + optional WeChat + note), sendData action "visa_card_request"
+     with the same contract {name, phone, wechat?, note?} (the bot
+     validates name 2–100 chars, phone 5–30 chars with >= 5 digits,
+     registered users only, max 2 pending). Fixed price 500 DZD. */
+  function bindVisaService() {
+    var toggle = $("visaSvcBtn");
+    var form = $("visaSvcForm");
+    if (toggle && form) toggle.addEventListener("click", function () {
+      form.classList.toggle("hidden");
+    });
+    var send = $("visaSvcSendBtn");
+    if (send) send.addEventListener("click", function () {
+      var res = $("visaSvcResult");
+      var name = $("visaSvcName") ? $("visaSvcName").value.trim() : "";
+      var phone = $("visaSvcPhone") ? $("visaSvcPhone").value.trim() : "";
+      var wechat = $("visaSvcWechat") ? $("visaSvcWechat").value.trim() : "";
+      var note = $("visaSvcNote") ? $("visaSvcNote").value.trim() : "";
+      if (!name) { if (res) res.textContent = t("visa_svc_error_name"); return; }
+      var digits = phone.replace(/\D/g, "");
+      if (!phone || digits.length < 5) { if (res) res.textContent = t("visa_svc_error_phone"); return; }
+      var sent = sendToBot({ action: "visa_card_request", name: name, phone: phone, wechat: wechat, note: note }, res);
+      if (!sent) return;
+      haptic("medium");
+      if (res) res.textContent = t("visa_svc_sent");
     });
   }
 
@@ -2592,6 +2826,7 @@ var REG_STRINGS = {
   function init() {
     bindWallet(); bindConverter(); bindRails(); bindTopup();
     bindAlipayService();
+    bindVisaService();
     bindQr("alipayScanBtn", "alipayUploadBtn", "alipayQrScan", "alipayQrUpload", "alipayQrPreview", "alipayQrImg", "alipayQrNote", "alipay");
     bindQr("wechatScanBtn", "wechatUploadBtn", "wechatQrScan", "wechatQrUpload", "wechatQrPreview", "wechatQrImg", "wechatQrNote", "wechat");
     bindMarket(); bindCreate(); bindOrders(); bindAgents(); bindProfile(); bindFeed();

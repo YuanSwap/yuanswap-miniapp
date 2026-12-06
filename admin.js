@@ -32,6 +32,7 @@
       tab_overview: "نظرة عامة", tab_orders: "الطلبيات", tab_wallet: "المحفظة",
       tab_verify: "التوثيق", tab_members: "الأعضاء", tab_audit: "السجل",
       tab_alipay: "حسابات Alipay",
+      tab_visa: "بطاقات Visa",
       snap_from: "البيانات من ",
       snap_stale: " (قديمة — حدّثها من زر التحديث)",
       stat_users: "الأعضاء", stat_orders: "الطلبيات", stat_completed: "مكتملة",
@@ -40,7 +41,7 @@
       stat_escrow_held: "دج في الضمان", stat_float: "أموال العملاء (دج)",
       stat_verify_p: "توثيق معلّق", stat_verify_a: "توثيق مقبول", stat_verify_r: "توثيق مرفوض",
       stat_wallet_p: "طلبات محفظة معلّقة", stat_refq: "إحالات معلّقة",
-      stat_banned: "محظورون", stat_alipay_p: "طلبات Alipay معلّقة",
+      stat_banned: "محظورون", stat_alipay_p: "طلبات Alipay معلّقة", stat_visa_p: "طلبات Visa معلّقة",
       rates_title: "الأسعار (سعر الشركة)",
       rates_body: "أقل من ¥1,000: 40.80 دج/¥ · من ¥1,000 إلى ¥4,999: 40.50 دج/¥ · ¥5,000 فأكثر: 40.30 دج/¥. الحد الأقصى ¥5,000 للطلب، 205,000 دج/يوم. أول طلب مجاني = ¥1 لكل إحالة.",
       how_title: "كيف تعمل اللوحة؟",
@@ -83,6 +84,14 @@
       alipay_add_note: "أضف ملاحظة", alipay_note_ph: "ملاحظة تُحفظ مع الطلب…",
       alipay_approve: "موافقة", alipay_complete: "إكمال (تم فتح الحساب)",
       alipay_reject: "رفض",
+      visa_title: "طلبات فتح بطاقة فيزا",
+      visa_note: "العميل يطلب فتح بطاقة فيزا عن طريق admin. راجع بياناته، ثم وافق أو ارفض، وأكمل الطلب بعد فتح البطاقة وإرسال بياناتها للعميل.",
+      visa_name: "الاسم", visa_phone: "الهاتف", visa_wechat: "WeChat",
+      visa_cnote: "ملاحظة العميل", visa_admin_notes: "ملاحظات admin",
+      visa_add_note: "أضف ملاحظة", visa_note_ph: "ملاحظة تُحفظ مع الطلب…",
+      visa_approve: "موافقة", visa_complete: "إكمال (تم فتح البطاقة)",
+      visa_reject: "رفض",
+      svc_fee: "الرسوم",
       confirm_ban: "حظر هذا المستخدم؟ لن يستطيع استعمال الموقع بعدها.",
       confirm_unban: "إزالة الحظر عن هذا المستخدم؟",
       confirm_verify: "توثيق هذا المستخدم مباشرة (بدون صور هوية)؟",
@@ -91,6 +100,7 @@
       confirm_order: "تأكيد هذا الإجراء على الطلب؟",
       confirm_wallet: "تأكيد هذا الإجراء على طلب المحفظة؟",
       confirm_alipay: "تأكيد هذا الإجراء على طلب Alipay؟",
+      confirm_visa: "تأكيد هذا الإجراء على طلب Visa؟",
       sent: "تم الإرسال إلى البوت — تحقّق من المحادثة للتأكيد ورابط جديد.",
       senddata_stalled: "لم يصل الأمر إلى البوت بعد — افتح المحادثة وتحقق.",
       open_in_tg: "افتح هذه اللوحة من داخل بوت @YuanSwapbot.",
@@ -105,7 +115,7 @@
       sec_verify: "التوثيق", sec_orders: "الطلبات",
       sec_deposits: "الإيداعات", sec_withdrawals: "السحوبات",
       sec_moves: "آخر حركات المحفظة", sec_ads: "إعلانات P2P",
-      sec_escrow: "الضمان (P2P)", sec_alipay: "طلبات Alipay",
+      sec_escrow: "الضمان (P2P)", sec_alipay: "طلبات Alipay", sec_visa: "طلبات Visa",
       sec_notes: "ملاحظات admin", sec_audit: "سجل هذا المستخدم",
       sec_actions: "إجراءات",
       f_lang: "اللغة", f_contact: "البريد / الهاتف",
@@ -150,6 +160,7 @@
       tab_overview: "Overview", tab_orders: "Orders", tab_wallet: "Wallet",
       tab_verify: "Verification", tab_members: "Members", tab_audit: "Log",
       tab_alipay: "Alipay accounts",
+      tab_visa: "Visa cards",
       snap_from: "Data from ",
       snap_stale: " (stale — refresh it)",
       stat_users: "Members", stat_orders: "Orders", stat_completed: "Completed",
@@ -158,7 +169,7 @@
       stat_escrow_held: "DZD in escrow", stat_float: "Client funds (DZD)",
       stat_verify_p: "Verification pending", stat_verify_a: "Verification approved", stat_verify_r: "Verification rejected",
       stat_wallet_p: "Wallet requests pending", stat_refq: "Referrals pending",
-      stat_banned: "Banned", stat_alipay_p: "Alipay requests pending",
+      stat_banned: "Banned", stat_alipay_p: "Alipay requests pending", stat_visa_p: "Visa requests pending",
       rates_title: "Prices (company rate)",
       rates_body: "Under ¥1,000: 40.80 DZD/¥ · ¥1,000–¥4,999: 40.50 DZD/¥ · ¥5,000+: 40.30 DZD/¥. Max ¥5,000 per order, 205,000 DZD/day. First free order = ¥1 per referral.",
       how_title: "How does the panel work?",
@@ -201,6 +212,14 @@
       alipay_add_note: "Add note", alipay_note_ph: "A note saved with the request…",
       alipay_approve: "Approve", alipay_complete: "Complete (account opened)",
       alipay_reject: "Reject",
+      visa_title: "Visa card requests",
+      visa_note: "The client asks the admin to open a Visa card for them. Review their details, approve or reject, and complete the request after opening the card and sending its details to the client.",
+      visa_name: "Name", visa_phone: "Phone", visa_wechat: "WeChat",
+      visa_cnote: "Client note", visa_admin_notes: "admin notes",
+      visa_add_note: "Add note", visa_note_ph: "A note saved with the request…",
+      visa_approve: "Approve", visa_complete: "Complete (card opened)",
+      visa_reject: "Reject",
+      svc_fee: "Fee",
       confirm_ban: "Ban this user? They will no longer be able to use the site.",
       confirm_unban: "Unban this user?",
       confirm_verify: "Verify this user directly (without ID photos)?",
@@ -209,6 +228,7 @@
       confirm_order: "Confirm this action on the order?",
       confirm_wallet: "Confirm this action on the wallet request?",
       confirm_alipay: "Confirm this action on the Alipay request?",
+      confirm_visa: "Confirm this action on the Visa request?",
       sent: "Sent to the bot — check the chat for the confirmation and a fresh link.",
       senddata_stalled: "The command has not reached the bot yet — open the chat and check.",
       open_in_tg: "Open this panel from inside the @YuanSwapbot.",
@@ -223,7 +243,7 @@
       sec_verify: "Verification", sec_orders: "Orders",
       sec_deposits: "Deposits", sec_withdrawals: "Withdrawals",
       sec_moves: "Recent wallet moves", sec_ads: "P2P ads",
-      sec_escrow: "Escrow (P2P)", sec_alipay: "Alipay requests",
+      sec_escrow: "Escrow (P2P)", sec_alipay: "Alipay requests", sec_visa: "Visa requests",
       sec_notes: "admin notes", sec_audit: "This user's log",
       sec_actions: "Actions",
       f_lang: "Language", f_contact: "Email / phone",
@@ -268,6 +288,7 @@
       tab_overview: "Aperçu", tab_orders: "Commandes", tab_wallet: "Portefeuille",
       tab_verify: "Vérification", tab_members: "Membres", tab_audit: "Journal",
       tab_alipay: "Comptes Alipay",
+      tab_visa: "Cartes Visa",
       snap_from: "Données de ",
       snap_stale: " (anciennes — actualise-les)",
       stat_users: "Membres", stat_orders: "Commandes", stat_completed: "Terminées",
@@ -276,7 +297,7 @@
       stat_escrow_held: "DZD en séquestre", stat_float: "Fonds des clients (DZD)",
       stat_verify_p: "Vérification en attente", stat_verify_a: "Vérification approuvée", stat_verify_r: "Vérification refusée",
       stat_wallet_p: "Demandes de portefeuille en attente", stat_refq: "Parrainages en attente",
-      stat_banned: "Bannis", stat_alipay_p: "Demandes Alipay en attente",
+      stat_banned: "Bannis", stat_alipay_p: "Demandes Alipay en attente", stat_visa_p: "Demandes Visa en attente",
       rates_title: "Tarifs (tarif de l'entreprise)",
       rates_body: "Moins de ¥1 000 : 40,80 DZD/¥ · ¥1 000–¥4 999 : 40,50 DZD/¥ · ¥5 000+ : 40,30 DZD/¥. Max ¥5 000 par commande, 205 000 DZD/jour. Première commande gratuite = ¥1 par parrainage.",
       how_title: "Comment fonctionne le panneau ?",
@@ -319,6 +340,14 @@
       alipay_add_note: "Ajouter une note", alipay_note_ph: "Une note enregistrée avec la demande…",
       alipay_approve: "Approuver", alipay_complete: "Terminer (compte ouvert)",
       alipay_reject: "Refuser",
+      visa_title: "Demandes d'ouverture de carte Visa",
+      visa_note: "Le client demande à l'admin d'ouvrir une carte Visa pour lui. Vérifie ses informations, approuve ou refuse, puis termine la demande après avoir ouvert la carte et envoyé ses détails au client.",
+      visa_name: "Nom", visa_phone: "Téléphone", visa_wechat: "WeChat",
+      visa_cnote: "Note du client", visa_admin_notes: "Notes de l'admin",
+      visa_add_note: "Ajouter une note", visa_note_ph: "Une note enregistrée avec la demande…",
+      visa_approve: "Approuver", visa_complete: "Terminer (carte ouverte)",
+      visa_reject: "Refuser",
+      svc_fee: "Frais",
       confirm_ban: "Bannir cet utilisateur ? Il ne pourra plus utiliser le site.",
       confirm_unban: "Lever le ban de cet utilisateur ?",
       confirm_verify: "Vérifier cet utilisateur directement (sans photos d'identité) ?",
@@ -327,6 +356,7 @@
       confirm_order: "Confirmer cette action sur la commande ?",
       confirm_wallet: "Confirmer cette action sur la demande de portefeuille ?",
       confirm_alipay: "Confirmer cette action sur la demande Alipay ?",
+      confirm_visa: "Confirmer cette action sur la demande Visa ?",
       sent: "Envoyé au bot — vérifie la conversation pour la confirmation et un nouveau lien.",
       senddata_stalled: "La commande n'a pas encore atteint le bot — ouvre la conversation et vérifie.",
       open_in_tg: "Ouvre ce panneau depuis le bot @YuanSwapbot.",
@@ -341,7 +371,7 @@
       sec_verify: "Vérification", sec_orders: "Commandes",
       sec_deposits: "Dépôts", sec_withdrawals: "Retraits",
       sec_moves: "Derniers mouvements du portefeuille", sec_ads: "Annonces P2P",
-      sec_escrow: "Séquestre (P2P)", sec_alipay: "Demandes Alipay",
+      sec_escrow: "Séquestre (P2P)", sec_alipay: "Demandes Alipay", sec_visa: "Demandes Visa",
       sec_notes: "Notes admin", sec_audit: "Journal de cet utilisateur",
       sec_actions: "Actions",
       f_lang: "Langue", f_contact: "Email / téléphone",
@@ -521,6 +551,7 @@
     html += statCard(t("stat_refq"), fmt(s.referral_queue, 0));
     html += statCard(t("stat_banned"), fmt(s.banned, 0));
     html += statCard(t("stat_alipay_p"), fmt(s.alipay_pending, 0));
+    html += statCard(t("stat_visa_p"), fmt(s.visa_pending, 0));
     $("stats").innerHTML = html;
     var at = SNAP.at || "";
     var stale = "";
@@ -673,6 +704,14 @@
     $("alipay-list").innerHTML = html;
   }
 
+  function renderVisa() {
+    var list = SNAP.visa || [];
+    var html = "";
+    if (!list.length) html = emptyHtml();
+    list.forEach(function (r) { html += visaRowHtml(r); });
+    $("visa-list").innerHTML = html;
+  }
+
   function renderAudit() {
     var list = SNAP.audit || [];
     var html = "";
@@ -732,11 +771,41 @@
       + esc(t("alipay_name")) + ": " + esc(r[2]) + " · " + esc(t("alipay_phone")) + ": " + esc(r[3])
       + (r[4] ? " · " + esc(t("alipay_wechat")) + ": " + esc(r[4]) : "")
       + (r[5] ? "<br>" + esc(t("alipay_cnote")) + ": " + esc(r[5]) : "")
-      + "<br>" + esc(t("created")) + ": " + esc(r[7]) + "</div>"
+      + "<br>" + esc(t("svc_fee")) + ": " + fmt(r[9]) + " DZD · " + esc(t("created")) + ": " + esc(r[7]) + "</div>"
       + (notes ? '<div class="meta"><b>' + esc(t("alipay_admin_notes")) + ":</b>" + notes + "</div>" : "")
       + '<div class="actions">' + b
       + '<input type="text" class="input note-input" data-rid="' + esc(r[0]) + '" placeholder="' + esc(t("alipay_note_ph")) + '" style="max-width:220px">'
       + '<button type="button" class="btn" data-act="admin_alipay_note" data-id="' + esc(r[0]) + '">' + esc(t("alipay_add_note")) + "</button>"
+      + "</div></div>";
+  }
+
+  /* Visa-card requests (fees phase 2): same row shape as Alipay —
+     snapshot arrays are [id, user_id, name, phone, wechat, note,
+     status, created_at, admin_notes, fee_dzd]. Actions are the bot's
+     admin_visa_* handlers (approve / complete / reject + note). */
+  function visaRowHtml(r) {
+    var notes = (r[8] || []).map(function (n) {
+      return "<div>• " + esc(n[0]) + " — " + esc(n[1]) + "</div>";
+    }).join("");
+    var b = "";
+    if (r[6] === "pending") {
+      b += '<button type="button" class="btn btn-gold" data-act="admin_visa_approve" data-id="' + esc(r[0]) + '">' + esc(t("visa_approve")) + "</button>";
+      b += '<button type="button" class="btn btn-danger" data-act="admin_visa_reject" data-id="' + esc(r[0]) + '">' + esc(t("visa_reject")) + "</button>";
+    } else if (r[6] === "approved") {
+      b += '<button type="button" class="btn btn-gold" data-act="admin_visa_complete" data-id="' + esc(r[0]) + '">' + esc(t("visa_complete")) + "</button>";
+      b += '<button type="button" class="btn btn-danger" data-act="admin_visa_reject" data-id="' + esc(r[0]) + '">' + esc(t("visa_reject")) + "</button>";
+    }
+    return '<div class="row"><div class="title">' + esc(r[0]) + " " + badge(st(r[6]), r[6] === "pending" ? "gold" : (r[6] === "rejected" ? "red" : "")) + "</div>"
+      + '<div class="meta">' + esc(t("user")) + ": " + esc(r[2]) + " (" + esc(r[1]) + ") · "
+      + '<a href="tg://user?id=' + esc(r[1]) + '">' + esc(t("contact")) + "</a><br>"
+      + esc(t("visa_name")) + ": " + esc(r[2]) + " · " + esc(t("visa_phone")) + ": " + esc(r[3])
+      + (r[4] ? " · " + esc(t("visa_wechat")) + ": " + esc(r[4]) : "")
+      + (r[5] ? "<br>" + esc(t("visa_cnote")) + ": " + esc(r[5]) : "")
+      + "<br>" + esc(t("svc_fee")) + ": " + fmt(r[9]) + " DZD · " + esc(t("created")) + ": " + esc(r[7]) + "</div>"
+      + (notes ? '<div class="meta"><b>' + esc(t("visa_admin_notes")) + ":</b>" + notes + "</div>" : "")
+      + '<div class="actions">' + b
+      + '<input type="text" class="input note-input" data-rid="' + esc(r[0]) + '" placeholder="' + esc(t("visa_note_ph")) + '" style="max-width:220px">'
+      + '<button type="button" class="btn" data-act="admin_visa_note" data-id="' + esc(r[0]) + '">' + esc(t("visa_add_note")) + "</button>"
       + "</div></div>";
   }
 
@@ -886,6 +955,11 @@
     u.alipay.forEach(function (r) { alh += alipayRowHtml(r); });
     html += sec(t("sec_alipay") + " (" + u.alipay.length + ")", alh);
 
+    var vih = "";
+    if (!u.visa.length) vih = emptyHtml();
+    u.visa.forEach(function (r) { vih += visaRowHtml(r); });
+    html += sec(t("sec_visa") + " (" + u.visa.length + ")", vih);
+
     var nh = "";
     if (!u.notes.length) nh = '<p class="empty">' + esc(t("note_empty")) + "</p>";
     u.notes.slice().reverse().forEach(function (n) {
@@ -925,7 +999,7 @@
   function showUserPage() {
     var tabs = document.querySelectorAll(".tab");
     tabs.forEach(function (tab) { tab.classList.remove("active"); });
-    ["overview", "orders", "wallet", "verify", "members", "audit", "alipay"].forEach(function (k) {
+    ["overview", "orders", "wallet", "verify", "members", "audit", "alipay", "visa"].forEach(function (k) {
       var el = $("tab-" + k);
       if (el) el.hidden = true;
     });
@@ -939,6 +1013,7 @@
       wallet: (SNAP.wallet || []).length + (SNAP.refq || []).length,
       verify: (SNAP.verify || []).length,
       alipay: (SNAP.alipay || []).filter(function (r) { return r[6] === "pending"; }).length,
+      visa: (SNAP.visa || []).filter(function (r) { return r[6] === "pending"; }).length,
       members: 0, audit: 0, overview: 0
     };
     var tabs = document.querySelectorAll(".tab");
@@ -957,6 +1032,7 @@
     renderVerify();
     renderMembers();
     renderAlipay();
+    renderVisa();
     renderAudit();
     renderTabCounts();
     if (SNAP.user_detail) showUserPage();
@@ -1059,6 +1135,20 @@
       var inpA = rowA ? rowA.querySelector(".note-input") : null;
       payload.request_id = id;
       payload.note = inpA ? inpA.value : "";
+      if (!payload.note || payload.note.trim().length < 3) {
+        $("out").textContent = t("err_reason");
+        return;
+      }
+      doAction(payload, null);
+    } else if (act === "admin_visa_approve" || act === "admin_visa_complete" ||
+               act === "admin_visa_reject") {
+      payload.request_id = id;
+      doAction(payload, "confirm_visa");
+    } else if (act === "admin_visa_note") {
+      var rowV = btn.closest(".row");
+      var inpV = rowV ? rowV.querySelector(".note-input") : null;
+      payload.request_id = id;
+      payload.note = inpV ? inpV.value : "";
       if (!payload.note || payload.note.trim().length < 3) {
         $("out").textContent = t("err_reason");
         return;
