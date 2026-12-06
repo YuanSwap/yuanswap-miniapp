@@ -224,10 +224,10 @@
     <!-- FREE ¥1 FIRST ORDER banner (repeatable: each referral = one free ¥1 order) -->
     <div class="card promo-card" id="promoBanner" data-v5-slot="first-try-cta">
       <h3><svg class="ic"><use href="#i-gift"/></svg><span data-i18n="promo_title">أول طلب مجاني ¥1 — كل إحالة = ¥1</span></h3>
-      <div class="gift-row"><span class="gift-amount">¥1</span><span class="hint" data-i18n="promo_text">جرّب الخدمة بلا مخاطرة: كل إحالة ناجحة تمنحك أول طلب مجاني ¥1 (بقيمة 40.50 دج) — بلا حد، وكلما دعوت أكثر حصلت على أكثر. admin يتحمّل التكلفة كعرض تعريفي.</span></div>
+      <div class="gift-row"><span class="gift-amount">¥1</span><span class="hint" data-i18n="promo_text">جرّب الخدمة بلا مخاطرة: كل إحالة ناجحة تضيف ¥1 إلى رصيد يوان محفظتك (بقيمة 40.50 دج) — بلا حد، وكلما دعوت أكثر حصلت على أكثر. admin يتحمّل التكلفة كعرض تعريفي.</span></div>
       <p class="hint" id="promoStatus" data-i18n="promo_no_credits">لا يوان مجاني بعد — ادعُ صديقاً عبر رابطك: كل إحالة = ¥1 في رصيد يوان محفظتك (بقيمة 40.50 دج).</p>
       <div class="promo-gate" id="promoGate">
-        <p class="hint" data-i18n="promo_how">كيف تحصل عليه؟ كل شخص ينضم عبر رابطك = أول طلب مجاني ¥1 لك (بقيمة 40.50 دج) — بلا حد وبلا شروط دفع.</p>
+        <p class="hint" data-i18n="promo_how">كيف تحصل عليه؟ كل شخص ينضم عبر رابطك = ¥1 في رصيد يوان محفظتك (بقيمة 40.50 دج) — بلا حد وبلا شروط دفع.</p>
         <div class="promo-share-row">
           <button type="button" class="primary-qr" id="promoShareRefBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="promo_share_ref">شارك رابط الإحالة</span></button>
           <button type="button" id="promoShareSiteBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="promo_share_site">شارك رابط الموقع</span></button>
@@ -246,7 +246,7 @@
     <div class="card" id="alipaySvcCard">
       <h3><svg class="ic"><use href="#i-wallet"/></svg><span data-i18n="alipay_svc_title">فتح حساب Alipay — بتواصل مع admin</span></h3>
       <p class="hint" data-i18n="alipay_svc_text">ما عندك حساب Alipay؟ admin يفتح لك حساباً — أرسل طلبك هنا وسيتواصل معك في محادثة البوت.</p>
-      <p class="hint" data-i18n="alipay_svc_price">السعر يحدّده admin عند قبول الطلب — يُبلَّغ في البوت قبل الدفع.</p>
+      <p class="hint" data-i18n="alipay_svc_price">السعر: 1,500 دج — يُدفع بعد قبول الطلب.</p>
       <button class="primary" id="alipaySvcBtn" type="button"><svg class="ic ic-sm"><use href="#i-plus"/></svg><span data-i18n="alipay_svc_btn">اطلب فتح حساب Alipay</span></button>
       <div id="alipaySvcForm" class="hidden" style="margin-top:12px">
         <label><span data-i18n="alipay_svc_name_label">الاسم الكامل</span>
@@ -331,7 +331,7 @@
     <p class="screen-sub" data-i18n="wallet_tab_sub">أرصدتك وتاريخ طلباتك — اليوان يصل مباشرة إلى حساب الاستلام الذي تختاره.</p>
     <!-- Wallet: ONE merged balances card (v8 D-20) -->
     <div class="card" id="walletCard">
-      <h3><svg class="ic"><use href="#i-wallet"/></svg><span data-i18n="wallet_tab_balances_title">أرصدتك (DZD · CNY · USDT)</span></h3>
+      <h3><svg class="ic"><use href="#i-wallet"/></svg><span data-i18n="wallet_tab_balances_title">أرصدتك (DZD · CNY · USDT TRC20)</span></h3>
       <div class="wallet-hero">
         <div class="wallet-row">
           <div class="wallet-bal"><span class="wallet-cur"><span class="cur-dot dzd" id="walletDzdCur">دج</span></span><span class="wallet-amount" id="walletDzd">—</span></div>
@@ -393,7 +393,7 @@
          real gate server-side. This card is always visible; browsing
          and the form below are never blocked by it. -->
     <div class="card reg-gate-card" id="topupGate">
-      <p class="hint" data-i18n="reg_gate_text">الشحن يحتاج حساب YuanSwap — أنشئ حسابك في دقيقة.</p>
+      <p class="hint" data-i18n="reg_gate_text">الشحن يحتاج حساب YuanSwap — أنشئ حسابك في دقيقة. إن سجّلت من قبل في محادثة البوت مباشرة، فحسابك موجود — تحقّق منه في البوت: /profile.</p>
       <button class="primary" data-goto="register"><span data-i18n="reg_cta_btn">إنشاء حساب</span></button>
       <button type="button" id="topupGateCheck"><span data-i18n="gate_check">سجّلت من قبل في المحادثة؟ تحقّق من حسابك في البوت</span></button>
       <p class="hint" id="topupGateResult"></p>
@@ -427,7 +427,7 @@
         </div>
         <div class="conv-amount-row hidden" id="receiveInputWrap"></div>
         <div class="conv-amount-big" id="receiveAmountRow"><span id="receiveAmount">—</span><small id="receiveAmountCur">¥</small></div>
-        <div class="conv-sub"><span data-i18n="conv_receive_on">على</span> <b id="receiveRailName" style="color:var(--text)">Alipay</b><span id="receiveFreeTag" class="free-tag hidden" data-i18n="conv_free_tag">أول طلب مجاني</span></div>
+        <div class="conv-sub"><span data-i18n="conv_receive_on">على</span> <b id="receiveRailName" style="color:var(--text)">Alipay</b><span id="receiveFreeTag" class="free-tag hidden" data-i18n="conv_free_tag">أول طلب مجاني ¥1</span></div>
       </div>
 
       <div class="conv-rate-line">
@@ -485,7 +485,7 @@
       </label>
       <div class="qr-dest">
         <p class="qr-dest-title"><svg class="ic ic-sm"><use href="#i-scan"/></svg><span data-i18n="qr_dest_label">أو قدّم حسابك برمز QR</span></p>
-        <p data-i18n="qr_dest_hint">امسح رمز Alipay الخاص بك بالكاميرا أو ارفع صورته — نرسله مع الطلب ليقرأه admin عند التأكيد.</p>
+        <p data-i18n="qr_dest_hint">امسح رمز حسابك بالكاميرا أو ارفع صورته — سيطلب منك البوت إرسالها في المحادثة بعد إنشاء الطلب.</p>
         <div class="qr-dest-actions">
           <button type="button" class="primary-qr" id="alipayScanBtn"><svg class="ic ic-sm"><use href="#i-scan"/></svg><span data-i18n="qr_scan">امسح رمز QR</span></button>
           <button type="button" id="alipayUploadBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="qr_upload">ارفع صورة الرمز</span></button>
@@ -510,7 +510,7 @@
       </label>
       <div class="qr-dest">
         <p class="qr-dest-title"><svg class="ic ic-sm"><use href="#i-scan"/></svg><span data-i18n="qr_dest_label">أو قدّم حسابك برمز QR</span></p>
-        <p data-i18n="qr_dest_hint">امسح رمز WeChat Pay الخاص بك بالكاميرا أو ارفع صورته — نرسله مع الطلب ليقرأه admin عند التأكيد.</p>
+        <p data-i18n="qr_dest_hint">امسح رمز حسابك بالكاميرا أو ارفع صورته — سيطلب منك البوت إرسالها في المحادثة بعد إنشاء الطلب.</p>
         <div class="qr-dest-actions">
           <button type="button" class="primary-qr" id="wechatScanBtn"><svg class="ic ic-sm"><use href="#i-scan"/></svg><span data-i18n="qr_scan">امسح رمز QR</span></button>
           <button type="button" id="wechatUploadBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="qr_upload">ارفع صورة الرمز</span></button>
@@ -616,15 +616,15 @@
 
   <!-- ===== MARKET (P2P order book — starts empty) ===== -->
   <section id="tab-market" class="tab">
-    <h2 class="screen-title"><svg class="ic" style="vertical-align:-4px;color:var(--yellow)"><use href="#i-users"/></svg> <span data-i18n="market_title">سوق P2P — شراء وبيع اليوان</span></h2>
-    <p class="screen-sub" data-i18n="market_note">الترتيب بالسعر دائماً. عرض الشركة مثبّت في الأعلى وموسوم بوضوح. السوق يبدأ فارغاً بصدق — الإعلانات هنا حقيقية فقط.</p>
+    <h2 class="screen-title"><svg class="ic" style="vertical-align:-4px;color:var(--yellow)"><use href="#i-users"/></svg> <span data-i18n="market_title">سوق P2P — شراء وبيع اليوان وUSDT</span></h2>
+    <p class="screen-sub" data-i18n="market_note">الترتيب بالسعر دائماً. اختر العملة (يوان أو USDT) — عرض الشركة مثبّت في الأعلى وموسوم بوضوح. السوق يبدأ فارغاً بصدق — الإعلانات هنا حقيقية فقط.</p>
     <!-- ¥1 FIRST ORDER promo card — same repeatable promo as Home, for P2P visitors -->
     <div class="card promo-card" id="marketPromoCard">
       <h3><svg class="ic"><use href="#i-gift"/></svg><span data-i18n="promo_title">أول طلب مجاني ¥1 — كل إحالة = ¥1</span></h3>
-      <div class="gift-row"><span class="gift-amount">¥1</span><span class="hint" data-i18n="promo_text">جرّب الخدمة بلا مخاطرة: كل إحالة ناجحة تمنحك أول طلب مجاني ¥1 (بقيمة 40.50 دج) — بلا حد، وكلما دعوت أكثر حصلت على أكثر. admin يتحمّل التكلفة كعرض تعريفي.</span></div>
+      <div class="gift-row"><span class="gift-amount">¥1</span><span class="hint" data-i18n="promo_text">جرّب الخدمة بلا مخاطرة: كل إحالة ناجحة تضيف ¥1 إلى رصيد يوان محفظتك (بقيمة 40.50 دج) — بلا حد، وكلما دعوت أكثر حصلت على أكثر. admin يتحمّل التكلفة كعرض تعريفي.</span></div>
       <p class="hint" id="marketPromoStatus" data-i18n="promo_no_credits">لا يوان مجاني بعد — ادعُ صديقاً عبر رابطك: كل إحالة = ¥1 في رصيد يوان محفظتك (بقيمة 40.50 دج).</p>
       <div class="promo-gate" id="marketPromoGate">
-        <p class="hint" data-i18n="promo_how">كيف تحصل عليه؟ كل شخص ينضم عبر رابطك = أول طلب مجاني ¥1 لك (بقيمة 40.50 دج) — بلا حد وبلا شروط دفع.</p>
+        <p class="hint" data-i18n="promo_how">كيف تحصل عليه؟ كل شخص ينضم عبر رابطك = ¥1 في رصيد يوان محفظتك (بقيمة 40.50 دج) — بلا حد وبلا شروط دفع.</p>
         <div class="promo-share-row">
           <button type="button" class="primary-qr" id="marketShareRefBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="promo_share_ref">شارك رابط الإحالة</span></button>
           <button type="button" id="marketShareSiteBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="promo_share_site">شارك رابط الموقع</span></button>
@@ -665,7 +665,7 @@
     <h2 class="screen-title"><svg class="ic" style="vertical-align:-4px;color:var(--yellow)"><use href="#i-plus"/></svg> <span data-i18n="create_title">إنشاء إعلان P2P</span></h2>
     <!-- v9 (§6.6): invitation, NOT a gate — same rule as the Top-up card. -->
     <div class="card reg-gate-card" id="createGate">
-      <p class="hint" data-i18n="reg_gate_text_create">نشر الإعلانات يحتاج حساب YuanSwap — أنشئ حسابك في دقيقة.</p>
+      <p class="hint" data-i18n="reg_gate_text_create">نشر الإعلانات يحتاج حساب YuanSwap — أنشئ حسابك في دقيقة. إن سجّلت من قبل في محادثة البوت مباشرة، فحسابك موجود — تحقّق منه في البوت: /profile.</p>
       <button class="primary" data-goto="register"><span data-i18n="reg_cta_btn">إنشاء حساب</span></button>
       <button type="button" id="createGateCheck"><span data-i18n="gate_check">سجّلت من قبل في المحادثة؟ تحقّق من حسابك في البوت</span></button>
       <p class="hint" id="createGateResult"></p>
@@ -701,7 +701,7 @@
     </div>
     <button type="button" id="ordersViewBtn"><svg class="ic ic-sm"><use href="#i-box"/></svg><span data-i18n="orders_view_in_bot">عرض طلباتي في البوت</span></button>
     <p class="hint" id="ordersViewResult"></p>
-    <div id="ordersEmpty" class="card empty-state"><svg class="ic"><use href="#i-box"/></svg><p data-i18n="orders_empty">لا توجد طلبات بعد — اطلب من تبويب الشحن أو السوق. طلباتك الحقيقية تظهر هنا مع التتبّع.</p></div>
+    <div id="ordersEmpty" class="card empty-state"><svg class="ic"><use href="#i-box"/></svg><p data-i18n="orders_empty">لا توجد طلبات بعد — اطلب من تبويب الشحن أو السوق. طلباتك الحقيقية (رقمها وحالتها) تظهر في البوت: /orders.</p></div>
     <ul id="ordersList" class="orders"></ul>
   </section>
 
@@ -872,9 +872,9 @@
            internal steps — 1 · contact (here) → 2 · code + password
            (in the chat) → 3 · done. -->
       <div class="reg-steps" id="regSteps">
-        <div class="reg-step active" data-rstep="1"><span class="reg-dot">1</span><span data-i18n="reg_stage1">البريد/الهاتف (هنا)</span></div>
-        <div class="reg-step" data-rstep="2"><span class="reg-dot">2</span><span data-i18n="reg_stage2">الرمز + كلمة السر (في المحادثة)</span></div>
-        <div class="reg-step" data-rstep="3"><span class="reg-dot">3</span><span data-i18n="reg_stage3">جاهز</span></div>
+        <div class="reg-step active" data-rstep="1"><span class="reg-dot">1</span><span data-i18n="reg_stage1">1 · البريد/الهاتف (هنا)</span></div>
+        <div class="reg-step" data-rstep="2"><span class="reg-dot">2</span><span data-i18n="reg_stage2">2 · الرمز + كلمة السر (في المحادثة)</span></div>
+        <div class="reg-step" data-rstep="3"><span class="reg-dot">3</span><span data-i18n="reg_stage3">3 · جاهز</span></div>
       </div>
       <div id="regStep1">
         <div class="seg" id="regMethodSeg">
