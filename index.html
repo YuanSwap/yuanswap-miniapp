@@ -7,7 +7,7 @@
 <link rel="preload" href="fonts/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-arabic-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-mono-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<style>:root{--bg:#FBFAF7;--surface-1:#FFFFFF;--surface-2:#F6F4EE;--surface-3:#E9E6DC;--surface-3-hover:#DDD8C9;--text:#14181D;--text-2:#3A4149;--muted:#6B7280;--muted-3:#9AA1AB;--gold-dark:#7A5C00;--yellow:#F0B90B;--yellow-2:#F7C948;--yellow-deep:#D9A400;--yellow-pressed:#C99400;--yellow-tint:rgba(240,185,11,0.12);--yellow-tint-strong:rgba(240,185,11,0.18);--red:#D92D20;--red-pressed:#B42318;--red-tint:rgba(217,45,32,0.10);--blue:#3B82F6;--border:#E3E6EA;--border-soft:rgba(227,230,234,0.7);--shadow-1:0 1px 2px rgba(16,24,40,0.05),0 4px 14px rgba(16,24,40,0.06);--shadow-2:0 2px 6px rgba(16,24,40,0.06),0 14px 30px rgba(16,24,40,0.11);--shadow-gold:0 8px 22px rgba(240,185,11,0.35),0 2px 6px rgba(217,164,0,0.22);--shadow-gold-soft:0 4px 14px rgba(240,185,11,0.28),0 1px 3px rgba(217,164,0,0.18);--gold-grad:linear-gradient(135deg,#F7C948 0%,#F0B90B 55%,#D9A400 100%);--r-sm:6px;--r-md:8px;--r-lg:12px;--r-xl:16px;--r-pill:999px;--ease:cubic-bezier(0.22,0.61,0.36,1);--t-fast:120ms;--t-med:200ms;--t-sheet:300ms;--font-sans:"IBM Plex Sans Arabic","Segoe UI",system-ui,-apple-system,Tahoma,sans-serif;--font-mono:"IBM Plex Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;}*{box-sizing:border-box;}html{-webkit-text-size-adjust:100%;}body{margin:0;font-family:var(--font-sans);background:radial-gradient(130% 320px at 50% -70px,rgba(240,185,11,0.12),rgba(240,185,11,0) 62%),var(--bg);color:var(--text);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;}#app{max-width:560px;margin:0 auto;padding:max(12px, env(safe-area-inset-top)) 16px 110px;}.num,.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums;letter-spacing:-0.01em;}.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none;}.ic-sm{width:18px;height:18px;}.ic-xs{width:14px;height:14px;}button{font-family:var(--font-sans);-webkit-tap-highlight-color:transparent;}.hidden{display:none !important;}.hint{font-size:12px;color:var(--muted);line-height:1.55;font-weight:400;}h2.screen-title{font-size:20px;font-weight:700;margin:4px 0 4px;letter-spacing:-0.02em;}.screen-sub{font-size:13px;color:var(--muted);margin:0 0 14px;line-height:1.55;}.section-title{font-size:16px;font-weight:600;margin:0 0 8px;letter-spacing:-0.01em;}.eyebrow{font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px;}.ticker{display:flex;gap:0;align-items:stretch;overflow-x:auto;background:var(--surface-1);border:1px solid var(--border);border-radius:var(--r-lg);padding:10px 4px;margin-bottom:12px;scrollbar-width:none;box-shadow:var(--shadow-1),inset 0 -2px 0 rgba(240,185,11,0.35);}.ticker-item{flex:1;min-width:104px;display:flex;flex-direction:column;gap:2px;padding:0 12px;border-inline-end:1px solid var(--border-soft);}.ticker-label{font-size:11px;font-weight:500;color:var(--muted);display:flex;align-items:center;gap:4px;}.ticker-value{font-family:var(--font-mono);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;}.ticker-change{display:inline-flex;align-items:center;gap:2px;font-family:var(--font-mono);font-size:11px;font-weight:600;padding:1px 6px;border-radius:4px;width:fit-content;}.ticker-change.up{color:#0B0E11;background:var(--yellow);}.ticker-change.down{color:#fff;background:var(--red);}.ticker-date{font-size:10px;color:var(--muted-3);align-self:center;white-space:nowrap;padding:0 8px;}.marquee{overflow:hidden;direction:ltr;background:var(--surface-1);border:1px solid var(--border);border-radius:var(--r-lg);margin-bottom:12px;box-shadow:var(--shadow-1);}.marquee-track{display:flex;width:max-content;will-change:transform;animation:mqMove 32s linear infinite;}@keyframes mqMove{to{transform:translateX(-50%);}}.brand-row{display:flex;justify-content:space-between;align-items:center;padding:2px 0 8px;}.brand-lockup{display:flex;align-items:center;gap:10px;}.brand-mark{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--yellow-2) 0%,var(--yellow) 55%,var(--yellow-deep) 100%);color:#0B0E11;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-weight:700;font-size:17px;flex:none;}.brand-lockup h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-0.02em;}.brand-lockup .brand-sub{font-size:11px;color:var(--muted);font-weight:500;}.hero{background:linear-gradient(135deg,var(--yellow-2) 0%,var(--yellow) 52%,var(--yellow-deep) 100%);color:#0B0E11;border:none;border-radius:20px;padding:20px;margin:0 0 12px;position:relative;overflow:hidden;box-shadow:0 12px 30px rgba(217,164,0,0.38),0 3px 10px rgba(16,24,40,0.14),inset 0 1px 0 rgba(255,255,255,0.55);}.hero-label{font-size:12px;font-weight:600;color:rgba(11,14,17,0.72);display:flex;align-items:center;gap:6px;}.hero-value{font-family:var(--font-mono);font-size:42px;font-weight:700;line-height:1.08;letter-spacing:-0.03em;margin:2px 0 0;}.hero-sub{font-size:12px;color:rgba(11,14,17,0.72);margin-top:4px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;}.hero-cta{display:flex;gap:8px;margin-top:16px;position:relative;z-index:1;}.card{background:var(--surface-1);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px;margin:12px 0;font-size:14px;line-height:1.55;box-shadow:var(--shadow-1);}.card h3{margin:0 0 8px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:7px;}.card h3 .ic{color:var(--gold-dark);}.tab{display:none;}.tab.active{display:block;animation:tabIn 180ms var(--ease);}@keyframes tabIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+<style>:root{--bg:#FBFAF7;--surface-1:#FFFFFF;--surface-2:#F6F4EE;--surface-3:#E9E6DC;--surface-3-hover:#DDD8C9;--text:#14181D;--text-2:#3A4149;--muted:#6B7280;--muted-3:#9AA1AB;--gold-dark:#7A5C00;--yellow:#F0B90B;--yellow-2:#F7C948;--yellow-deep:#D9A400;--yellow-pressed:#C99400;--yellow-tint:rgba(240,185,11,0.12);--yellow-tint-strong:rgba(240,185,11,0.18);--red:#D92D20;--red-pressed:#B42318;--red-tint:rgba(217,45,32,0.10);--blue:#3B82F6;--border:#E3E6EA;--border-soft:rgba(227,230,234,0.7);--shadow-1:0 1px 2px rgba(16,24,40,0.05),0 4px 14px rgba(16,24,40,0.06);--shadow-2:0 2px 6px rgba(16,24,40,0.06),0 14px 30px rgba(16,24,40,0.11);--shadow-gold:0 8px 22px rgba(240,185,11,0.35),0 2px 6px rgba(217,164,0,0.22);--shadow-gold-soft:0 4px 14px rgba(240,185,11,0.28),0 1px 3px rgba(217,164,0,0.18);--gold-grad:linear-gradient(135deg,#F7C948 0%,#F0B90B 55%,#D9A400 100%);--r-sm:6px;--r-md:8px;--r-lg:12px;--r-xl:16px;--r-pill:999px;--ease:cubic-bezier(0.22,0.61,0.36,1);--t-fast:120ms;--t-med:200ms;--t-sheet:300ms;--font-sans:"IBM Plex Sans Arabic","Segoe UI",system-ui,-apple-system,Tahoma,sans-serif;--font-mono:"IBM Plex Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;}*{box-sizing:border-box;}html{-webkit-text-size-adjust:100%;}body{margin:0;font-family:var(--font-sans);background:radial-gradient(130% 320px at 50% -70px,rgba(240,185,11,0.12),rgba(240,185,11,0) 62%),var(--bg);color:var(--text);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;}#app{max-width:560px;margin:0 auto;padding:max(12px, env(safe-area-inset-top)) 16px 110px;}.num,.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums;letter-spacing:-0.01em;}.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none;}.ic-sm{width:18px;height:18px;}.ic-xs{width:14px;height:14px;}button{font-family:var(--font-sans);-webkit-tap-highlight-color:transparent;}.hidden{display:none !important;}.hint{font-size:12px;color:var(--muted);line-height:1.55;font-weight:400;}h2.screen-title{font-size:20px;font-weight:700;margin:4px 0 4px;letter-spacing:-0.02em;}.screen-sub{font-size:13px;color:var(--muted);margin:0 0 14px;line-height:1.55;}.section-title{font-size:16px;font-weight:600;margin:0 0 8px;letter-spacing:-0.01em;}.eyebrow{font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px;}.ticker{display:flex;gap:0;align-items:stretch;overflow-x:auto;background:var(--surface-1);border:1px solid var(--border);border-radius:var(--r-lg);padding:10px 4px;margin-bottom:12px;scrollbar-width:none;box-shadow:var(--shadow-1),inset 0 -2px 0 rgba(240,185,11,0.35);}.ticker-item{flex:1;min-width:104px;display:flex;flex-direction:column;gap:2px;padding:0 12px;border-inline-end:1px solid var(--border-soft);}.ticker-label{font-size:11px;font-weight:500;color:var(--muted);display:flex;align-items:center;gap:4px;}.ticker-value{font-family:var(--font-mono);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;}.ticker-change{display:inline-flex;align-items:center;gap:2px;font-family:var(--font-mono);font-size:11px;font-weight:600;padding:1px 6px;border-radius:4px;width:fit-content;}.ticker-change.up{color:#0B0E11;background:var(--yellow);}.ticker-change.down{color:#fff;background:var(--red);}.ticker-date{font-size:10px;color:var(--muted-3);align-self:center;white-space:nowrap;padding:0 8px;}.marquee{overflow:hidden;direction:ltr;background:var(--surface-1);border:1px solid var(--border);border-radius:var(--r-lg);margin-bottom:12px;box-shadow:var(--shadow-1);}.marquee-track{display:flex;width:max-content;will-change:transform;animation:mqMove 32s linear infinite;}@keyframes mqMove{to{transform:translateX(-50%);}}.brand-row{display:flex;justify-content:space-between;align-items:center;padding:2px 0 8px;}.brand-lockup{display:flex;align-items:center;gap:10px;}.brand-mark{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--yellow-2) 0%,var(--yellow) 55%,var(--yellow-deep) 100%);color:#0B0E11;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-weight:700;font-size:17px;flex:none;}.brand-lockup h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-0.02em;}.brand-lockup .brand-sub{font-size:11px;color:var(--muted);font-weight:500;}.hero{background:linear-gradient(135deg,var(--yellow-2) 0%,var(--yellow) 52%,var(--yellow-deep) 100%);color:#0B0E11;border:none;border-radius:20px;padding:20px;margin:0 0 12px;position:relative;overflow:hidden;box-shadow:0 12px 30px rgba(217,164,0,0.38),0 3px 10px rgba(16,24,40,0.14),inset 0 1px 0 rgba(255,255,255,0.55);}.hero-label{font-size:12px;font-weight:600;color:rgba(11,14,17,0.72);display:flex;align-items:center;gap:6px;}.hero-value{font-family:var(--font-mono);font-size:54px;font-weight:700;line-height:1.08;letter-spacing:-0.03em;margin:2px 0 0;}.hero-sub{font-size:12px;color:rgba(11,14,17,0.72);margin-top:4px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;}.hero-cta{display:flex;gap:8px;margin-top:16px;position:relative;z-index:1;}.card{background:var(--surface-1);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px;margin:12px 0;font-size:14px;line-height:1.55;box-shadow:var(--shadow-1);}.card h3{margin:0 0 8px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:7px;}.card h3 .ic{color:var(--gold-dark);}.tab{display:none;}.tab.active{display:block;animation:tabIn 180ms var(--ease);}@keyframes tabIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
 /* v5: directional tab transitions (JS adds .enter-fwd/.enter-back; transform+opacity only, 180ms) */
 .tab.enter-fwd{animation:tabInFwd 180ms var(--ease);}.tab.enter-back{animation:tabInBack 180ms var(--ease);}
 @keyframes tabInFwd{from{opacity:0;transform:translateX(14px);}to{opacity:1;transform:translateX(0);}}
@@ -140,6 +140,48 @@
       <button type="button" id="regWelcomeBrowse"><span data-i18n="reg_welcome_browse">تصفح أولاً</span></button>
       <button type="button" id="regWelcomeClose"><span data-i18n="nav_close">إغلاق</span></button>
     </div>
+    <!-- POLISH: Home price card + honest tier chart, in front of the hero
+         price. The chart is the company TIER CURVE only (rate by amount
+         band, today's rate marked) — no price history exists anywhere,
+         so none is drawn. All labels are numbers; the legend below
+         carries the words, so the chart is identical in AR/EN/FR. -->
+    <div class="card chart-card" id="homePriceCard">
+      <h3><svg class="ic"><use href="#i-chart"/></svg><span data-i18n="chart_title">سعر الشركة حسب المبلغ</span></h3>
+      <p class="hint" data-i18n="chart_sub">منحنى الشرائح — سعر اليوم · الحد الأقصى ¥5,000 للطلب</p>
+      <svg id="tierChart" viewBox="0 0 520 230" role="img" aria-hidden="true">
+        <text x="40" y="12" font-family="IBM Plex Mono, monospace" font-size="11" fill="#6B7280">DZD / ¥1</text>
+        <g stroke="#E3E6EA" stroke-width="1">
+          <line x1="40" y1="41" x2="500" y2="41"/>
+          <line x1="40" y1="115" x2="500" y2="115"/>
+          <line x1="40" y1="165" x2="500" y2="165"/>
+        </g>
+        <g font-family="IBM Plex Mono, monospace" font-size="12" fill="#6B7280" text-anchor="end">
+          <text x="34" y="45">40.80</text>
+          <text x="34" y="119">40.50</text>
+          <text x="34" y="169">40.30</text>
+        </g>
+        <path d="M40,41 H193 V115 H347 V165 H500 V190 H40 Z" fill="rgba(240,185,11,0.12)"/>
+        <path d="M40,41 H193 V115 H347 V165 H500" fill="none" stroke="#D9A400" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="116" cy="41" r="5" fill="#F0B90B" stroke="#7A5C00" stroke-width="1.5"/>
+        <circle cx="270" cy="115" r="5" fill="#F0B90B" stroke="#7A5C00" stroke-width="1.5"/>
+        <circle cx="270" cy="115" r="10" fill="none" stroke="#D9A400" stroke-width="2"/>
+        <circle cx="423" cy="165" r="5" fill="#F0B90B" stroke="#7A5C00" stroke-width="1.5"/>
+        <text x="270" y="100" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#7A5C00">40.50</text>
+        <g font-family="IBM Plex Mono, monospace" font-size="12" fill="#3A4149" text-anchor="middle">
+          <text x="116" y="212">&lt;¥1,000</text>
+          <text x="270" y="212">¥1,000 – ¥4,999</text>
+          <text x="423" y="212">¥5,000+</text>
+        </g>
+      </svg>
+      <div class="chart-legend">
+        <div class="chart-row"><span data-i18n="tier_small">أقل من ¥1,000</span><b class="num">40.80</b></div>
+        <div class="chart-row"><span>¥1,000 – ¥4,999</span><b class="num">40.50</b><span class="chart-today-badge" data-i18n="chart_today">سعر اليوم: 40.50 — الشريحة الوسطى</span></div>
+        <div class="chart-row"><span>¥5,000+</span><b class="num">40.30</b></div>
+      </div>
+      <p class="hint chart-foot"><span data-i18n="conv_fee">رسوم 0 دج</span> · <span data-i18n="conv_lock">السعر مثبّت 30 دقيقة</span></p>
+      <p class="hint" data-i18n="chart_note">هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.</p>
+      <button class="primary" data-goto="topup"><svg class="ic ic-sm"><use href="#i-swap"/></svg><span data-i18n="cta_topup">اشحن يوان</span></button>
+    </div>
     <div class="hero">
       <div class="hero-label"><span class="live-dot" aria-hidden="true"></span><svg class="ic ic-sm"><use href="#i-trend"/></svg><span data-i18n="hero_label">سعر اليوم — ¥1 =</span></div>
       <div class="hero-value">40.50 <small data-i18n="hero_cur">دج</small></div>
@@ -182,10 +224,10 @@
     <!-- FREE ¥1 FIRST ORDER banner (repeatable: each referral = one free ¥1 order) -->
     <div class="card promo-card" id="promoBanner" data-v5-slot="first-try-cta">
       <h3><svg class="ic"><use href="#i-gift"/></svg><span data-i18n="promo_title">أول طلب مجاني ¥1 — كل إحالة = ¥1</span></h3>
-      <div class="gift-row"><span class="gift-amount">¥1</span><span class="hint" data-i18n="promo_text">جرّب الخدمة بلا مخاطرة: كل إحالة ناجحة تمنحك أول طلب مجاني ¥1 (بقيمة 40 دج) — بلا حد، وكلما دعوت أكثر حصلت على أكثر. admin يتحمّل التكلفة كعرض تعريفي.</span></div>
-      <p class="hint" id="promoStatus" data-i18n="promo_no_credits">لا يوان مجاني بعد — ادعُ صديقاً عبر رابطك: كل إحالة = ¥1 في رصيد يوان محفظتك (بقيمة 40 دج).</p>
+      <div class="gift-row"><span class="gift-amount">¥1</span><span class="hint" data-i18n="promo_text">جرّب الخدمة بلا مخاطرة: كل إحالة ناجحة تمنحك أول طلب مجاني ¥1 (بقيمة 40.50 دج) — بلا حد، وكلما دعوت أكثر حصلت على أكثر. admin يتحمّل التكلفة كعرض تعريفي.</span></div>
+      <p class="hint" id="promoStatus" data-i18n="promo_no_credits">لا يوان مجاني بعد — ادعُ صديقاً عبر رابطك: كل إحالة = ¥1 في رصيد يوان محفظتك (بقيمة 40.50 دج).</p>
       <div class="promo-gate" id="promoGate">
-        <p class="hint" data-i18n="promo_how">كيف تحصل عليه؟ كل شخص ينضم عبر رابطك = أول طلب مجاني ¥1 لك (بقيمة 40 دج) — بلا حد وبلا شروط دفع.</p>
+        <p class="hint" data-i18n="promo_how">كيف تحصل عليه؟ كل شخص ينضم عبر رابطك = أول طلب مجاني ¥1 لك (بقيمة 40.50 دج) — بلا حد وبلا شروط دفع.</p>
         <div class="promo-share-row">
           <button type="button" class="primary-qr" id="promoShareRefBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="promo_share_ref">شارك رابط الإحالة</span></button>
           <button type="button" id="promoShareSiteBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="promo_share_site">شارك رابط الموقع</span></button>
@@ -204,6 +246,7 @@
     <div class="card" id="alipaySvcCard">
       <h3><svg class="ic"><use href="#i-wallet"/></svg><span data-i18n="alipay_svc_title">فتح حساب Alipay — بتواصل مع admin</span></h3>
       <p class="hint" data-i18n="alipay_svc_text">ما عندك حساب Alipay؟ admin يفتح لك حساباً — أرسل طلبك هنا وسيتواصل معك في محادثة البوت.</p>
+      <p class="hint" data-i18n="alipay_svc_price">السعر يحدّده admin عند قبول الطلب — يُبلَّغ في البوت قبل الدفع.</p>
       <button class="primary" id="alipaySvcBtn" type="button"><svg class="ic ic-sm"><use href="#i-plus"/></svg><span data-i18n="alipay_svc_btn">اطلب فتح حساب Alipay</span></button>
       <div id="alipaySvcForm" class="hidden" style="margin-top:12px">
         <label><span data-i18n="alipay_svc_name_label">الاسم الكامل</span>
@@ -241,7 +284,7 @@
       <details><summary><span data-i18n="faq_q2">من يدير YuanSwap هنا؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a2">يديره admin من الجزائر — شحن مباشر وسوق P2P. للدعم: راسل admin عبر البوت.</p></details>
       <details><summary><span data-i18n="faq_q3">هل المال هنا حقيقي؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a3">نعم — هذه نسخة حقيقية: الطلبات تصل إلى admin، والدفع دينار حقيقي (أو دولار USDT TRC20)، واليوان يصل إلى حساب الاستلام الذي اخترته فعلاً. لا ترسل مالاً إلا بعد قبول admin للطلب وظهور بيانات الدفع في البوت.</p></details>
       <details><summary><span data-i18n="faq_q4">ما هي حدود الطلب؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a4">بلا حد أدنى — اطلب بأي مبلغ. الحد الأقصى ¥5,000 للطلب (≈ 200,000 دج) و200,000 دج في اليوم. المستخدم الجديد: ¥2,000 للطلب حتى 3 صفقات مكتملة.</p></details>
-      <details><summary><span data-i18n="faq_q5">ما هو أول طلب مجاني ¥1؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a5">مع كل إحالة ناجحة يُضاف ¥1 إلى رصيد يوان محفظتك (بقيمة 40 دج) — بلا حد وبلا شروط دفع. شارك رابط الإحالة الخاص بك؛ عندما ينضم شخص عبر رابطك يُضاف ¥1 إلى رصيد يوان محفظتك. إن كان طلبك أكبر من ¥1، تدفع الفرق فقط بالسعر العادي. admin يتحمّل التكلفة كعرض تعريفي.</p></details>
+      <details><summary><span data-i18n="faq_q5">ما هو أول طلب مجاني ¥1؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a5">مع كل إحالة ناجحة يُضاف ¥1 إلى رصيد يوان محفظتك (بقيمة 40.50 دج) — بلا حد وبلا شروط دفع. شارك رابط الإحالة الخاص بك؛ عندما ينضم شخص عبر رابطك يُضاف ¥1 إلى رصيد يوان محفظتك. إن كان طلبك أكبر من ¥1، تدفع الفرق فقط بالسعر العادي. admin يتحمّل التكلفة كعرض تعريفي.</p></details>
       <h4 id="scamBlock"><svg class="ic"><use href="#i-shield"/></svg><span data-i18n="scam_title">مركز مكافحة الاحتيال</span></h4>
       <ul>
         <li data-i18n="scam_1">لن نطلب منك أبداً كلمة سر Alipay أو رمز تحقق أو عبارة استرداد.</li>
@@ -331,7 +374,7 @@
       <div class="conv-tile" id="tilePay">
         <div class="conv-tile-head">
           <span class="conv-tile-label" id="convFromLabel" data-i18n="conv_from">تدفع</span>
-          <span class="conv-cur-chip" id="payCurChip"><span class="cur-dot dzd">دج</span><span id="payCurName">DZD</span></span>
+          <span class="conv-cur-chip" id="payCurChip"><span class="cur-dot cny">¥</span><span id="payCurName">CNY</span></span>
         </div>
         <div class="conv-amount-row" id="amountInputWrap">
           <input id="topupCny" type="number" min="0" step="any" value="50" inputmode="decimal" placeholder="0.00" autocomplete="off">
@@ -342,7 +385,7 @@
       <div class="conv-tile" id="tileReceive">
         <div class="conv-tile-head">
           <span class="conv-tile-label" id="convToLabel" data-i18n="conv_to">تستلم</span>
-          <span class="conv-cur-chip"><span class="cur-dot cny">¥</span><span id="receiveCurChip">CNY</span></span>
+          <span class="conv-cur-chip" id="receiveCurChipWrap"><span class="cur-dot dzd">دج</span></span>
         </div>
         <div class="conv-amount-row hidden" id="receiveInputWrap"></div>
         <div class="conv-amount-big" id="receiveAmountRow"><span id="receiveAmount">—</span><small id="receiveAmountCur">¥</small></div>
@@ -384,7 +427,7 @@
       <div class="tier active" data-tier="40.50" data-amount="1000"><span>¥1,000 – ¥4,999</span><b>40.50</b><span class="tier-tag" data-i18n="tier_tag_2">الأكثر شيوعاً</span></div>
       <div class="tier" data-tier="40.30" data-amount="5000"><span>¥5,000+</span><b>40.30</b><span class="tier-tag" data-i18n="tier_tag_3">أفضل سعر</span></div>
     </div>
-    <p class="hint" data-i18n="tier_hint">السعر يتغيّر تلقائياً حسب المبلغ. كل إحالة = أول طلب مجاني ¥1 (بقيمة 40 دج).</p>
+    <p class="hint" data-i18n="tier_hint">السعر يتغيّر تلقائياً حسب المبلغ. كل إحالة = أول طلب مجاني ¥1 (بقيمة 40.50 دج).</p>
 
     <!-- Payout rail picker -->
     <p class="field-label"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="rail_label">قناة الاستلام — أين يصلك اليوان؟</span></p>
@@ -397,10 +440,10 @@
     <!-- Alipay fields -->
     <div id="railFieldsAlipay" class="rail-fields">
       <label><span data-i18n="topup_alipay">حساب Alipay المستلم (ID أو رقم الهاتف)</span>
-        <input id="alipayId" type="text" placeholder="مثال: 138****1234 أو alipay ID" autocomplete="off">
+        <input id="alipayId" type="text" data-i18n-ph="ph_alipay_id" placeholder="مثال: 138****1234 أو Alipay ID" autocomplete="off">
       </label>
       <label><span data-i18n="topup_name">الاسم الحقيقي على حساب Alipay</span>
-        <input id="alipayName" type="text" placeholder="يجب أن يطابق اسم الحساب الموثّق" autocomplete="off">
+        <input id="alipayName" type="text" data-i18n-ph="ph_alipay_name" placeholder="يجب أن يطابق اسم الحساب الموثّق" autocomplete="off">
       </label>
       <div class="qr-dest">
         <p class="qr-dest-title"><svg class="ic ic-sm"><use href="#i-scan"/></svg><span data-i18n="qr_dest_label">أو قدّم حسابك برمز QR</span></p>
@@ -422,10 +465,10 @@
     <!-- WeChat Pay fields -->
     <div id="railFieldsWechat" class="rail-fields hidden">
       <label><span data-i18n="topup_wechat">حساب WeChat Pay المستلم (WeChat ID أو رقم الهاتف)</span>
-        <input id="wechatId" type="text" placeholder="مثال: WeChat ID أو رقم الهاتف" autocomplete="off">
+        <input id="wechatId" type="text" data-i18n-ph="ph_wechat_id" placeholder="مثال: WeChat ID أو رقم الهاتف" autocomplete="off">
       </label>
       <label><span data-i18n="topup_wechat_name">الاسم الحقيقي على حساب WeChat</span>
-        <input id="wechatName" type="text" placeholder="يجب أن يطابق اسم الحساب الموثّق" autocomplete="off">
+        <input id="wechatName" type="text" data-i18n-ph="ph_alipay_name" placeholder="يجب أن يطابق اسم الحساب الموثّق" autocomplete="off">
       </label>
       <div class="qr-dest">
         <p class="qr-dest-title"><svg class="ic ic-sm"><use href="#i-scan"/></svg><span data-i18n="qr_dest_label">أو قدّم حسابك برمز QR</span></p>
@@ -447,19 +490,19 @@
     <!-- Chinese bank fields -->
     <div id="railFieldsBank" class="rail-fields hidden">
       <label><span data-i18n="topup_bank_name">الاسم القانوني لصاحب الحساب البنكي</span>
-        <input id="bankName" type="text" placeholder="الاسم الكامل كما في البنك" autocomplete="off">
+        <input id="bankName" type="text" data-i18n-ph="ph_bank_name" placeholder="الاسم الكامل كما في البنك" autocomplete="off">
       </label>
       <label><span data-i18n="topup_bank_account">رقم الحساب البنكي</span>
-        <input id="bankAccount" type="text" placeholder="رقم الحساب" autocomplete="off" inputmode="numeric">
+        <input id="bankAccount" type="text" data-i18n-ph="ph_bank_account" placeholder="رقم الحساب" autocomplete="off" inputmode="numeric">
       </label>
       <label><span data-i18n="topup_bank_bank">اسم البنك</span>
-        <input id="bankBankName" type="text" placeholder="مثال: Bank of China" autocomplete="off">
+        <input id="bankBankName" type="text" data-i18n-ph="ph_bank_bank" placeholder="مثال: Bank of China" autocomplete="off">
       </label>
       <label><span data-i18n="topup_bank_swift">SWIFT / BIC</span>
-        <input id="bankSwift" type="text" placeholder="مثال: BKCHCNBJ" autocomplete="off">
+        <input id="bankSwift" type="text" data-i18n-ph="ph_bank_swift" placeholder="مثال: BKCHCNBJ" autocomplete="off">
       </label>
       <label><span data-i18n="topup_bank_cnaps">CNAPS (رمز المقاصة الصيني)</span>
-        <input id="bankCnaps" type="text" placeholder="رمز CNAPS للفرع" autocomplete="off" inputmode="numeric">
+        <input id="bankCnaps" type="text" data-i18n-ph="ph_bank_cnaps" placeholder="رمز CNAPS للفرع" autocomplete="off" inputmode="numeric">
       </label>
     </div>
 
@@ -540,10 +583,10 @@
     <!-- ¥1 FIRST ORDER promo card — same repeatable promo as Home, for P2P visitors -->
     <div class="card promo-card" id="marketPromoCard">
       <h3><svg class="ic"><use href="#i-gift"/></svg><span data-i18n="promo_title">أول طلب مجاني ¥1 — كل إحالة = ¥1</span></h3>
-      <div class="gift-row"><span class="gift-amount">¥1</span><span class="hint" data-i18n="promo_text">جرّب الخدمة بلا مخاطرة: كل إحالة ناجحة تمنحك أول طلب مجاني ¥1 (بقيمة 40 دج) — بلا حد، وكلما دعوت أكثر حصلت على أكثر. admin يتحمّل التكلفة كعرض تعريفي.</span></div>
-      <p class="hint" id="marketPromoStatus" data-i18n="promo_no_credits">لا يوان مجاني بعد — ادعُ صديقاً عبر رابطك: كل إحالة = ¥1 في رصيد يوان محفظتك (بقيمة 40 دج).</p>
+      <div class="gift-row"><span class="gift-amount">¥1</span><span class="hint" data-i18n="promo_text">جرّب الخدمة بلا مخاطرة: كل إحالة ناجحة تمنحك أول طلب مجاني ¥1 (بقيمة 40.50 دج) — بلا حد، وكلما دعوت أكثر حصلت على أكثر. admin يتحمّل التكلفة كعرض تعريفي.</span></div>
+      <p class="hint" id="marketPromoStatus" data-i18n="promo_no_credits">لا يوان مجاني بعد — ادعُ صديقاً عبر رابطك: كل إحالة = ¥1 في رصيد يوان محفظتك (بقيمة 40.50 دج).</p>
       <div class="promo-gate" id="marketPromoGate">
-        <p class="hint" data-i18n="promo_how">كيف تحصل عليه؟ كل شخص ينضم عبر رابطك = أول طلب مجاني ¥1 لك (بقيمة 40 دج) — بلا حد وبلا شروط دفع.</p>
+        <p class="hint" data-i18n="promo_how">كيف تحصل عليه؟ كل شخص ينضم عبر رابطك = أول طلب مجاني ¥1 لك (بقيمة 40.50 دج) — بلا حد وبلا شروط دفع.</p>
         <div class="promo-share-row">
           <button type="button" class="primary-qr" id="marketShareRefBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="promo_share_ref">شارك رابط الإحالة</span></button>
           <button type="button" id="marketShareSiteBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="promo_share_site">شارك رابط الموقع</span></button>
@@ -569,6 +612,7 @@
     <button type="button" id="myAlertsBtn"><svg class="ic ic-sm"><use href="#i-clock"/></svg><span data-i18n="my_alerts_btn">تنبيهاتي</span></button>
     <button type="button" id="marketViewBtn"><svg class="ic ic-sm"><use href="#i-users"/></svg><span data-i18n="market_view_btn">عرض السوق الحقيقي في البوت</span></button>
     <p class="hint" id="marketAlertResult"></p>
+    <p class="hint" data-i18n="market_alert_hint">حدّد السعر المستهدف في البوت — تصلك رسالة عندما يصل السوق إليه.</p>
     <p class="hint" data-i18n="market_verify_hint">التوثيق يزيد ثقة الطرف الآخر في صفقاتك — /verify في البوت.</p>
     <button type="button" id="marketVerifyBtn"><svg class="ic ic-sm"><use href="#i-shield"/></svg><span data-i18n="wallet_verify_btn">وثّق حسابي في البوت</span></button>
     <p class="hint" data-i18n="market_escrow">الضمان: المشتري يحوّل الدينار إلى حساب admin (BaridiMob/CCP) — لا إلى البائع مباشرة أبداً. يُفرج عنه بعد تأكيد وصول اليوان أو تلقائياً بعد ساعتين بلا نزاع.</p>
@@ -633,7 +677,7 @@
     <!-- Invite friends — self-promotion: every referral = one free ¥1 order -->
     <div class="card promo-card" id="inviteCard">
       <h3><svg class="ic"><use href="#i-share"/></svg><span data-i18n="invite_title">ادعُ أصدقاءك</span></h3>
-      <p data-i18n="invite_text">كل صديق ينضم عبر رابطك = ¥1 في رصيد يوان محفظتك (بقيمة 40 دج) — بلا حد. يستحق بعد 24 ساعة + تفاعل ثانٍ، ويُستعمل في الطلبات فقط. شارك رابطك في كل مكان.</p>
+      <p data-i18n="invite_text">كل صديق ينضم عبر رابطك = ¥1 في رصيد يوان محفظتك (بقيمة 40.50 دج) — بلا حد. يستحق بعد 24 ساعة + تفاعل ثانٍ، ويُستعمل في الطلبات فقط. شارك رابطك في كل مكان.</p>
       <div class="promo-share-row">
         <button type="button" class="primary-qr" id="inviteShareRefBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="invite_share">شارك رابط الدعوة</span></button>
         <button type="button" id="inviteShareSiteBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="promo_share_site">شارك رابط الموقع</span></button>
@@ -733,7 +777,7 @@
       <h3><svg class="ic"><use href="#i-gift"/></svg><span data-i18n="profile_referral_title">كود الإحالة</span></h3>
       <p class="big"><span id="pfRefCode" class="mono">—</span></p>
       <p class="hint">t.me/YuanSwapbot?start=<span id="pfRefLink">—</span></p>
-      <p class="hint" data-i18n="profile_referral_hint">كل صديق ينضم عبر رابطك = ¥1 في رصيد يوان محفظتك (بقيمة 40 دج) — بلا حد.</p>
+      <p class="hint" data-i18n="profile_referral_hint">كل صديق ينضم عبر رابطك = ¥1 في رصيد يوان محفظتك (بقيمة 40.50 دج) — بلا حد.</p>
       <div class="promo-share-row">
         <button type="button" class="primary-qr" id="pfCopyBtn"><svg class="ic ic-sm"><use href="#i-copy"/></svg><span data-i18n="profile_copy">نسخ رابط الإحالة</span></button>
         <button type="button" id="pfShareBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="profile_share">شارك رابط الدعوة</span></button>

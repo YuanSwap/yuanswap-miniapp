@@ -235,18 +235,18 @@ var STRINGS = {
     cta_topup: "اشحن يوان",
     cta_market: "سوق P2P",
     promo_title: "أول طلب مجاني ¥1 — كل إحالة = ¥1",
-    promo_text: "جرّب الخدمة بلا مخاطرة: كل إحالة ناجحة تضيف ¥1 إلى رصيد يوان محفظتك (بقيمة 40 دج) — بلا حد، وكلما دعوت أكثر حصلت على أكثر. admin يتحمّل التكلفة كعرض تعريفي.",
+    promo_text: "جرّب الخدمة بلا مخاطرة: كل إحالة ناجحة تضيف ¥1 إلى رصيد يوان محفظتك (بقيمة 40.50 دج) — بلا حد، وكلما دعوت أكثر حصلت على أكثر. admin يتحمّل التكلفة كعرض تعريفي.",
     promo_cta: "ابدأ أول طلب مجاني",
     promo_static: "كل إحالة ناجحة = ¥1 في رصيد يوان محفظتك — يُستعمل في الطلبات في البوت.",
     promo_refs_static: "رصيدك المجاني يُحفظ في البوت — تحقّق منه في /wallet.",
-    promo_no_credits: "لا يوان مجاني بعد — ادعُ صديقاً عبر رابطك: كل إحالة = ¥1 في رصيد يوان محفظتك (بقيمة 40 دج).",
-    promo_how: "كيف تحصل عليه؟ كل شخص ينضم عبر رابطك = ¥1 في رصيد يوان محفظتك (بقيمة 40 دج) — بلا حد وبلا شروط دفع.",
+    promo_no_credits: "لا يوان مجاني بعد — ادعُ صديقاً عبر رابطك: كل إحالة = ¥1 في رصيد يوان محفظتك (بقيمة 40.50 دج).",
+    promo_how: "كيف تحصل عليه؟ كل شخص ينضم عبر رابطك = ¥1 في رصيد يوان محفظتك (بقيمة 40.50 دج) — بلا حد وبلا شروط دفع.",
     promo_share_ref: "شارك رابط الإحالة",
     promo_share_site: "شارك رابط الموقع",
     promo_shared: "تمت مشاركة الرابط — شكراً لنشرك YuanSwap!",
     promo_share_no_code: "افتح التطبيق من داخل تيليغرام أولاً لعرض رابط الإحالة الخاص بك — أو شارك رابط الموقع.",
     invite_title: "ادعُ أصدقاءك",
-    invite_text: "كل صديق ينضم عبر رابطك = ¥1 في رصيد يوان محفظتك (بقيمة 40 دج) — بلا حد. يستحق بعد 24 ساعة + تفاعل ثانٍ، ويُستعمل في الطلبات فقط. شارك رابطك في كل مكان.",
+    invite_text: "كل صديق ينضم عبر رابطك = ¥1 في رصيد يوان محفظتك (بقيمة 40.50 دج) — بلا حد. يستحق بعد 24 ساعة + تفاعل ثانٍ، ويُستعمل في الطلبات فقط. شارك رابطك في كل مكان.",
     invite_share: "شارك رابط الدعوة",
     invite_ideas_title: "أفكار سهلة للترويج",
     invite_idea_1: "شارك رابطك مع عائلتك وأصدقائك في تيليغرام وواتساب.",
@@ -293,7 +293,7 @@ var STRINGS = {
     faq_q4: "ما هي حدود الطلب؟",
     faq_a4: "بلا حد أدنى — اطلب بأي مبلغ. الحد الأقصى ¥5,000 للطلب (≈ 200,000 دج) و200,000 دج في اليوم. المستخدم الجديد: ¥2,000 للطلب حتى 3 صفقات مكتملة.",
     faq_q5: "ما هو أول طلب مجاني ¥1؟",
-    faq_a5: "مع كل إحالة ناجحة يُضاف ¥1 إلى رصيد يوان محفظتك (بقيمة 40 دج) — بلا حد وبلا شروط دفع. شارك رابط الإحالة الخاص بك؛ عندما ينضم شخص عبر رابطك يُضاف ¥1 إلى رصيد يوان محفظتك. إن كان طلبك أكبر من ¥1، تدفع الفرق فقط بالسعر العادي. admin يتحمّل التكلفة كعرض تعريفي.",
+    faq_a5: "مع كل إحالة ناجحة يُضاف ¥1 إلى رصيد يوان محفظتك (بقيمة 40.50 دج) — بلا حد وبلا شروط دفع. شارك رابط الإحالة الخاص بك؛ عندما ينضم شخص عبر رابطك يُضاف ¥1 إلى رصيد يوان محفظتك. إن كان طلبك أكبر من ¥1، تدفع الفرق فقط بالسعر العادي. admin يتحمّل التكلفة كعرض تعريفي.",
     scam_title: "مركز مكافحة الاحتيال",
     scam_1: "لن نطلب منك أبداً كلمة سر Alipay أو رمز تحقق أو عبارة استرداد.",
     scam_2: "لا تدفع أبداً للبائع مباشرة — الدينار يذهب لحساب الضمان (admin) فقط.",
@@ -307,7 +307,7 @@ var STRINGS = {
     step_3: "الدفع",
     next_hint: "ماذا بعد؟ تكتب المبلغ ← تختار أين يصلك اليوان ← ترسل الطلب، يقبله admin، تدفع بالدينار، ويصلك اليوان.",
     tier_small: "أقل من ¥1,000",
-    tier_hint: "السعر يتغيّر تلقائياً حسب المبلغ. كل إحالة = أول طلب مجاني ¥1 (بقيمة 40 دج).",
+    tier_hint: "السعر يتغيّر تلقائياً حسب المبلغ. كل إحالة = أول طلب مجاني ¥1 (بقيمة 40.50 دج).",
     tier_tag_1: "البداية",
     tier_tag_2: "الأكثر شيوعاً",
     tier_tag_3: "أفضل سعر",
@@ -423,7 +423,21 @@ var STRINGS = {
     feed_receipts: "سجلّ الإيصالات العام",
     feed_receipts_empty: "أرقام طلبات متسلسلة (YS-0001…) مع الحالة والمبلغ — بلا أسماء. لا طلبات بعد.",
     footer_1: "يديره admin — الجزائر",
-    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v8.1"
+    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v8.1",
+    chart_title: "سعر الشركة حسب المبلغ",
+    chart_sub: "منحنى الشرائح — سعر اليوم · الحد الأقصى ¥5,000 للطلب",
+    chart_note: "هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.",
+    chart_today: "سعر اليوم: 40.50 — الشريحة الوسطى",
+    alipay_svc_price: "السعر يحدّده admin عند قبول الطلب — يُبلَّغ في البوت قبل الدفع.",
+    market_alert_hint: "حدّد السعر المستهدف في البوت — تصلك رسالة عندما يصل السوق إليه.",
+    ph_alipay_id: "مثال: 138****1234 أو Alipay ID",
+    ph_alipay_name: "يجب أن يطابق اسم الحساب الموثّق",
+    ph_wechat_id: "مثال: WeChat ID أو رقم الهاتف",
+    ph_bank_name: "الاسم الكامل كما في البنك",
+    ph_bank_account: "رقم الحساب",
+    ph_bank_bank: "مثال: Bank of China",
+    ph_bank_swift: "مثال: BKCHCNBJ",
+    ph_bank_cnaps: "رمز CNAPS للفرع"
   },
   en: {
     nav_home: "Home",
@@ -464,18 +478,18 @@ var STRINGS = {
     cta_topup: "Top up CNY",
     cta_market: "P2P Market",
     promo_title: "Free ¥1 first order — every referral earns ¥1",
-    promo_text: "Try the service risk-free: every successful referral adds ¥1 to your CNY wallet balance (worth 40 DZD) — no limit, the more you invite, the more you get. The admin covers the cost as an introductory offer.",
+    promo_text: "Try the service risk-free: every successful referral adds ¥1 to your CNY wallet balance (worth 40.50 DZD) — no limit, the more you invite, the more you get. The admin covers the cost as an introductory offer.",
     promo_cta: "Start your first free order",
     promo_static: "Every successful referral = ¥1 in your CNY wallet balance — usable for orders in the bot.",
     promo_refs_static: "Your free balance is kept in the bot — check it in /wallet.",
-    promo_no_credits: "No free CNY yet — invite a friend through your link: every referral = ¥1 in your CNY wallet balance (worth 40 DZD).",
-    promo_how: "How do you earn it? Everyone who joins through your link = ¥1 in your CNY wallet balance (worth 40 DZD) — no limit, no payment conditions.",
+    promo_no_credits: "No free CNY yet — invite a friend through your link: every referral = ¥1 in your CNY wallet balance (worth 40.50 DZD).",
+    promo_how: "How do you earn it? Everyone who joins through your link = ¥1 in your CNY wallet balance (worth 40.50 DZD) — no limit, no payment conditions.",
     promo_share_ref: "Share referral link",
     promo_share_site: "Share site link",
     promo_shared: "Link shared — thank you for spreading YuanSwap!",
     promo_share_no_code: "Open the app from inside Telegram first to see your referral link — or share the site link.",
     invite_title: "Invite your friends",
-    invite_text: "Every friend who joins through your link = ¥1 in your CNY wallet balance (worth 40 DZD) — no limit. It vests after 24 hours + a second interaction, and is usable for orders only. Share your link everywhere.",
+    invite_text: "Every friend who joins through your link = ¥1 in your CNY wallet balance (worth 40.50 DZD) — no limit. It vests after 24 hours + a second interaction, and is usable for orders only. Share your link everywhere.",
     invite_share: "Share invite link",
     invite_ideas_title: "Easy promotion ideas",
     invite_idea_1: "Share your link with family and friends on Telegram and WhatsApp.",
@@ -522,7 +536,7 @@ var STRINGS = {
     faq_q4: "What are the order limits?",
     faq_a4: "No minimum — order any amount. Max ¥5,000 per order (≈ 200,000 DZD) and 200,000 DZD per day. New users: ¥2,000 per order until 3 completed trades.",
     faq_q5: "What is the free ¥1 first order?",
-    faq_a5: "With every successful referral, ¥1 is added to your CNY wallet balance (worth 40 DZD) — no limit and no payment conditions. Share your referral link; when someone joins through it, ¥1 is added to your CNY wallet balance. If your order is larger than ¥1, you pay only the difference at the normal price. The admin covers the cost as an introductory offer.",
+    faq_a5: "With every successful referral, ¥1 is added to your CNY wallet balance (worth 40.50 DZD) — no limit and no payment conditions. Share your referral link; when someone joins through it, ¥1 is added to your CNY wallet balance. If your order is larger than ¥1, you pay only the difference at the normal price. The admin covers the cost as an introductory offer.",
     scam_title: "Anti-scam centre",
     scam_1: "We will never ask for your Alipay password, verification code or recovery phrase.",
     scam_2: "Never pay the seller directly — DZD goes to the escrow account (the admin) only.",
@@ -536,7 +550,7 @@ var STRINGS = {
     step_3: "Payment",
     next_hint: "What happens next? Enter the amount → pick where the CNY goes → send the order, the admin accepts it, you pay in DZD, and the CNY arrives.",
     tier_small: "Under ¥1,000",
-    tier_hint: "Price changes automatically with the amount. Every referral = one free ¥1 first order (worth 40 DZD).",
+    tier_hint: "Price changes automatically with the amount. Every referral = one free ¥1 first order (worth 40.50 DZD).",
     tier_tag_1: "Starter",
     tier_tag_2: "Most popular",
     tier_tag_3: "Best rate",
@@ -652,7 +666,21 @@ var STRINGS = {
     feed_receipts: "Public receipt log",
     feed_receipts_empty: "Sequential order numbers (YS-0001…) with status and amount — no names. No orders yet.",
     footer_1: "Run by the admin — Algeria",
-    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v8.1"
+    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v8.1",
+    chart_title: "Company rate by amount",
+    chart_sub: "Tier curve — today's rate · max ¥5,000 per order",
+    chart_note: "This curve shows the company tiers only — no price history, no forecasts.",
+    chart_today: "Today's rate: 40.50 — the middle tier",
+    alipay_svc_price: "The admin sets the price when the request is accepted — confirmed in the bot before you pay.",
+    market_alert_hint: "Set your target price in the bot — you get a message when the market reaches it.",
+    ph_alipay_id: "e.g. 138****1234 or Alipay ID",
+    ph_alipay_name: "Must match the verified account name",
+    ph_wechat_id: "e.g. WeChat ID or phone number",
+    ph_bank_name: "Full name as in the bank",
+    ph_bank_account: "Account number",
+    ph_bank_bank: "e.g. Bank of China",
+    ph_bank_swift: "e.g. BKCHCNBJ",
+    ph_bank_cnaps: "Branch CNAPS code"
   },
   fr: {
     nav_home: "Accueil",
@@ -693,18 +721,18 @@ var STRINGS = {
     cta_topup: "Recharger en CNY",
     cta_market: "Marché P2P",
     promo_title: "Première commande gratuite ¥1 — chaque parrainage = ¥1",
-    promo_text: "Essayez le service sans risque : chaque parrainage réussi ajoute ¥1 à votre solde en yuans (valeur 40 DZD) — sans limite, plus vous invitez, plus vous gagnez. L'admin prend en charge le coût à titre d'offre de lancement.",
+    promo_text: "Essayez le service sans risque : chaque parrainage réussi ajoute ¥1 à votre solde en yuans (valeur 40.50 DZD) — sans limite, plus vous invitez, plus vous gagnez. L'admin prend en charge le coût à titre d'offre de lancement.",
     promo_cta: "Commencer votre première commande gratuite",
     promo_static: "Chaque parrainage réussi = ¥1 dans votre solde CNY — utilisable pour les commandes dans le bot.",
     promo_refs_static: "Votre solde gratuit est conservé dans le bot — vérifiez-le dans /wallet.",
-    promo_no_credits: "Aucun CNY gratuit pour l'instant — invitez un ami via votre lien : chaque parrainage = ¥1 dans votre solde en yuans (valeur 40 DZD).",
-    promo_how: "Comment en gagner ? Chaque personne qui s'inscrit via votre lien = ¥1 dans votre solde en yuans (valeur 40 DZD) — sans limite, sans condition de paiement.",
+    promo_no_credits: "Aucun CNY gratuit pour l'instant — invitez un ami via votre lien : chaque parrainage = ¥1 dans votre solde en yuans (valeur 40.50 DZD).",
+    promo_how: "Comment en gagner ? Chaque personne qui s'inscrit via votre lien = ¥1 dans votre solde en yuans (valeur 40.50 DZD) — sans limite, sans condition de paiement.",
     promo_share_ref: "Partager le lien de parrainage",
     promo_share_site: "Partager le lien du site",
     promo_shared: "Lien partagé — merci de faire connaître YuanSwap !",
     promo_share_no_code: "Ouvrez l'application depuis Telegram pour voir votre lien de parrainage — ou partagez le lien du site.",
     invite_title: "Invitez vos amis",
-    invite_text: "Chaque ami qui rejoint via votre lien = ¥1 dans votre solde CNY (valeur 40 DZD) — sans limite. Il est acquis après 24 h + une deuxième interaction, et sert aux commandes uniquement. Partagez votre lien partout.",
+    invite_text: "Chaque ami qui rejoint via votre lien = ¥1 dans votre solde CNY (valeur 40.50 DZD) — sans limite. Il est acquis après 24 h + une deuxième interaction, et sert aux commandes uniquement. Partagez votre lien partout.",
     invite_share: "Partager le lien d'invitation",
     invite_ideas_title: "Idées faciles de promotion",
     invite_idea_1: "Partagez votre lien avec votre famille et vos amis sur Telegram et WhatsApp.",
@@ -751,7 +779,7 @@ var STRINGS = {
     faq_q4: "Quelles sont les limites de commande ?",
     faq_a4: "Aucun minimum — commandez n'importe quel montant. Max ¥5 000 par commande (≈ 200 000 DZD) et 200 000 DZD par jour. Nouveaux utilisateurs : ¥2 000 par commande jusqu'à 3 échanges terminés.",
     faq_q5: "Qu'est-ce que la première commande gratuite ¥1 ?",
-    faq_a5: "Avec chaque parrainage réussi, ¥1 est ajouté à votre solde en yuans (valeur 40 DZD) — sans limite et sans condition de paiement. Partagez votre lien de parrainage ; quand quelqu'un s'inscrit via ce lien, ¥1 est ajouté à votre solde en yuans. Si votre commande dépasse ¥1, vous ne payez que la différence au prix normal. L'admin prend en charge le coût à titre d'offre de lancement.",
+    faq_a5: "Avec chaque parrainage réussi, ¥1 est ajouté à votre solde en yuans (valeur 40.50 DZD) — sans limite et sans condition de paiement. Partagez votre lien de parrainage ; quand quelqu'un s'inscrit via ce lien, ¥1 est ajouté à votre solde en yuans. Si votre commande dépasse ¥1, vous ne payez que la différence au prix normal. L'admin prend en charge le coût à titre d'offre de lancement.",
     scam_title: "Centre anti-arnaque",
     scam_1: "Nous ne vous demanderons jamais votre mot de passe Alipay, un code de vérification ou une phrase de récupération.",
     scam_2: "Ne payez jamais le vendeur directement — les DZD vont uniquement au compte séquestre (l'admin).",
@@ -765,7 +793,7 @@ var STRINGS = {
     step_3: "Paiement",
     next_hint: "Et ensuite ? Saisissez le montant → choisissez où arrivent les CNY → envoyez la commande, l'admin l'accepte, vous payez en DZD, et les CNY arrivent.",
     tier_small: "Moins de ¥1 000",
-    tier_hint: "Le prix change automatiquement selon le montant. Chaque parrainage = une première commande gratuite ¥1 (valeur 40 DZD).",
+    tier_hint: "Le prix change automatiquement selon le montant. Chaque parrainage = une première commande gratuite ¥1 (valeur 40.50 DZD).",
     tier_tag_1: "Débutant",
     tier_tag_2: "Le plus populaire",
     tier_tag_3: "Meilleur taux",
@@ -881,7 +909,21 @@ var STRINGS = {
     feed_receipts: "Registre public des reçus",
     feed_receipts_empty: "Numéros de commande séquentiels (YS-0001…) avec statut et montant — sans noms. Aucune commande pour l'instant.",
     footer_1: "Géré par l'admin — Algérie",
-    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v8.1"
+    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v8.1",
+    chart_title: "Taux de l'entreprise par montant",
+    chart_sub: "Courbe des tranches — taux du jour · max ¥5 000 par commande",
+    chart_note: "Cette courbe montre uniquement les tranches de l'entreprise — aucun historique des prix, aucune prévision.",
+    chart_today: "Taux du jour : 40.50 — la tranche médiane",
+    alipay_svc_price: "L'admin fixe le prix à l'acceptation de la demande — confirmé dans le bot avant le paiement.",
+    market_alert_hint: "Fixez votre prix cible dans le bot — vous recevez un message quand le marché l'atteint.",
+    ph_alipay_id: "p. ex. 138****1234 ou ID Alipay",
+    ph_alipay_name: "Doit correspondre au nom du compte vérifié",
+    ph_wechat_id: "p. ex. ID WeChat ou numéro de téléphone",
+    ph_bank_name: "Nom complet tel qu'à la banque",
+    ph_bank_account: "Numéro de compte",
+    ph_bank_bank: "p. ex. Bank of China",
+    ph_bank_swift: "p. ex. BKCHCNBJ",
+    ph_bank_cnaps: "Code CNAPS de l'agence"
   }
 };
 
@@ -1100,7 +1142,7 @@ var PROFILE_STRINGS = {
     profile_verify_btn: "وثّق حسابي في البوت",
     profile_verify_open: "افتح البوت من تيليغرام وأرسل /verify للتوثيق.",
     profile_referral_title: "كود الإحالة",
-    profile_referral_hint: "كل صديق ينضم عبر رابطك = ¥1 في رصيد يوان محفظتك (بقيمة 40 دج) — بلا حد.",
+    profile_referral_hint: "كل صديق ينضم عبر رابطك = ¥1 في رصيد يوان محفظتك (بقيمة 40.50 دج) — بلا حد.",
     profile_copy: "نسخ رابط الإحالة",
     profile_share: "شارك رابط الدعوة",
     profile_stats_title: "حسابي بالأرقام",
@@ -1123,7 +1165,7 @@ var PROFILE_STRINGS = {
     profile_verify_btn: "Verify my account in the bot",
     profile_verify_open: "Open the bot from Telegram and send /verify to verify.",
     profile_referral_title: "Referral code",
-    profile_referral_hint: "Every friend who joins through your link = ¥1 in your CNY wallet balance (worth 40 DZD) — no limit.",
+    profile_referral_hint: "Every friend who joins through your link = ¥1 in your CNY wallet balance (worth 40.50 DZD) — no limit.",
     profile_copy: "Copy referral link",
     profile_share: "Share invite link",
     profile_stats_title: "My account in numbers",
@@ -1146,7 +1188,7 @@ var PROFILE_STRINGS = {
     profile_verify_btn: "Vérifier mon compte dans le bot",
     profile_verify_open: "Ouvre le bot depuis Telegram et envoie /verify pour vérifier.",
     profile_referral_title: "Code de parrainage",
-    profile_referral_hint: "Chaque ami qui rejoint via votre lien = ¥1 dans votre solde CNY (valeur 40 DZD) — sans limite.",
+    profile_referral_hint: "Chaque ami qui rejoint via votre lien = ¥1 dans votre solde CNY (valeur 40.50 DZD) — sans limite.",
     profile_copy: "Copier le lien de parrainage",
     profile_share: "Partager le lien d'invitation",
     profile_stats_title: "Mon compte en chiffres",
@@ -1687,17 +1729,22 @@ var REG_STRINGS = {
   function placeInput() {
     var inp = $("topupCny");
     var fromLbl = $("convFromLabel"), toLbl = $("convToLabel");
-    var payChip = $("payCurChip"), payName = $("payCurName");
-    var recvChip = $("receiveCurChip"), recvCur = $("receiveAmountCur");
+    var payChip = $("payCurChip");
+    var recvWrapChip = $("receiveCurChipWrap");
+    var recvCur = $("receiveAmountCur");
     var recvWrap = $("receiveInputWrap"), amtWrap = $("amountInputWrap");
     if (!inp) return;
     if (dir === "CNY") {
       if (amtWrap && inp.parentNode !== amtWrap) amtWrap.appendChild(inp);
       if (fromLbl) fromLbl.textContent = t("conv_to");
       if (toLbl) toLbl.textContent = t("conv_from");
-      if (payName) payName.textContent = "CNY";
+      /* POLISH: ONE label per chip. CNY side = symbol ¥ + code CNY.
+         DZD side = the dzd label alone in the dot (دج / DZD) — the old
+         code rendered dot + a second code span ("دج DZD" / "DZD DZD").
+         The receive chip had the same class of bug: a ¥ dot next to a
+         DZD code. Both chips are rebuilt from their wrapper id. */
       if (payChip) payChip.innerHTML = '<span class="cur-dot cny">¥</span><span id="payCurName">CNY</span>';
-      if (recvChip) recvChip.textContent = "DZD";
+      if (recvWrapChip) recvWrapChip.innerHTML = '<span class="cur-dot dzd">' + dzdLabel() + '</span>';
       if (recvCur) recvCur.textContent = dzdLabel();
       if (recvWrap) recvWrap.classList.add("hidden");
       $("receiveAmountRow").classList.remove("hidden");
@@ -1705,9 +1752,8 @@ var REG_STRINGS = {
       if (recvWrap && inp.parentNode !== recvWrap) { recvWrap.classList.remove("hidden"); recvWrap.appendChild(inp); }
       if (fromLbl) fromLbl.textContent = t("conv_from");
       if (toLbl) toLbl.textContent = t("conv_to");
-      if (payName) payName.textContent = "DZD";
-      if (payChip) payChip.innerHTML = '<span class="cur-dot dzd">' + dzdLabel() + '</span><span id="payCurName">DZD</span>';
-      if (recvChip) recvChip.textContent = "CNY";
+      if (payChip) payChip.innerHTML = '<span class="cur-dot dzd">' + dzdLabel() + '</span>';
+      if (recvWrapChip) recvWrapChip.innerHTML = '<span class="cur-dot cny">¥</span><span id="receiveCurChip">CNY</span>';
       if (recvCur) recvCur.textContent = "¥";
       $("receiveAmountRow").classList.remove("hidden");
     }
@@ -1717,7 +1763,7 @@ var REG_STRINGS = {
     var c = computeTopup();
     var recv = $("receiveAmount");
     var rateTxt = $("convRateText");
-    if (rateTxt) rateTxt.textContent = "1 CNY = " + fmt(c.rate) + " DZD";
+    if (rateTxt) rateTxt.textContent = "1 CNY = " + fmt(c.rate) + " " + dzdLabel(); /* POLISH: rate unit follows the UI language (was hardcoded "DZD" in AR too) */
     if (recv) {
       if (dir === "CNY") recv.textContent = fmt(c.dzd, 0) + " " + dzdLabel();
       else recv.textContent = "¥" + fmt(c.cny, 2);

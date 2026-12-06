@@ -292,10 +292,10 @@ h2.screen-title { font-size: 20px; font-weight: 700; margin: 4px 0 4px; letter-s
 }
 .hero-label { font-size: 12px; font-weight: 600; color: rgba(11,14,17,0.72); display: flex; align-items: center; gap: 6px; }
 .hero-value {
-  font-family: var(--font-mono); font-size: 42px; font-weight: 700; line-height: 1.08;
+  font-family: var(--font-mono); font-size: 54px; font-weight: 700; line-height: 1.08;
   letter-spacing: -0.03em; margin: 2px 0 0;
 }
-.hero-value small { font-size: 17px; font-weight: 600; font-family: var(--font-sans); }
+.hero-value small { font-size: 20px; font-weight: 600; font-family: var(--font-sans); }
 .hero-sub { font-size: 12px; color: rgba(11,14,17,0.72); margin-top: 4px; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
 .hero-sub .ic { width: 14px; height: 14px; }
 .hero-cta { display: flex; gap: 8px; margin-top: 16px; position: relative; z-index: 1; }
@@ -813,7 +813,7 @@ footer .foot-link { color: var(--gold-dark); font-weight: 600; text-decoration: 
 .empty-state p { color: var(--muted); font-size: 13px; margin: 4px 0 0; line-height: 1.6; }
 
 @media (max-width: 380px) {
-  .hero-value { font-size: 34px; }
+  .hero-value { font-size: 44px; }
   .counter-grid { grid-template-columns: repeat(2, 1fr); }
   .conv-amount-row input, .conv-amount-big { font-size: 26px; }
   #app { padding-inline: 12px; }
@@ -1201,3 +1201,18 @@ body.hero-off .hero-glow { animation-play-state: paused; }
 .how-steps li{margin:4px 0;}
 .qr-placeholder{border:1px dashed var(--border);border-radius:var(--r-lg);padding:18px;text-align:center;color:var(--muted);background:var(--surface-2);}
 .cur-dot.usdt{background:#E9E6DC;color:#3A4149;}
+
+/* POLISH: Home price card + honest tier chart (tier curve only — no
+   price history exists, so the chart draws the 3 tier bands + today's
+   rate marker and nothing else). White + gold theme, no green. */
+.chart-card { margin-top: 0; }
+#tierChart { width: 100%; height: auto; display: block; margin: 6px 0 2px; direction: ltr; /* chart labels are numbers/symbols — keep LTR so "<¥1,000" never flips in RTL */ }
+.chart-legend { margin: 8px 0 4px; }
+.chart-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 7px 2px; border-bottom: 1px solid var(--border-soft); font-size: 13px; }
+.chart-row:last-child { border-bottom: none; }
+.chart-row b { margin-inline-start: auto; font-size: 15px; }
+.chart-today-badge { background: var(--yellow-tint-strong); color: var(--gold-dark); font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.chart-foot { margin: 8px 0 4px; }
+/* POLISH: the DZD dot carries the label alone ("دج" / "DZD") — 9px keeps
+   the 3-letter code inside the 24px chip dot. */
+.conv-cur-chip .cur-dot.dzd { font-size: 9px; }
