@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YuanSwap — لوحة تحكم admin</title>
+<link rel="stylesheet" href="admin.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="admin.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">Y</span> YuanSwap</div>
+    <div class="top-actions">
+      <span class="admin-badge" data-i18n="admin_badge">لوحة تحكم admin</span>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="ar">عربي</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="fr">FR</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Shown when the page is NOT opened by the owner inside Telegram,
+       or when no snapshot arrived yet. Actions never run from here. -->
+  <section id="gate" class="card gate" hidden>
+    <h1 data-i18n="gate_title">لوحة تحكم admin</h1>
+    <p id="gate-text" data-i18n="gate_need_tg">هذه اللوحة لصاحب الموقع فقط. افتحها من زر «فتح YuanSwap» داخل بوت @YuanSwapbot، أو من رابط اللوحة الذي يرسله البوت في المحادثة.</p>
+    <p><button type="button" id="btn-request-data" class="btn btn-gold" data-i18n="request_data" hidden>طلب البيانات</button></p>
+    <p><a class="btn btn-gold" href="https://t.me/YuanSwapbot" target="_blank" rel="noopener">@YuanSwapbot</a></p>
+    <p class="muted" data-i18n="gate_note">لا توجد هنا أي بيانات حساسة، ولا كلمات سر، ولا تفاصيل دفع — كل الإجراءات تتم في البوت.</p>
+  </section>
+
+  <!-- Shown when a snapshot is loaded (or after the owner asks for data). -->
+  <main id="panel" hidden>
+    <div class="card snap-bar">
+      <span id="snap-info" class="muted">—</span>
+      <button type="button" id="btn-refresh" class="btn btn-ghost" data-i18n="refresh">تحديث البيانات</button>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab active" data-tab="overview" data-i18n="tab_overview">نظرة عامة</button>
+      <button type="button" class="tab" data-tab="orders" data-i18n="tab_orders">الطلبيات</button>
+      <button type="button" class="tab" data-tab="wallet" data-i18n="tab_wallet">المحفظة</button>
+      <button type="button" class="tab" data-tab="verify" data-i18n="tab_verify">التوثيق</button>
+      <button type="button" class="tab" data-tab="alipay" data-i18n="tab_alipay">حسابات Alipay</button>
+      <button type="button" class="tab" data-tab="members" data-i18n="tab_members">الأعضاء</button>
+      <button type="button" class="tab" data-tab="audit" data-i18n="tab_audit">السجل</button>
+    </nav>
+
+    <section id="tab-overview" class="tab-page">
+      <div class="stats" id="stats"></div>
+      <div class="card">
+        <h2 data-i18n="rates_title">الأسعار (سعر الشركة)</h2>
+        <p class="muted" data-i18n="rates_body">أقل من ¥1,000: 40.80 دج/¥ · من ¥1,000 إلى ¥4,999: 40.50 دج/¥ · ¥5,000 فأكثر: 40.30 دج/¥. الحد الأقصى ¥5,000 للطلب، 200,000 دج/يوم. أول طلب مجاني = ¥1 لكل إحالة.</p>
+      </div>
+      <div class="card">
+        <h2 data-i18n="how_title">كيف تعمل اللوحة؟</h2>
+        <p class="muted" data-i18n="how_body">البيانات في هذه الصفحة لقطة من البوت وقت إرسال الرابط. كل زر يرسل الأمر إلى البوت، والبوت ينفّذه ويرسل لك تأكيداً ورابطاً جديداً بالبيانات المحدّثة في المحادثة. لا شيء يُحفظ في هذه الصفحة.</p>
+      </div>
+    </section>
+
+    <section id="tab-orders" class="tab-page" hidden>
+      <h2 data-i18n="orders_pending">طلبيات معلّقة</h2>
+      <div id="orders-list"></div>
+      <h2 data-i18n="orders_recent">آخر الطلبيات المنتهية</h2>
+      <div id="orders-recent"></div>
+    </section>
+
+    <section id="tab-wallet" class="tab-page" hidden>
+      <h2 data-i18n="wallet_pending">طلبات إيداع وسحب معلّقة</h2>
+      <div id="wallet-list"></div>
+      <h2 data-i18n="refq_title">رصيد إحالات معلّق (¥1 لكل إحالة)</h2>
+      <div id="refq-list"></div>
+    </section>
+
+    <section id="tab-verify" class="tab-page" hidden>
+      <h2 data-i18n="verify_pending">طلبات توثيق معلّقة</h2>
+      <p class="muted" data-i18n="verify_note">صور الهوية تُعرض في محادثة البوت فقط (أمر /admin) — لا تظهر هنا أبداً.</p>
+      <div id="verify-list"></div>
+    </section>
+
+    <section id="tab-alipay" class="tab-page" hidden>
+      <h2 data-i18n="alipay_title">طلبات فتح حساب Alipay</h2>
+      <p class="muted" data-i18n="alipay_note">العميل يطلب فتح حساب Alipay عن طريق admin. راجع بياناته، ثم وافق أو ارفض، وأكمل الطلب بعد فتح الحساب وإرسال بياناته للعميل.</p>
+      <div id="alipay-list"></div>
+    </section>
+
+    <section id="tab-members" class="tab-page" hidden>
+      <h2 data-i18n="members_title">الأعضاء</h2>
+      <input id="member-filter" type="search" class="input" data-i18n-ph="members_search" placeholder="ابحث بالاسم أو رقم المستخدم…">
+      <div id="members-list"></div>
+      <div class="card">
+        <h2 data-i18n="addbal_title">إضافة رصيد إلى حساب</h2>
+        <label class="field"><span data-i18n="addbal_user">رقم المستخدم (Telegram id)</span>
+          <input id="ab-user" type="text" inputmode="numeric" class="input" placeholder="8643019831">
+        </label>
+        <label class="field"><span data-i18n="addbal_currency">العملة</span>
+          <select id="ab-currency" class="input">
+            <option value="DZD">DZD — دينار</option>
+            <option value="CNY">CNY — يوان</option>
+            <option value="USDT">USDT</option>
+          </select>
+        </label>
+        <label class="field"><span data-i18n="addbal_amount">المبلغ (سالب للتصحيح/الخصم)</span>
+          <input id="ab-amount" type="text" inputmode="decimal" class="input" placeholder="5000">
+        </label>
+        <label class="field"><span data-i18n="addbal_reason">السبب (مطلوب، 3–200 حرف)</span>
+          <input id="ab-reason" type="text" class="input" data-i18n-ph="addbal_reason_ph" placeholder="مثال: إيداع مؤكد من كشف الحساب">
+        </label>
+        <button type="button" id="btn-add-balance" class="btn btn-gold" data-i18n="addbal_submit">إضافة الرصيد</button>
+        <p id="ab-out" class="out" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="tab-audit" class="tab-page" hidden>
+      <h2 data-i18n="audit_title">سجل إجراءات admin (آخر 15)</h2>
+      <div id="audit-list"></div>
+    </section>
+
+    <p id="out" class="out" aria-live="polite"></p>
+  </main>
+
+  <footer>
+    <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot">@YuanSwapbot</a> · <span class="foot-version">v9</span></p>
+  </footer>
+
+</div>
+</body>
+</html>
