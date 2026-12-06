@@ -9,7 +9,7 @@
      of truth for accounts, orders, balances and verification.
    - Pricing / caps / masking UNCHANGED:
      Tiers (DZD per ¥1): <¥1,000 -> 40.80; ¥1,000-¥4,999 -> 40.50; ¥5,000+ -> 40.30.
-     Caps: ¥5,000/order, 200,000 DZD/day, new users ¥2,000 until 3 trades.
+     Caps: ¥5,000/order, 205,000 DZD/day, new users ¥2,000 until 3 trades.
    - PROMO: first order free = ¥1, repeatable — each referral adds ¥1 to
      the CNY wallet balance (never a separate counter).
    - USD rate 1 USD = 6.67 CNY is a provisional reference until the
@@ -35,10 +35,10 @@
   var TIER_MID = 40.50;       // ¥1,000 - ¥4,999
   var TIER_BIG = 40.30;       // ¥5,000+
   var FREE_ORDER_MAX_CNY = 1;      // first free order = ¥1 per referral credit (repeatable)
-  var REFERRAL_REWARD_DZD = 40; // per successful referral
+  var REFERRAL_REWARD_DZD = 40.50; // per successful referral (= ¥1 at the 40.50 mid tier)
   var SITE_URL = "https://yuanswap.github.io/yuanswap-miniapp";
   var MAX_ORDER_CNY = 5000;
-  var DAILY_LIMIT_DZD = 200000;
+  var DAILY_LIMIT_DZD = 205000;
   var NEW_USER_MAX_CNY = 2000;
   var TAKER_FEE_RATE = 0.005; // 0.5%, min 50 / max 500 DZD; maker 0%
   var TAKER_FEE_MIN = 50;
@@ -291,7 +291,7 @@ var STRINGS = {
     faq_q3: "هل المال هنا حقيقي؟",
     faq_a3: "نعم — هذه نسخة حقيقية: الطلبات تصل إلى admin، والدفع دينار حقيقي (أو دولار USDT TRC20)، واليوان يصل إلى حساب الاستلام الذي اخترته فعلاً. لا ترسل مالاً إلا بعد قبول admin للطلب وظهور بيانات الدفع في البوت.",
     faq_q4: "ما هي حدود الطلب؟",
-    faq_a4: "بلا حد أدنى — اطلب بأي مبلغ. الحد الأقصى ¥5,000 للطلب (≈ 200,000 دج) و200,000 دج في اليوم. المستخدم الجديد: ¥2,000 للطلب حتى 3 صفقات مكتملة.",
+    faq_a4: "بلا حد أدنى — اطلب بأي مبلغ. الحد الأقصى ¥5,000 للطلب (≈ 205,000 دج) و205,000 دج في اليوم. المستخدم الجديد: ¥2,000 للطلب حتى 3 صفقات مكتملة.",
     faq_q5: "ما هو أول طلب مجاني ¥1؟",
     faq_a5: "مع كل إحالة ناجحة يُضاف ¥1 إلى رصيد يوان محفظتك (بقيمة 40.50 دج) — بلا حد وبلا شروط دفع. شارك رابط الإحالة الخاص بك؛ عندما ينضم شخص عبر رابطك يُضاف ¥1 إلى رصيد يوان محفظتك. إن كان طلبك أكبر من ¥1، تدفع الفرق فقط بالسعر العادي. admin يتحمّل التكلفة كعرض تعريفي.",
     scam_title: "مركز مكافحة الاحتيال",
@@ -534,7 +534,7 @@ var STRINGS = {
     faq_q3: "Is the money here real?",
     faq_a3: "Yes — this is the real version: orders go to the admin, payment is real DZD (or USD via USDT TRC20), and CNY really arrives in the payout account you chose. Never send money before the admin accepts the order and payment details appear in the bot.",
     faq_q4: "What are the order limits?",
-    faq_a4: "No minimum — order any amount. Max ¥5,000 per order (≈ 200,000 DZD) and 200,000 DZD per day. New users: ¥2,000 per order until 3 completed trades.",
+    faq_a4: "No minimum — order any amount. Max ¥5,000 per order (≈ 205,000 DZD) and 205,000 DZD per day. New users: ¥2,000 per order until 3 completed trades.",
     faq_q5: "What is the free ¥1 first order?",
     faq_a5: "With every successful referral, ¥1 is added to your CNY wallet balance (worth 40.50 DZD) — no limit and no payment conditions. Share your referral link; when someone joins through it, ¥1 is added to your CNY wallet balance. If your order is larger than ¥1, you pay only the difference at the normal price. The admin covers the cost as an introductory offer.",
     scam_title: "Anti-scam centre",
@@ -777,7 +777,7 @@ var STRINGS = {
     faq_q3: "L'argent ici est-il réel ?",
     faq_a3: "Oui — c'est la version réelle : les commandes vont à l'admin, le paiement se fait en DZD réel (ou en USD via USDT TRC20), et les CNY arrivent vraiment sur le compte de réception que vous avez choisi. N'envoyez jamais d'argent avant que l'admin ait accepté la commande et que les coordonnées de paiement apparaissent dans le bot.",
     faq_q4: "Quelles sont les limites de commande ?",
-    faq_a4: "Aucun minimum — commandez n'importe quel montant. Max ¥5 000 par commande (≈ 200 000 DZD) et 200 000 DZD par jour. Nouveaux utilisateurs : ¥2 000 par commande jusqu'à 3 échanges terminés.",
+    faq_a4: "Aucun minimum — commandez n'importe quel montant. Max ¥5 000 par commande (≈ 205 000 DZD) et 205 000 DZD par jour. Nouveaux utilisateurs : ¥2 000 par commande jusqu'à 3 échanges terminés.",
     faq_q5: "Qu'est-ce que la première commande gratuite ¥1 ?",
     faq_a5: "Avec chaque parrainage réussi, ¥1 est ajouté à votre solde en yuans (valeur 40.50 DZD) — sans limite et sans condition de paiement. Partagez votre lien de parrainage ; quand quelqu'un s'inscrit via ce lien, ¥1 est ajouté à votre solde en yuans. Si votre commande dépasse ¥1, vous ne payez que la différence au prix normal. L'admin prend en charge le coût à titre d'offre de lancement.",
     scam_title: "Centre anti-arnaque",
@@ -1345,7 +1345,7 @@ var REG_STRINGS = {
       receipt_title: "إيصال الطلب",
       topup_error_amount: "❌ اكتب مبلغاً أكبر من صفر.",
       topup_error_max: "❌ الحد الأقصى ¥5,000 للطلب الواحد.",
-      topup_error_daily: "❌ الحد اليومي 200,000 دج.",
+      topup_error_daily: "❌ الحد اليومي 205,000 دج.",
       topup_error_rail: "❌ أكمل بيانات قناة الاستلام (الحساب + الاسم).",
     },
     en: {
@@ -1387,7 +1387,7 @@ var REG_STRINGS = {
       receipt_title: "Order receipt",
       topup_error_amount: "Enter an amount greater than zero.",
       topup_error_max: "Maximum ¥5,000 per order.",
-      topup_error_daily: "Daily limit 200,000 DZD.",
+      topup_error_daily: "Daily limit 205,000 DZD.",
       topup_error_rail: "Complete the payout rail details (account + name).",
     },
     fr: {
@@ -1429,7 +1429,7 @@ var REG_STRINGS = {
       receipt_title: "Reçu de commande",
       topup_error_amount: "Entre un montant supérieur à zéro.",
       topup_error_max: "Maximum ¥5,000 par commande.",
-      topup_error_daily: "Limite quotidienne : 200 000 DZD.",
+      topup_error_daily: "Limite quotidienne : 205 000 DZD.",
       topup_error_rail: "Complète les détails du canal de réception (compte + nom).",
     }
   };
