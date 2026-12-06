@@ -64,6 +64,13 @@
 
     <section id="tab-orders" class="tab-page" hidden>
       <h2 data-i18n="orders_pending">طلبيات معلّقة</h2>
+      <div class="chips" id="order-filters">
+        <button type="button" class="chip active" data-ofilter="all" data-i18n="filter_all">الكل</button>
+        <button type="button" class="chip" data-ofilter="pending" data-i18n="st_pending">معلّق</button>
+        <button type="button" class="chip" data-ofilter="accepted" data-i18n="st_accepted">مقبول</button>
+        <button type="button" class="chip" data-ofilter="proof_sent" data-i18n="st_proof_sent">إثبات مُرسل</button>
+        <button type="button" class="chip" data-ofilter="paid" data-i18n="st_paid">مدفوع</button>
+      </div>
       <div id="orders-list"></div>
       <h2 data-i18n="orders_recent">آخر الطلبيات المنتهية</h2>
       <div id="orders-recent"></div>
@@ -71,6 +78,12 @@
 
     <section id="tab-wallet" class="tab-page" hidden>
       <h2 data-i18n="wallet_pending">طلبات إيداع وسحب معلّقة</h2>
+      <div class="chips" id="wallet-filters">
+        <button type="button" class="chip active" data-wfilter="all" data-i18n="filter_all">الكل</button>
+        <button type="button" class="chip" data-wfilter="deposit" data-i18n="filter_deposits">إيداعات</button>
+        <button type="button" class="chip" data-wfilter="withdrawal" data-i18n="filter_withdrawals">سحوبات</button>
+        <button type="button" class="chip" data-wfilter="referral" data-i18n="filter_referral">إحالات</button>
+      </div>
       <div id="wallet-list"></div>
       <h2 data-i18n="refq_title">رصيد إحالات معلّق (¥1 لكل إحالة)</h2>
       <div id="refq-list"></div>
@@ -90,12 +103,13 @@
 
     <section id="tab-members" class="tab-page" hidden>
       <h2 data-i18n="members_title">الأعضاء</h2>
+      <p class="muted" data-i18n="user_open_hint">اضغط «التفاصيل» على أي عضو لفتح صفحته الكاملة — سيصلك رابط جديد في المحادثة يفتح الصفحة مباشرة.</p>
       <input id="member-filter" type="search" class="input" data-i18n-ph="members_search" placeholder="ابحث بالاسم أو رقم المستخدم…">
       <div id="members-list"></div>
       <div class="card">
         <h2 data-i18n="addbal_title">إضافة رصيد إلى حساب</h2>
         <label class="field"><span data-i18n="addbal_user">رقم المستخدم (Telegram id)</span>
-          <input id="ab-user" type="text" inputmode="numeric" class="input" placeholder="8643019831">
+          <input id="ab-user" type="text" inputmode="numeric" class="input" placeholder="123456789">
         </label>
         <label class="field"><span data-i18n="addbal_currency">العملة</span>
           <select id="ab-currency" class="input">
@@ -116,15 +130,22 @@
     </section>
 
     <section id="tab-audit" class="tab-page" hidden>
-      <h2 data-i18n="audit_title">سجل إجراءات admin (آخر 15)</h2>
+      <h2 data-i18n="audit_title">سجل إجراءات admin (آخر 30)</h2>
       <div id="audit-list"></div>
+    </section>
+
+    <!-- Per-user full page (v10): shown when the snapshot carries
+         user_detail (opened from a member's Details button). -->
+    <section id="user-page" hidden>
+      <button type="button" id="btn-back-members" class="btn" data-i18n="back_members">← الأعضاء</button>
+      <div id="user-detail"></div>
     </section>
 
     <p id="out" class="out" aria-live="polite"></p>
   </main>
 
   <footer>
-    <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot">@YuanSwapbot</a> · <span class="foot-version">v9</span></p>
+    <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot">@YuanSwapbot</a> · <span class="foot-version">v10</span></p>
   </footer>
 
 </div>

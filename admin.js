@@ -4,14 +4,15 @@
    goes to the bot via tg.sendData and the bot confirms + sends a fresh
    snapshot link in chat. sendData closes the WebApp, so after any
    action the admin continues in the bot chat.
-   Owner-gated: Telegram user id must be 8643019831. The client-side
-   gate is UI only — the bot re-checks the owner id on every action.
+   Owner-gated: the Telegram user id must match the snapshot owner
+   (snap.owner, set by the bot — never hardcoded here). The
+   client-side gate is UI only — the bot re-checks the owner id on
+   every action.
    No secrets, no payment details, no verification photos ever render
    here. No demo/trial wording. No green text. */
 (function () {
   "use strict";
 
-  var OWNER_ID = 8643019831;
   var BOT_URL = "https://t.me/YuanSwapbot";
   var REJECT_REASONS = ["blurry", "cropped", "expired", "mismatch", "incomplete"];
 
@@ -331,7 +332,14 @@
       while (b64.length % 4) b64 += "=";
       var json = decodeURIComponent(escape(window.atob(b64)));
       var data = JSON.parse(json);
-      return (data && data.v === 9) ? data : null;
+      if (!data || data.v !== 9) return null;
+      /* v9.1 P-4a: snapshots older than 60 minutes must NOT render —
+         the owner requests a fresh link from the bot instead (the
+         "request a fresh link" state). A missing or unparsable
+         timestamp is refused too: never trust the fragment blindly. */
+      var at = Date.parse((data.at || "").replace(" UTC", "Z"));
+      if (isNaN(at) || Date.now() - at > 60 * 60 * 1000) return null;
+      return data;
     } catch (e) { return null; }
   }
 
@@ -716,11 +724,13 @@
     });
 
     applyI18n();
-    var user = tgUser();
     if (!isInTelegram()) { showGate("need_tg"); return; }
-    if (!user || user.id !== OWNER_ID) { showGate("denied"); return; }
     SNAP = parseSnapshot();
     if (!SNAP) { showGate("nodata"); return; }
+    /* v9.1 P-4b: the owner id comes from the snapshot (snap.owner),
+       never from a hardcoded constant in this public file. */
+    var user = tgUser();
+    if (!user || user.id !== SNAP.owner) { showGate("denied"); return; }
     $("gate").hidden = true;
     $("panel").hidden = false;
     renderAll();
