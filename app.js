@@ -96,7 +96,7 @@
       }
     } catch (e) { /* haptics unavailable */ }
   }
-  function svgIcon(name, cls) { return '<svg class="ic ' + (cls || "ic-sm") + '"><use href="#' + name + '"/></svg>'; }
+  function svgIcon(name, cls) { return '<svg class="ic ' + (cls || "ic-sm") + '"><use href="#i-' + name + '"/></svg>'; }
 
   /* ---------- i18n (Arabic first, English toggle) ---------- */
   var STRINGS = {
@@ -206,7 +206,7 @@
       receipt_share: "شارك الإيصال",
       market_title: "سوق P2P — شراء وبيع اليوان",
       market_buy: "شراء يوان", market_sell: "بيع يوان",
-      filter_cheapest: "الأرخص أولاً", filter_verified: "الموثّقون فقط", filter_all: "الكل",
+      filter_cheapest: "الأرخص أولاً", filter_all: "الكل",
       market_note: "الترتيب بالسعر دائماً. عرض الشركة مثبّت في الأعلى وموسوم بوضوح. السوق يبدأ فارغاً بصدق — الإعلانات هنا حقيقية فقط.",
       market_create: "انشر إعلاناً",
       market_empty: "لا توجد إعلانات بعد — كن أول من ينشر إعلاناً في السوق.",
@@ -342,7 +342,7 @@
       receipt_share: "Share receipt",
       market_title: "P2P Market — buy & sell CNY",
       market_buy: "Buy CNY", market_sell: "Sell CNY",
-      filter_cheapest: "Cheapest first", filter_verified: "Verified only", filter_all: "All",
+      filter_cheapest: "Cheapest first", filter_all: "All",
       market_note: "Always sorted by price. The company ad is pinned on top and clearly labelled. The market starts empty, honestly — only real ads appear here.",
       market_create: "Post an ad",
       market_empty: "No ads yet — be the first to post an ad in the market.",
@@ -478,7 +478,7 @@
       receipt_share: "Partager le reçu",
       market_title: "Marché P2P — acheter et vendre des CNY",
       market_buy: "Acheter des CNY", market_sell: "Vendre des CNY",
-      filter_cheapest: "Moins cher d'abord", filter_verified: "Vérifiés seulement", filter_all: "Tous",
+      filter_cheapest: "Moins cher d'abord", filter_all: "Tous",
       market_note: "Toujours trié par prix. L'annonce de la société est épinglée en haut et clairement étiquetée. Le marché commence vide, honnêtement — seules les annonces réelles y apparaissent.",
       market_create: "Publier une annonce",
       market_empty: "Aucune annonce pour l'instant — soyez le premier à publier une annonce sur le marché.",
@@ -599,7 +599,10 @@
       setTimeout(renderMarket, 120);
     }
     if (name === "order") renderOrders();
+    if (name === "profile") renderProfile();
     if (name === "home") { renderWallet(); renderPromo(); }
+    var mqTrack = $("marqueeTrack");
+    if (mqTrack) mqTrack.style.animationPlayState = (name === "home" && !document.hidden) ? "" : "paused";
     haptic("select");
     window.scrollTo(0, 0);
   }
@@ -911,14 +914,38 @@
     function onFile(input) {
       var f = input.files && input.files[0];
       if (!f) return;
-      var r = new FileReader();
-      r.onload = function () {
-        qrData[rail] = r.result;
-        $(rail + "QrImg").src = r.result;
+      if (f.size > 15 * 1024 * 1024) return; // absurdly large — never a QR photo
+      var applyQr = function (dataUrl) {
+        qrData[rail] = dataUrl;
+        $(rail + "QrImg").src = dataUrl;
         $(rail + "QrPreview").classList.remove("hidden");
         haptic("success");
       };
-      r.readAsDataURL(f);
+      function applyQrFallback() {
+        var r = new FileReader();
+        r.onload = function () { applyQr(r.result); };
+        r.readAsDataURL(f);
+      }
+      var img = new Image();
+      var url = URL.createObjectURL(f);
+      img.onload = function () {
+        var maxEdge = 1024;
+        var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        var scale = Math.min(1, maxEdge / Math.max(w, h));
+        var canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(w * scale));
+        canvas.height = Math.max(1, Math.round(h * scale));
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        canvas.toBlob(function (blob) {
+          if (!blob) { applyQrFallback(); return; }
+          var r2 = new FileReader();
+          r2.onload = function () { applyQr(r2.result); };
+          r2.readAsDataURL(blob);
+        }, "image/jpeg", 0.85);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); applyQrFallback(); };
+      img.src = url;
     }
     scanInput.addEventListener("change", function () { onFile(scanInput); });
     upInput.addEventListener("change", function () { onFile(upInput); });
@@ -1145,7 +1172,6 @@
     div.style.setProperty("--depth", depth + "%");
     var badges = "";
     if (isCompany) badges += '<span class="badge company">' + svgIcon("building", "ic-xs") + L("الشركة — admin", "Company — admin", "Société — admin") + "</span>";
-    if (ad.verified) badges += '<span class="badge verified">' + svgIcon("check", "ic-xs") + (lang === "ar" ? "موثّق" : "Verified") + "</span>";
     if (isCompany && !available) badges += '<span class="badge unavailable">' + (lang === "ar" ? "غير متوفر حالياً" : "Currently unavailable") + "</span>";
     var stockLine = "";
     if (isCompany) {
@@ -1184,13 +1210,12 @@
   }
 
   function renderMarket() {
-    var company = { seller: L("الشركة (admin)", "Company (admin)", "Société (admin)"), price: TIER_MID, amount: COMPANY_STOCK_CNY || 0, min: 10, max: MAX_ORDER_CNY, rating: 0, trades: 0, verified: true };
+    var company = { seller: L("الشركة (admin)", "Company (admin)", "Société (admin)"), price: TIER_MID, amount: COMPANY_STOCK_CNY || 0, min: 10, max: MAX_ORDER_CNY, rating: 0, trades: 0 };
     var box = $("companyAd");
     box.innerHTML = "";
     box.appendChild(adCard(company, true));
 
     var list = getMyAds().filter(function (a) { return marketSide === "buy" ? a.side === "sell" : a.side === "buy"; });
-    if (marketFilter === "verified") list = list.filter(function (a) { return a.verified; });
     list.sort(function (a, b) { return marketSide === "buy" ? a.price - b.price : b.price - a.price; });
     var book = $("orderBook");
     book.innerHTML = "";
@@ -1243,7 +1268,7 @@
     addMyAd({
       id: "ad-" + Date.now(), seller: lang === "ar" ? "إعلاني" : "My ad",
       side: adType, price: price, amount: amount, min: min, max: max,
-      rating: 0, trades: 0, verified: false,
+      rating: 0, trades: 0,
     });
     res.textContent = lang === "ar"
       ? "نُشر إعلانك: " + (adType === "sell" ? "بيع" : "شراء") + " ¥" + fmtInt(amount) + " بسعر " + price.toFixed(2) + " دج/¥ — يظهر الآن في السوق."
@@ -1385,18 +1410,223 @@
     haptic("success");
   });
 
+/* ============================================================================
+   YuanSwap Mini App — PROFILE fragment JS (v4, white + gold premium)
+   ----------------------------------------------------------------------------
+   PASTE INSIDE the main IIFE in miniapp/app.js, after the referral/agents
+   block (after the copyRefBtn / applyAgentBtn listeners) — see
+   INTEGRATION.md §3. It MUST live inside the IIFE: it uses the IIFE-scoped
+   helpers $, t(), L(), lang, tg, refCode, referralCount(), trialCredits(),
+   completedCount(), loadStore(), saveStore(), shareText(), openShareSheet(),
+   haptic(), fmtInt, REFERRAL_REWARD_DZD and STRINGS. Do NOT load it as a
+   separate <script> — those helpers are not globals.
+
+   Verification status contract (V-C28 NEUTRALIZATION):
+   - The Mini App NEVER renders an approved / rejected / pending badge.
+     There is NO local verification status anywhere in this file: no
+     status field in the store, no status-writer bridge (the old one
+     was forgeable from the dev console), no badge element. The badge
+     span is removed from index.html and the profile keeps only the
+     verify button + the "status lives in the bot: /profile" note.
+   - Verification status lives ONLY in the bot: /profile. The verify
+     button hands the user to the BOT, where /verify runs (the Mini
+     App cannot receive photos). Inside Telegram it uses
+     tg.sendData({action:"verify"}) — the bot receives a web_app_data
+     message and starts /verify; outside Telegram it opens t.me/YuanSwapbot.
+   - P2P trades likewise come from the local store (p2pTrades, default 0);
+     the bot's /profile is the source of truth (the UI says so).
+   ========================================================================== */
+
+/* ---------- profile strings (merge into STRINGS; AR/EN/FR) ---------- */
+var PROFILE_STRINGS = {
+  ar: {
+    nav_profile: "حسابي",
+    profile_title: "حسابي",
+    profile_lang: "اللغة",
+    profile_verify_hint: "التوثيق اختياري: شارة «موثّق» وثقة أكبر في السوق. أرسل صورة الهوية + سيلفي في البوت — لا صور هنا.",
+    profile_verify_btn: "وثّق حسابي في البوت",
+    profile_verify_sent: "فتحنا البوت — أكمل التوثيق هناك بالأمر /verify (صورة الهوية + سيلفي).",
+    profile_verify_open: "افتح البوت من تيليغرام وأرسل /verify للتوثيق.",
+    profile_referral_title: "كود الإحالة",
+    profile_referral_hint: "كل صديق ينضم عبر رابطك = طلب تجريبي ¥1 مجاني (بقيمة 40 دج) — بلا حد.",
+    profile_copy: "نسخ رابط الإحالة",
+    profile_share: "شارك رابط الدعوة",
+    profile_stats_title: "حسابي بالأرقام",
+    profile_stat_credits: "طلبات ¥1 مجانية",
+    profile_stat_invited: "مدعوون",
+    profile_stat_orders: "طلبات مكتملة",
+    profile_stat_trials: "طلبات تجريبية مستعملة",
+    profile_stat_p2p: "صفقات P2P مكتملة",
+    profile_local_note: "الأرقام من هذا الجهاز — حسابك الكامل (بما فيه التوثيق) في البوت: /profile",
+    profile_name_unknown: "مستخدم YuanSwap",
+    profile_open_tg_hint: "افتح التطبيق من داخل تيليغرام لعرض اسمك وكودك."
+  },
+  en: {
+    nav_profile: "Profile",
+    profile_title: "My profile",
+    profile_lang: "Language",
+    profile_verify_hint: "Verification is optional: a «verified» badge and more trust in the market. Send your ID photos + selfie in the bot — no photos here.",
+    profile_verify_btn: "Verify my account in the bot",
+    profile_verify_sent: "Opened the bot — finish verification there with /verify (ID photos + selfie).",
+    profile_verify_open: "Open the bot from Telegram and send /verify to verify.",
+    profile_referral_title: "Referral code",
+    profile_referral_hint: "Every friend who joins through your link = one free ¥1 trial order (worth 40 DZD) — no limit.",
+    profile_copy: "Copy referral link",
+    profile_share: "Share invite link",
+    profile_stats_title: "My account in numbers",
+    profile_stat_credits: "Free ¥1 orders",
+    profile_stat_invited: "Invited",
+    profile_stat_orders: "Completed orders",
+    profile_stat_trials: "Trial orders used",
+    profile_stat_p2p: "Completed P2P trades",
+    profile_local_note: "Numbers from this device — your full account (verification included) is in the bot: /profile",
+    profile_name_unknown: "YuanSwap user",
+    profile_open_tg_hint: "Open the app from inside Telegram to see your name and code."
+  },
+  fr: {
+    nav_profile: "Profil",
+    profile_title: "Mon profil",
+    profile_lang: "Langue",
+    profile_verify_hint: "La vérification est facultative : un badge « vérifié » et plus de confiance sur le marché. Envoie tes photos d'identité + selfie dans le bot — aucune photo ici.",
+    profile_verify_btn: "Vérifier mon compte dans le bot",
+    profile_verify_sent: "Bot ouvert — termine la vérification là-bas avec /verify (photos d'identité + selfie).",
+    profile_verify_open: "Ouvre le bot depuis Telegram et envoie /verify pour vérifier.",
+    profile_referral_title: "Code de parrainage",
+    profile_referral_hint: "Chaque ami venu via ton lien = une commande d'essai de ¥1 gratuite (d'une valeur de 40 DZD) — sans limite.",
+    profile_copy: "Copier le lien de parrainage",
+    profile_share: "Partager le lien d'invitation",
+    profile_stats_title: "Mon compte en chiffres",
+    profile_stat_credits: "Commandes ¥1 gratuites",
+    profile_stat_invited: "Invités",
+    profile_stat_orders: "Commandes terminées",
+    profile_stat_trials: "Commandes d'essai utilisées",
+    profile_stat_p2p: "Échanges P2P terminés",
+    profile_local_note: "Chiffres de cet appareil — ton compte complet (vérification incluse) est dans le bot : /profile",
+    profile_name_unknown: "Utilisateur YuanSwap",
+    profile_open_tg_hint: "Ouvre l'application depuis Telegram pour voir ton nom et ton code."
+  }
+};
+(function mergeProfileStrings() {
+  var l, k;
+  for (l in PROFILE_STRINGS) {
+    if (!STRINGS[l]) STRINGS[l] = {};
+    for (k in PROFILE_STRINGS[l]) STRINGS[l][k] = PROFILE_STRINGS[l][k];
+  }
+})();
+
+/* ---------- render ---------- */
+function renderProfile() {
+  var el = $("tab-profile");
+  if (!el) return; // HTML fragment not pasted yet — stay silent.
+  var user = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || null;
+  var name = user
+    ? [user.first_name, user.last_name].filter(Boolean).join(" ") || t("profile_name_unknown")
+    : t("profile_name_unknown");
+  var nameEl = $("pfName");
+  if (nameEl) nameEl.textContent = name;
+  var avatarEl = $("pfAvatar");
+  if (avatarEl) avatarEl.textContent = (name || "?").trim().charAt(0) || "?";
+  var langEl = $("pfLang");
+  if (langEl) langEl.textContent = L("العربية", "English", "Français");
+
+  // Referral code + link (same refCode the agents tab already computes).
+  var codeEl = $("pfRefCode"), linkEl = $("pfRefLink");
+  if (codeEl) codeEl.textContent = refCode || "—";
+  if (linkEl) linkEl.textContent = refCode || "—";
+
+  // Stats — device-local, same pattern as the agents tab.
+  var s = loadStore();
+  var set = function (id, v) { var n = $(id); if (n) n.textContent = String(v); };
+  set("pfCredits", trialCredits());
+  set("pfInvited", referralCount());
+  set("pfOrders", completedCount());
+  set("pfTrials", s.trialOrdersUsed || 0);
+  set("pfP2p", s.p2pTrades || 0);
+
+  // Verification: the Mini App NEVER renders a status badge (V-C28 —
+  // local state is forgeable from the dev console). The verify button
+  // always stays visible and the hint always points at the bot, where
+  // /profile is the source of truth.
+  var hint = $("pfVerifyHint");
+  if (hint) hint.textContent = t("profile_verify_hint");
+  if (!user) {
+    var res = $("pfVerifyResult");
+    if (res) res.textContent = t("profile_open_tg_hint");
+  }
+}
+
+/* ---------- verify button: hand off to the bot (no photos in Mini App) ---------- */
+(function bindProfileActions() {
+  var verifyBtn = $("pfVerifyBtn");
+  if (verifyBtn) verifyBtn.addEventListener("click", function () {
+    var out = $("pfVerifyResult");
+    var done = false;
+    if (tg && typeof tg.sendData === "function") {
+      try {
+        tg.sendData(JSON.stringify({ action: "verify" }));
+        done = true; // WebApp closes; the bot receives web_app_data.
+      } catch (e) { done = false; }
+    }
+    if (!done) {
+      var url = "https://t.me/YuanSwapbot";
+      if (tg && tg.openTelegramLink) {
+        try { tg.openTelegramLink(url); done = true; } catch (e) { done = false; }
+      }
+      if (!done) window.open(url, "_blank");
+    }
+    if (out) out.textContent = t("profile_verify_sent");
+    haptic("success");
+  });
+
+  var copyBtn = $("pfCopyBtn");
+  if (copyBtn) copyBtn.addEventListener("click", function () {
+    if (!refCode) {
+      var r = $("pfCopyResult");
+      if (r) r.textContent = t("profile_open_tg_hint");
+      return;
+    }
+    shareText("t.me/YuanSwapbot?start=" + refCode, $("pfCopyResult"));
+  });
+
+  var shareBtn = $("pfShareBtn");
+  if (shareBtn) shareBtn.addEventListener("click", function () {
+    if (!refCode) {
+      var r2 = $("pfCopyResult");
+      if (r2) r2.textContent = t("profile_open_tg_hint");
+      return;
+    }
+    var shared = false;
+    if (typeof openShareSheet === "function") {
+      try { shared = !!openShareSheet("t.me/YuanSwapbot?start=" + refCode,
+        t("profile_referral_hint")); } catch (e) { shared = false; }
+    }
+    if (!shared) {
+      shareText("t.me/YuanSwapbot?start=" + refCode, $("pfCopyResult"));
+    }
+  });
+})();
+
+/* ---------- bridge: render only — NO verification-status writer ----------
+   (V-C28: the old status-writer bridge was forgeable from the dev
+   console, so it is gone. Verification status lives in the bot.) */
+window.YuanSwapProfile = {
+  render: renderProfile
+};
+
   /* ---------- feed: daily card ---------- */
   $("shareDailyBtn").addEventListener("click", function () {
     shareText($("dailyCard").textContent, $("shareDailyResult"));
   });
 
-  /* ---------- v3 motion: marquee, hero 3D tilt + parallax, reveal ----------
+  /* ---------- v4 motion: marquee, hero 3D tilt + parallax, reveal ----------
      Research §11: 120–200ms, transform + opacity only, ≤10 concurrent
      animations, 100ms tap acknowledgement, marquee = one cheap translateX
-     loop paused when hidden / reduced-motion / touch-hold, low-end degrade. */
+     loop paused when hidden / reduced-motion / touch-hold, low-end degrade.
+     v4: stronger tilt (10°/9°), coins counter-rotate via --crx/--cry and drift
+     with scroll via --py — all composed in .hero-coins' single CSS transform. */
   var prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var isLowEnd = (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
-    (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
+    (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
   if (isLowEnd) document.body.classList.add("low-end");
 
   function flashDigits(el) { // 150ms digit flash on live converter recalc
@@ -1422,33 +1652,54 @@
     if (!hero || prefersReducedMotion || isLowEnd) return;
     if (!window.matchMedia || !window.matchMedia("(pointer: fine)").matches) return; // touch: tilt off, coins still float
     var raf = null;
+    var heroRect = null;
+    function cacheRect() { heroRect = hero.getBoundingClientRect(); }
+    hero.addEventListener("pointerenter", function () { cacheRect(); hero.style.willChange = "transform"; });
+    window.addEventListener("resize", cacheRect);
     hero.addEventListener("pointermove", function (e) {
       if (raf) return;
       raf = requestAnimationFrame(function () {
         raf = null;
-        var r = hero.getBoundingClientRect();
+        var r = heroRect || hero.getBoundingClientRect();
         var px = (e.clientX - r.left) / r.width - 0.5;
         var py = (e.clientY - r.top) / r.height - 0.5;
-        hero.style.setProperty("--ry", (px * 7).toFixed(2) + "deg");
-        hero.style.setProperty("--rx", (-py * 6).toFixed(2) + "deg");
+        hero.style.setProperty("--ry", (px * 10).toFixed(2) + "deg");
+        hero.style.setProperty("--rx", (-py * 9).toFixed(2) + "deg");
+        // coins counter-rotate a touch, so depth reads while the hero tilts
+        hero.style.setProperty("--cry", (-px * 5).toFixed(2) + "deg");
+        hero.style.setProperty("--crx", (py * 4).toFixed(2) + "deg");
       });
     });
     hero.addEventListener("pointerleave", function () {
+      hero.style.willChange = "";
       hero.style.setProperty("--rx", "0deg");
       hero.style.setProperty("--ry", "0deg");
+      hero.style.setProperty("--crx", "0deg");
+      hero.style.setProperty("--cry", "0deg");
     });
   }
   function initHeroParallax() {
-    var coins = document.querySelector(".hero-coins");
-    if (!coins || prefersReducedMotion || isLowEnd) return;
+    var hero = document.querySelector(".hero");
+    if (!hero || prefersReducedMotion || isLowEnd) return;
     var ticking = false;
+    var heroVisible = true;
+    if ("IntersectionObserver" in window) {
+      var heroIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          heroVisible = en.isIntersecting;
+          document.body.classList.toggle("hero-off", !heroVisible);
+        });
+      }, { threshold: 0 });
+      heroIO.observe(hero);
+    }
     window.addEventListener("scroll", function () {
+      if (!heroVisible) return;
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(function () {
         ticking = false;
         var y = Math.max(-60, Math.min(60, window.scrollY || 0));
-        coins.style.transform = "translateY(" + (y * 0.12).toFixed(1) + "px)";
+        hero.style.setProperty("--py", (y * 0.12).toFixed(1) + "px");
       });
     }, { passive: true });
   }

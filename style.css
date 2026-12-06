@@ -1,5 +1,17 @@
 /* ============================================================================
-   YuanSwap Mini App — v3 WHITE light theme (2026-12-06: white, dark text + gold)
+   YuanSwap Mini App — v4 WHITE + GOLD premium (2026-12-06)
+   STUDIED COLOR PLAN (beats v2's dark premium while staying WHITE):
+   - Paper: warm white #FBFAF7 page, pure #FFFFFF cards → depth without grey.
+     A faint gold glow washes the top of the page (body background).
+   - Ink: #14181D / #3A4149 / muted #6B7280 — dark text, never grey-on-grey.
+   - Gold scale: highlight #F7C948, brand #F0B90B, deep #D9A400,
+     text-gold #7A5C00 (AA-readable on white). ONE yellow, rationed.
+   - CNY red #DE2910 only for the ¥ currency dot; sell/down red #D92D20.
+   - Up = gold, down = red — nothing else in the semantic palette.
+   DEPTH SYSTEM: layered shadows (ambient + gold-tinted key light), hero 3D
+   tilt + translateZ layers + floating coins on separate depth planes,
+   stacked convert tiles, gold-frame trial card, gradient primary buttons
+   with inset top highlight. Motion budget unchanged (transform + opacity).
    Design language (inspiration only — no third-party logos, names or assets):
    - Binance: one rationed yellow, sans words / mono numbers, convert tiles +
      circular swap button, flat surfaces, 1px hairlines, 8px radii.
@@ -10,14 +22,104 @@
    RTL Arabic first, EN toggle. Fonts: IBM Plex Sans Arabic (words) +
    IBM Plex Mono (numbers), system fallbacks.
    ========================================================================== */
+/* Self-hosted fonts (F3) — IBM Plex Sans Arabic + IBM Plex Mono, woff2 only */
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/ibm-plex-sans-arabic-400-arabic.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/ibm-plex-sans-arabic-500-arabic.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/ibm-plex-sans-arabic-600-arabic.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/ibm-plex-sans-arabic-700-arabic.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/ibm-plex-sans-arabic-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/ibm-plex-sans-arabic-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/ibm-plex-sans-arabic-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/ibm-plex-sans-arabic-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/ibm-plex-mono-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/ibm-plex-mono-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/ibm-plex-mono-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
-  /* Surfaces — WHITE light theme (2026-12-06): whole screen white,
-     dark text, gold accents. Cards stay white with hairline borders. */
-  --bg: #FFFFFF;
+  /* Surfaces — WHITE light theme (2026-12-06): warm paper page, pure-white
+     cards, dark text, gold accents. Cards stay white with hairline borders. */
+  --bg: #FBFAF7;
   --surface-1: #FFFFFF;
-  --surface-2: #F5F6F8;
-  --surface-3: #E8EAED;
-  --surface-3-hover: #DDE1E6;
+  --surface-2: #F6F4EE;
+  --surface-3: #E9E6DC;
+  --surface-3-hover: #DDD8C9;
   /* Text — dark on white */
   --text: #14181D;
   --text-2: #3A4149;
@@ -40,6 +142,12 @@
   /* Lines */
   --border: #E3E6EA;
   --border-soft: rgba(227, 230, 234, 0.7);
+  /* Depth — layered shadows: ambient + gold-tinted key light */
+  --shadow-1: 0 1px 2px rgba(16,24,40,0.05), 0 4px 14px rgba(16,24,40,0.06);
+  --shadow-2: 0 2px 6px rgba(16,24,40,0.06), 0 14px 30px rgba(16,24,40,0.11);
+  --shadow-gold: 0 8px 22px rgba(240,185,11,0.35), 0 2px 6px rgba(217,164,0,0.22);
+  --shadow-gold-soft: 0 4px 14px rgba(240,185,11,0.28), 0 1px 3px rgba(217,164,0,0.18);
+  --gold-grad: linear-gradient(135deg, #F7C948 0%, #F0B90B 55%, #D9A400 100%);
   /* Shape */
   --r-sm: 6px;
   --r-md: 8px;
@@ -57,12 +165,13 @@
 }
 * { box-sizing: border-box; }
 :root { color-scheme: light; }
-:focus-visible { outline: 2px solid var(--gold-dark); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--yellow-deep); outline-offset: 2px; box-shadow: 0 0 0 4px rgba(240,185,11,0.28); border-radius: 6px; }
+::selection { background: rgba(240,185,11,0.35); color: var(--text); }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   font-family: var(--font-sans);
-  background: var(--bg);
+  background: radial-gradient(130% 320px at 50% -70px, rgba(240,185,11,0.12), rgba(240,185,11,0) 62%), var(--bg);
   color: var(--text);
   font-size: 14px;
   line-height: 1.5;
@@ -92,6 +201,7 @@ h2.screen-title { font-size: 20px; font-weight: 700; margin: 4px 0 4px; letter-s
   background: var(--surface-1); border: 1px solid var(--border);
   border-radius: var(--r-lg); padding: 10px 4px; margin-bottom: 12px;
   scrollbar-width: none;
+  box-shadow: var(--shadow-1), inset 0 -2px 0 rgba(240,185,11,0.35);
 }
 .ticker::-webkit-scrollbar { display: none; }
 .ticker-item {
@@ -140,6 +250,7 @@ h2.screen-title { font-size: 20px; font-weight: 700; margin: 4px 0 4px; letter-s
   font-size: 12px; color: var(--text); margin: 0 0 14px; line-height: 1.55;
   background: var(--yellow-tint); border: 1px solid rgba(240,185,11,0.45);
   border-radius: var(--r-md); padding: 9px 11px;
+  box-shadow: var(--shadow-1);
 }
 .real-note .ic { width: 16px; height: 16px; margin-top: 1px; }
 
@@ -148,7 +259,7 @@ h2.screen-title { font-size: 20px; font-weight: 700; margin: 4px 0 4px; letter-s
   background: var(--surface-1); border: 1px solid var(--border);
   border-radius: var(--r-lg); padding: 16px; margin: 12px 0;
   font-size: 14px; line-height: 1.55;
-  box-shadow: 0 1px 3px rgba(16,24,40,0.06);
+  box-shadow: var(--shadow-1);
 }
 .card h3 { margin: 0 0 8px; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 7px; }
 .card h3 .ic { color: var(--gold-dark); }
@@ -162,12 +273,16 @@ h2.screen-title { font-size: 20px; font-weight: 700; margin: 4px 0 4px; letter-s
 /* Hero — gold gradient balance card (BitMart pattern, YuanSwap yellow) */
 .hero {
   background: linear-gradient(135deg, var(--yellow-2) 0%, var(--yellow) 52%, var(--yellow-deep) 100%);
-  color: #0B0E11; border: none; border-radius: var(--r-xl); padding: 20px; margin: 0 0 12px;
+  color: #0B0E11; border: none; border-radius: 20px; padding: 20px; margin: 0 0 12px;
   position: relative; overflow: hidden;
+  /* layered depth: gold key light + ambient + inset top highlight */
+  box-shadow: 0 12px 30px rgba(217,164,0,0.38), 0 3px 10px rgba(16,24,40,0.14), inset 0 1px 0 rgba(255,255,255,0.55);
 }
 .hero::after {
   content: ""; position: absolute; inset-inline-end: -38px; top: -38px; width: 150px; height: 150px;
   border-radius: 50%; background: rgba(255,255,255,0.16);
+  /* concentric depth rings */
+  box-shadow: 0 0 0 20px rgba(255,255,255,0.07), 0 0 0 44px rgba(255,255,255,0.05);
 }
 .hero-label { font-size: 12px; font-weight: 600; color: rgba(11,14,17,0.72); display: flex; align-items: center; gap: 6px; }
 .hero-value {
@@ -184,16 +299,25 @@ h2.screen-title { font-size: 20px; font-weight: 700; margin: 4px 0 4px; letter-s
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   transition: transform var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
 }
-.btn-buy { background: #FFFFFF; color: #0B0E11; }
+.btn-buy { background: #FFFFFF; color: #0B0E11; box-shadow: 0 4px 12px rgba(16,24,40,0.18), inset 0 1px 0 rgba(255,255,255,0.9); }
 .btn-buy:active { background: #F5F6F8; }
-.btn-sell { background: rgba(255,255,255,0.35); color: #0B0E11; box-shadow: inset 0 0 0 1.5px #0B0E11; }
+.btn-sell { background: rgba(255,255,255,0.35); color: #0B0E11; box-shadow: inset 0 0 0 1.5px #0B0E11, 0 4px 12px rgba(16,24,40,0.10); }
 .btn-sell:active { background: rgba(255,255,255,0.55); }
 
-/* Trial / gift card */
-.trial-card { border: 1px solid var(--yellow); background: linear-gradient(180deg, rgba(240,185,11,0.10), rgba(240,185,11,0.03)); }
+/* Trial / gift card — solid gold frame (gradient border), layered gold glow */
+.trial-card {
+  border: 1px solid transparent;
+  background: linear-gradient(180deg, #FFFDF3, #FFF8DC) padding-box,
+              linear-gradient(135deg, #F7C948, #F0B90B 45%, #D9A400) border-box;
+  box-shadow: 0 8px 22px rgba(217,164,0,0.20), 0 1px 3px rgba(16,24,40,0.06);
+}
 .trial-card h3 .ic { color: var(--gold-dark); }
 .trial-card .gift-row { display: flex; align-items: baseline; gap: 8px; }
-.trial-card .gift-amount { font-family: var(--font-mono); font-size: 26px; font-weight: 700; color: var(--gold-dark); letter-spacing: -0.02em; }
+.trial-card .gift-amount {
+  font-family: var(--font-mono); font-size: 26px; font-weight: 700; color: var(--gold-dark); letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #B8860B, #7A5C00);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
 
 /* Wallet hero */
 .wallet-hero { display: flex; flex-direction: column; gap: 10px; }
@@ -213,7 +337,7 @@ h2.screen-title { font-size: 20px; font-weight: 700; margin: 4px 0 4px; letter-s
 
 /* Counters — 4-tile market snapshot */
 .counter-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
-.counter-grid > div { background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: var(--r-md); padding: 11px 4px; }
+.counter-grid > div { background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: var(--r-md); padding: 11px 4px; box-shadow: 0 1px 2px rgba(16,24,40,0.04), inset 0 1px 0 rgba(255,255,255,0.8); }
 .counter-num { display: block; font-family: var(--font-mono); font-size: 16px; font-weight: 700; color: var(--gold-dark); letter-spacing: -0.01em; }
 .counter-num.neutral { color: var(--text); }
 .counter-label { font-size: 10px; color: var(--muted); font-weight: 500; line-height: 1.35; display: block; margin-top: 2px; }
@@ -226,6 +350,7 @@ details summary {
   display: flex; align-items: center; justify-content: space-between; gap: 8px; list-style: none;
 }
 details summary::-webkit-details-marker { display: none; }
+details summary:hover { color: var(--gold-dark); }
 details summary .ic { color: var(--muted); transition: transform var(--t-med) var(--ease); }
 details[open ] summary .ic { transform: rotate(180deg); color: var(--gold-dark); }
 details p { color: var(--text-2); font-size: 13px; margin: 0 0 12px; }
@@ -241,7 +366,7 @@ input {
   border-radius: var(--r-md); font-size: 15px; background: var(--surface-2); color: var(--text);
   font-family: var(--font-sans);
 }
-input:focus { outline: none; border-color: var(--yellow); box-shadow: 0 0 0 2px rgba(240,185,11,0.25); }
+input:focus { outline: none; border-color: var(--yellow-deep); box-shadow: 0 0 0 3px rgba(240,185,11,0.32); }
 input::placeholder { color: var(--muted-3); }
 input.num-input { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 .field-label { font-size: 13px; color: var(--muted); margin: 16px 0 0; font-weight: 600; display: flex; align-items: center; gap: 6px; }
@@ -284,7 +409,7 @@ input.num-input { font-family: var(--font-mono); font-variant-numeric: tabular-n
 }
 .tier b { font-family: var(--font-mono); font-size: 16px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
 .tier .tier-tag { font-size: 10px; font-weight: 600; color: var(--muted-3); }
-.tier.active { border-color: var(--yellow); background: var(--yellow-tint); }
+.tier.active { border-color: var(--yellow); background: var(--yellow-tint); box-shadow: var(--shadow-gold-soft); }
 .tier.active b { color: var(--gold-dark); }
 .tier.active .tier-tag { color: var(--gold-dark); }
 
@@ -297,10 +422,10 @@ input.num-input { font-family: var(--font-mono); font-variant-numeric: tabular-n
   transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
 }
 .seg button .ic { width: 18px; height: 18px; }
-.seg button.active { background: var(--yellow); color: #0B0E11; border-color: var(--yellow); }
+.seg button.active { background: var(--yellow); color: #0B0E11; border-color: var(--yellow); box-shadow: var(--shadow-gold-soft), inset 0 1px 0 rgba(255,255,255,0.5); }
 .seg button.active .ic { color: #0B0E11; }
 .seg .buy-side.active { background: var(--yellow); color: #0B0E11; border-color: var(--yellow); }
-.seg .sell-side.active { background: var(--red); color: #fff; border-color: var(--red); }
+.seg .sell-side.active { background: var(--red); color: #fff; border-color: var(--red); box-shadow: 0 4px 14px rgba(217,45,32,0.30), inset 0 1px 0 rgba(255,255,255,0.25); }
 .seg .buy-side.active .ic, .seg .sell-side.active .ic { color: #fff; }
 .filters button { font-size: 12px; padding: 9px 4px; }
 
@@ -309,10 +434,11 @@ input.num-input { font-family: var(--font-mono); font-variant-numeric: tabular-n
 .conv-tile {
   background: var(--surface-1); border: 1px solid var(--border);
   border-radius: var(--r-lg); padding: 14px 16px; position: relative;
-  box-shadow: 0 1px 3px rgba(16,24,40,0.06);
-  transition: border-color var(--t-fast) var(--ease);
+  /* stacked depth: ambient + soft key light */
+  box-shadow: 0 1px 2px rgba(16,24,40,0.05), 0 10px 24px rgba(16,24,40,0.08);
+  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
 }
-.conv-tile:focus-within { border-color: var(--yellow); }
+.conv-tile:focus-within { border-color: var(--yellow); box-shadow: 0 0 0 3px rgba(240,185,11,0.25), 0 10px 24px rgba(16,24,40,0.08); }
 .conv-tile-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
 .conv-tile-label { font-size: 12px; font-weight: 600; color: var(--muted); }
 .conv-cur-chip {
@@ -326,7 +452,7 @@ input.num-input { font-family: var(--font-mono); font-variant-numeric: tabular-n
 .conv-amount-row input {
   flex: 1; min-width: 0; border: none; background: transparent; padding: 0; margin: 0;
   font-family: var(--font-mono); font-size: 30px; font-weight: 700; letter-spacing: -0.02em;
-  color: var(--text); border-radius: 0;
+  color: var(--text); border-radius: 0; caret-color: var(--gold-dark);
 }
 .conv-amount-row input:focus { box-shadow: none; border: none; }
 .conv-amount-row input::placeholder { color: var(--muted-3); }
@@ -344,14 +470,14 @@ input.num-input { font-family: var(--font-mono); font-variant-numeric: tabular-n
 .conv-swap-wrap { display: flex; justify-content: center; margin: -13px 0; position: relative; z-index: 2; }
 .conv-swap {
   width: 40px; height: 40px; border-radius: 50%; border: 3px solid var(--bg);
-  background: var(--yellow); color: #0B0E11; cursor: pointer;
+  background: var(--gold-grad); color: #0B0E11; cursor: pointer;
   display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 2px 10px rgba(16,24,40,0.25);
-  transition: transform var(--t-med) var(--ease), background var(--t-fast) var(--ease);
+  box-shadow: 0 6px 18px rgba(240,185,11,0.45), 0 2px 6px rgba(16,24,40,0.20), inset 0 1px 0 rgba(255,255,255,0.55);
+  transition: transform var(--t-med) var(--ease), background var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
 }
 .conv-swap:active { background: var(--yellow-pressed); }
 .conv-swap.flip .ic { transform: rotate(180deg); }
-.conv-swap .ic { width: 20px; height: 20px; transition: transform 250ms var(--ease); }
+.conv-swap .ic { width: 20px; height: 20px; transition: transform 200ms var(--ease); }
 .conv-rate-line {
   display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
   margin: 12px 2px 0; font-size: 12px; color: var(--muted);
@@ -370,7 +496,7 @@ input.num-input { font-family: var(--font-mono); font-variant-numeric: tabular-n
   font-family: var(--font-mono); font-variant-numeric: tabular-nums;
   transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
 }
-.chip:active, .chip.selected { background: var(--yellow-tint); border-color: var(--yellow); color: var(--gold-dark); }
+.chip:active, .chip.selected { background: var(--yellow-tint); border-color: var(--yellow); color: var(--gold-dark); box-shadow: var(--shadow-gold-soft); }
 
 /* Rail picker — big cards */
 .rail-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
@@ -387,7 +513,7 @@ input.num-input { font-family: var(--font-mono); font-variant-numeric: tabular-n
 .rail-card .rail-ic .ic { width: 22px; height: 22px; }
 .rail-card .rail-name { font-size: 12px; font-weight: 700; line-height: 1.3; }
 .rail-card .rail-sub { font-size: 10px; color: var(--muted); }
-.rail-card.active { border-color: var(--yellow); background: var(--yellow-tint); }
+.rail-card.active { border-color: var(--yellow); background: var(--yellow-tint); box-shadow: var(--shadow-gold-soft); }
 .rail-card.active .rail-ic { background: var(--yellow); color: #0B0E11; }
 .rail-card.active .rail-name { color: var(--gold-dark); }
 .rail-fields { margin-top: 2px; }
@@ -407,7 +533,7 @@ input.num-input { font-family: var(--font-mono); font-variant-numeric: tabular-n
   background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
 }
 .qr-dest-actions button:active { background: var(--surface-3); }
-.qr-dest-actions button.primary-qr { background: var(--yellow); border-color: var(--yellow); color: #0B0E11; }
+.qr-dest-actions button.primary-qr { background: var(--gold-grad); border-color: var(--yellow); color: #0B0E11; box-shadow: var(--shadow-gold-soft), inset 0 1px 0 rgba(255,255,255,0.5); }
 .qr-preview { margin-top: 10px; display: flex; align-items: center; gap: 10px; }
 .qr-preview img { width: 64px; height: 64px; object-fit: cover; border-radius: var(--r-md); border: 1px solid var(--border); }
 .qr-preview .qr-ok { font-size: 12px; color: var(--gold-dark); font-weight: 700; display: flex; align-items: center; gap: 5px; }
@@ -415,11 +541,12 @@ input.num-input { font-family: var(--font-mono); font-variant-numeric: tabular-n
 /* ================= Buttons ================= */
 button.primary {
   width: 100%; padding: 15px; margin: 10px 0; border: none; border-radius: var(--r-md);
-  background: var(--yellow); color: #0B0E11; font-size: 15px; font-weight: 700; cursor: pointer;
+  background: linear-gradient(180deg, var(--yellow-2), var(--yellow) 55%, #E9B400); color: #0B0E11; font-size: 15px; font-weight: 700; cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  transition: background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+  box-shadow: var(--shadow-gold), inset 0 1px 0 rgba(255,255,255,0.55);
+  transition: background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
 }
-button.primary:active { background: var(--yellow-pressed); }
+button.primary:active { background: var(--yellow-pressed); transform: translateY(1px) scale(0.985); box-shadow: 0 2px 8px rgba(240,185,11,0.30), inset 0 1px 0 rgba(255,255,255,0.4); }
 button.primary:disabled { opacity: 0.45; cursor: default; }
 button.ghost {
   width: 100%; padding: 13px; margin: 8px 0; border: 1px solid var(--border); border-radius: var(--r-md);
@@ -433,6 +560,7 @@ button.ghost:active { background: var(--surface-3); }
   background: var(--surface-1); border: 1px solid var(--yellow);
   border-radius: var(--r-lg); padding: 16px; margin: 12px 0; white-space: pre-line;
   font-size: 14px; line-height: 1.7;
+  box-shadow: var(--shadow-1), inset 0 3px 0 var(--yellow);
 }
 .price-card .pc-head {
   display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;
@@ -468,7 +596,7 @@ button.ghost:active { background: var(--surface-3); }
 .pay-method .pm-ic .ic { width: 22px; height: 22px; }
 .pay-method .pm-name { font-size: 12px; font-weight: 700; }
 .pay-method .pm-sub { font-size: 10px; color: var(--muted); line-height: 1.35; }
-.pay-method.active { border-color: var(--yellow); background: var(--yellow-tint); }
+.pay-method.active { border-color: var(--yellow); background: var(--yellow-tint); box-shadow: var(--shadow-gold-soft); }
 .pay-method.active .pm-ic { background: var(--yellow); color: #0B0E11; }
 .pay-method.active .pm-name { color: var(--gold-dark); }
 .pay-panel { margin: 4px 0 10px; }
@@ -480,8 +608,9 @@ button.ghost:active { background: var(--surface-3); }
 
 /* QR placeholder card */
 .qr-card {
-  background: #fff; border-radius: var(--r-lg); padding: 16px; margin: 10px 0;
+  background: #fff; border: 1px solid var(--border); border-radius: var(--r-lg); padding: 16px; margin: 10px 0;
   text-align: center; position: relative; overflow: hidden;
+  box-shadow: var(--shadow-1);
 }
 .qr-card svg.qr-art { width: 190px; height: 190px; max-width: 62vw; display: block; margin: 0 auto; border-radius: 4px; }
 .qr-badge {
@@ -527,7 +656,7 @@ button.ghost:active { background: var(--surface-3); }
   content: ""; position: absolute; inset-inline-end: 0; top: 0; bottom: 0;
   width: var(--depth, 0%); background: var(--yellow-tint); pointer-events: none;
 }
-.ad.company-ad { background: var(--yellow-tint); border-bottom: 1px solid rgba(240,185,11,0.35); }
+.ad.company-ad { background: var(--yellow-tint); border-bottom: 1px solid rgba(240,185,11,0.35); border-inline-start: 3px solid var(--yellow); box-shadow: inset 0 1px 0 rgba(255,255,255,0.6); }
 .ad.company-ad::before { background: var(--yellow-tint-strong); }
 .ad.unavailable { opacity: 0.7; }
 .ad-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; position: relative; }
@@ -579,6 +708,7 @@ button.ghost:active { background: var(--surface-3); }
   background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--r-lg);
   padding: 14px; margin: 10px 0; font-size: 13px; line-height: 1.65;
 }
+.orders li, #orderBook > * { content-visibility: auto; contain-intrinsic-size: 64px; }
 .order-status { font-weight: 700; font-size: 12px; display: inline-flex; align-items: center; gap: 5px; }
 .order-status .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
 .order-status.active { color: var(--gold-dark); }
@@ -613,7 +743,7 @@ footer .foot-link { color: var(--gold-dark); font-weight: 600; text-decoration: 
 #bottomNav {
   position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
   width: 100%; max-width: 560px; display: flex; align-items: flex-end;
-  background: rgba(255,255,255,0.96); backdrop-filter: blur(12px);
+  background: #FFFFFF;
   border-top: 1px solid var(--border);
   padding: 6px 6px calc(8px + env(safe-area-inset-bottom)); z-index: 50;
 }
@@ -632,7 +762,7 @@ footer .foot-link { color: var(--gold-dark); font-weight: 600; text-decoration: 
   width: 52px; height: 52px; margin-top: -26px; border-radius: 50%;
   background: linear-gradient(135deg, var(--yellow-2), var(--yellow) 55%, var(--yellow-deep));
   color: #0B0E11; display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 4px 16px rgba(240,185,11,0.4); border: 3px solid var(--bg);
+  box-shadow: 0 8px 22px rgba(240,185,11,0.50), 0 2px 6px rgba(16,24,40,0.18), inset 0 1px 0 rgba(255,255,255,0.6); border: 3px solid var(--bg);
 }
 #bottomNav button.nav-cta .cta-disc .ic { width: 24px; height: 24px; }
 #bottomNav button.nav-cta span { font-weight: 700; color: var(--gold-dark); }
@@ -683,12 +813,17 @@ footer .foot-link { color: var(--gold-dark); font-weight: 600; text-decoration: 
 }
 
 /* ============================================================================
-   v3 — Motion / 3D (2026-12-06, per world-trends research §7 + §11)
+   v4 — Motion / 3D (2026-12-06, per world-trends research §7 + §11, deepened)
    Budget: 120–200ms, transform + opacity ONLY, ≤10 concurrent animations,
    100ms tap acknowledgement (existing :active scale), tabular numerals so
    digits never jitter. No WebGL, no heavy assets — safe on low-end phones
    inside the Telegram WebApp. All motion off under prefers-reduced-motion
    and on low-end devices (body.low-end, set by JS).
+   v4 depth: hero children sit on separate translateZ planes inside the
+   hero's perspective; each floating coin floats on its OWN depth plane
+   (translateZ baked into its keyframes); the coins layer also counter-
+   rotates a touch with the pointer tilt (JS sets --crx/--cry) and drifts
+   with scroll (JS sets --py) — all composed in one CSS transform.
    ========================================================================== */
 
 /* ---- Moving marquee strip: ONE translateX loop, cheap by design ---- */
@@ -696,8 +831,7 @@ footer .foot-link { color: var(--gold-dark); font-weight: 600; text-decoration: 
   overflow: hidden; direction: ltr; /* one loop direction; Arabic text inside still renders RTL */
   background: var(--surface-1); border: 1px solid var(--border);
   border-radius: var(--r-lg); margin-bottom: 12px;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+  box-shadow: var(--shadow-1);
 }
 .marquee-track {
   display: flex; width: max-content; will-change: transform;
@@ -711,12 +845,17 @@ footer .foot-link { color: var(--gold-dark); font-weight: 600; text-decoration: 
 
 /* ---- Hero 3D: tilt (pointer devices only, JS) + floating coins + sheen ---- */
 .hero {
-  perspective: 900px;
+  perspective: 1000px;
   transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 350ms var(--ease);
-  will-change: transform;
+  transform-style: preserve-3d;
+  transition: transform 200ms var(--ease);
 }
 .hero > *:not(.hero-coins) { position: relative; z-index: 1; }
+/* v4: hero content on separate depth planes — the rate floats highest */
+.hero-label { transform: translateZ(14px); }
+.hero-value { transform: translateZ(32px); text-shadow: 0 2px 0 rgba(255,255,255,0.18); }
+.hero-sub { transform: translateZ(18px); }
+.hero-cta { transform: translateZ(24px); }
 .hero::before { /* light sheen sweeping across the gold, transform-only */
   content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 90px; z-index: 0;
   background: linear-gradient(100deg, transparent, rgba(255,255,255,0.30), transparent);
@@ -728,20 +867,35 @@ footer .foot-link { color: var(--gold-dark); font-weight: 600; text-decoration: 
   10% { opacity: 1; }
   45%, 100% { transform: translateX(620px) skewX(-18deg); opacity: 0; }
 }
-.hero-coins { position: absolute; inset: 0; z-index: 0; pointer-events: none; transform-style: preserve-3d; will-change: transform; }
+.hero-coins {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  transform-style: preserve-3d;
+  /* JS drives --py (scroll drift) and --crx/--cry (tilt counter-rotation) */
+  transform: translate3d(0, var(--py, 0px), 0) rotateX(var(--crx, 0deg)) rotateY(var(--cry, 0deg));
+}
 .coin {
   position: absolute; display: flex; align-items: center; justify-content: center;
   border-radius: 50%; font-family: var(--font-mono); font-weight: 700; color: #0B0E11;
   background: linear-gradient(135deg, #FFE27A, var(--yellow) 55%, var(--yellow-deep));
-  box-shadow: 0 6px 18px rgba(16,24,40,0.25), inset 0 0 0 2px rgba(255,255,255,0.35);
-  animation: coinFloat 5s ease-in-out infinite; will-change: transform;
+  box-shadow: 0 10px 22px rgba(16,24,40,0.30), 0 2px 6px rgba(16,24,40,0.18), inset 0 0 0 2px rgba(255,255,255,0.45), inset 0 -3px 6px rgba(217,164,0,0.45);
+  text-shadow: 0 1px 0 rgba(255,255,255,0.55);
+  animation: coinFloatA 5s ease-in-out infinite; will-change: transform;
 }
-.coin-a { top: -4px; inset-inline-end: 26px; width: 56px; height: 56px; font-size: 26px; opacity: 0.30; }
-.coin-b { bottom: 8px; inset-inline-start: 16px; width: 40px; height: 40px; font-size: 13px; opacity: 0.24; animation-duration: 6.5s; animation-delay: -2s; }
-.coin-c { top: 42%; inset-inline-end: 6px; width: 30px; height: 30px; font-size: 14px; opacity: 0.26; animation-duration: 4.2s; animation-delay: -1.2s; }
-@keyframes coinFloat {
-  0%, 100% { transform: translateY(0) rotateY(0deg); }
-  50% { transform: translateY(-9px) rotateY(24deg); }
+.coin-a { top: -4px; inset-inline-end: 26px; width: 56px; height: 56px; font-size: 26px; opacity: 0.34; animation-name: coinFloatA; }
+.coin-b { bottom: 8px; inset-inline-start: 16px; width: 40px; height: 40px; font-size: 13px; opacity: 0.28; animation-name: coinFloatB; animation-duration: 6.5s; animation-delay: -2s; }
+.coin-c { top: 42%; inset-inline-end: 6px; width: 30px; height: 30px; font-size: 14px; opacity: 0.30; animation-name: coinFloatC; animation-duration: 4.2s; animation-delay: -1.2s; }
+/* v4: each coin floats on its own depth plane (translateZ baked in) */
+@keyframes coinFloatA {
+  0%, 100% { transform: translateZ(36px) translateY(0) rotateY(-10deg); }
+  50% { transform: translateZ(36px) translateY(-10px) rotateY(26deg); }
+}
+@keyframes coinFloatB {
+  0%, 100% { transform: translateZ(16px) translateY(0) rotateY(8deg); }
+  50% { transform: translateZ(16px) translateY(-8px) rotateY(-20deg); }
+}
+@keyframes coinFloatC {
+  0%, 100% { transform: translateZ(26px) translateY(0) rotateY(0deg); }
+  50% { transform: translateZ(26px) translateY(-7px) rotateY(30deg); }
 }
 .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); flex: none; animation: livePulse 1.8s ease-out infinite; }
 @keyframes livePulse {
@@ -751,13 +905,13 @@ footer .foot-link { color: var(--gold-dark); font-weight: 600; text-decoration: 
 }
 
 /* ---- Scroll reveal (JS adds .reveal, IntersectionObserver adds .in) ---- */
-.reveal { opacity: 0; transform: translateY(12px); transition: opacity 320ms var(--ease), transform 320ms var(--ease); }
+.reveal { opacity: 0; transform: translateY(12px); transition: opacity 200ms var(--ease), transform 200ms var(--ease); }
 .reveal.in { opacity: 1; transform: translateY(0); }
 
 /* ---- Card / tile hover lift — pointer devices only, transform-only ---- */
 @media (hover: hover) {
-  .card, .conv-tile { transition: transform var(--t-med) var(--ease), border-color var(--t-med) var(--ease); }
-  .card:hover { transform: translateY(-2px); border-color: var(--surface-3-hover); }
+  .card, .conv-tile { transition: transform var(--t-med) var(--ease), border-color var(--t-med) var(--ease), box-shadow var(--t-med) var(--ease); }
+  .card:hover { transform: translateY(-3px); border-color: var(--surface-3-hover); box-shadow: var(--shadow-2); }
 }
 
 /* ---- Converter digit flash on live recalc (150ms, research §11.4) ---- */
@@ -791,10 +945,10 @@ footer .foot-link { color: var(--gold-dark); font-weight: 600; text-decoration: 
   100% { box-shadow: 0 0 0 4px var(--yellow-tint); }
 }
 @keyframes orderDonePop { 0% { transform: scale(0.985); } 60% { transform: scale(1.005); } 100% { transform: scale(1); } }
-.orders li.just-completed { animation: orderDonePop 500ms var(--ease); border-color: var(--yellow); }
+.orders li.just-completed { animation: orderDonePop 200ms var(--ease); border-color: var(--yellow); }
 .orders li.just-completed .order-status.completed .dot { animation: livePulse 1.8s ease-out infinite; }
 
-/* ---- Trial promo gate (v3 promo): share row + disabled CTA state ---- */
+/* ---- Trial promo gate (v4 promo): share row + disabled CTA state ---- */
 .trial-gate { margin-top: 10px; }
 .trial-share-row { display: flex; gap: 8px; margin: 8px 0; }
 .trial-share-row button {
@@ -804,7 +958,7 @@ footer .foot-link { color: var(--gold-dark); font-weight: 600; text-decoration: 
   transition: background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
 }
 .trial-share-row button:active { background: var(--surface-3); transform: scale(0.98); }
-.trial-share-row button.primary-qr { background: var(--yellow); border-color: var(--yellow); color: #0B0E11; }
+.trial-share-row button.primary-qr { background: var(--gold-grad); border-color: var(--yellow); color: #0B0E11; box-shadow: var(--shadow-gold-soft), inset 0 1px 0 rgba(255,255,255,0.5); }
 .trial-share-row button.primary-qr:active { background: var(--yellow-pressed); }
 
 /* ---- Low-end degrade: kill 3D/marquee/sheen, keep the app fast ---- */
@@ -812,6 +966,12 @@ body.low-end .marquee-track, body.low-end .coin, body.low-end .hero::before,
 body.low-end .live-dot, body.low-end #bottomNav button.nav-cta .cta-disc::after,
 body.low-end .stages li.current::before { animation: none !important; }
 body.low-end .hero { transform: none !important; }
+body.low-end #bottomNav { backdrop-filter: none; }
+body.low-end .hero { transition: none !important; }
+body.low-end .hero-coins { display: none; }
+
+/* ---- Hero off-screen: pause decorative motion ---- */
+body.hero-off .hero::before, body.hero-off .coin, body.hero-off .live-dot { animation-play-state: paused; }
 
 /* ---- Reduced motion: everything still, everything visible ---- */
 @media (prefers-reduced-motion: reduce) {
@@ -820,3 +980,86 @@ body.low-end .hero { transform: none !important; }
   .reveal { opacity: 1 !important; transform: none !important; }
   .hero { transform: none !important; }
 }
+
+/* ============================================================================
+   YuanSwap Mini App — PROFILE fragment CSS (v4, white + gold premium)
+   Append to the END of miniapp/style.css (see INTEGRATION.md §4).
+   Uses ONLY v4 variables — warm paper page, pure-white cards, gold accents.
+   Verified/good = gold, rejected/bad = red — nothing else in the palette.
+   ========================================================================== */
+
+/* Identity row: gold avatar disc + name + badge on the right */
+.pf-hero .pf-id {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pf-avatar {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--gold-grad);
+  color: #14181D;
+  font-size: 22px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-gold-soft);
+}
+.pf-id-text { flex: 1; min-width: 0; }
+.pf-name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pf-id-text .hint { margin: 2px 0 0; }
+
+/* Verification badge — gold = verified/pending, red = rejected, muted = none */
+.pf-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 7px 10px;
+  border-radius: var(--r-pill);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.pf-badge .ic { color: inherit; }
+.pf-badge--approved {
+  background: var(--gold-grad);
+  color: #14181D;
+  box-shadow: var(--shadow-gold-soft);
+}
+.pf-badge--pending {
+  background: var(--yellow-tint-strong);
+  color: var(--gold-dark);
+  border-color: rgba(240, 185, 11, 0.45);
+}
+.pf-badge--rejected {
+  background: var(--red-tint);
+  color: var(--red);
+  border-color: rgba(217, 45, 32, 0.35);
+}
+.pf-badge--none {
+  background: var(--surface-2);
+  color: var(--muted);
+  border-color: var(--border);
+}
+
+/* Verify button sits full-width under the identity row, like other .primary */
+.pf-hero #pfVerifyBtn { width: 100%; margin-top: 12px; }
+.pf-hero #pfVerifyHint { margin: 12px 0 0; }
+.pf-hero #pfVerifyResult { margin: 8px 0 0; }
+
+/* Profile stats reuse .counter-grid; keep numbers tabular + gold-free */
+#tab-profile .counter-num { font-family: var(--font-mono); }

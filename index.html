@@ -4,48 +4,59 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>YuanSwap — سوق اليوان P2P</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preload" href="fonts/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-arabic-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-mono-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>:root{--bg:#FBFAF7;--surface-1:#FFFFFF;--surface-2:#F6F4EE;--surface-3:#E9E6DC;--surface-3-hover:#DDD8C9;--text:#14181D;--text-2:#3A4149;--muted:#6B7280;--muted-3:#9AA1AB;--gold-dark:#7A5C00;--yellow:#F0B90B;--yellow-2:#F7C948;--yellow-deep:#D9A400;--yellow-pressed:#C99400;--yellow-tint:rgba(240,185,11,0.12);--yellow-tint-strong:rgba(240,185,11,0.18);--red:#D92D20;--red-pressed:#B42318;--red-tint:rgba(217,45,32,0.10);--blue:#3B82F6;--border:#E3E6EA;--border-soft:rgba(227,230,234,0.7);--shadow-1:0 1px 2px rgba(16,24,40,0.05),0 4px 14px rgba(16,24,40,0.06);--shadow-2:0 2px 6px rgba(16,24,40,0.06),0 14px 30px rgba(16,24,40,0.11);--shadow-gold:0 8px 22px rgba(240,185,11,0.35),0 2px 6px rgba(217,164,0,0.22);--shadow-gold-soft:0 4px 14px rgba(240,185,11,0.28),0 1px 3px rgba(217,164,0,0.18);--gold-grad:linear-gradient(135deg,#F7C948 0%,#F0B90B 55%,#D9A400 100%);--r-sm:6px;--r-md:8px;--r-lg:12px;--r-xl:16px;--r-pill:999px;--ease:cubic-bezier(0.22,0.61,0.36,1);--t-fast:120ms;--t-med:200ms;--t-sheet:300ms;--font-sans:"IBM Plex Sans Arabic","Segoe UI",system-ui,-apple-system,Tahoma,sans-serif;--font-mono:"IBM Plex Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;}*{box-sizing:border-box;}html{-webkit-text-size-adjust:100%;}body{margin:0;font-family:var(--font-sans);background:radial-gradient(130% 320px at 50% -70px,rgba(240,185,11,0.12),rgba(240,185,11,0) 62%),var(--bg);color:var(--text);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;}#app{max-width:560px;margin:0 auto;padding:12px 16px 110px;}.num,.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums;letter-spacing:-0.01em;}.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none;}.ic-sm{width:18px;height:18px;}.ic-xs{width:14px;height:14px;}button{font-family:var(--font-sans);-webkit-tap-highlight-color:transparent;}.hidden{display:none !important;}.hint{font-size:12px;color:var(--muted);line-height:1.55;font-weight:400;}h2.screen-title{font-size:20px;font-weight:700;margin:4px 0 4px;letter-spacing:-0.02em;}.screen-sub{font-size:13px;color:var(--muted);margin:0 0 14px;line-height:1.55;}.section-title{font-size:16px;font-weight:600;margin:0 0 8px;letter-spacing:-0.01em;}.eyebrow{font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px;}.ticker{display:flex;gap:0;align-items:stretch;overflow-x:auto;background:var(--surface-1);border:1px solid var(--border);border-radius:var(--r-lg);padding:10px 4px;margin-bottom:12px;scrollbar-width:none;box-shadow:var(--shadow-1),inset 0 -2px 0 rgba(240,185,11,0.35);}.ticker-item{flex:1;min-width:104px;display:flex;flex-direction:column;gap:2px;padding:0 12px;border-inline-end:1px solid var(--border-soft);}.ticker-label{font-size:11px;font-weight:500;color:var(--muted);display:flex;align-items:center;gap:4px;}.ticker-value{font-family:var(--font-mono);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;}.ticker-change{display:inline-flex;align-items:center;gap:2px;font-family:var(--font-mono);font-size:11px;font-weight:600;padding:1px 6px;border-radius:4px;width:fit-content;}.ticker-change.up{color:#0B0E11;background:var(--yellow);}.ticker-change.down{color:#fff;background:var(--red);}.ticker-date{font-size:10px;color:var(--muted-3);align-self:center;white-space:nowrap;padding:0 8px;}.marquee{overflow:hidden;direction:ltr;background:var(--surface-1);border:1px solid var(--border);border-radius:var(--r-lg);margin-bottom:12px;box-shadow:var(--shadow-1);}.marquee-track{display:flex;width:max-content;will-change:transform;animation:mqMove 32s linear infinite;}@keyframes mqMove{to{transform:translateX(-50%);}}.brand-row{display:flex;justify-content:space-between;align-items:center;padding:2px 0 8px;}.brand-lockup{display:flex;align-items:center;gap:10px;}.brand-mark{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--yellow-2) 0%,var(--yellow) 55%,var(--yellow-deep) 100%);color:#0B0E11;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-weight:700;font-size:17px;flex:none;}.brand-lockup h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-0.02em;}.brand-lockup .brand-sub{font-size:11px;color:var(--muted);font-weight:500;}.hero{background:linear-gradient(135deg,var(--yellow-2) 0%,var(--yellow) 52%,var(--yellow-deep) 100%);color:#0B0E11;border:none;border-radius:20px;padding:20px;margin:0 0 12px;position:relative;overflow:hidden;box-shadow:0 12px 30px rgba(217,164,0,0.38),0 3px 10px rgba(16,24,40,0.14),inset 0 1px 0 rgba(255,255,255,0.55);}.hero-label{font-size:12px;font-weight:600;color:rgba(11,14,17,0.72);display:flex;align-items:center;gap:6px;}.hero-value{font-family:var(--font-mono);font-size:42px;font-weight:700;line-height:1.08;letter-spacing:-0.03em;margin:2px 0 0;}.hero-sub{font-size:12px;color:rgba(11,14,17,0.72);margin-top:4px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;}.hero-cta{display:flex;gap:8px;margin-top:16px;position:relative;z-index:1;}.card{background:var(--surface-1);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px;margin:12px 0;font-size:14px;line-height:1.55;box-shadow:var(--shadow-1);}.card h3{margin:0 0 8px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:7px;}.card h3 .ic{color:var(--gold-dark);}.tab{display:none;}.tab.active{display:block;animation:tabIn 180ms var(--ease);}@keyframes tabIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}.convert{margin:14px 0 6px;}.conv-tile{background:var(--surface-1);border:1px solid var(--border);border-radius:var(--r-lg);padding:14px 16px;position:relative;box-shadow:0 1px 2px rgba(16,24,40,0.05),0 10px 24px rgba(16,24,40,0.08);transition:border-color var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease);}.conv-tile-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}.conv-tile-label{font-size:12px;font-weight:600;color:var(--muted);}.conv-cur-chip{display:inline-flex;align-items:center;gap:7px;background:var(--surface-2);border:1px solid var(--border-soft);border-radius:var(--r-pill);padding:5px 10px 5px 6px;font-size:13px;font-weight:700;}.conv-amount-row{display:flex;align-items:baseline;gap:8px;}.conv-amount-big{font-family:var(--font-mono);font-size:30px;font-weight:700;letter-spacing:-0.02em;color:var(--text);min-height:38px;display:flex;align-items:baseline;gap:6px;overflow-wrap:anywhere;}.conv-swap{width:40px;height:40px;border-radius:50%;border:3px solid var(--bg);background:var(--gold-grad);color:#0B0E11;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(240,185,11,0.45),0 2px 6px rgba(16,24,40,0.20),inset 0 1px 0 rgba(255,255,255,0.55);transition:transform var(--t-med) var(--ease),background var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease);}.skeleton-row{padding:14px;border-bottom:1px solid var(--border-soft);}.skeleton-line{height:13px;border-radius:6px;margin:7px 0;background:linear-gradient(90deg,var(--surface-3) 25%,var(--surface-3-hover) 50%,var(--surface-3) 75%);background-size:200% 100%;animation:shimmer 1.4s linear infinite;}@keyframes shimmer{0%{background-position:200% 0;}100%{background-position:-200% 0;}}#bottomNav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;display:flex;align-items:flex-end;background:#FFFFFF;border-top:1px solid var(--border);padding:6px 6px calc(8px + env(safe-area-inset-bottom));z-index:50;}#bottomNav button{flex:1;background:none;border:none;color:var(--muted-3);display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:5px 0 3px;min-width:0;}#bottomNav button .ic{width:22px;height:22px;}#bottomNav button span{font-size:10px;font-weight:500;letter-spacing:0.01em;white-space:nowrap;}#bottomNav button.active{color:var(--gold-dark);}#bottomNav button.nav-cta{color:var(--gold-dark);flex:0 0 64px;}</style>
+<link rel="preload" href="style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="style.css"></noscript>
+<script src="https://telegram.org/js/telegram-web-app.js" defer></script>
 </head>
 <body>
-<!-- ===== SVG icon set (custom, 24px grid, 1.75px stroke, round caps) ===== -->
+<!-- ===== SVG icon set v4 (2026-12-06) — RICH duotone/filled icons, 24px grid =====
+     Duotone system: primary shapes fill="currentColor" (adapts to context:
+     gold-dark on white, dark on yellow), secondary shapes at 0.45–0.8 opacity,
+     white negative-space cutouts for detail, gold gradient only on the shield.
+     Every filled shape sets stroke="none" explicitly (the .ic rule inherits a
+     stroke, so filled shapes must opt out). Text glyphs (¥, $) set stroke="none".
+     All 32 ids unchanged — every <use href="#i-…"> and svgIcon("…") keeps working. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
-    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-5"/><path d="M12 16V6"/><path d="M17 16v-8"/></symbol>
-    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4v13"/><path d="M4 14l3 3 3-3"/><path d="M17 20V7"/><path d="M14 10l3-3 3 3"/></symbol>
-    <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></symbol>
-    <symbol id="i-gift" viewBox="0 0 24 24"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 21V7"/><path d="M12 7c-2.2 0-5-.6-5-2.7C7 2.4 9 2 10 3.4 11 4.9 12 7 12 7zm0 0c2.2 0 5-.6 5-2.7 0-1.9-2-2.3-3-1-1 1.5-2 3.7-2 3.7z"/></symbol>
-    <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.7" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="i-feed" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h6M7 13h10M7 17h7"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1"/><path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-2-2H5"/><circle cx="16.5" cy="14.5" r="1.1" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></symbol>
-    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9l9-6 9 6"/><path d="M4 9v10M20 9v10M8 12v5M12 12v5M16 12v5"/><path d="M2 21h20"/></symbol>
-    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M4 12h16"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.5 7.5-8 9-4.5-1.5-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
-    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4"/></symbol>
-    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
-    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3L2 20h20z"/><path d="M12 10v4M12 17.5v.5"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></symbol>
-    <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></symbol>
-    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></symbol>
-    <symbol id="i-note" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5h.01M18 14.5h.01"/></symbol>
-    <symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M17 6.5c-.8-1.8-2.7-2.5-5-2.5-3 0-5 1.5-5 3.5s2 3 5 3.5 5 1.5 5 3.5-2 3.5-5 3.5c-2.3 0-4.2-.7-5-2.5"/></symbol>
-    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
-    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M17.5 15.4c2 .7 3.5 2.2 4 4.6"/></symbol>
-    <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M3 21h18"/></symbol>
-    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7"/><path d="M12 16.5h.01"/></symbol>
-    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></symbol>
-    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7C948"/><stop offset=".55" stop-color="#F0B90B"/><stop offset="1" stop-color="#D9A400"/>
+    </linearGradient>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M12 2.8 22 10.6v9.9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9.9Z" fill="currentColor" stroke="none"/><rect x="10.7" y="14.8" width="2.6" height="5.7" rx="1" fill="#fff" stroke="none"/><rect x="6.4" y="12.4" width="2.3" height="2.3" rx=".6" fill="#fff" stroke="none" opacity=".85"/><rect x="15.3" y="12.4" width="2.3" height="2.3" rx=".6" fill="#fff" stroke="none" opacity=".85"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><rect x="3.6" y="12" width="4.8" height="8.5" rx="1.4" fill="currentColor" stroke="none" opacity=".45"/><rect x="9.6" y="7.5" width="4.8" height="13" rx="1.4" fill="currentColor" stroke="none" opacity=".7"/><rect x="15.6" y="3.5" width="4.8" height="17" rx="1.4" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M3.5 6.6h10.7V4.4L20.6 8l-6.4 3.6V9.4H3.5Z" fill="currentColor" stroke="none"/><path d="M20.5 14.6H9.8v2.2L3.4 13.2l6.4-3.6v2.2h10.7Z" fill="currentColor" stroke="none" opacity=".55"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 2.6 21.2 7.4 12 12.2 2.8 7.4Z" fill="currentColor" stroke="none" opacity=".45"/><path d="M2.8 8.6 12 13.4v8L2.8 16.6Z" fill="currentColor" stroke="none" opacity=".75"/><path d="M21.2 8.6 12 13.4v8l9.2-4.8Z" fill="currentColor" stroke="none"/><path d="M12 2.6v9.6" stroke="#fff" stroke-width="1.3" fill="none" opacity=".9"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><path d="M12 6.6C10.2 6.6 7.4 5.9 7.4 4 7.4 2.6 9 2 10 3c1.1 1 2 3.6 2 3.6Zm0 0c1.8 0 4.6-.7 4.6-2.6 0-1.4-1.6-2-2.6-1-1.1 1-2 3.6-2 3.6Z" fill="currentColor" stroke="none"/><rect x="2.5" y="6.6" width="19" height="4.4" rx="1.3" fill="currentColor" stroke="none"/><path d="M3.5 11v8.5a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2V11Z" fill="currentColor" stroke="none" opacity=".85"/><rect x="11" y="6.6" width="2" height="14.9" fill="#fff" stroke="none" opacity=".92"/><circle cx="12" cy="6.6" r="1.4" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-feed" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16.5" rx="2" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.8"/><rect x="6.5" y="7.5" width="6" height="5" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="7.9" width="3.8" height="1.7" rx=".85" fill="currentColor" stroke="none" opacity=".65"/><rect x="14" y="10.9" width="3.8" height="1.7" rx=".85" fill="currentColor" stroke="none" opacity=".65"/><rect x="6.5" y="15" width="11" height="1.7" rx=".85" fill="currentColor" stroke="none" opacity=".65"/><rect x="6.5" y="17.9" width="7.5" height="1.7" rx=".85" fill="currentColor" stroke="none" opacity=".65"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="3.5" rx="1.5" fill="currentColor" stroke="none" opacity=".55"/><rect x="2.5" y="8" width="19" height="12" rx="2.5" fill="currentColor" stroke="none"/><rect x="5.5" y="10.8" width="6.5" height="1.7" rx=".85" fill="#fff" stroke="none" opacity=".55"/><rect x="14.8" y="12.6" width="6.2" height="5" rx="1.4" fill="#fff" stroke="none" opacity=".95"/><circle cx="17.9" cy="15.1" r="1.15" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 3C6.6 3 2.2 6.8 2.2 11.6c0 2.7 1.5 5.1 3.9 6.7L5.3 21.4l4-1.8c.9.3 1.8.4 2.7.4 5.4 0 9.8-3.8 9.8-8.4C21.8 6.8 17.4 3 12 3Z" fill="currentColor" stroke="none"/><circle cx="8" cy="11.6" r="1.35" fill="#fff" stroke="none"/><circle cx="12" cy="11.6" r="1.35" fill="#fff" stroke="none"/><circle cx="16" cy="11.6" r="1.35" fill="#fff" stroke="none"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M12 2.3 22.2 7.2H1.8Z" fill="currentColor" stroke="none"/><circle cx="12" cy="5.4" r="1" fill="#fff" stroke="none" opacity=".9"/><rect x="4.6" y="9.3" width="2.4" height="7.6" rx="1" fill="currentColor" stroke="none" opacity=".8"/><rect x="10.8" y="9.3" width="2.4" height="7.6" rx="1" fill="currentColor" stroke="none" opacity=".8"/><rect x="17" y="9.3" width="2.4" height="7.6" rx="1" fill="currentColor" stroke="none" opacity=".8"/><rect x="3" y="18.6" width="18" height="2.5" rx="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="4.5" y="11.2" width="15" height="1.7" rx=".85" fill="currentColor" stroke="none" opacity=".45"/><rect x="9.4" y="9.4" width="5.2" height="5.2" rx="1.1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.4 20.6 5.4v5.5c0 5.1-3.7 8.7-8.6 10.6C7.1 19.6 3.4 16 3.4 10.9V5.4Z" fill="url(#gGold)" stroke="none"/><path d="M8.1 11.9l2.6 2.6 5.2-5.6" fill="none" stroke="#7A5C00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="M7.4 12.4l3.1 3.1 6.1-6.8" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" fill="currentColor" fill-opacity=".13" stroke="currentColor" stroke-width="1.9"/><path d="M12 7.2V12l3.4 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.6" y="8.6" width="12" height="12" rx="2" fill="currentColor" stroke="none" opacity=".45"/><rect x="3.4" y="3.4" width="12" height="12" rx="2" fill="#fff" stroke="currentColor" stroke-width="1.8"/><rect x="6.4" y="7.4" width="6" height="1.7" rx=".85" fill="currentColor" stroke="none" opacity=".7"/><rect x="6.4" y="11" width="6" height="1.7" rx=".85" fill="currentColor" stroke="none" opacity=".7"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M8.4 10.9l7-4M8.4 13.1l7 4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="5.4" r="3.1" fill="currentColor" stroke="none"/><circle cx="6" cy="12" r="3.1" fill="currentColor" stroke="none"/><circle cx="18" cy="18.6" r="3.1" fill="currentColor" stroke="none"/><circle cx="18" cy="5.4" r="1.1" fill="#fff" stroke="none"/><circle cx="6" cy="12" r="1.1" fill="#fff" stroke="none"/><circle cx="18" cy="18.6" r="1.1" fill="#fff" stroke="none"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.2 22.2 20.6H1.8Z" fill="currentColor" stroke="none"/><rect x="11.1" y="9.4" width="1.8" height="5.6" rx=".9" fill="#fff" stroke="none"/><circle cx="12" cy="17.7" r="1.15" fill="#fff" stroke="none"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path d="M8 10.6V7.9a4 4 0 0 1 8 0v2.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="4.5" y="10.6" width="15" height="10.4" rx="2.5" fill="currentColor" stroke="none"/><circle cx="12" cy="14.9" r="1.5" fill="#fff" stroke="none"/><rect x="11.2" y="15.9" width="1.6" height="3" rx=".8" fill="#fff" stroke="none"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" fill="currentColor" fill-opacity=".13" stroke="currentColor" stroke-width="1.9"/><ellipse cx="12" cy="12" rx="4.3" ry="9.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.9 12h18.2M4.6 7.4h14.8M4.6 16.6h14.8" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13.5" rx="2.5" fill="currentColor" stroke="none"/><rect x="2.5" y="9" width="19" height="3" fill="#fff" stroke="none" opacity=".92"/><rect x="5" y="14.4" width="4.4" height="3.2" rx=".9" fill="#F0B90B" stroke="none"/><rect x="14.2" y="14.8" width="4.6" height="1.4" rx=".7" fill="#fff" stroke="none" opacity=".65"/><rect x="14.2" y="17.2" width="3" height="1.4" rx=".7" fill="#fff" stroke="none" opacity=".65"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21.9 2.4 3 9.6c-.9.3-.8 1.5.1 1.8l4.9 1.6 1.9 5.9c.3.9 1.4 1.1 2 .3l2.8-3.3 5.2 3.8c.7.5 1.7.1 2-.7L21.9 2.4Z" fill="currentColor" stroke="none"/><path d="M21.9 2.4 10.6 13.2" fill="none" stroke="#fff" stroke-width="1.4" opacity=".75"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><rect x="2" y="6.5" width="20" height="11" rx="2" fill="currentColor" stroke="none"/><rect x="4.6" y="9" width="14.8" height="6" rx="1" fill="none" stroke="#fff" stroke-width="1.1" opacity=".5"/><circle cx="12" cy="12" r="2.7" fill="#fff" stroke="none"/><text x="12" y="14.1" text-anchor="middle" font-size="5.6" font-weight="700" fill="currentColor" stroke="none" font-family="IBM Plex Mono, monospace">¥</text></symbol>
+    <symbol id="i-dollar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><text x="12" y="16.2" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" stroke="none" font-family="IBM Plex Mono, monospace">$</text></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17.5 9.5 11l3.5 3.5L20.5 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7h5.5V12.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="3" cy="17.5" r="1.6" fill="currentColor" stroke="none"/><circle cx="9.5" cy="11" r="1.6" fill="currentColor" stroke="none"/><circle cx="13" cy="14.5" r="1.6" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="17" cy="8.2" r="3.1" fill="currentColor" stroke="none" opacity=".5"/><path d="M13.5 20.5c.4-3.2 2.2-5 5.2-5s4.8 1.8 5.2 5Z" fill="currentColor" stroke="none" opacity=".5"/><circle cx="8.3" cy="8" r="3.6" fill="currentColor" stroke="none"/><path d="M1.8 20.5c.6-3.9 3.1-6.1 6.5-6.1s5.9 2.2 6.5 6.1Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.5" fill="currentColor" stroke="none"/><rect x="8" y="6.4" width="2.1" height="2.1" rx=".55" fill="#fff" stroke="none" opacity=".9"/><rect x="13.9" y="6.4" width="2.1" height="2.1" rx=".55" fill="#fff" stroke="none" opacity=".9"/><rect x="8" y="10.4" width="2.1" height="2.1" rx=".55" fill="#fff" stroke="none" opacity=".9"/><rect x="13.9" y="10.4" width="2.1" height="2.1" rx=".55" fill="#fff" stroke="none" opacity=".9"/><rect x="10.9" y="16.4" width="2.2" height="4.6" rx="1" fill="#fff" stroke="none" opacity=".9"/><rect x="3" y="20.6" width="18" height="1.9" rx=".95" fill="currentColor" stroke="none" opacity=".65"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" fill="currentColor" fill-opacity=".13" stroke="currentColor" stroke-width="1.9"/><text x="12" y="16.8" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" stroke="none" font-family="IBM Plex Sans Arabic, sans-serif">?</text></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 3.5V8.2h-4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5 15a8.6 8.6 0 1 1-2.3-9.5L21 8.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.6" fill="currentColor" fill-opacity=".13" stroke="currentColor" stroke-width="2.1"/><path d="M15.9 15.9 20.6 20.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="8.6" cy="8.6" r="1.25" fill="currentColor" stroke="none" opacity=".55"/></symbol>
   </defs>
 </svg>
 
@@ -71,7 +82,7 @@
     <span class="ticker-date">2026-12-05 · <span data-i18n="ticker_src">لقطة أسعار حقيقية</span></span>
   </div>
 
-  <!-- ===== MOVING MARQUEE (v3) — rates & announcements strip, pauses on touch ===== -->
+  <!-- ===== MOVING MARQUEE (v4) — rates & announcements strip, pauses on touch ===== -->
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track" id="marqueeTrack">
       <div class="marquee-group">
@@ -109,7 +120,7 @@
         <button class="btn-buy" data-goto="topup"><svg class="ic ic-sm"><use href="#i-swap"/></svg><span data-i18n="cta_topup">اشحن يوان</span></button>
         <button class="btn-sell" data-goto="market"><svg class="ic ic-sm"><use href="#i-users"/></svg><span data-i18n="cta_market">سوق P2P</span></button>
       </div>
-      <!-- v3: floating 3D coins + scroll parallax (decorative, behind the text) -->
+      <!-- v4: floating 3D coins on separate depth planes + scroll parallax (decorative, behind the text) -->
       <div class="hero-coins" aria-hidden="true">
         <span class="coin coin-a" data-depth="22">¥</span>
         <span class="coin coin-b" data-depth="34">دج</span>
@@ -423,7 +434,6 @@
     </div>
     <div class="seg filters">
       <button data-filter="cheapest" class="filter active" data-i18n="filter_cheapest">الأرخص أولاً</button>
-      <button data-filter="verified" class="filter" data-i18n="filter_verified">الموثّقون فقط</button>
       <button data-filter="all" class="filter" data-i18n="filter_all">الكل</button>
     </div>
     <div id="companyAd"></div>
@@ -519,6 +529,53 @@
     </div>
   </section>
 
+<section id="tab-profile" class="tab">
+  <h2 class="screen-title"><svg class="ic" style="vertical-align:-4px;color:var(--yellow)"><use href="#i-users"/></svg> <span data-i18n="profile_title">حسابي</span></h2>
+
+  <!-- Identity (V-C28: NO verification badge here — local status is
+       forgeable; status lives in the bot: /profile) -->
+  <div class="card pf-hero">
+    <div class="pf-id">
+      <span class="pf-avatar" id="pfAvatar">؟</span>
+      <div class="pf-id-text">
+        <p class="pf-name" id="pfName">—</p>
+        <p class="hint"><span data-i18n="profile_lang">اللغة</span>: <span id="pfLang">—</span></p>
+      </div>
+    </div>
+    <p class="hint" id="pfVerifyHint" data-i18n="profile_verify_hint">التوثيق اختياري: شارة «موثّق» وثقة أكبر في السوق. أرسل صورة الهوية + سيلفي في البوت — لا صور هنا.</p>
+    <button id="pfVerifyBtn" class="primary"><svg class="ic ic-sm"><use href="#i-shield"/></svg><span data-i18n="profile_verify_btn">وثّق حسابي في البوت</span></button>
+    <p id="pfVerifyResult" class="hint"></p>
+  </div>
+
+  <!-- Referral code + link -->
+  <div class="card">
+    <h3><svg class="ic"><use href="#i-gift"/></svg><span data-i18n="profile_referral_title">كود الإحالة</span></h3>
+    <p class="big"><span id="pfRefCode" class="mono">—</span></p>
+    <p class="hint">t.me/YuanSwapbot?start=<span id="pfRefLink">—</span></p>
+    <p class="hint" data-i18n="profile_referral_hint">كل صديق ينضم عبر رابطك = طلب تجريبي ¥1 مجاني (بقيمة 40 دج) — بلا حد.</p>
+    <div class="trial-share-row">
+      <button type="button" class="primary-qr" id="pfCopyBtn"><svg class="ic ic-sm"><use href="#i-copy"/></svg><span data-i18n="profile_copy">نسخ رابط الإحالة</span></button>
+      <button type="button" id="pfShareBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="profile_share">شارك رابط الدعوة</span></button>
+    </div>
+    <p id="pfCopyResult" class="hint"></p>
+  </div>
+
+  <!-- Stats (device-local — same pattern as the agents tab) -->
+  <div class="card">
+    <h3><svg class="ic"><use href="#i-chart"/></svg><span data-i18n="profile_stats_title">حسابي بالأرقام</span></h3>
+    <div class="counter-grid" style="grid-template-columns:repeat(3,1fr)">
+      <div><span class="counter-num" id="pfCredits">0</span><span class="counter-label" data-i18n="profile_stat_credits">طلبات ¥1 مجانية</span></div>
+      <div><span class="counter-num" id="pfInvited">0</span><span class="counter-label" data-i18n="profile_stat_invited">مدعوون</span></div>
+      <div><span class="counter-num" id="pfOrders">0</span><span class="counter-label" data-i18n="profile_stat_orders">طلبات مكتملة</span></div>
+    </div>
+    <div class="counter-grid" style="grid-template-columns:repeat(2,1fr);margin-top:8px">
+      <div><span class="counter-num" id="pfTrials">0</span><span class="counter-label" data-i18n="profile_stat_trials">طلبات تجريبية مستعملة</span></div>
+      <div><span class="counter-num" id="pfP2p">0</span><span class="counter-label" data-i18n="profile_stat_p2p">صفقات P2P مكتملة</span></div>
+    </div>
+    <p class="hint" data-i18n="profile_local_note">الأرقام من هذا الجهاز — حسابك الكامل (بما فيه التوثيق) في البوت: /profile</p>
+  </div>
+</section>
+
   <!-- ===== FEED ===== -->
   <section id="tab-feed" class="tab">
     <h2 class="screen-title"><svg class="ic" style="vertical-align:-4px;color:var(--yellow)"><use href="#i-feed"/></svg> <span data-i18n="feed_title">الخلاصة — الطلبات العامة</span></h2>
@@ -562,9 +619,10 @@
 <div id="moreSheet">
   <button data-tab="feed"><svg class="ic"><use href="#i-feed"/></svg><span data-i18n="nav_feed">الخلاصة</span></button>
   <button data-tab="create"><svg class="ic"><use href="#i-plus"/></svg><span data-i18n="nav_create">انشر إعلاناً</span></button>
+<button data-tab="profile"><svg class="ic"><use href="#i-users"/></svg><span data-i18n="nav_profile">حسابي</span></button>
   <button id="moreClose"><svg class="ic"><use href="#i-close"/></svg><span data-i18n="nav_close">إغلاق</span></button>
 </div>
 
-<script src="app.js"></script>
+<script src="app.js" defer></script>
 </body>
 </html>
