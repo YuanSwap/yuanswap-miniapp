@@ -82,7 +82,7 @@
   <div id="ticker" class="ticker">
     <div class="ticker-item">
       <span class="ticker-label"><svg class="ic"><use href="#i-building"/></svg><span data-i18n="ticker_company">الشركة</span></span>
-      <span class="ticker-value">40.50 <small>دج/¥</small></span>
+      <span class="ticker-value">40.50 <small data-i18n="ticker_cur">دج/¥</small></span>
     </div>
     <span class="ticker-date"><span data-i18n="ticker_live">أسعار السوق المباشرة في البوت: /rates</span></span>
   </div>
@@ -100,12 +100,12 @@
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track" id="marqueeTrack">
       <div class="marquee-group">
-        <span class="mq-item" data-i18n="mq_1">¥1 = 40.50 دج · سعر الشركة</span><span class="mq-sep">◆</span>
-        <span class="mq-item" data-i18n="mq_2">أسعار الشركة: 40.80 / 40.50 / 40.30 حسب المبلغ</span><span class="mq-sep">◆</span>
-        <span class="mq-item" data-i18n="mq_3">أسعار السوق المباشرة في البوت — /rates</span><span class="mq-sep">◆</span>
         <span class="mq-item" data-i18n="mq_4">أول طلب مجاني ¥1 — كل إحالة = ¥1 مجاني</span><span class="mq-sep">◆</span>
+        <span class="mq-item" data-i18n="mq_1">¥1 = 40.50 دج · سعر الشركة</span><span class="mq-sep">◆</span>
         <span class="mq-item" data-i18n="mq_5">ادفع بالدينار عبر BaridiMob / CCP — واستلم اليوان على Alipay أو WeChat Pay أو بنك صيني</span><span class="mq-sep">◆</span>
+        <span class="mq-item" data-i18n="mq_2">أسعار الشركة: 40.80 / 40.50 / 40.30 حسب المبلغ</span><span class="mq-sep">◆</span>
         <span class="mq-item" data-i18n="mq_6">الضمان: الدينار عند admin حتى وصول اليوان</span><span class="mq-sep">◆</span>
+        <span class="mq-item" data-i18n="mq_3">أسعار السوق المباشرة في البوت — /rates</span><span class="mq-sep">◆</span>
       </div>
     </div>
   </div>
@@ -129,6 +129,17 @@
 
   <!-- ===== HOME ===== -->
   <section id="tab-home" class="tab active">
+    <!-- First-run welcome (v5 registration entry point) — v8.1: INLINE card
+         on Home, never a full-screen overlay. The overlay version covered
+         the whole viewport on a fresh browser, so every button underneath
+         looked dead (all clicks hit the overlay). -->
+    <div id="regWelcome" class="card reg-welcome hidden">
+      <h3><svg class="ic"><use href="#i-user"/></svg><span>YuanSwap</span></h3>
+      <p class="hint" data-i18n="reg_welcome_text">أهلاً بك — شحن يوان إلى الصين من الجزائر، وسوق P2P بضمان. أنشئ حسابك في دقيقة (بريد أو هاتف + رمز تحقق + كلمة سر)، أو تصفح أولاً.</p>
+      <button class="primary" id="regWelcomeCreate"><span data-i18n="reg_welcome_create">إنشاء حساب</span></button>
+      <button type="button" id="regWelcomeBrowse"><span data-i18n="reg_welcome_browse">تصفح أولاً</span></button>
+      <button type="button" id="regWelcomeClose"><span data-i18n="nav_close">إغلاق</span></button>
+    </div>
     <div class="hero">
       <div class="hero-label"><span class="live-dot" aria-hidden="true"></span><svg class="ic ic-sm"><use href="#i-trend"/></svg><span data-i18n="hero_label">سعر اليوم — ¥1 =</span></div>
       <div class="hero-value">40.50 <small data-i18n="hero_cur">دج</small></div>
@@ -183,6 +194,33 @@
         <p class="hint" id="promoShareResult"></p>
       </div>
       <button class="primary" id="promoCtaBtn" data-goto="topup"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="promo_cta">ابدأ أول طلب مجاني</span></button>
+    </div>
+
+    <!-- NEW SERVICE (v8.1): open an Alipay account — contact the admin.
+         Tapping opens the request form (name + phone + optional WeChat
+         + note); the request goes to the bot/admin via sendData, action
+         "alipay_account_request", contract {name, phone, wechat?, note?}
+         (v8.2: aligned with the admin panel's handle_alipay_request). -->
+    <div class="card" id="alipaySvcCard">
+      <h3><svg class="ic"><use href="#i-wallet"/></svg><span data-i18n="alipay_svc_title">فتح حساب Alipay — بتواصل مع admin</span></h3>
+      <p class="hint" data-i18n="alipay_svc_text">ما عندك حساب Alipay؟ admin يفتح لك حساباً — أرسل طلبك هنا وسيتواصل معك في محادثة البوت.</p>
+      <button class="primary" id="alipaySvcBtn" type="button"><svg class="ic ic-sm"><use href="#i-plus"/></svg><span data-i18n="alipay_svc_btn">اطلب فتح حساب Alipay</span></button>
+      <div id="alipaySvcForm" class="hidden" style="margin-top:12px">
+        <label><span data-i18n="alipay_svc_name_label">الاسم الكامل</span>
+          <input id="alipaySvcName" type="text" data-i18n-ph="alipay_svc_name_ph" placeholder="اكتب اسمك الكامل" autocomplete="off">
+        </label>
+        <label><span data-i18n="alipay_svc_phone_label">رقم الهاتف</span>
+          <input id="alipaySvcPhone" type="tel" data-i18n-ph="alipay_svc_phone_ph" placeholder="مثال: 0550123456" autocomplete="off">
+        </label>
+        <label><span data-i18n="alipay_svc_wechat_label">WeChat (اختياري)</span>
+          <input id="alipaySvcWechat" type="text" data-i18n-ph="alipay_svc_wechat_ph" placeholder="معرّف WeChat إن وجد" autocomplete="off">
+        </label>
+        <label><span data-i18n="alipay_svc_note_label">ملاحظة (اختياري)</span>
+          <textarea id="alipaySvcNote" rows="3" data-i18n-ph="alipay_svc_note_ph" placeholder="مثال: أريد حساب Alipay باسمي لاستلام اليوان"></textarea>
+        </label>
+        <button class="primary" id="alipaySvcSendBtn" type="button"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="alipay_svc_send">أرسل الطلب إلى admin</span></button>
+        <p class="hint" id="alipaySvcResult"></p>
+      </div>
     </div>
 
     <!-- Market snapshot — honest numbers only -->
@@ -455,7 +493,7 @@
       <!-- Payment methods: BaridiMob / CCP / QR -->
       <p class="field-label"><svg class="ic ic-sm"><use href="#i-card"/></svg><span data-i18n="pay_method_label">طريقة الدفع بالدينار — اختر كيف تدفع</span></p>
       <div class="pay-methods" id="payMethods">
-        <button type="button" class="pay-method active" data-method="baridimob"><span class="pm-ic">بريد</span><span class="pm-name">BaridiMob</span><span class="pm-sub" data-i18n="pay_method_baridimob_hint">حوّل من تطبيق BaridiMob</span></button>
+        <button type="button" class="pay-method active" data-method="baridimob"><span class="pm-ic">BM</span><span class="pm-name">BaridiMob</span><span class="pm-sub" data-i18n="pay_method_baridimob_hint">حوّل من تطبيق BaridiMob</span></button>
         <button type="button" class="pay-method" data-method="ccp"><span class="pm-ic">CCP</span><span class="pm-name">CCP</span><span class="pm-sub" data-i18n="pay_method_ccp_hint">حوّل من تطبيق CCP</span></button>
         <button type="button" class="pay-method" data-method="qr"><span class="pm-ic"><svg class="ic"><use href="#i-scan"/></svg></span><span class="pm-name" data-i18n="pay_method_qr">امسح رمز QR</span><span class="pm-sub" data-i18n="pay_method_qr_hint">امسح رمز الدفع بالكاميرا</span></button>
       </div>
@@ -822,7 +860,7 @@
   </section>
 
   <footer id="appFooter">
-    <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot">@YuanSwapbot</a> · <span class="foot-version">v8</span></p>
+    <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot">@YuanSwapbot</a> · <span class="foot-version">v8.1</span></p>
     <p data-i18n="footer_promo">شارك YuanSwap مع أصدقائك — كل إحالة = ¥1 في رصيد يوان محفظتك.</p>
     <p data-i18n="footer_2">Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp</p>
   </footer>
@@ -853,16 +891,7 @@
   <button id="moreClose"><svg class="ic"><use href="#i-close"/></svg><span data-i18n="nav_close">إغلاق</span></button>
 </div>
 
-<!-- First-run welcome (v5 registration entry point) -->
-<div id="regWelcome" class="reg-welcome hidden">
-  <div class="card reg-welcome-card">
-    <h2 class="screen-title">YuanSwap</h2>
-    <p class="hint" data-i18n="reg_welcome_text">أهلاً بك — شحن يوان إلى الصين من الجزائر، وسوق P2P بضمان. أنشئ حسابك في دقيقة (بريد أو هاتف + رمز تحقق + كلمة سر)، أو تصفح أولاً.</p>
-    <button class="primary" id="regWelcomeCreate"><span data-i18n="reg_welcome_create">إنشاء حساب</span></button>
-    <button type="button" id="regWelcomeBrowse"><span data-i18n="reg_welcome_browse">تصفح أولاً</span></button>
-    <button type="button" id="regWelcomeClose"><span data-i18n="nav_close">إغلاق</span></button>
-  </div>
-</div>
+<!-- First-run welcome is now an inline card inside #tab-home (v8.1) — see above. -->
 
 <script src="app.js" defer></script>
 </body>

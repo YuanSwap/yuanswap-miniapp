@@ -58,28 +58,16 @@
     wechat: ["wechatId", "wechatName"],
     bank: ["bankName", "bankAccount", "bankBankName", "bankSwift", "bankCnaps"]
   };
-  var RAIL_PAYOUT_STAGE = {
-    alipay: ["دفع اليوان إلى Alipay", "CNY sent to Alipay"],
-    wechat: ["دفع اليوان إلى WeChat Pay", "CNY sent to WeChat Pay"],
-    bank: ["دفع اليوان إلى الحساب البنكي الصيني", "CNY sent to the Chinese bank account"]
-  };
   var USD_CNY_RATE = 6.67; // 1 USD = 6.67 CNY (provisional reference, admin to confirm)
   var USD_RATE_CONFIRMED = false;
   var USDT_TRC20_ADDRESS = "XXXX";
   var ADMIN_BARIDIMOB = "XXXX";
   var ADMIN_CCP_RIP = "XXXX";
-  var PAY_STEP = {
-    DZD: ["ادفع الدينار (BaridiMob/CCP)", "Pay the DZD (BaridiMob/CCP)"],
-    USD: ["ادفع بالدولار (USDT TRC20)", "Pay in USD (USDT TRC20)"]
-  };
-  var TOPUP_STAGES = [
-    "بانتظار قبول admin — تأكيد مخزون اليوان",
-    "ادفع الدينار (BaridiMob/CCP)",
-    "ارفع إثبات الدفع (لقطة / رقم العملية)",
-    "admin يؤكد وصول الدينار",
-    "دفع اليوان إلى Alipay",
-    "مكتمل — الإيصال"
-  ];
+  /* v8.1: the top-up tracking stages are built localised inside
+     renderTopupStages() (L) — the old Arabic-only TOPUP_STAGES /
+     PAY_STEP / RAIL_PAYOUT_STAGE arrays were removed (they kept the
+     tracking list Arabic in EN/FR). P2P_STAGES stays as the documented
+     P2P flow for a future tracking render. */
   var P2P_STAGES = [
     "إنشاء/مطابقة — السعر مقفل 30 دقيقة",
     "دفع المشتري الدينار إلى الضمان",
@@ -126,6 +114,9 @@
       } else {
         outEl.innerHTML = esc(t("senddata_stalled")) + ' <a href="' + BOT_URL + '" target="_blank" rel="noopener">@YuanSwapbot</a>';
       }
+      /* v8.1: the notice is only useful if the user SEES it — the result
+         line often sits below the fold, so bring it into view. */
+      try { if (typeof outEl.scrollIntoView === "function") outEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
     }
     return !!opened;
   }
@@ -200,6 +191,10 @@
   function L(ar, en, fr) {
     return lang === "en" ? en : (lang === "fr" ? fr : ar);
   }
+  /* v8.1: the DZD currency label follows the UI language (دج in AR,
+     DZD in EN/FR) — every JS-rendered "دج" goes through here so the
+     whole visible UI switches language, not just data-i18n nodes. */
+  function dzdLabel() { return lang === "ar" ? "دج" : "DZD"; }
 var STRINGS = {
   ar: {
     nav_home: "الرئيسية",
@@ -938,7 +933,23 @@ var V8_STRINGS = {
     order_action_dispute: "نزاع",
     order_action_confirm: "أكّد وصول اليوان",
     order_action_paid: "دفعت الدينار",
-    order_action_sent: "أرسلت اليوان"
+    order_action_sent: "أرسلت اليوان",
+    ticker_cur: "دج/¥",
+    alipay_svc_title: "فتح حساب Alipay — بتواصل مع admin",
+    alipay_svc_text: "ما عندك حساب Alipay؟ admin يفتح لك حساباً — أرسل طلبك هنا وسيتواصل معك في محادثة البوت.",
+    alipay_svc_btn: "اطلب فتح حساب Alipay",
+    alipay_svc_name_label: "الاسم الكامل",
+    alipay_svc_name_ph: "اكتب اسمك الكامل",
+    alipay_svc_phone_label: "رقم الهاتف",
+    alipay_svc_phone_ph: "مثال: 0550123456",
+    alipay_svc_wechat_label: "WeChat (اختياري)",
+    alipay_svc_wechat_ph: "معرّف WeChat إن وجد",
+    alipay_svc_note_label: "ملاحظة (اختياري)",
+    alipay_svc_note_ph: "مثال: أريد حساب Alipay باسمي لاستلام اليوان",
+    alipay_svc_send: "أرسل الطلب إلى admin",
+    alipay_svc_sent: "أُرسل طلبك إلى البوت — سيتواصل معك admin في المحادثة.",
+    alipay_svc_error_name: "اكتب اسمك الكامل أولاً.",
+    alipay_svc_error_phone: "اكتب رقم هاتف صحيح أولاً."
   },
   en: {
     open_in_tg: "This button works inside Telegram — open the app from the @YuanSwapbot bot and try again. We opened the bot chat in a new tab:",
@@ -990,7 +1001,23 @@ var V8_STRINGS = {
     order_action_dispute: "Dispute",
     order_action_confirm: "Confirm CNY received",
     order_action_paid: "I paid the DZD",
-    order_action_sent: "I sent the CNY"
+    order_action_sent: "I sent the CNY",
+    ticker_cur: "DZD/¥",
+    alipay_svc_title: "Open an Alipay account — contact the admin",
+    alipay_svc_text: "No Alipay account yet? The admin opens one for you — send your request here and the admin will contact you in the bot chat.",
+    alipay_svc_btn: "Request an Alipay account",
+    alipay_svc_name_label: "Full name",
+    alipay_svc_name_ph: "Type your full name",
+    alipay_svc_phone_label: "Phone number",
+    alipay_svc_phone_ph: "Example: 0550123456",
+    alipay_svc_wechat_label: "WeChat (optional)",
+    alipay_svc_wechat_ph: "Your WeChat ID if you have one",
+    alipay_svc_note_label: "Note (optional)",
+    alipay_svc_note_ph: "Example: I want an Alipay account in my name to receive CNY",
+    alipay_svc_send: "Send the request to the admin",
+    alipay_svc_sent: "Your request was sent to the bot — the admin will contact you in the chat.",
+    alipay_svc_error_name: "Type your full name first.",
+    alipay_svc_error_phone: "Type a valid phone number first."
   },
   fr: {
     open_in_tg: "Ce bouton fonctionne dans Telegram — ouvre l'application depuis le bot @YuanSwapbot et recommence. On a ouvert la conversation du bot dans un nouvel onglet :",
@@ -1042,7 +1069,23 @@ var V8_STRINGS = {
     order_action_dispute: "Litige",
     order_action_confirm: "Confirmer la réception des CNY",
     order_action_paid: "J'ai payé les DZD",
-    order_action_sent: "J'ai envoyé les CNY"
+    order_action_sent: "J'ai envoyé les CNY",
+    ticker_cur: "DZD/¥",
+    alipay_svc_title: "Ouvrir un compte Alipay — contactez l'admin",
+    alipay_svc_text: "Pas encore de compte Alipay ? L'admin en ouvre un pour vous — envoyez votre demande ici et l'admin vous contactera dans la conversation du bot.",
+    alipay_svc_btn: "Demander un compte Alipay",
+    alipay_svc_name_label: "Nom complet",
+    alipay_svc_name_ph: "Écrivez votre nom complet",
+    alipay_svc_phone_label: "Numéro de téléphone",
+    alipay_svc_phone_ph: "Exemple : 0550123456",
+    alipay_svc_wechat_label: "WeChat (facultatif)",
+    alipay_svc_wechat_ph: "Votre identifiant WeChat si vous en avez un",
+    alipay_svc_note_label: "Note (facultative)",
+    alipay_svc_note_ph: "Exemple : je veux un compte Alipay à mon nom pour recevoir des yuans",
+    alipay_svc_send: "Envoyer la demande à l'admin",
+    alipay_svc_sent: "Votre demande a été envoyée au bot — l'admin vous contactera dans la conversation.",
+    alipay_svc_error_name: "Écrivez d'abord votre nom complet.",
+    alipay_svc_error_phone: "Écrivez d'abord un numéro de téléphone valide."
   }
 };
 
@@ -1364,11 +1407,31 @@ var REG_STRINGS = {
       var k = el.getAttribute("data-i18n");
       if (I18N[k]) el.textContent = t(k);
     });
+    /* v8.1: localised input placeholders follow the language too. */
+    document.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n-ph");
+      if (I18N[k]) el.setAttribute("placeholder", t(k));
+    });
     document.documentElement.lang = lang === "ar" ? "ar" : lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     var ll = $("langLabel"); if (ll) ll.textContent = lang === "ar" ? "EN" : (lang === "en" ? "FR" : "ع");
     var pl = $("pfLang"); if (pl) pl.textContent = lang === "ar" ? "العربية" : (lang === "en" ? "English" : "Français");
     renderPromo(); renderReferrals(); renderMarket(); renderOrders(); renderProfile(); refreshApp();
+    /* v8.1: the price card is rendered once by previewTopup — re-render
+       it here from lastTopup so its labels follow the new language
+       without resetting the 30-minute lock. */
+    renderPriceCardFromLast();
+    /* v8.1: one-shot feedback lines (errors / handoff results) are
+       written once, in the language of the moment — they are NOT
+       re-rendered by applyLang. Clear them on a language switch so no
+       stale-language text stays visible; the user re-runs the action
+       and gets the message in the new language. */
+    ["regError", "topupError", "adResult", "walletHandoffResult",
+     "ordersViewResult", "pfVerifyResult", "alipaySvcResult",
+     "shareDailyResult"].forEach(function (id) {
+      var el = $(id);
+      if (el) el.textContent = "";
+    });
   }
   function setLang(l) {
     lang = l;
@@ -1623,7 +1686,7 @@ var REG_STRINGS = {
       if (payName) payName.textContent = "CNY";
       if (payChip) payChip.innerHTML = '<span class="cur-dot cny">¥</span><span id="payCurName">CNY</span>';
       if (recvChip) recvChip.textContent = "DZD";
-      if (recvCur) recvCur.textContent = "دج";
+      if (recvCur) recvCur.textContent = dzdLabel();
       if (recvWrap) recvWrap.classList.add("hidden");
       $("receiveAmountRow").classList.remove("hidden");
     } else {
@@ -1631,7 +1694,7 @@ var REG_STRINGS = {
       if (fromLbl) fromLbl.textContent = t("conv_from");
       if (toLbl) toLbl.textContent = t("conv_to");
       if (payName) payName.textContent = "DZD";
-      if (payChip) payChip.innerHTML = '<span class="cur-dot dzd">دج</span><span id="payCurName">DZD</span>';
+      if (payChip) payChip.innerHTML = '<span class="cur-dot dzd">' + dzdLabel() + '</span><span id="payCurName">DZD</span>';
       if (recvChip) recvChip.textContent = "CNY";
       if (recvCur) recvCur.textContent = "¥";
       $("receiveAmountRow").classList.remove("hidden");
@@ -1650,11 +1713,11 @@ var REG_STRINGS = {
     var prev = $("payPreviewLine");
     if (prev) {
       prev.textContent = dir === "CNY"
-        ? L("تدفع ", "You pay ", "Tu paies ") + fmt(c.dzd, 0) + " دج"
+        ? L("تدفع ", "You pay ", "Tu paies ") + fmt(c.dzd, 0) + " " + dzdLabel()
         : L("تستلم ", "You receive ", "Tu reçois ") + "¥" + fmt(c.cny, 2);
     }
     var railName = $("receiveRailName");
-    if (railName) railName.textContent = RAILS[payoutRail].name;
+    if (railName) railName.textContent = payoutRail === "bank" ? t("rail_bank") : RAILS[payoutRail].name;
     var freeTag = $("receiveFreeTag");
     if (freeTag) freeTag.classList.toggle("hidden", !(c.cny > 0 && c.cny <= FREE_ORDER_MAX_CNY));
     document.querySelectorAll(".tier").forEach(function (el) {
@@ -1805,6 +1868,25 @@ var REG_STRINGS = {
   }
 
   /* ---------- price card + submit ---------- */
+  /* v8.1: the price card renders from lastTopup only — never recomputes
+     from the input — so a language switch re-renders the SAME locked
+     price without resetting the 30-minute lock. The lock countdown is
+     refilled by tickLock (every second, in the current language). */
+  function renderPriceCardFromLast() {
+    var card = $("topupCard");
+    if (!card || !lastTopup) return;
+    var payAmount = lastTopup.payCurrency === "DZD" ? (fmt(lastTopup.dzd, 0) + " " + dzdLabel()) : ("$" + fmt(lastTopup.usd, 2));
+    card.classList.remove("hidden");
+    card.innerHTML =
+      '<div class="price-row"><span>' + esc(t("price_rate")) + '</span><b>1 CNY = ' + fmt(lastTopup.rate) + ' DZD</b></div>' +
+      '<div class="price-row"><span>' + esc(t("price_amount")) + '</span><b>¥' + fmt(lastTopup.cny, 2) + '</b></div>' +
+      '<div class="price-row"><span>' + esc(t("price_pay")) + '</span><b>' + esc(payAmount) + '</b></div>' +
+      '<div class="price-row"><span>' + esc(t("price_fee")) + '</span><b>0 ' + dzdLabel() + '</b></div>' +
+      '<div class="price-row"><span>' + esc(t("price_margin")) + '</span><b>' + esc(L("هامش الشركة مدمج في السعر", "Company margin is built into the rate", "La marge de l'entreprise est incluse dans le taux")) + '</b></div>' +
+      '<div class="price-row"><span>' + esc(t("price_rail")) + '</span><b>' + esc(railRecipientText(lastTopup.recipient)) + '</b></div>' +
+      (lastTopup.payCurrency === "USD" ? '<p class="hint">' + esc(t("usd_rail_note")) + '</p>' : '') +
+      '<p class="hint lock-countdown"></p>';
+  }
   function previewTopup() {
     var err = $("topupError");
     if (err) err.textContent = "";
@@ -1813,25 +1895,12 @@ var REG_STRINGS = {
     if (c.cny > MAX_ORDER_CNY) { if (err) err.textContent = t("topup_error_max"); return; }
     if (c.dzd > DAILY_LIMIT_DZD) { if (err) err.textContent = t("topup_error_daily"); return; }
     if (!railRecipientComplete()) { if (err) err.textContent = t("topup_error_rail"); return; }
-    var payAmount = payCurrency === "DZD" ? (fmt(c.dzd, 0) + " دج") : ("$" + fmt(c.usd, 2));
     lastTopup = {
       cny: Math.round(c.cny * 100) / 100, dzd: Math.round(c.dzd), usd: Math.round(c.usd * 100) / 100,
       rate: c.rate, rail: payoutRail, recipient: railRecipient(), payCurrency: payCurrency,
       usdRate: USD_CNY_RATE, usdRateConfirmed: USD_RATE_CONFIRMED
     };
-    var card = $("topupCard");
-    if (card) {
-      card.classList.remove("hidden");
-      card.innerHTML =
-        '<div class="price-row"><span>' + esc(t("price_rate")) + '</span><b>1 CNY = ' + fmt(c.rate) + ' DZD</b></div>' +
-        '<div class="price-row"><span>' + esc(t("price_amount")) + '</span><b>¥' + fmt(c.cny, 2) + '</b></div>' +
-        '<div class="price-row"><span>' + esc(t("price_pay")) + '</span><b>' + esc(payAmount) + '</b></div>' +
-        '<div class="price-row"><span>' + esc(t("price_fee")) + '</span><b>0 دج</b></div>' +
-        '<div class="price-row"><span>' + esc(t("price_margin")) + '</span><b>' + esc(L("هامش الشركة مدمج في السعر", "Company margin is built into the rate", "La marge de l'entreprise est incluse dans le taux")) + '</b></div>' +
-        '<div class="price-row"><span>' + esc(t("price_rail")) + '</span><b>' + esc(railRecipientText(lastTopup.recipient)) + '</b></div>' +
-        (payCurrency === "USD" ? '<p class="hint">' + esc(t("usd_rail_note")) + '</p>' : '') +
-        '<p class="hint lock-countdown"></p>';
-    }
+    renderPriceCardFromLast();
     var btn = $("startTopupBtn");
     if (btn) { btn.classList.remove("hidden"); btn.disabled = false; }
     startLock();
@@ -1867,7 +1936,7 @@ var REG_STRINGS = {
       payCurrency: lastTopup.payCurrency,
       usdRate: lastTopup.payCurrency === "USD" ? lastTopup.usdRate : null,
       usdRateConfirmed: lastTopup.usdRateConfirmed,
-      orderPayAmount: lastTopup.payCurrency === "DZD" ? (fmt(lastTopup.dzd, 0) + " دج") : ("$" + fmt(lastTopup.usd, 2)),
+      orderPayAmount: lastTopup.payCurrency === "DZD" ? (fmt(lastTopup.dzd, 0) + " " + dzdLabel()) : ("$" + fmt(lastTopup.usd, 2)),
       createdAt: Date.now(), bot_id: null
     };
     addOrder(order);
@@ -1883,10 +1952,23 @@ var REG_STRINGS = {
   function renderTopupStages(order) {
     var list = $("topupStages");
     if (!list) return;
-    var stages = TOPUP_STAGES.slice();
-    var payStage = PAY_STEP[order.payCurrency] || PAY_STEP.DZD;
-    stages[1] = payStage[0];
-    stages[4] = RAIL_PAYOUT_STAGE[order.rail] ? RAIL_PAYOUT_STAGE[order.rail][0] : stages[4];
+    /* v8.1: stages are localised at render time (L) — the old
+       TOPUP_STAGES / PAY_STEP / RAIL_PAYOUT_STAGE arrays were
+       Arabic-only, so the tracking list stayed Arabic in EN/FR. */
+    var stages = [
+      L("بانتظار قبول admin — تأكيد مخزون اليوان", "Waiting for admin to accept — CNY stock confirmation", "En attente de l'admin — confirmation du stock de yuans"),
+      order.payCurrency === "USD"
+        ? L("ادفع بالدولار (USDT TRC20)", "Pay in USD (USDT TRC20)", "Payez en USD (USDT TRC20)")
+        : L("ادفع الدينار (BaridiMob/CCP)", "Pay the DZD (BaridiMob/CCP)", "Payez les DZD (BaridiMob/CCP)"),
+      L("ارفع إثبات الدفع (لقطة / رقم العملية)", "Upload payment proof (screenshot / transaction no.)", "Envoyez la preuve de paiement (capture / n° de transaction)"),
+      L("admin يؤكد وصول الدينار", "Admin confirms the DZD arrived", "L'admin confirme la réception des DZD"),
+      order.rail === "wechat"
+        ? L("دفع اليوان إلى WeChat Pay", "CNY sent to WeChat Pay", "Yuans envoyés sur WeChat Pay")
+        : (order.rail === "bank"
+          ? L("دفع اليوان إلى الحساب البنكي الصيني", "CNY sent to the Chinese bank account", "Yuans envoyés sur le compte bancaire chinois")
+          : L("دفع اليوان إلى Alipay", "CNY sent to Alipay", "Yuans envoyés sur Alipay")),
+      L("مكتمل — الإيصال", "Completed — receipt", "Terminé — reçu")
+    ];
     var cur = order.status === "completed" ? stages.length : (order.status === "pending-accept" ? 0 : 1);
     list.innerHTML = stages.map(function (s, i) {
       var cls = i < cur ? "done" : (i === cur ? "active" : "");
@@ -1943,7 +2025,7 @@ var REG_STRINGS = {
     var dc = $("dailyCard");
     if (dc) {
       var d = new Date();
-      dc.textContent = "¥1 = 40.50 دج (الشركة) | " + d.toLocaleDateString(lang === "ar" ? "ar-EG" : (lang === "fr" ? "fr-FR" : "en-GB"), { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + " | " + t("ticker_live");
+      dc.textContent = "¥1 = 40.50 " + dzdLabel() + " (" + t("ticker_company") + ") | " + d.toLocaleDateString(lang === "ar" ? "ar-EG" : (lang === "fr" ? "fr-FR" : "en-GB"), { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + " | " + t("ticker_live");
     }
     renderWallet();
     updateConverter();
@@ -1966,7 +2048,7 @@ var REG_STRINGS = {
   function companyAdHtml() {
     return '<div class="card company-ad">' +
       '<div class="company-ad-head"><span class="company-badge">' + esc(t("company_ad_label")) + '</span>' +
-      '<span class="company-price">40.50 <small>دج/¥</small></span></div>' +
+      '<span class="company-price">40.50 <small>' + dzdLabel() + '/¥</small></span></div>' +
       '<p class="hint">' + esc(L("المخزون يؤكده admin عند قبول الطلب", "Stock is confirmed by admin when the order is accepted", "Le stock est confirmé par l'admin à l'acceptation de la commande")) + '</p>' +
       '<button class="primary" data-company-topup>' + esc(t("company_topup_btn")) + '</button>' +
       '</div>';
@@ -1974,9 +2056,9 @@ var REG_STRINGS = {
   function adCard(ad) {
     var fee = ad.side === "sell" ? takerFee(ad.price * ad.amount) : 0;
     var html = '<div class="card ad-card">' +
-      '<div class="ad-head"><b>' + fmt(ad.price) + ' دج/¥</b><span class="hint">' + esc(ad.side === "sell" ? t("create_sell") : t("create_buy")) + ' · ¥' + fmt(ad.amount, 0) + '</span></div>' +
+      '<div class="ad-head"><b>' + fmt(ad.price) + ' ' + dzdLabel() + '/¥</b><span class="hint">' + esc(ad.side === "sell" ? t("create_sell") : t("create_buy")) + ' · ¥' + fmt(ad.amount, 0) + '</span></div>' +
       '<p class="hint">' + esc(t("create_min")) + ': ¥' + fmt(ad.min, 0) + ' · ' + esc(t("create_max")) + ': ¥' + fmt(ad.max, 0) + '</p>' +
-      '<p class="hint">' + esc(L("رسم المنفّذ: ", "Taker fee: ", "Frais du preneur : ")) + fmt(fee, 0) + ' دج · ' + esc(L("الصانع 0%", "Maker 0%", "Créateur 0 %")) + '</p>';
+      '<p class="hint">' + esc(L("رسم المنفّذ: ", "Taker fee: ", "Frais du preneur : ")) + fmt(fee, 0) + ' ' + dzdLabel() + ' · ' + esc(L("الصانع 0%", "Maker 0%", "Créateur 0 %")) + '</p>';
     if (ad.bot_id) {
       html += '<div class="accept-row"><input type="number" min="0" step="any" class="num-input accept-amount" placeholder="' + esc(t("accept_amount_label")) + '">' +
         '<button class="primary accept-btn" data-ad="' + esc(ad.bot_id) + '">' + esc(t("accept_confirm_btn")) + '</button></div>' +
@@ -2162,6 +2244,37 @@ var REG_STRINGS = {
     var agp = $("agentsProfileBtn");
     if (agp) agp.addEventListener("click", function () {
       sendToBot({ action: "profile" }, $("agentsProfileResult"));
+    });
+  }
+
+  /* ---------- NEW SERVICE (v8.1): open an Alipay account ----------
+     Card on Home. Tapping it opens the request form (name + phone +
+     optional WeChat + note); sending goes to the bot/admin via sendData
+     with action "alipay_account_request" and the admin-panel contract
+     {name, phone, wechat?, note?} (v8.2 alignment — the bot validates
+     name 2–100 chars, phone 5–30 chars with >= 5 digits, registered
+     users only, max 2 pending). The admin-panel agent builds the
+     bot-side queue for that action — this app only sends it. */
+  function bindAlipayService() {
+    var toggle = $("alipaySvcBtn");
+    var form = $("alipaySvcForm");
+    if (toggle && form) toggle.addEventListener("click", function () {
+      form.classList.toggle("hidden");
+    });
+    var send = $("alipaySvcSendBtn");
+    if (send) send.addEventListener("click", function () {
+      var res = $("alipaySvcResult");
+      var name = $("alipaySvcName") ? $("alipaySvcName").value.trim() : "";
+      var phone = $("alipaySvcPhone") ? $("alipaySvcPhone").value.trim() : "";
+      var wechat = $("alipaySvcWechat") ? $("alipaySvcWechat").value.trim() : "";
+      var note = $("alipaySvcNote") ? $("alipaySvcNote").value.trim() : "";
+      if (!name) { if (res) res.textContent = t("alipay_svc_error_name"); return; }
+      var digits = phone.replace(/\D/g, "");
+      if (!phone || digits.length < 5) { if (res) res.textContent = t("alipay_svc_error_phone"); return; }
+      var sent = sendToBot({ action: "alipay_account_request", name: name, phone: phone, wechat: wechat, note: note }, res);
+      if (!sent) return;
+      haptic("medium");
+      if (res) res.textContent = t("alipay_svc_sent");
     });
   }
 
@@ -2408,6 +2521,7 @@ var REG_STRINGS = {
   /* ---------- init ---------- */
   function init() {
     bindWallet(); bindConverter(); bindRails(); bindTopup();
+    bindAlipayService();
     bindQr("alipayScanBtn", "alipayUploadBtn", "alipayQrScan", "alipayQrUpload", "alipayQrPreview", "alipayQrImg", "alipayQrNote", "alipay");
     bindQr("wechatScanBtn", "wechatUploadBtn", "wechatQrScan", "wechatQrUpload", "wechatQrPreview", "wechatQrImg", "wechatQrNote", "wechat");
     bindMarket(); bindCreate(); bindOrders(); bindAgents(); bindProfile(); bindFeed();

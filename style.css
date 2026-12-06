@@ -367,13 +367,14 @@ details p { color: var(--text-2); font-size: 13px; margin: 0 0 12px; }
 @keyframes tabIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 label { display: block; margin: 10px 0; font-size: 13px; font-weight: 500; }
 label > span { color: var(--muted); display: block; margin-bottom: 2px; }
-input {
+input, textarea {
   width: 100%; padding: 12px; margin-top: 4px; border: 1px solid var(--border);
   border-radius: var(--r-md); font-size: 15px; background: var(--surface-2); color: var(--text);
   font-family: var(--font-sans);
 }
-input:focus { outline: none; border-color: var(--yellow-deep); box-shadow: 0 0 0 3px rgba(240,185,11,0.32); }
-input::placeholder { color: var(--muted-3); }
+input:focus, textarea:focus { outline: none; border-color: var(--yellow-deep); box-shadow: 0 0 0 3px rgba(240,185,11,0.32); }
+input::placeholder, textarea::placeholder { color: var(--muted-3); }
+textarea { resize: vertical; min-height: 76px; }
 input.num-input { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 .field-label { font-size: 13px; color: var(--muted); margin: 16px 0 0; font-weight: 600; display: flex; align-items: center; gap: 6px; }
 .field-label .ic { color: var(--gold-dark); }
@@ -967,8 +968,11 @@ footer .foot-link { color: var(--gold-dark); font-weight: 600; text-decoration: 
 .promo-share-row button.primary-qr { background: var(--gold-grad); border-color: var(--yellow); color: #0B0E11; box-shadow: var(--shadow-gold-soft), inset 0 1px 0 rgba(255,255,255,0.5); }
 .promo-share-row button.primary-qr:active { background: var(--yellow-pressed); }
 
-/* ---- Low-end degrade: kill 3D/marquee/sheen, keep the app fast ---- */
-body.low-end .marquee-track, body.low-end .coin, body.low-end .hero::before,
+/* ---- Low-end degrade: kill 3D/sheen, keep the app fast ---- */
+/* v8.1: the marquee is CONTENT (announcements/offers), not decoration —
+   it keeps moving even on low-end devices (one cheap translateX loop).
+   Only decorative motion (coins, hero sheen, dots) is killed here. */
+body.low-end .coin, body.low-end .hero::before,
 body.low-end .live-dot, body.low-end #bottomNav button.nav-cta .cta-disc::after,
 body.low-end .stages li.current::before { animation: none !important; }
 body.low-end .hero { transform: none !important; }
@@ -1085,9 +1089,11 @@ body.hero-off .hero::before, body.hero-off .coin, body.hero-off .live-dot { anim
 .reg-gate-card { border-color: var(--yellow); background: var(--yellow-tint); }
 .reg-gate-card .primary { margin-top: 8px; }
 .reg-cta-card { border-color: var(--yellow); background: var(--yellow-tint); }
-.reg-welcome { position: fixed; inset: 0; background: rgba(20, 24, 29, .55); z-index: 100; display: flex; align-items: flex-end; justify-content: center; }
-.reg-welcome-card { margin: 0 0 24px; max-width: 520px; width: calc(100% - 32px); }
-.reg-welcome-card .primary { width: 100%; margin-top: 8px; }
+/* v8.1: the welcome is an INLINE card on Home, never a full-screen
+   overlay — the overlay covered the whole viewport on a fresh browser
+   and made every button underneath look dead (all clicks hit it). */
+.reg-welcome { margin: 0 0 12px; }
+.reg-welcome .primary { width: 100%; margin-top: 8px; }
 #regWelcomeBrowse, #regDoneHomeBtn { background: none; border: none; color: var(--muted); cursor: pointer; padding: 10px; width: 100%; font-size: 13px; }
 #regStepDone .primary, #regStepSent .primary { margin-top: 8px; }
 
