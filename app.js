@@ -3,12 +3,17 @@
    Pricing / caps / masking UNCHANGED from v1 (design rebuild only):
    Tiers (DZD per ¥1): <¥1,000 -> 40.80; ¥1,000-¥4,999 -> 40.50; ¥5,000+ -> 40.30.
    Caps: ¥5,000/order, 200,000 DZD/day, new users ¥2,000 until 3 trades.
-   First order free up to ¥50, once per user (Saif covers it as an offer).
-   USD rate 1 USD = 6.67 CNY (snapshot 2026-12-05, provisional until Saif confirms).
-   MASKING RULE: Saif's payment details are the literal placeholder "XXXX".
-   QR top-up: Saif's payment QR is a labelled PLACEHOLDER in the HTML —
+   PROMO v3 (2026-12-06, corrected): TRIAL ORDER = ¥1 FREE, REPEATABLE.
+   Each REFERRAL (new user joins via your link) earns ONE free ¥1 order
+   (worth 40 DZD at the company rate) — no one-ever limit, no payment
+   condition to activate. Promo wording ("trial order" / "طلب تجريبي")
+   is the promo's own wording — the PLATFORM itself is never presented
+   as a test version.
+   USD rate 1 USD = 6.67 CNY (snapshot 2026-12-05, provisional until the admin confirms).
+   MASKING RULE: The admin's payment details are the literal placeholder "XXXX".
+   QR top-up: The admin's payment QR is a labelled PLACEHOLDER in the HTML —
    never a real or invented payment QR. User QR uploads are attached to the
-   order for Saif to read (no automatic decoding is claimed).
+   order for the admin to read (no automatic decoding is claimed).
    Design: Binance convert tiles + Bitget live-quote countdown + BitMart
    gold-gradient hero. Icons: custom inline SVG sprite (no emoji in UI). */
 (function () {
@@ -18,14 +23,16 @@
   var TIER_SMALL = 40.80;    // < ¥1,000
   var TIER_MID = 40.50;       // ¥1,000 - ¥4,999
   var TIER_BIG = 40.30;       // ¥5,000+
-  var TRIAL_MAX_CNY = 50;     // first order free up to ¥50, once per user
+  var TRIAL_MAX_CNY = 1;      // trial order = ¥1 free per credit (repeatable)
+  var REFERRAL_REWARD_DZD = 40; // per successful referral
+  var SITE_URL = "https://yuanswap.github.io/yuanswap-miniapp";
   var MAX_ORDER_CNY = 5000;
   var DAILY_LIMIT_DZD = 200000;
   var NEW_USER_MAX_CNY = 2000;
   var TAKER_FEE_RATE = 0.005; // 0.5%, min 50 / max 500 DZD; maker 0%
   var TAKER_FEE_MIN = 50;
   var TAKER_FEE_MAX = 500;
-  var COMPANY_STOCK_CNY = null; // unset until Saif confirms real stock — never invent
+  var COMPANY_STOCK_CNY = null; // unset until the admin confirms real stock — never invent
   var STORE_KEY = "yuanswap_real_v1";
 
   var RAILS = {
@@ -40,10 +47,10 @@
   };
 
   var USD_CNY_RATE = 6.67;      // 1 USD = 6.67 CNY, mid-market snapshot 2026-12-05
-  var USD_RATE_CONFIRMED = false; // provisional until Saif confirms the USD rail
-  var USDT_TRC20_ADDRESS = "XXXX"; // masked placeholder — Saif provides the real address
-  var SAIF_BARIDIMOB = "XXXX";   // masked placeholder — Saif provides the real number
-  var SAIF_CCP_RIP = "XXXX";     // masked placeholder — Saif provides the real RIP
+  var USD_RATE_CONFIRMED = false; // provisional until the admin confirms the USD rail
+  var USDT_TRC20_ADDRESS = "XXXX"; // masked placeholder — the admin provides the real address
+  var ADMIN_BARIDIMOB = "XXXX";   // masked placeholder — the admin provides the real number
+  var ADMIN_CCP_RIP = "XXXX";     // masked placeholder — the admin provides the real RIP
 
   var RAIL_PAYOUT_STAGE = {
     alipay: ["دفع اليوان إلى Alipay", "CNY sent to Alipay"],
@@ -57,17 +64,17 @@
 
   /* 6 stages — direct top-up (pending accept -> pay -> proof -> complete) */
   var TOPUP_STAGES = [
-    "بانتظار قبول سيف — تأكيد مخزون اليوان",
+    "بانتظار قبول admin — تأكيد مخزون اليوان",
     "ادفع الدينار (BaridiMob/CCP)",
     "ارفع إثبات الدفع (لقطة / رقم العملية)",
-    "سيف يؤكد وصول الدينار",
+    "admin يؤكد وصول الدينار",
     "دفع اليوان إلى Alipay",
     "مكتمل — الإيصال",
   ];
   var P2P_STAGES = [
     "إنشاء/مطابقة — السعر مقفل 30 دقيقة",
     "دفع المشتري الدينار إلى الضمان",
-    "تأكيد الضمان (سيف)",
+    "تأكيد الضمان (admin)",
     "دفع البائع اليوان إلى Alipay المشتري",
     "تأكيد الاستلام — الإفراج عن الدينار",
     "التقييم (نجوم + تعليق)",
@@ -98,48 +105,69 @@
       nav_agents: "الوكلاء", nav_more: "المزيد",
       nav_feed: "الخلاصة", nav_create: "انشر إعلاناً", nav_close: "إغلاق",
       brand_sub: "سوق اليوان P2P · الجزائر",
-      real_note: "نسخة حقيقية — طلباتك تصل إلى سيف مباشرة، والدفع دينار حقيقي (BaridiMob/CCP) أو دولار (USDT TRC20)، واليوان يصل إلى حساب الاستلام الذي تختاره (Alipay / WeChat Pay / بنك صيني).",
+      real_note: "نسخة حقيقية — طلباتك تصل إلى admin مباشرة، والدفع دينار حقيقي (BaridiMob/CCP) أو دولار (USDT TRC20)، واليوان يصل إلى حساب الاستلام الذي تختاره (Alipay / WeChat Pay / بنك صيني).",
       ticker_company: "الشركة", ticker_p2p: "أفضل P2P", ticker_ref: "المرجع",
       ticker_src: "لقطة أسعار حقيقية",
+      mq_1: "¥1 = 40.50 دج · سعر الشركة",
+      mq_2: "أفضل P2P: 40.20 دج/¥",
+      mq_3: "المرجع: 39.35–40.68",
+      mq_4: "طلب تجريبي مجاني ¥1 — كل إحالة = ¥1 مجاني",
+      mq_5: "ادفع بالدينار عبر BaridiMob / CCP — واستلم اليوان على Alipay أو WeChat Pay أو بنك صيني",
+      mq_6: "الضمان: الدينار عند admin حتى وصول اليوان",
       hero_label: "سعر اليوم — ¥1 =", hero_cur: "دج", hero_sub: "الشركة · سعر مثبّت 30 دقيقة · إلغاء مجاني قبل الدفع",
       cta_topup: "اشحن يوان", cta_market: "سوق P2P",
-      trial_title: "أول طلب حتى ¥50 مجاناً — مرة واحدة",
-      trial_text: "جرّب الخدمة بلا مخاطرة: أول طلب لك حتى ¥50 مجاني تماماً، مرة واحدة لكل مستخدم. سيف يتحمّل التكلفة كعرض تعريفي.",
-      trial_cta: "ابدأ طلبك المجاني",
-      trial_available: "أول طلب مجاني متاح لك — لم تستعمله بعد.",
-      trial_used: "استعملت طلبك المجاني — شكراً لثقتك.",
+      trial_title: "طلب تجريبي مجاني ¥1 — كل إحالة = ¥1",
+      trial_text: "جرّب الخدمة بلا مخاطرة: كل إحالة ناجحة تمنحك طلباً تجريبياً ¥1 مجانياً (بقيمة 40 دج) — بلا حد، وكلما دعوت أكثر حصلت على أكثر. admin يتحمّل التكلفة كعرض تعريفي.",
+      trial_cta: "ابدأ طلبك التجريبي",
+      trial_credits: "لديك {n} طلب تجريبي مجاني ¥1 — ابدأ طلبك الآن.",
+      trial_no_credits: "لا طلبات تجريبية بعد — ادعُ صديقاً عبر رابطك: كل إحالة = طلب تجريبي ¥1 مجاني (بقيمة 40 دج).",
+      trial_how: "كيف تحصل عليه؟ كل شخص ينضم عبر رابطك = طلب تجريبي ¥1 مجاني لك (بقيمة 40 دج) — بلا حد وبلا شروط دفع.",
+      trial_share_ref: "شارك رابط الإحالة",
+      trial_share_site: "شارك رابط الموقع",
+      trial_refs: "إحالات ناجحة: {n} · طلبات تجريبية مجانية: {r}",
+      trial_shared: "تمت مشاركة الرابط — شكراً لنشرك YuanSwap!",
+      trial_share_no_code: "افتح التطبيق من داخل تيليغرام أولاً لعرض رابط الإحالة الخاص بك — أو شارك رابط الموقع.",
+      wallet_referral: "رصيدك التجريبي: {r} × ¥1 مجاني (بقيمة {v} دج) — 40 دج لكل إحالة",
+      invite_title: "ادعُ أصدقاءك",
+      invite_text: "كل صديق ينضم عبر رابطك = طلب تجريبي ¥1 مجاني لك (بقيمة 40 دج) — بلا حد. شارك رابطك في كل مكان.",
+      invite_share: "شارك رابط الدعوة",
+      invite_ideas_title: "أفكار سهلة للترويج",
+      invite_idea_1: "شارك رابطك مع عائلتك وأصدقائك في تيليغرام وواتساب.",
+      invite_idea_2: "انشر بطاقة السعر اليومية من تبويب الخلاصة — السعر يجذب الانتباه.",
+      invite_idea_3: "كل إحالة ناجحة تظهر في رصيدك التجريبي فوراً — تابع تقدّمك هنا.",
+      footer_promo: "شارك YuanSwap مع أصدقائك — كل إحالة = طلب تجريبي ¥1 مجاني (بقيمة 40 دج).",
       wallet_title: "محفظتي", wallet_hint: "أرصدتك هنا 0 حتى تكمل أول طلب — اليوان يصل مباشرة إلى حساب الاستلام الذي تختاره (Alipay / WeChat Pay / بنك صيني)، والدينار لا يُحفظ هنا.",
       wallet_received: "يوان مستلم حتى الآن: ", wallet_orders: "طلبات مكتملة: ",
       counters_title: "السوق الآن", counter_orders: "طلبات مكتملة", counter_volume: "يوان منقول", counter_time: "متوسط التنفيذ",
       counters_best_buy: "أفضل شراء P2P", counters_best_sell: "أفضل بيع P2P",
       counters_hint: "0 طلبات مكتملة — كن الأول. لا أرقام مختلقة أبداً.",
       escrow_title: "الضمان — يُقال نصاً",
-      escrow_text: "الضمان: سيف فرح (الجزائر) يحمل مبلغ الدينار في حسابه حتى تأكيد وصول اليوان. ليس بنكاً ولا شركة مرخّصة ولا وسيطاً محايداً بالمعنى القانوني — بل شخص معلوم يمكن الوصول إليه ومحاسبته.",
+      escrow_text: "الضمان: admin (الجزائر) يحمل مبلغ الدينار في حسابه حتى تأكيد وصول اليوان. ليس بنكاً ولا شركة مرخّصة ولا وسيطاً محايداً بالمعنى القانوني — بل شخص معلوم يمكن الوصول إليه ومحاسبته.",
       faq_title: "الأسئلة الشائعة",
-      faq_q1: "كيف يعمل الشحن المباشر؟", faq_a1: "تطلب المبلغ وتختار قناة الاستلام (Alipay أو WeChat Pay أو بنك صيني) وعملة الدفع (دينار أو دولار)، يقبل سيف الطلب بعد تأكيد مخزون اليوان، تدفع (BaridiMob/CCP للدينار، USDT TRC20 للدولار) وترفع إثبات الدفع، فيصل اليوان إلى حساب الاستلام الذي اخترته في الجزائر. بلا حد أدنى، والحد الأقصى ¥5,000 للطلب الواحد.",
-      faq_q2: "من يدير YuanSwap هنا؟", faq_a2: "يديره سيف فرح من الجزائر — شحن مباشر وسوق P2P. للدعم: @Saif_Farah_bot.",
-      faq_q3: "هل المال هنا حقيقي؟", faq_a3: "نعم — هذه نسخة حقيقية: الطلبات تصل إلى سيف، والدفع دينار حقيقي (أو دولار USDT TRC20)، واليوان يصل إلى حساب الاستلام الذي اخترته فعلاً. لا ترسل مالاً إلا بعد قبول سيف للطلب وظهور بيانات الدفع في البوت.",
+      faq_q1: "كيف يعمل الشحن المباشر؟", faq_a1: "تطلب المبلغ وتختار قناة الاستلام (Alipay أو WeChat Pay أو بنك صيني) وعملة الدفع (دينار أو دولار)، يقبل admin الطلب بعد تأكيد مخزون اليوان، تدفع (BaridiMob/CCP للدينار، USDT TRC20 للدولار) وترفع إثبات الدفع، فيصل اليوان إلى حساب الاستلام الذي اخترته في الجزائر. بلا حد أدنى، والحد الأقصى ¥5,000 للطلب الواحد.",
+      faq_q2: "من يدير YuanSwap هنا؟", faq_a2: "يديره admin من الجزائر — شحن مباشر وسوق P2P. للدعم: راسل admin عبر البوت.",
+      faq_q3: "هل المال هنا حقيقي؟", faq_a3: "نعم — هذه نسخة حقيقية: الطلبات تصل إلى admin، والدفع دينار حقيقي (أو دولار USDT TRC20)، واليوان يصل إلى حساب الاستلام الذي اخترته فعلاً. لا ترسل مالاً إلا بعد قبول admin للطلب وظهور بيانات الدفع في البوت.",
       faq_q4: "ما هي حدود الطلب؟", faq_a4: "بلا حد أدنى — اطلب بأي مبلغ. الحد الأقصى ¥5,000 للطلب (≈ 200,000 دج) و200,000 دج في اليوم. المستخدم الجديد: ¥2,000 للطلب حتى 3 صفقات مكتملة.",
-      faq_q5: "ما هو أول طلب مجاني؟", faq_a5: "أول طلب لك حتى ¥50 مجاني تماماً — مرة واحدة لكل مستخدم. إن كان طلبك أكبر من ¥50، تدفع الفرق فقط بالسعر العادي. سيف يتحمّل التكلفة كعرض تعريفي.",
+      faq_q5: "ما هو الطلب التجريبي المجاني ¥1؟", faq_a5: "مع كل إحالة ناجحة تحصل على طلب تجريبي ¥1 مجاني (بقيمة 40 دج) — بلا حد وبلا شروط دفع. شارك رابط الإحالة الخاص بك؛ عندما ينضم شخص عبر رابطك يُضاف طلب تجريبي ¥1 مجاني إلى رصيدك. إن كان طلبك أكبر من ¥1، تدفع الفرق فقط بالسعر العادي. admin يتحمّل التكلفة كعرض تعريفي.",
       scam_title: "مركز مكافحة الاحتيال",
       scam_1: "لن نطلب منك أبداً كلمة سر Alipay أو رمز تحقق أو عبارة استرداد.",
-      scam_2: "لا تدفع أبداً للبائع مباشرة — الدينار يذهب لحساب الضمان (سيف) فقط.",
+      scam_2: "لا تدفع أبداً للبائع مباشرة — الدينار يذهب لحساب الضمان (admin) فقط.",
       scam_3: "تأكد دائماً أن البوت هو @YuanSwapbot بالضبط.",
       scam_4: "لا توجد «رسوم تحرير» ولا «دفعة ثانية» — أي طلب كهذا احتيال.",
-      scam_5: "شككت في شيء؟ تواصل مع سيف: @Saif_Farah_bot",
+      scam_5: "شككت في شيء؟ تواصل مع admin في البوت.",
       topup_title: "شحن مباشر — ادفع بالدينار أو الدولار، واستلم يوان",
       topup_sub: "ثلاث خطوات فقط — بلا تعقيد، وبالدينار من BaridiMob أو CCP.",
       step_1: "المبلغ", step_2: "قناة الاستلام", step_3: "الدفع",
-      next_hint: "ماذا بعد؟ تكتب المبلغ ← تختار أين يصلك اليوان ← ترسل الطلب، سيف يقبله، تدفع بالدينار، ويصلك اليوان.",
-      tier_small: "أقل من ¥1,000", tier_hint: "السعر يتغيّر تلقائياً حسب المبلغ. أول طلب حتى ¥50 مجاني — مرة واحدة.",
+      next_hint: "ماذا بعد؟ تكتب المبلغ ← تختار أين يصلك اليوان ← ترسل الطلب، يقبله admin، تدفع بالدينار، ويصلك اليوان.",
+      tier_small: "أقل من ¥1,000", tier_hint: "السعر يتغيّر تلقائياً حسب المبلغ. كل إحالة = طلب تجريبي ¥1 مجاني (بقيمة 40 دج).",
       tier_tag_1: "البداية", tier_tag_2: "الأكثر شيوعاً", tier_tag_3: "أفضل سعر",
       pay_currency_label: "عملة الدفع — بأي عملة تدفع؟",
       pay_dzd: "دينار DZD — BaridiMob / CCP", pay_usd: "دولار USD — USDT (TRC20)",
-      usd_rail_note: "مسار الدولار قيد التأكيد من سيف — الخيار الافتراضي USDT (TRC20)، والعنوان XXXX حتى يؤكده سيف. سعر الدولار المرجعي: 1 USD = ‏6.67 CNY (لقطة 2026-12-05) — السعر النهائي يثبّته سيف عند قبول الطلب.",
+      usd_rail_note: "مسار الدولار قيد التأكيد من admin — الخيار الافتراضي USDT (TRC20)، والعنوان XXXX حتى يؤكده admin. سعر الدولار المرجعي: 1 USD = ‏6.67 CNY (لقطة 2026-12-05) — السعر النهائي يثبّته admin عند قبول الطلب.",
       conv_from: "تدفع", conv_to: "تستلم",
       conv_pay_hint: "اكتب المبلغ — أو اختر مبلغاً سريعاً بالأسفل",
       conv_receive_on: "على", conv_rate: "السعر:", conv_fee: "رسوم 0 دج",
-      conv_lock: "السعر مثبّت 30 دقيقة", conv_free_tag: "أول طلب مجاني",
+      conv_lock: "السعر مثبّت 30 دقيقة", conv_free_tag: "طلب تجريبي مجاني ¥1",
       quick_dzd: "مبالغ سريعة بالدينار", quick_cny: "مبالغ سريعة باليوان",
       dir_cny: "أكتب باليوان CNY", dir_pay: "أكتب بالدينار DZD", dir_pay_usd: "أكتب بالدولار USD",
       rail_label: "قناة الاستلام — أين يصلك اليوان؟",
@@ -154,9 +182,9 @@
       topup_bank_bank: "اسم البنك",
       topup_bank_swift: "SWIFT / BIC",
       topup_bank_cnaps: "CNAPS (رمز المقاصة الصيني)",
-      topup_start: "أرسل الطلب إلى سيف",
+      topup_start: "أرسل الطلب إلى admin",
       qr_dest_label: "أو قدّم حسابك برمز QR",
-      qr_dest_hint: "امسح رمز حسابك بالكاميرا أو ارفع صورته — نرسله مع الطلب ليقرأه سيف عند التأكيد.",
+      qr_dest_hint: "امسح رمز حسابك بالكاميرا أو ارفع صورته — نرسله مع الطلب ليقرأه admin عند التأكيد.",
       qr_scan: "امسح رمز QR", qr_upload: "ارفع صورة الرمز",
       qr_attached: "تم إرفاق رمز QR الخاص بك",
       pay_method_label: "طريقة الدفع بالدينار — اختر كيف تدفع",
@@ -165,16 +193,16 @@
       pay_method_qr: "امسح رمز QR",
       pay_method_qr_hint: "امسح رمز الدفع بالكاميرا",
       qr_placeholder_badge: "رمز مؤقت — يُضاف قريباً",
-      qr_placeholder_text: "هذا رمز للعرض فقط ولا يُمسح. سيضيف سيف رمز BaridiMob / CCP الحقيقي هنا — امسحه من تطبيق BaridiMob أو CCP عندها للدفع مباشرة.",
+      qr_placeholder_text: "هذا رمز للعرض فقط ولا يُمسح. سيضيف admin رمز BaridiMob / CCP الحقيقي هنا — امسحه من تطبيق BaridiMob أو CCP عندها للدفع مباشرة.",
       pay_baridimob_line: "رقم BaridiMob:", pay_ccp_line: "CCP RIP:",
       pc_title: "بطاقة السعر الشفافة", pc_rate: "السعر", pc_pay: "تدفع", pc_receive: "تستلم",
       pc_tier: "الفئة", pc_pay_via: "الدفع", pc_fee: "الرسوم", pc_margin: "هامش الشركة",
       pc_note: "السعر مثبّت 30 دقيقة · إلغاء مجاني قبل الدفع · أو ادفع بمسح رمز QR في خطوة الدفع",
       track_title: "تتبّع الطلب",
-      track_note: "سيف يؤكد الطلب في محادثة البوت (@YuanSwapbot) بعد التحقق من مخزون اليوان — لا تدفع أي دينار قبل ظهور بيانات الدفع هناك.",
-      pay_details_title: "بيانات الدفع — تُستبدل بالقيم الحقيقية عندما يجهّزها سيف",
-      pay_details_usd_flag: "— مسار الدولار قيد التأكيد من سيف.",
-      pay_details_hint: "لا ترسل أي مبلغ قبل أن يؤكد سيف الطلب وتظهر بيانات الدفع الحقيقية في البوت.",
+      track_note: "يؤكد admin الطلب في محادثة البوت (@YuanSwapbot) بعد التحقق من مخزون اليوان — لا تدفع أي دينار قبل ظهور بيانات الدفع هناك.",
+      pay_details_title: "بيانات الدفع — تُستبدل بالقيم الحقيقية عندما يجهّزها admin",
+      pay_details_usd_flag: "— مسار الدولار قيد التأكيد من admin.",
+      pay_details_hint: "لا ترسل أي مبلغ قبل أن يؤكد admin الطلب وتظهر بيانات الدفع الحقيقية في البوت.",
       receipt_share: "شارك الإيصال",
       market_title: "سوق P2P — شراء وبيع اليوان",
       market_buy: "شراء يوان", market_sell: "بيع يوان",
@@ -182,7 +210,7 @@
       market_note: "الترتيب بالسعر دائماً. عرض الشركة مثبّت في الأعلى وموسوم بوضوح. السوق يبدأ فارغاً بصدق — الإعلانات هنا حقيقية فقط.",
       market_create: "انشر إعلاناً",
       market_empty: "لا توجد إعلانات بعد — كن أول من ينشر إعلاناً في السوق.",
-      market_escrow: "الضمان: المشتري يحوّل الدينار إلى حساب سيف (BaridiMob/CCP) — لا إلى البائع مباشرة أبداً. يُفرج عنه بعد تأكيد وصول اليوان أو تلقائياً بعد ساعتين بلا نزاع.",
+      market_escrow: "الضمان: المشتري يحوّل الدينار إلى حساب admin (BaridiMob/CCP) — لا إلى البائع مباشرة أبداً. يُفرج عنه بعد تأكيد وصول اليوان أو تلقائياً بعد ساعتين بلا نزاع.",
       create_title: "إنشاء إعلان P2P", create_sell: "أبيع يواناً", create_buy: "أشتري يواناً",
       create_price: "السعر (دج / ¥1)", create_amount: "الكمية المتاحة (¥)",
       create_min: "الحد الأدنى للصفقة (¥)", create_max: "الحد الأقصى للصفقة (¥)",
@@ -193,10 +221,10 @@
       agents_title: "الإحالة والوكلاء", agents_code: "كودي الخاص", agents_copy: "نسخ رابط الإحالة",
       agents_code_hint: "افتح التطبيق من داخل تيليغرام لعرض كود الإحالة الخاص بك.",
       agents_stats: "إحالاتي (أرقام حقيقية فقط)", agents_invited: "مدعوون", agents_active: "أكملوا أول طلب", agents_earned: "مكافأة مستحقة",
-      agents_levels: "المستويات: مُحيل 100 دج/مدعو نشط · نشط (10 مدعوين) 150 دج + 0.1% لـ 90 يوماً · وكيل (50 مدعواً + موافقة سيف) 0.3% حجم + 200 دج/نشط.",
+      agents_levels: "المستويات: كل إحالة = طلب تجريبي ¥1 مجاني (بقيمة 40 دج) · نشط (10 مدعوين) 150 دج + 0.1% لـ 90 يوماً · وكيل (50 مدعواً + موافقة admin) 0.3% حجم + 200 دج/نشط.",
       agents_board: "لوحة المتصدرين (أسبوعية)",
       agents_board_empty: "لا متصدرين بعد — تُعرض هنا أرقام حقيقية فقط من السجلّ. لا أرقام مختلقة أبداً.",
-      agents_apply: "قدّم كوكيل", agents_apply_text: "وكلاء التسويق (أفراد وشركات) يجلبون المستخدمين مقابل عمولة. سيف يوافق على كل وكيل فردياً.",
+      agents_apply: "قدّم كوكيل", agents_apply_text: "وكلاء التسويق (أفراد وشركات) يجلبون المستخدمين مقابل عمولة. admin يوافق على كل وكيل فردياً.",
       agents_apply_btn: "قدّم طلب وكيل",
       agents_rules: "قواعد الوكيل: ممنوع الوعود الكاذبة («اربح»، «مضمون 100%»)، ممنوع الرسائل الجماعية العشوائية، ممنوع انتحال صفة الشركة. مخالفة واحدة مثبتة = إيقاف العمولة + إلغاء الوكالة.",
       feed_title: "الخلاصة — الطلبات العامة", feed_card: "بطاقة السعر اليومية — قابلة للمشاركة",
@@ -205,7 +233,7 @@
       feed_empty: "لا طلبات عامة بعد — تُنشر هنا الطلبات بموافقة صريحة من أصحابها فقط (الاسم الأول + أول حرف فقط). كن الأول.",
       feed_receipts: "سجلّ الإيصالات العام",
       feed_receipts_empty: "أرقام طلبات متسلسلة (YS-0001…) مع الحالة والمبلغ — بلا أسماء. لا طلبات بعد.",
-      footer_1: "يديره سيف فرح — الجزائر | @Saif_Farah_bot",
+      footer_1: "يديره admin — الجزائر",
       footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp",
     },
     en: {
@@ -213,48 +241,69 @@
       nav_agents: "Agents", nav_more: "More",
       nav_feed: "Feed", nav_create: "Post an ad", nav_close: "Close",
       brand_sub: "CNY P2P market · Algeria",
-      real_note: "Real version — your orders go straight to Saif; payment is real DZD (BaridiMob/CCP) or USD (USDT TRC20), and CNY arrives in the payout account you choose (Alipay / WeChat Pay / Chinese bank).",
+      real_note: "Real version — your orders go straight to the admin; payment is real DZD (BaridiMob/CCP) or USD (USDT TRC20), and CNY arrives in the payout account you choose (Alipay / WeChat Pay / Chinese bank).",
       ticker_company: "Company", ticker_p2p: "Best P2P", ticker_ref: "Reference",
       ticker_src: "real price snapshot",
+      mq_1: "¥1 = 40.50 DZD · Company rate",
+      mq_2: "Best P2P: 40.20 DZD/¥",
+      mq_3: "Reference: 39.35–40.68",
+      mq_4: "Free ¥1 trial order — every referral earns ¥1 free",
+      mq_5: "Pay in DZD via BaridiMob / CCP — receive CNY on Alipay, WeChat Pay or a Chinese bank",
+      mq_6: "Escrow: your DZD stays with the admin until the CNY arrives",
       hero_label: "Today's rate — ¥1 =", hero_cur: "DZD", hero_sub: "Company · price locked 30 min · free cancel before payment",
       cta_topup: "Top up CNY", cta_market: "P2P Market",
-      trial_title: "First order up to ¥50 free — once",
-      trial_text: "Try the service risk-free: your first order up to ¥50 is completely free, once per user. Saif covers the cost as an introductory offer.",
-      trial_cta: "Start your free order",
-      trial_available: "Your free first order is available — not used yet.",
-      trial_used: "You have used your free first order — thank you for your trust.",
+      trial_title: "Free ¥1 trial order — every referral earns ¥1",
+      trial_text: "Try the service risk-free: every successful referral earns you one free ¥1 trial order (worth 40 DZD) — no limit, the more you invite, the more you get. The admin covers the cost as an introductory offer.",
+      trial_cta: "Start your trial order",
+      trial_credits: "You have {n} free ¥1 trial orders — start your order now.",
+      trial_no_credits: "No trial orders yet — invite a friend through your link: every referral = one free ¥1 trial order (worth 40 DZD).",
+      trial_how: "How do you earn it? Everyone who joins through your link = one free ¥1 trial order for you (worth 40 DZD) — no limit, no payment conditions.",
+      trial_share_ref: "Share referral link",
+      trial_share_site: "Share site link",
+      trial_refs: "Successful referrals: {n} · free trial orders: {r}",
+      trial_shared: "Link shared — thank you for spreading YuanSwap!",
+      trial_share_no_code: "Open the app from inside Telegram first to see your referral link — or share the site link.",
+      wallet_referral: "Your trial balance: {r} × ¥1 free (worth {v} DZD) — 40 DZD per referral",
+      invite_title: "Invite your friends",
+      invite_text: "Every friend who joins through your link = one free ¥1 trial order for you (worth 40 DZD) — no limit. Share your link everywhere.",
+      invite_share: "Share invite link",
+      invite_ideas_title: "Easy promotion ideas",
+      invite_idea_1: "Share your link with family and friends on Telegram and WhatsApp.",
+      invite_idea_2: "Post the daily price card from the Feed tab — the rate catches attention.",
+      invite_idea_3: "Every successful referral shows in your trial balance right away — track your progress here.",
+      footer_promo: "Share YuanSwap with your friends — every referral = one free ¥1 trial order (worth 40 DZD).",
       wallet_title: "My wallet", wallet_hint: "Your balances here are 0 until your first completed order — CNY goes straight to the payout account you choose (Alipay / WeChat Pay / Chinese bank), and no DZD is held here.",
       wallet_received: "CNY received so far: ", wallet_orders: "Completed orders: ",
       counters_title: "Market now", counter_orders: "Completed orders", counter_volume: "CNY moved", counter_time: "Avg. execution",
       counters_best_buy: "Best P2P buy", counters_best_sell: "Best P2P sell",
       counters_hint: "0 completed orders — be the first. No invented numbers, ever.",
       escrow_title: "Escrow — stated in full",
-      escrow_text: "Escrow: Saif Farah (Algeria) holds the DZD amount in his account until CNY arrival is confirmed. Not a bank, not a licensed company, not a neutral escrow in the legal sense — a known person you can reach and hold accountable.",
+      escrow_text: "Escrow: The admin (Algeria) holds the DZD amount in their account until CNY arrival is confirmed. Not a bank, not a licensed company, not a neutral escrow in the legal sense — a known person you can reach and hold accountable.",
       faq_title: "FAQ",
-      faq_q1: "How does direct top-up work?", faq_a1: "You place the order, pick a payout rail (Alipay, WeChat Pay or Chinese bank) and a pay currency (DZD or USD), Saif accepts it after confirming CNY stock, you pay (BaridiMob/CCP for DZD, USDT TRC20 for USD) and upload payment proof, and CNY arrives in the payout account you chose in Algeria. No minimum; max ¥5,000 per order.",
-      faq_q2: "Who runs YuanSwap here?", faq_a2: "Run by Saif Farah from Algeria — direct top-ups and a P2P market. Support: @Saif_Farah_bot.",
-      faq_q3: "Is the money here real?", faq_a3: "Yes — this is the real version: orders go to Saif, payment is real DZD (or USD via USDT TRC20), and CNY really arrives in the payout account you chose. Never send money before Saif accepts the order and payment details appear in the bot.",
+      faq_q1: "How does direct top-up work?", faq_a1: "You place the order, pick a payout rail (Alipay, WeChat Pay or Chinese bank) and a pay currency (DZD or USD), the admin accepts it after confirming CNY stock, you pay (BaridiMob/CCP for DZD, USDT TRC20 for USD) and upload payment proof, and CNY arrives in the payout account you chose in Algeria. No minimum; max ¥5,000 per order.",
+      faq_q2: "Who runs YuanSwap here?", faq_a2: "Run by the admin from Algeria — direct top-ups and a P2P market. Support: message the admin in the bot.",
+      faq_q3: "Is the money here real?", faq_a3: "Yes — this is the real version: orders go to the admin, payment is real DZD (or USD via USDT TRC20), and CNY really arrives in the payout account you chose. Never send money before the admin accepts the order and payment details appear in the bot.",
       faq_q4: "What are the order limits?", faq_a4: "No minimum — order any amount. Max ¥5,000 per order (≈ 200,000 DZD) and 200,000 DZD per day. New users: ¥2,000 per order until 3 completed trades.",
-      faq_q5: "What is the free first order?", faq_a5: "Your first order up to ¥50 is completely free — once per user. If your order is larger than ¥50, you pay only the difference at the normal price. Saif covers the cost as an introductory offer.",
+      faq_q5: "What is the free ¥1 trial order?", faq_a5: "With every successful referral you earn one free ¥1 trial order (worth 40 DZD) — no limit and no payment conditions. Share your referral link; when someone joins through it, one free ¥1 trial order is added to your balance. If your order is larger than ¥1, you pay only the difference at the normal price. The admin covers the cost as an introductory offer.",
       scam_title: "Anti-scam centre",
       scam_1: "We will never ask for your Alipay password, verification code or recovery phrase.",
-      scam_2: "Never pay the seller directly — DZD goes to the escrow account (Saif) only.",
+      scam_2: "Never pay the seller directly — DZD goes to the escrow account (the admin) only.",
       scam_3: "Always check the bot is exactly @YuanSwapbot.",
       scam_4: "There is no «release fee» and no «second payment» — any such request is a scam.",
-      scam_5: "Something looks off? Contact Saif: @Saif_Farah_bot",
+      scam_5: "Something looks off? Contact the admin in the bot.",
       topup_title: "Direct top-up — pay in DZD or USD, receive CNY",
       topup_sub: "Just three steps — no hassle, pay in DZD via BaridiMob or CCP.",
       step_1: "Amount", step_2: "Payout rail", step_3: "Payment",
-      next_hint: "What happens next? Enter the amount → pick where the CNY goes → send the order, Saif accepts it, you pay in DZD, and the CNY arrives.",
-      tier_small: "Under ¥1,000", tier_hint: "Price changes automatically with the amount. First order up to ¥50 free — once.",
+      next_hint: "What happens next? Enter the amount → pick where the CNY goes → send the order, the admin accepts it, you pay in DZD, and the CNY arrives.",
+      tier_small: "Under ¥1,000", tier_hint: "Price changes automatically with the amount. Every referral = one free ¥1 trial order (worth 40 DZD).",
       tier_tag_1: "Starter", tier_tag_2: "Most popular", tier_tag_3: "Best rate",
       pay_currency_label: "Pay currency — how do you pay?",
       pay_dzd: "DZD — BaridiMob / CCP", pay_usd: "USD — USDT (TRC20)",
-      usd_rail_note: "The USD rail is pending Saif's confirmation — the default option is USDT (TRC20), address XXXX until Saif confirms it. Reference USD rate: 1 USD = 6.67 CNY (snapshot 2026-12-05) — Saif fixes the final rate when accepting the order.",
+      usd_rail_note: "The USD rail is pending the admin's confirmation — the default option is USDT (TRC20), address XXXX until the admin confirms it. Reference USD rate: 1 USD = 6.67 CNY (snapshot 2026-12-05) — The admin fixes the final rate when accepting the order.",
       conv_from: "You pay", conv_to: "You receive",
       conv_pay_hint: "Enter the amount — or pick a quick amount below",
       conv_receive_on: "on", conv_rate: "Rate:", conv_fee: "0 DZD fee",
-      conv_lock: "Rate locked 30 min", conv_free_tag: "Free first order",
+      conv_lock: "Rate locked 30 min", conv_free_tag: "Free ¥1 trial order",
       quick_dzd: "Quick amounts in DZD", quick_cny: "Quick amounts in CNY",
       dir_cny: "Enter in CNY", dir_pay: "Enter in DZD", dir_pay_usd: "Enter in USD",
       rail_label: "Payout rail — where does the CNY go?",
@@ -269,9 +318,9 @@
       topup_bank_bank: "Bank name",
       topup_bank_swift: "SWIFT / BIC",
       topup_bank_cnaps: "CNAPS (Chinese clearing code)",
-      topup_start: "Send the order to Saif",
+      topup_start: "Send the order to the admin",
       qr_dest_label: "Or provide your account by QR code",
-      qr_dest_hint: "Scan your account QR with the camera or upload its photo — we send it with the order for Saif to read when confirming.",
+      qr_dest_hint: "Scan your account QR with the camera or upload its photo — we send it with the order for the admin to read when confirming.",
       qr_scan: "Scan QR code", qr_upload: "Upload QR photo",
       qr_attached: "Your QR code is attached",
       pay_method_label: "How to pay in DZD — pick your way",
@@ -280,16 +329,16 @@
       pay_method_qr: "Scan QR code",
       pay_method_qr_hint: "Scan the payment code with your camera",
       qr_placeholder_badge: "Placeholder code — coming soon",
-      qr_placeholder_text: "This code is for display only and does not scan. Saif will add his real BaridiMob / CCP QR here — scan it from the BaridiMob or CCP app to pay directly.",
+      qr_placeholder_text: "This code is for display only and does not scan. The admin will add the real BaridiMob / CCP QR here — scan it from the BaridiMob or CCP app to pay directly.",
       pay_baridimob_line: "BaridiMob number:", pay_ccp_line: "CCP RIP:",
       pc_title: "Transparent price card", pc_rate: "Rate", pc_pay: "You pay", pc_receive: "You receive",
       pc_tier: "Tier", pc_pay_via: "Payment", pc_fee: "Fees", pc_margin: "Company margin",
       pc_note: "Rate locked 30 min · free cancel before payment · or pay by scanning the QR code in the payment step",
       track_title: "Track order",
-      track_note: "Saif confirms the order in the bot chat (@YuanSwapbot) after checking CNY stock — do not pay any DZD before payment details appear there.",
-      pay_details_title: "Payment details — replaced with the real values when Saif has them ready",
-      pay_details_usd_flag: "— the USD rail is pending Saif's confirmation.",
-      pay_details_hint: "Do not send any amount before Saif confirms the order and the real payment details appear in the bot.",
+      track_note: "The admin confirms the order in the bot chat (@YuanSwapbot) after checking CNY stock — do not pay any DZD before payment details appear there.",
+      pay_details_title: "Payment details — replaced with the real values when the admin has them ready",
+      pay_details_usd_flag: "— the USD rail is pending the admin's confirmation.",
+      pay_details_hint: "Do not send any amount before the admin confirms the order and the real payment details appear in the bot.",
       receipt_share: "Share receipt",
       market_title: "P2P Market — buy & sell CNY",
       market_buy: "Buy CNY", market_sell: "Sell CNY",
@@ -297,7 +346,7 @@
       market_note: "Always sorted by price. The company ad is pinned on top and clearly labelled. The market starts empty, honestly — only real ads appear here.",
       market_create: "Post an ad",
       market_empty: "No ads yet — be the first to post an ad in the market.",
-      market_escrow: "Escrow: the buyer sends DZD to Saif's account (BaridiMob/CCP) — never to the seller directly. Released after CNY arrival is confirmed, or automatically after 2 hours with no dispute.",
+      market_escrow: "Escrow: the buyer sends DZD to the admin's account (BaridiMob/CCP) — never to the seller directly. Released after CNY arrival is confirmed, or automatically after 2 hours with no dispute.",
       create_title: "Create a P2P ad", create_sell: "I sell CNY", create_buy: "I buy CNY",
       create_price: "Price (DZD / ¥1)", create_amount: "Available amount (¥)",
       create_min: "Minimum per trade (¥)", create_max: "Maximum per trade (¥)",
@@ -308,10 +357,10 @@
       agents_title: "Referrals & agents", agents_code: "My personal code", agents_copy: "Copy referral link",
       agents_code_hint: "Open the app from inside Telegram to see your referral code.",
       agents_stats: "My referrals (real numbers only)", agents_invited: "Invited", agents_active: "Completed first order", agents_earned: "Reward due",
-      agents_levels: "Levels: referrer 100 DZD/active invitee · active (10 invitees) 150 DZD + 0.1% for 90 days · agent (50 invitees + Saif's approval) 0.3% volume + 200 DZD/active.",
+      agents_levels: "Levels: every referral = one free ¥1 trial order (worth 40 DZD) · active (10 invitees) 150 DZD + 0.1% for 90 days · agent (50 invitees + the admin's approval) 0.3% volume + 200 DZD/active.",
       agents_board: "Leaderboard (weekly)",
       agents_board_empty: "No leaders yet — only real numbers from the ledger are shown here. No fictional leaders.",
-      agents_apply: "Apply as an agent", agents_apply_text: "Marketing agents (people & companies) bring users for commission. Saif approves each agent individually.",
+      agents_apply: "Apply as an agent", agents_apply_text: "Marketing agents (people & companies) bring users for commission. The admin approves each agent individually.",
       agents_apply_btn: "Apply as an agent",
       agents_rules: "Agent rules: no false promises («earn», «100% guaranteed»), no random mass messages, no impersonating the company. One proven violation = commission stopped + agency cancelled.",
       feed_title: "Feed — public orders", feed_card: "Daily price card — shareable",
@@ -320,13 +369,150 @@
       feed_empty: "No public orders yet — orders appear here only with their owner's explicit consent (first name + first initial only). Be the first.",
       feed_receipts: "Public receipt log",
       feed_receipts_empty: "Sequential order numbers (YS-0001…) with status and amount — no names. No orders yet.",
-      footer_1: "Run by Saif Farah — Algeria | @Saif_Farah_bot",
+      footer_1: "Run by the admin — Algeria",
       footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp",
+    },
+    fr: {
+      nav_home: "Accueil", nav_market: "Marché", nav_topup: "Recharger", nav_orders: "Mes commandes",
+      nav_agents: "Agents", nav_more: "Plus",
+      nav_feed: "Fil", nav_create: "Publier une annonce", nav_close: "Fermer",
+      brand_sub: "Marché du yuan P2P · Algérie",
+      real_note: "Version réelle — vos commandes vont directement à l'admin ; le paiement se fait en DZD réel (BaridiMob/CCP) ou en USD (USDT TRC20), et les CNY arrivent sur le compte de réception que vous choisissez (Alipay / WeChat Pay / banque chinoise).",
+      ticker_company: "Société", ticker_p2p: "Meilleur P2P", ticker_ref: "Référence",
+      ticker_src: "relevé de prix réel",
+      mq_1: "¥1 = 40,50 DZD · Taux de la société",
+      mq_2: "Meilleur P2P : 40,20 DZD/¥",
+      mq_3: "Référence : 39,35–40,68",
+      mq_4: "Commande d'essai gratuite ¥1 — chaque parrainage = ¥1 gratuit",
+      mq_5: "Payez en DZD via BaridiMob / CCP — recevez des CNY sur Alipay, WeChat Pay ou une banque chinoise",
+      mq_6: "Séquestre : vos DZD restent chez l'admin jusqu'à l'arrivée des CNY",
+      hero_label: "Taux du jour — ¥1 =", hero_cur: "DZD", hero_sub: "Société · prix bloqué 30 min · annulation gratuite avant paiement",
+      cta_topup: "Recharger en CNY", cta_market: "Marché P2P",
+      trial_title: "Commande d'essai gratuite ¥1 — chaque parrainage = ¥1",
+      trial_text: "Essayez le service sans risque : chaque parrainage réussi vous donne une commande d'essai de ¥1, entièrement gratuite (valeur 40 DZD) — sans limite, plus vous invitez, plus vous gagnez. L'admin prend en charge le coût à titre d'offre de lancement.",
+      trial_cta: "Commencer votre commande d'essai",
+      trial_credits: "Vous avez {n} commandes d'essai gratuites ¥1 — commencez votre commande.",
+      trial_no_credits: "Aucune commande d'essai pour l'instant — invitez un ami via votre lien : chaque parrainage = une commande d'essai gratuite ¥1 (valeur 40 DZD).",
+      trial_how: "Comment en gagner ? Chaque personne qui s'inscrit via votre lien = une commande d'essai gratuite ¥1 pour vous (valeur 40 DZD) — sans limite, sans condition de paiement.",
+      trial_share_ref: "Partager le lien de parrainage",
+      trial_share_site: "Partager le lien du site",
+      trial_refs: "Parrainages réussis : {n} · commandes d'essai gratuites : {r}",
+      trial_shared: "Lien partagé — merci de faire connaître YuanSwap !",
+      trial_share_no_code: "Ouvrez l'application depuis Telegram pour voir votre lien de parrainage — ou partagez le lien du site.",
+      wallet_referral: "Votre solde d'essai : {r} × ¥1 gratuit (valeur {v} DZD) — 40 DZD par parrainage",
+      invite_title: "Invitez vos amis",
+      invite_text: "Chaque ami qui s'inscrit via votre lien = une commande d'essai gratuite ¥1 pour vous (valeur 40 DZD) — sans limite. Partagez votre lien partout.",
+      invite_share: "Partager le lien d'invitation",
+      invite_ideas_title: "Idées faciles de promotion",
+      invite_idea_1: "Partagez votre lien avec votre famille et vos amis sur Telegram et WhatsApp.",
+      invite_idea_2: "Publiez la carte de prix du jour depuis l'onglet Fil — le taux attire l'attention.",
+      invite_idea_3: "Chaque parrainage réussi apparaît immédiatement dans votre solde d'essai — suivez vos progrès ici.",
+      footer_promo: "Partagez YuanSwap avec vos amis — chaque parrainage = une commande d'essai gratuite ¥1 (valeur 40 DZD).",
+      wallet_title: "Mon portefeuille", wallet_hint: "Vos soldes ici sont à 0 jusqu'à votre première commande terminée — les CNY vont directement sur le compte de réception que vous choisissez (Alipay / WeChat Pay / banque chinoise), et aucun DZD n'est conservé ici.",
+      wallet_received: "CNY reçus jusqu'à présent : ", wallet_orders: "Commandes terminées : ",
+      counters_title: "Le marché en ce moment", counter_orders: "Commandes terminées", counter_volume: "CNY transférés", counter_time: "Exécution moyenne",
+      counters_best_buy: "Meilleur achat P2P", counters_best_sell: "Meilleure vente P2P",
+      counters_hint: "0 commande terminée — soyez le premier. Aucun chiffre inventé, jamais.",
+      escrow_title: "Séquestre — dit en entier",
+      escrow_text: "Séquestre : L'admin (Algérie) conserve le montant en DZD sur son compte jusqu'à confirmation de l'arrivée des CNY. Ce n'est pas une banque, pas une société agréée, pas un séquestre neutre au sens juridique — une personne connue, joignable et responsable.",
+      faq_title: "FAQ",
+      faq_q1: "Comment fonctionne la recharge directe ?", faq_a1: "Vous passez la commande, choisissez un moyen de réception (Alipay, WeChat Pay ou banque chinoise) et une devise de paiement (DZD ou USD), l'admin l'accepte après avoir confirmé le stock de CNY, vous payez (BaridiMob/CCP pour le DZD, USDT TRC20 pour l'USD) et téléversez la preuve de paiement, et les CNY arrivent sur le compte de réception que vous avez choisi en Algérie. Aucun minimum ; max ¥5 000 par commande.",
+      faq_q2: "Qui gère YuanSwap ici ?", faq_a2: "Géré par l'admin depuis l'Algérie — recharges directes et marché P2P. Support : écrivez à l'admin dans le bot.",
+      faq_q3: "L'argent ici est-il réel ?", faq_a3: "Oui — c'est la version réelle : les commandes vont à l'admin, le paiement se fait en DZD réel (ou en USD via USDT TRC20), et les CNY arrivent vraiment sur le compte de réception que vous avez choisi. N'envoyez jamais d'argent avant que l'admin ait accepté la commande et que les coordonnées de paiement apparaissent dans le bot.",
+      faq_q4: "Quelles sont les limites de commande ?", faq_a4: "Aucun minimum — commandez n'importe quel montant. Max ¥5 000 par commande (≈ 200 000 DZD) et 200 000 DZD par jour. Nouveaux utilisateurs : ¥2 000 par commande jusqu'à 3 échanges terminés.",
+      faq_q5: "Qu'est-ce que la commande d'essai gratuite ¥1 ?", faq_a5: "Avec chaque parrainage réussi, vous gagnez une commande d'essai de ¥1, entièrement gratuite (valeur 40 DZD) — sans limite et sans condition de paiement. Partagez votre lien de parrainage ; quand quelqu'un s'inscrit via ce lien, une commande d'essai gratuite ¥1 est ajoutée à votre solde. Si votre commande dépasse ¥1, vous ne payez que la différence au prix normal. L'admin prend en charge le coût à titre d'offre de lancement.",
+      scam_title: "Centre anti-arnaque",
+      scam_1: "Nous ne vous demanderons jamais votre mot de passe Alipay, un code de vérification ou une phrase de récupération.",
+      scam_2: "Ne payez jamais le vendeur directement — les DZD vont uniquement au compte séquestre (l'admin).",
+      scam_3: "Vérifiez toujours que le bot est exactement @YuanSwapbot.",
+      scam_4: "Il n'y a ni « frais de déblocage » ni « second paiement » — toute demande de ce type est une arnaque.",
+      scam_5: "Quelque chose vous semble suspect ? Contactez l'admin dans le bot.",
+      topup_title: "Recharge directe — payez en DZD ou en USD, recevez des CNY",
+      topup_sub: "Trois étapes seulement — sans complication, payez en DZD via BaridiMob ou CCP.",
+      step_1: "Montant", step_2: "Moyen de réception", step_3: "Paiement",
+      next_hint: "Et ensuite ? Saisissez le montant → choisissez où arrivent les CNY → envoyez la commande, l'admin l'accepte, vous payez en DZD, et les CNY arrivent.",
+      tier_small: "Moins de ¥1 000", tier_hint: "Le prix change automatiquement selon le montant. Chaque parrainage = une commande d'essai gratuite ¥1 (valeur 40 DZD).",
+      tier_tag_1: "Débutant", tier_tag_2: "Le plus populaire", tier_tag_3: "Meilleur taux",
+      pay_currency_label: "Devise de paiement — comment payez-vous ?",
+      pay_dzd: "DZD — BaridiMob / CCP", pay_usd: "USD — USDT (TRC20)",
+      usd_rail_note: "Le moyen de paiement en USD attend la confirmation de l'admin — l'option par défaut est l'USDT (TRC20), adresse XXXX jusqu'à confirmation par l'admin. Taux USD de référence : 1 USD = 6,67 CNY (relevé du 2026-12-05) — L'admin fixe le taux final lors de l'acceptation de la commande.",
+      conv_from: "Vous payez", conv_to: "Vous recevez",
+      conv_pay_hint: "Saisissez le montant — ou choisissez un montant rapide ci-dessous",
+      conv_receive_on: "sur", conv_rate: "Taux :", conv_fee: "0 DZD de frais",
+      conv_lock: "Taux bloqué 30 min", conv_free_tag: "Commande d'essai gratuite ¥1",
+      quick_dzd: "Montants rapides en DZD", quick_cny: "Montants rapides en CNY",
+      dir_cny: "Saisir en CNY", dir_pay: "Saisir en DZD", dir_pay_usd: "Saisir en USD",
+      rail_label: "Moyen de réception — où arrivent les CNY ?",
+      rail_alipay: "Alipay", rail_wechat: "WeChat Pay", rail_bank: "Banque chinoise",
+      rail_alipay_sub: "Compte Alipay", rail_wechat_sub: "Compte WeChat", rail_bank_sub: "Compte bancaire",
+      topup_amount: "Montant en CNY (¥)", topup_alipay: "Compte Alipay destinataire (ID ou téléphone)",
+      topup_name: "Nom réel sur le compte Alipay", topup_calc: "Aperçu du prix",
+      topup_wechat: "Compte WeChat Pay destinataire (ID WeChat ou téléphone)",
+      topup_wechat_name: "Nom réel sur le compte WeChat",
+      topup_bank_name: "Nom légal du titulaire du compte bancaire",
+      topup_bank_account: "Numéro de compte bancaire",
+      topup_bank_bank: "Nom de la banque",
+      topup_bank_swift: "SWIFT / BIC",
+      topup_bank_cnaps: "CNAPS (code de compensation chinois)",
+      topup_start: "Envoyer la commande à l'admin",
+      qr_dest_label: "Ou fournissez votre compte par code QR",
+      qr_dest_hint: "Scannez le QR de votre compte avec l'appareil photo ou téléversez sa photo — nous l'envoyons avec la commande pour que l'admin le lise lors de la confirmation.",
+      qr_scan: "Scanner le QR", qr_upload: "Téléverser la photo du QR",
+      qr_attached: "Votre code QR est joint",
+      pay_method_label: "Comment payer en DZD — choisissez votre moyen",
+      pay_method_baridimob_hint: "Envoyez depuis l'app BaridiMob",
+      pay_method_ccp_hint: "Envoyez depuis l'app CCP",
+      pay_method_qr: "Scanner le QR",
+      pay_method_qr_hint: "Scannez le code de paiement avec votre appareil photo",
+      qr_placeholder_badge: "Code provisoire — bientôt disponible",
+      qr_placeholder_text: "Ce code est affiché uniquement et ne se scanne pas. L'admin ajoutera ici son vrai QR BaridiMob / CCP — scannez-le depuis l'app BaridiMob ou CCP pour payer directement.",
+      pay_baridimob_line: "Numéro BaridiMob :", pay_ccp_line: "CCP RIP :",
+      pc_title: "Carte de prix transparente", pc_rate: "Taux", pc_pay: "Vous payez", pc_receive: "Vous recevez",
+      pc_tier: "Catégorie", pc_pay_via: "Paiement", pc_fee: "Frais", pc_margin: "Marge de la société",
+      pc_note: "Taux bloqué 30 min · annulation gratuite avant paiement · ou payez en scannant le QR à l'étape du paiement",
+      track_title: "Suivi de commande",
+      track_note: "L'admin confirme la commande dans le bot (@YuanSwapbot) après avoir vérifié le stock de CNY — ne payez aucun DZD avant que les coordonnées de paiement y apparaissent.",
+      pay_details_title: "Coordonnées de paiement — remplacées par les vraies valeurs quand l'admin les aura prêtes",
+      pay_details_usd_flag: "— le moyen de paiement en USD attend la confirmation de l'admin.",
+      pay_details_hint: "N'envoyez aucun montant avant que l'admin confirme la commande et que les vraies coordonnées de paiement apparaissent dans le bot.",
+      receipt_share: "Partager le reçu",
+      market_title: "Marché P2P — acheter et vendre des CNY",
+      market_buy: "Acheter des CNY", market_sell: "Vendre des CNY",
+      filter_cheapest: "Moins cher d'abord", filter_verified: "Vérifiés seulement", filter_all: "Tous",
+      market_note: "Toujours trié par prix. L'annonce de la société est épinglée en haut et clairement étiquetée. Le marché commence vide, honnêtement — seules les annonces réelles y apparaissent.",
+      market_create: "Publier une annonce",
+      market_empty: "Aucune annonce pour l'instant — soyez le premier à publier une annonce sur le marché.",
+      market_escrow: "Séquestre : l'acheteur envoie les DZD au compte de l'admin (BaridiMob/CCP) — jamais directement au vendeur. Libéré après confirmation de l'arrivée des CNY, ou automatiquement après 2 heures sans litige.",
+      create_title: "Créer une annonce P2P", create_sell: "Je vends des CNY", create_buy: "J'achète des CNY",
+      create_price: "Prix (DZD / ¥1)", create_amount: "Montant disponible (¥)",
+      create_min: "Minimum par échange (¥)", create_max: "Maximum par échange (¥)",
+      create_ref: "Référence du jour : Société 40,50 · fourchette Binance P2P 39,35–40,68 · frais du preneur 0,5 % (50–500 DZD), donneur 0 %.",
+      create_publish: "Publier mon annonce",
+      orders_title: "Mes commandes", orders_all: "Toutes", orders_active: "Actives", orders_done: "Terminées",
+      orders_empty: "Aucune commande pour l'instant — commandez depuis l'onglet Recharge ou Marché. Vos vraies commandes apparaissent ici avec le suivi.",
+      agents_title: "Parrainage et agents", agents_code: "Mon code personnel", agents_copy: "Copier le lien de parrainage",
+      agents_code_hint: "Ouvrez l'application depuis Telegram pour voir votre code de parrainage.",
+      agents_stats: "Mes parrainages (chiffres réels uniquement)", agents_invited: "Invités", agents_active: "Première commande terminée", agents_earned: "Récompense due",
+      agents_levels: "Niveaux : chaque parrainage = une commande d'essai gratuite ¥1 (valeur 40 DZD) · actif (10 invités) 150 DZD + 0,1 % pendant 90 jours · agent (50 invités + approbation de l'admin) 0,3 % du volume + 200 DZD/actif.",
+      agents_board: "Classement (hebdomadaire)",
+      agents_board_empty: "Aucun leader pour l'instant — seuls les chiffres réels du registre sont affichés ici. Aucun leader fictif.",
+      agents_apply: "Postuler comme agent", agents_apply_text: "Les agents marketing (personnes et entreprises) amènent des utilisateurs contre commission. L'admin approuve chaque agent individuellement.",
+      agents_apply_btn: "Postuler comme agent",
+      agents_rules: "Règles des agents : pas de fausses promesses (« gagnez », « 100 % garanti »), pas de messages de masse aléatoires, pas d'usurpation de la société. Une violation prouvée = commission arrêtée + agence annulée.",
+      feed_title: "Fil — commandes publiques", feed_card: "Carte de prix du jour — partageable",
+      feed_share: "Partager la carte du jour",
+      feed_list: "Fil des commandes publiques",
+      feed_empty: "Aucune commande publique pour l'instant — les commandes n'apparaissent ici qu'avec le consentement explicite de leur propriétaire (prénom + première initiale uniquement). Soyez le premier.",
+      feed_receipts: "Registre public des reçus",
+      feed_receipts_empty: "Numéros de commande séquentiels (YS-0001…) avec statut et montant — sans noms. Aucune commande pour l'instant.",
+      footer_1: "Géré par l'admin — Algérie",
+      footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp",
     },
   };
   var lang = "ar";
 
   function t(key) { return (STRINGS[lang] && STRINGS[lang][key]) || STRINGS.ar[key] || key; }
+  function L(a, e, f) { return lang === "ar" ? a : lang === "fr" ? (f == null ? e : f) : e; } // trilingual inline string (ar, en, fr)
   function applyLang() {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
@@ -334,16 +520,16 @@
       var key = el.getAttribute("data-i18n");
       if (STRINGS[lang][key] != null) el.textContent = STRINGS[lang][key];
     });
-    $("langLabel").textContent = lang === "ar" ? "EN" : "عربي";
+    $("langLabel").textContent = lang === "ar" ? "EN" : lang === "en" ? "FR" : "عربي";
     updatePayDirLabel();
-    renderTrial();
+    renderPromo();
     renderMarket();
     renderOrders();
     renderWallet();
     previewTopup();
   }
   $("langToggle").addEventListener("click", function () {
-    lang = lang === "ar" ? "en" : "ar";
+    lang = lang === "ar" ? "en" : lang === "en" ? "fr" : "ar"; // AR → EN → FR → AR
     applyLang();
     haptic("select");
   });
@@ -357,10 +543,16 @@
   function takerFee(dzd) {
     return Math.min(TAKER_FEE_MAX, Math.max(TAKER_FEE_MIN, Math.round(dzd * TAKER_FEE_RATE)));
   }
-  function isTrialFree(cny) {
+  // Repeatable promo (corrected 2026-12-06): each referral earns ONE free ¥1
+  // order (worth 40 DZD). Credits = referrals − trial orders already used.
+  // No one-ever limit, no payment condition to activate.
+  function trialCredits() {
     var s = loadStore();
-    return !s.trialUsed && cny > 0 && cny <= TRIAL_MAX_CNY;
+    return Math.max(0, (s.referrals || 0) - (s.trialOrdersUsed || 0));
   }
+  function isTrialFree(cny) { return trialCredits() > 0 && cny > 0; }
+  function referralCount() { return loadStore().referrals || 0; }
+  function consumeTrialCredit() { var s = loadStore(); s.trialOrdersUsed = (s.trialOrdersUsed || 0) + 1; saveStore(s); }
 
   /* ---------- real store (localStorage, this device only) ---------- */
   function loadStore() {
@@ -377,7 +569,6 @@
       return o;
     }); saveStore(s);
   }
-  function markTrialUsed() { var s = loadStore(); s.trialUsed = true; saveStore(s); }
   function completedCount() {
     return getOrders().filter(function (o) { return o.status === "completed"; }).length;
   }
@@ -408,7 +599,7 @@
       setTimeout(renderMarket, 120);
     }
     if (name === "order") renderOrders();
-    if (name === "home") { renderWallet(); renderTrial(); }
+    if (name === "home") { renderWallet(); renderPromo(); }
     haptic("select");
     window.scrollTo(0, 0);
   }
@@ -426,12 +617,56 @@
   $("moreClose").addEventListener("click", closeMore);
   $("moreScrim").addEventListener("click", closeMore);
 
-  /* ---------- trial banner + real wallet (0 until you trade) ---------- */
-  function renderTrial() {
-    var used = !!loadStore().trialUsed;
-    $("trialStatus").textContent = used ? t("trial_used") : t("trial_available");
-    $("trialBanner").style.opacity = used ? "0.65" : "1";
+  /* ---------- ¥1 trial promo (repeatable) + referrals: each = 1 free ¥1 ---------- */
+  function renderReferrals() {
+    var n = referralCount(), credits = trialCredits(), earned = credits * REFERRAL_REWARD_DZD;
+    if ($("refInvited")) $("refInvited").textContent = String(n);
+    if ($("refEarned")) $("refEarned").textContent = fmtInt(earned) + " " + L("دج", "DZD", "DZD");
+    var wl = $("walletReferralLine");
+    if (wl) wl.textContent = t("wallet_referral").replace("{r}", String(credits)).replace("{v}", fmtInt(earned));
   }
+  function renderPromo() {
+    var credits = trialCredits();
+    var statusText = t(credits > 0 ? "trial_credits" : "trial_no_credits").replace("{n}", String(credits));
+    ["trialStatus", "marketTrialStatus"].forEach(function (id) { var el = $(id); if (el) el.textContent = statusText; });
+    ["trialCtaBtn", "marketTrialCtaBtn"].forEach(function (id) { var el = $(id); if (el) el.disabled = credits === 0; });
+    var refs = t("trial_refs").replace("{n}", String(referralCount())).replace("{r}", String(credits));
+    ["trialRefCount", "marketRefCount"].forEach(function (id) { var el = $(id); if (el) el.textContent = refs; });
+    renderReferrals();
+  }
+  function siteLink() { return SITE_URL; }
+  function referralLink() { return refCode ? "t.me/YuanSwapbot?start=" + refCode : SITE_URL; }
+  function openShareSheet(link, text) {
+    if (tg && tg.openTelegramLink) {
+      try { tg.openTelegramLink("https://t.me/share/url?url=" + encodeURIComponent(link) + "&text=" + encodeURIComponent(text)); return true; } catch (e) { /* fall through to copy */ }
+    }
+    return false;
+  }
+  function shareReferralLink(outEl) {
+    // Referral path: each new user who joins via the link earns the
+    // referrer one free ¥1 order (confirmed by the bot — the Mini App
+    // cannot see joins by itself; credits appear once the bot confirms).
+    if (!refCode && outEl) outEl.textContent = t("trial_share_no_code");
+    if (!openShareSheet(referralLink(), t("trial_share_ref"))) shareText(referralLink(), outEl);
+    haptic("select");
+  }
+  function shareSiteLink(outEl) {
+    // Self-promotion share: spreads the app. It grants no credits —
+    // credits come only from real referrals joining via your link.
+    if (!openShareSheet(siteLink(), t("trial_share_site"))) shareText(siteLink(), null);
+    if (outEl) outEl.textContent = t("trial_shared");
+    haptic("select");
+  }
+  [["trialShareRefBtn", "trialShareResult", "ref"], ["marketShareRefBtn", "marketShareResult", "ref"],
+   ["trialShareSiteBtn", "trialShareResult", "site"], ["marketShareSiteBtn", "marketShareResult", "site"],
+   ["inviteShareRefBtn", "inviteShareResult", "ref"], ["inviteShareSiteBtn", "inviteShareResult", "site"]].forEach(function (cfg) {
+    var btn = $(cfg[0]);
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      if (cfg[2] === "ref") shareReferralLink($(cfg[1]));
+      else shareSiteLink($(cfg[1]));
+    });
+  });
   function renderWallet() {
     var orders = getOrders();
     var completed = orders.filter(function (o) { return o.status === "completed"; });
@@ -575,9 +810,13 @@
       }
     }
     var trial = isTrialFree(cny);
-    if (trial) pay = 0;
+    var trialFreeCny = trial ? Math.min(cny, TRIAL_MAX_CNY) : 0; // ¥1 free: pay only for the rest
+    if (trial) {
+      if (payCurrency === "USD") pay = Math.round(((cny - trialFreeCny) / USD_CNY_RATE) * 100) / 100;
+      else pay = Math.round((cny - trialFreeCny) * rate * 100) / 100;
+    }
     var dzdEquiv = Math.round(cny * rate * 100) / 100; // daily-limit check, both currencies
-    return { valid: true, cny: cny, pay: pay, rate: rate, tierName: tierName, trial: trial, dzdEquiv: dzdEquiv };
+    return { valid: true, cny: cny, pay: pay, rate: rate, tierName: tierName, trial: trial, trialFreeCny: trialFreeCny, dzdEquiv: dzdEquiv };
   }
   function previewTopup() {
     var amount = parseFloat($("topupCny").value);
@@ -597,6 +836,7 @@
     });
     var payLabel = payCurrency === "USD" ? "USD" : (lang === "ar" ? "دج" : "DZD");
     recvEl.textContent = fmt(c.cny);
+    flashDigits(recvEl); // v3: 150ms digit flash on live recalc — no spinner between keystroke and result
     if (dir === "CNY") {
       payLine.innerHTML = (c.trial ? '<span class="free-tag">' + esc(t("conv_free_tag")) + "</span> " : "") +
         (lang === "ar" ? "ستدفع ≈ " : "You pay ≈ ") +
@@ -752,7 +992,7 @@
     var payLabel = payCurrency === "USD" ? "USD (USDT TRC20)" : (lang === "ar" ? "دج" : "DZD");
     var rateLine = payCurrency === "USD"
       ? "1 USD = " + USD_CNY_RATE + " CNY" +
-        (USD_RATE_CONFIRMED ? "" : (lang === "ar" ? " (مرجعي — يثبّته سيف)" : " (reference — Saif fixes it)")) +
+        (USD_RATE_CONFIRMED ? "" : (lang === "ar" ? " (مرجعي — يثبّته admin)" : " (reference — the admin fixes it)")) +
         " · " + (lang === "ar" ? "مرجع الدينار: " : "DZD ref: ") + c.rate.toFixed(2) + " " + (lang === "ar" ? "دج / ¥1" : "DZD / ¥1")
       : c.rate.toFixed(2) + " " + (lang === "ar" ? "دج / ¥1" : "DZD / ¥1");
     lastTopup = { cny: c.cny, dzd: c.dzdEquiv, pay: c.pay, payCurrency: payCurrency, rate: c.rate, tier: c.tierName, trial: c.trial, rail: payoutRail };
@@ -801,7 +1041,7 @@
     var payLabel = pay.currency === "USD" ? "USD (USDT TRC20)" : (lang === "ar" ? "دج" : "DZD");
     var rateLine = pay.currency === "USD"
       ? (lang === "ar" ? "السعر: 1 USD = " : "Rate: 1 USD = ") + (o.usdRate || USD_CNY_RATE) + " CNY" +
-        (o.usdRateConfirmed ? "" : (lang === "ar" ? " (مرجعي — يثبّته سيف)" : " (reference — Saif fixes it)")) +
+        (o.usdRateConfirmed ? "" : (lang === "ar" ? " (مرجعي — يثبّته admin)" : " (reference — the admin fixes it)")) +
         " · " + o.rate + " " + (lang === "ar" ? "دج/¥1 مرجع" : "DZD/¥1 ref")
       : (lang === "ar" ? "السعر: " : "Price: ") + o.rate + " " + (lang === "ar" ? "دج/¥1" : "DZD/¥1");
     var recipientLine = o.recipient
@@ -811,10 +1051,10 @@
       (lang === "ar" ? "رقم الطلب: " : "Order: ") + o.id + "\n" +
       (lang === "ar" ? "النوع: " : "Type: ") + o.kind + "\n" +
       (lang === "ar" ? "المبلغ: " : "Amount: ") + "¥" + fmt(o.cny) + " ← " + fmt(pay.amount) + " " + payLabel +
-      (o.trial ? (lang === "ar" ? " (طلب مجاني)" : " (free first order)") : "") + "\n" +
+      (o.trial ? " (" + L("طلب تجريبي ¥1 مجاني", "free ¥1 trial order", "commande d'essai gratuite ¥1") + ")" : "") + "\n" +
       rateLine + " — " + o.tier + recipientLine + "\n" +
       (lang === "ar" ? "الحالة: " : "Status: ") + o.status + "\n" +
-      (lang === "ar" ? "سيف فرح — الجزائر | @YuanSwapbot" : "Saif Farah — Algeria | @YuanSwapbot");
+      L("admin — الجزائر | @YuanSwapbot", "the admin — Algeria | @YuanSwapbot", "l'admin — Algérie | @YuanSwapbot");
   }
 
   $("startTopupBtn").addEventListener("click", function () {
@@ -845,21 +1085,21 @@
       usdRateConfirmed: USD_RATE_CONFIRMED,
       status: "pending-accept", stages: stages, done: 1,
     };
-    if (lastTopup.trial) markTrialUsed();
+    if (lastTopup.trial) consumeTrialCredit();
     addOrder(order);
     $("topupTrack").classList.remove("hidden");
     var pay = orderPayAmount(order);
     var payLabel = pay.currency === "USD" ? "USD" : "دج";
     $("topupOrderId").textContent = order.id + " — ¥" + fmt(order.cny) + " ← " + fmt(pay.amount) + " " + payLabel +
       " · " + railLabel(rail) +
-      (order.trial ? (lang === "ar" ? " — أول طلب مجاني" : " — free first order") : "");
+      (order.trial ? " — " + L("طلب تجريبي ¥1", "¥1 trial order", "commande d'essai ¥1") : "");
     renderStages($("topupStages"), stages, 1);
     var rc = $("topupReceipt"); rc.classList.remove("hidden");
     rc.textContent = receiptText(order);
     $("shareReceiptBtn").classList.remove("hidden");
     $("shareReceiptBtn").onclick = function () { shareText(receiptText(order), $("shareResult")); };
     document.querySelectorAll("#topupStepper .step").forEach(function (s) { s.classList.add("active"); });
-    renderWallet(); renderTrial();
+    renderWallet(); renderPromo();
     haptic("impact");
   });
 
@@ -904,14 +1144,14 @@
     var depth = Math.min(100, Math.round((ad.amount || 0) / MAX_ORDER_CNY * 100));
     div.style.setProperty("--depth", depth + "%");
     var badges = "";
-    if (isCompany) badges += '<span class="badge company">' + svgIcon("building", "ic-xs") + (lang === "ar" ? "الشركة — سيف" : "Company — Saif") + "</span>";
+    if (isCompany) badges += '<span class="badge company">' + svgIcon("building", "ic-xs") + L("الشركة — admin", "Company — admin", "Société — admin") + "</span>";
     if (ad.verified) badges += '<span class="badge verified">' + svgIcon("check", "ic-xs") + (lang === "ar" ? "موثّق" : "Verified") + "</span>";
     if (isCompany && !available) badges += '<span class="badge unavailable">' + (lang === "ar" ? "غير متوفر حالياً" : "Currently unavailable") + "</span>";
     var stockLine = "";
     if (isCompany) {
       stockLine = COMPANY_STOCK_CNY != null
         ? " · " + (lang === "ar" ? "المخزون اليوم: ¥" : "Today's stock: ¥") + fmtInt(COMPANY_STOCK_CNY)
-        : " · " + (lang === "ar" ? "المخزون: غير متوفر حالياً — يُحدَّث من سيف" : "Stock: currently unavailable — updated by Saif");
+        : " · " + L("المخزون: غير متوفر حالياً — يُحدَّث من admin", "Stock: currently unavailable — updated by the admin", "Stock : indisponible pour l'instant — mis à jour par l'admin");
     }
     var feeNote = "";
     if (!isCompany) {
@@ -944,7 +1184,7 @@
   }
 
   function renderMarket() {
-    var company = { seller: lang === "ar" ? "الشركة (سيف)" : "Company (Saif)", price: TIER_MID, amount: COMPANY_STOCK_CNY || 0, min: 10, max: MAX_ORDER_CNY, rating: 0, trades: 0, verified: true };
+    var company = { seller: L("الشركة (admin)", "Company (admin)", "Société (admin)"), price: TIER_MID, amount: COMPANY_STOCK_CNY || 0, min: 10, max: MAX_ORDER_CNY, rating: 0, trades: 0, verified: true };
     var box = $("companyAd");
     box.innerHTML = "";
     box.appendChild(adCard(company, true));
@@ -1025,7 +1265,7 @@
   });
 
   function statusText(status) {
-    if (status === "pending-accept") return lang === "ar" ? "بانتظار قبول سيف" : "Pending Saif's acceptance";
+    if (status === "pending-accept") return L("بانتظار قبول admin", "Pending the admin's acceptance", "En attente de l'acceptation de l'admin");
     if (status === "active") return lang === "ar" ? "نشط — بانتظار التأكيد" : "Active — awaiting confirmation";
     if (status === "dispute") return lang === "ar" ? "نزاع مفتوح" : "Dispute open";
     return lang === "ar" ? "مكتمل" : "Completed";
@@ -1043,6 +1283,7 @@
     ul.innerHTML = "";
     list.slice().reverse().forEach(function (o) {
       var li = document.createElement("li");
+      if (o.id === justCompletedId && o.status === "completed") { li.classList.add("just-completed"); justCompletedId = null; }
       var statusClass = o.status === "completed" ? "completed" : o.status === "dispute" ? "dispute" : "active";
       var pay = orderPayAmount(o);
       var payLabel = pay.currency === "USD" ? "USD (USDT TRC20)" : (lang === "ar" ? "دج" : "DZD");
@@ -1053,7 +1294,7 @@
         "<b>" + esc(o.id) + "</b> — " + esc(o.kind) + "<br>" +
         "¥" + fmt(o.cny) + " ← " + fmt(pay.amount) + " " + esc(payLabel) +
         (o.fee ? " + " + fmt(o.fee) + " " + (lang === "ar" ? "دج رسم" : "DZD fee") : "") +
-        (o.trial ? (lang === "ar" ? " — أول طلب مجاني" : " — free first order") : "") +
+        (o.trial ? " — " + L("طلب تجريبي ¥1", "¥1 trial order", "commande d'essai ¥1") : "") +
         " · " + o.rate + " " + (lang === "ar" ? "دج/¥" : "DZD/¥") + railLine + "<br>" +
         '<span class="order-status ' + statusClass + '"><span class="dot"></span>' + esc(statusText(o.status)) + "</span>";
       if (o.stages) {
@@ -1092,6 +1333,7 @@
         confirmBtn.className = "btn-confirm";
         confirmBtn.textContent = lang === "ar" ? "أكّد وصول اليوان" : "Confirm CNY received";
         confirmBtn.addEventListener("click", function () {
+          justCompletedId = o.id; // v3: success pop on the row that just completed
           updateOrder(o.id, { status: "completed", done: 6 });
           renderOrders(); renderWallet();
           haptic("success");
@@ -1138,8 +1380,8 @@
   });
   $("applyAgentBtn").addEventListener("click", function () {
     $("applyResult").textContent = lang === "ar"
-      ? "استلمنا طلبك كوكيل — سيف يوافق على كل وكيل فردياً قبل التفعيل، وسيتواصل معك في البوت."
-      : "Agent application received — Saif approves each agent individually before activation and will contact you in the bot.";
+      ? "استلمنا طلبك كوكيل — admin يوافق على كل وكيل فردياً قبل التفعيل، وسيتواصل معك في البوت."
+      : "Agent application received — the admin approves each agent individually before activation and will contact you in the bot.";
     haptic("success");
   });
 
@@ -1148,11 +1390,115 @@
     shareText($("dailyCard").textContent, $("shareDailyResult"));
   });
 
+  /* ---------- v3 motion: marquee, hero 3D tilt + parallax, reveal ----------
+     Research §11: 120–200ms, transform + opacity only, ≤10 concurrent
+     animations, 100ms tap acknowledgement, marquee = one cheap translateX
+     loop paused when hidden / reduced-motion / touch-hold, low-end degrade. */
+  var prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var isLowEnd = (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
+    (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
+  if (isLowEnd) document.body.classList.add("low-end");
+
+  function flashDigits(el) { // 150ms digit flash on live converter recalc
+    if (!el || prefersReducedMotion) return;
+    el.classList.remove("digit-flash");
+    void el.offsetWidth;
+    el.classList.add("digit-flash");
+  }
+  function initMarquee() {
+    var track = $("marqueeTrack");
+    if (!track) return;
+    var group = track.querySelector(".marquee-group");
+    if (!group || track.children.length > 1) return;
+    var clone = group.cloneNode(true);
+    clone.setAttribute("aria-hidden", "true");
+    track.appendChild(clone);
+    document.addEventListener("visibilitychange", function () {
+      track.style.animationPlayState = document.hidden ? "paused" : "";
+    });
+  }
+  function initHeroTilt() {
+    var hero = document.querySelector(".hero");
+    if (!hero || prefersReducedMotion || isLowEnd) return;
+    if (!window.matchMedia || !window.matchMedia("(pointer: fine)").matches) return; // touch: tilt off, coins still float
+    var raf = null;
+    hero.addEventListener("pointermove", function (e) {
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = null;
+        var r = hero.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        hero.style.setProperty("--ry", (px * 7).toFixed(2) + "deg");
+        hero.style.setProperty("--rx", (-py * 6).toFixed(2) + "deg");
+      });
+    });
+    hero.addEventListener("pointerleave", function () {
+      hero.style.setProperty("--rx", "0deg");
+      hero.style.setProperty("--ry", "0deg");
+    });
+  }
+  function initHeroParallax() {
+    var coins = document.querySelector(".hero-coins");
+    if (!coins || prefersReducedMotion || isLowEnd) return;
+    var ticking = false;
+    window.addEventListener("scroll", function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        var y = Math.max(-60, Math.min(60, window.scrollY || 0));
+        coins.style.transform = "translateY(" + (y * 0.12).toFixed(1) + "px)";
+      });
+    }, { passive: true });
+  }
+  function initReveal() {
+    var els = document.querySelectorAll("#tab-home .card, #tab-topup .convert, #tab-market .card");
+    if (!els.length) return;
+    if (prefersReducedMotion || isLowEnd || !("IntersectionObserver" in window)) {
+      els.forEach(function (el) { el.classList.add("in"); });
+      return;
+    }
+    els.forEach(function (el) { el.classList.add("reveal"); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.08 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+  function initSheetSwipe() {
+    // More sheet: 200–300ms slide-up (CSS) + swipe-down to dismiss, RTL-aware.
+    var sheet = $("moreSheet");
+    if (!sheet || !("ontouchstart" in window)) return;
+    var startY = null, dy = 0;
+    sheet.addEventListener("touchstart", function (e) {
+      startY = e.touches[0].clientY; dy = 0;
+      sheet.classList.add("dragging");
+    }, { passive: true });
+    sheet.addEventListener("touchmove", function (e) {
+      if (startY == null) return;
+      dy = Math.max(0, e.touches[0].clientY - startY);
+      sheet.style.transform = "translate(-50%, " + dy + "px)";
+    }, { passive: true });
+    sheet.addEventListener("touchend", function () {
+      sheet.classList.remove("dragging");
+      sheet.style.transform = "";
+      if (dy > 80) closeMore();
+      startY = null; dy = 0;
+    });
+  }
+
   /* ---------- init ---------- */
   placeInput(); // dir defaults to CNY: the amount input starts in the receive tile
   renderWallet();
-  renderTrial();
+  renderPromo();
   renderMarket();
   renderOrders();
+  initMarquee();
+  initHeroTilt();
+  initHeroParallax();
+  initReveal();
+  initSheetSwipe();
   applyLang();
 })();

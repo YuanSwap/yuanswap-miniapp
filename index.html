@@ -71,6 +71,20 @@
     <span class="ticker-date">2026-12-05 · <span data-i18n="ticker_src">لقطة أسعار حقيقية</span></span>
   </div>
 
+  <!-- ===== MOVING MARQUEE (v3) — rates & announcements strip, pauses on touch ===== -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <div class="marquee-group">
+        <span class="mq-item" data-i18n="mq_1">¥1 = 40.50 دج · سعر الشركة</span><span class="mq-sep">◆</span>
+        <span class="mq-item" data-i18n="mq_2">أفضل P2P: 40.20 دج/¥</span><span class="mq-sep">◆</span>
+        <span class="mq-item" data-i18n="mq_3">المرجع: 39.35–40.68</span><span class="mq-sep">◆</span>
+        <span class="mq-item" data-i18n="mq_4">طلب تجريبي مجاني ¥1 — كل إحالة = ¥1 مجاني</span><span class="mq-sep">◆</span>
+        <span class="mq-item" data-i18n="mq_5">ادفع بالدينار عبر BaridiMob / CCP — واستلم اليوان على Alipay أو WeChat Pay أو بنك صيني</span><span class="mq-sep">◆</span>
+        <span class="mq-item" data-i18n="mq_6">الضمان: الدينار عند admin حتى وصول اليوان</span><span class="mq-sep">◆</span>
+      </div>
+    </div>
+  </div>
+
   <header>
     <div class="brand-row">
       <div class="brand-lockup">
@@ -82,27 +96,42 @@
       </div>
       <button id="langToggle" class="lang-btn" type="button"><svg class="ic"><use href="#i-globe"/></svg><span id="langLabel">EN</span></button>
     </div>
-    <p class="real-note"><svg class="ic"><use href="#i-shield"/></svg><span data-i18n="real_note">نسخة حقيقية — طلباتك تصل إلى سيف مباشرة، والدفع دينار حقيقي (BaridiMob/CCP) أو دولار (USDT TRC20)، واليوان يصل إلى حساب الاستلام الذي تختاره (Alipay / WeChat Pay / بنك صيني).</span></p>
+    <p class="real-note"><svg class="ic"><use href="#i-shield"/></svg><span data-i18n="real_note">نسخة حقيقية — طلباتك تصل إلى admin مباشرة، والدفع دينار حقيقي (BaridiMob/CCP) أو دولار (USDT TRC20)، واليوان يصل إلى حساب الاستلام الذي تختاره (Alipay / WeChat Pay / بنك صيني).</span></p>
   </header>
 
   <!-- ===== HOME ===== -->
   <section id="tab-home" class="tab active">
     <div class="hero">
-      <div class="hero-label"><svg class="ic ic-sm"><use href="#i-trend"/></svg><span data-i18n="hero_label">سعر اليوم — ¥1 =</span></div>
+      <div class="hero-label"><span class="live-dot" aria-hidden="true"></span><svg class="ic ic-sm"><use href="#i-trend"/></svg><span data-i18n="hero_label">سعر اليوم — ¥1 =</span></div>
       <div class="hero-value">40.50 <small data-i18n="hero_cur">دج</small></div>
       <div class="hero-sub"><svg class="ic"><use href="#i-lock"/></svg><span data-i18n="hero_sub">الشركة · سعر مثبّت 30 دقيقة · إلغاء مجاني قبل الدفع</span></div>
       <div class="hero-cta">
         <button class="btn-buy" data-goto="topup"><svg class="ic ic-sm"><use href="#i-swap"/></svg><span data-i18n="cta_topup">اشحن يوان</span></button>
         <button class="btn-sell" data-goto="market"><svg class="ic ic-sm"><use href="#i-users"/></svg><span data-i18n="cta_market">سوق P2P</span></button>
       </div>
+      <!-- v3: floating 3D coins + scroll parallax (decorative, behind the text) -->
+      <div class="hero-coins" aria-hidden="true">
+        <span class="coin coin-a" data-depth="22">¥</span>
+        <span class="coin coin-b" data-depth="34">دج</span>
+        <span class="coin coin-c" data-depth="14">¥</span>
+      </div>
     </div>
 
-    <!-- FREE FIRST ORDER banner -->
+    <!-- FREE ¥1 TRIAL ORDER banner (repeatable: each referral = one free ¥1 order) -->
     <div class="card trial-card" id="trialBanner">
-      <h3><svg class="ic"><use href="#i-gift"/></svg><span data-i18n="trial_title">أول طلب حتى ¥50 مجاناً — مرة واحدة</span></h3>
-      <div class="gift-row"><span class="gift-amount">¥50</span><span class="hint" data-i18n="trial_text">جرّب الخدمة بلا مخاطرة: أول طلب لك حتى ¥50 مجاني تماماً، مرة واحدة لكل مستخدم. سيف يتحمّل التكلفة كعرض تعريفي.</span></div>
-      <button class="primary" data-goto="topup"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="trial_cta">ابدأ طلبك المجاني</span></button>
-      <p class="hint" id="trialStatus" data-i18n="trial_available">أول طلب مجاني متاح لك — لم تستعمله بعد.</p>
+      <h3><svg class="ic"><use href="#i-gift"/></svg><span data-i18n="trial_title">طلب تجريبي مجاني ¥1 — كل إحالة = ¥1</span></h3>
+      <div class="gift-row"><span class="gift-amount">¥1</span><span class="hint" data-i18n="trial_text">جرّب الخدمة بلا مخاطرة: كل إحالة ناجحة تمنحك طلباً تجريبياً ¥1 مجانياً (بقيمة 40 دج) — بلا حد، وكلما دعوت أكثر حصلت على أكثر. admin يتحمّل التكلفة كعرض تعريفي.</span></div>
+      <p class="hint" id="trialStatus" data-i18n="trial_no_credits">لا طلبات تجريبية بعد — ادعُ صديقاً عبر رابطك: كل إحالة = طلب تجريبي ¥1 مجاني (بقيمة 40 دج).</p>
+      <div class="trial-gate" id="trialGate">
+        <p class="hint" data-i18n="trial_how">كيف تحصل عليه؟ كل شخص ينضم عبر رابطك = طلب تجريبي ¥1 مجاني لك (بقيمة 40 دج) — بلا حد وبلا شروط دفع.</p>
+        <div class="trial-share-row">
+          <button type="button" class="primary-qr" id="trialShareRefBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="trial_share_ref">شارك رابط الإحالة</span></button>
+          <button type="button" id="trialShareSiteBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="trial_share_site">شارك رابط الموقع</span></button>
+        </div>
+        <p class="hint" id="trialRefCount"></p>
+        <p class="hint" id="trialShareResult"></p>
+      </div>
+      <button class="primary" id="trialCtaBtn" data-goto="topup"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="trial_cta">ابدأ طلبك التجريبي</span></button>
     </div>
 
     <!-- Wallet -->
@@ -118,6 +147,7 @@
           <span><span data-i18n="wallet_received">يوان مستلم حتى الآن: </span><b id="walletReceived">¥0</b></span>
           <span><span data-i18n="wallet_orders">طلبات مكتملة: </span><b id="walletOrders">0</b></span>
         </div>
+        <p class="hint" id="walletReferralLine"></p>
       </div>
     </div>
 
@@ -135,23 +165,23 @@
 
     <div class="card">
       <h3><svg class="ic"><use href="#i-shield"/></svg><span data-i18n="escrow_title">الضمان — يُقال نصاً</span></h3>
-      <p data-i18n="escrow_text">الضمان: سيف فرح (الجزائر) يحمل مبلغ الدينار في حسابه حتى تأكيد وصول اليوان. ليس بنكاً ولا شركة مرخّصة ولا وسيطاً محايداً بالمعنى القانوني — بل شخص معلوم يمكن الوصول إليه ومحاسبته.</p>
+      <p data-i18n="escrow_text">الضمان: admin (الجزائر) يحمل مبلغ الدينار في حسابه حتى تأكيد وصول اليوان. ليس بنكاً ولا شركة مرخّصة ولا وسيطاً محايداً بالمعنى القانوني — بل شخص معلوم يمكن الوصول إليه ومحاسبته.</p>
     </div>
 
     <div class="card">
       <h3><svg class="ic"><use href="#i-help"/></svg><span data-i18n="faq_title">الأسئلة الشائعة</span></h3>
-      <details><summary><span data-i18n="faq_q1">كيف يعمل الشحن المباشر؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a1">تطلب المبلغ وتختار قناة الاستلام (Alipay أو WeChat Pay أو بنك صيني) وعملة الدفع (دينار أو دولار)، يقبل سيف الطلب بعد تأكيد مخزون اليوان، تدفع (BaridiMob/CCP للدينار، USDT TRC20 للدولار) وترفع إثبات الدفع، فيصل اليوان إلى حساب الاستلام الذي اخترته في الجزائر. بلا حد أدنى، والحد الأقصى ¥5,000 للطلب الواحد.</p></details>
-      <details><summary><span data-i18n="faq_q2">من يدير YuanSwap هنا؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a2">يديره سيف فرح من الجزائر — شحن مباشر وسوق P2P. للدعم: @Saif_Farah_bot.</p></details>
-      <details><summary><span data-i18n="faq_q3">هل المال هنا حقيقي؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a3">نعم — هذه نسخة حقيقية: الطلبات تصل إلى سيف، والدفع دينار حقيقي (أو دولار USDT TRC20)، واليوان يصل إلى حساب الاستلام الذي اخترته فعلاً. لا ترسل مالاً إلا بعد قبول سيف للطلب وظهور بيانات الدفع في البوت.</p></details>
+      <details><summary><span data-i18n="faq_q1">كيف يعمل الشحن المباشر؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a1">تطلب المبلغ وتختار قناة الاستلام (Alipay أو WeChat Pay أو بنك صيني) وعملة الدفع (دينار أو دولار)، يقبل admin الطلب بعد تأكيد مخزون اليوان، تدفع (BaridiMob/CCP للدينار، USDT TRC20 للدولار) وترفع إثبات الدفع، فيصل اليوان إلى حساب الاستلام الذي اخترته في الجزائر. بلا حد أدنى، والحد الأقصى ¥5,000 للطلب الواحد.</p></details>
+      <details><summary><span data-i18n="faq_q2">من يدير YuanSwap هنا؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a2">يديره admin من الجزائر — شحن مباشر وسوق P2P. للدعم: راسل admin عبر البوت.</p></details>
+      <details><summary><span data-i18n="faq_q3">هل المال هنا حقيقي؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a3">نعم — هذه نسخة حقيقية: الطلبات تصل إلى admin، والدفع دينار حقيقي (أو دولار USDT TRC20)، واليوان يصل إلى حساب الاستلام الذي اخترته فعلاً. لا ترسل مالاً إلا بعد قبول admin للطلب وظهور بيانات الدفع في البوت.</p></details>
       <details><summary><span data-i18n="faq_q4">ما هي حدود الطلب؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a4">بلا حد أدنى — اطلب بأي مبلغ. الحد الأقصى ¥5,000 للطلب (≈ 200,000 دج) و200,000 دج في اليوم. المستخدم الجديد: ¥2,000 للطلب حتى 3 صفقات مكتملة.</p></details>
-      <details><summary><span data-i18n="faq_q5">ما هو أول طلب مجاني؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a5">أول طلب لك حتى ¥50 مجاني تماماً — مرة واحدة لكل مستخدم. إن كان طلبك أكبر من ¥50، تدفع الفرق فقط بالسعر العادي. سيف يتحمّل التكلفة كعرض تعريفي.</p></details>
+      <details><summary><span data-i18n="faq_q5">ما هو الطلب التجريبي المجاني ¥1؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a5">مع كل إحالة ناجحة تحصل على طلب تجريبي ¥1 مجاني (بقيمة 40 دج) — بلا حد وبلا شروط دفع. شارك رابط الإحالة الخاص بك؛ عندما ينضم شخص عبر رابطك يُضاف طلب تجريبي ¥1 مجاني إلى رصيدك. إن كان طلبك أكبر من ¥1، تدفع الفرق فقط بالسعر العادي. admin يتحمّل التكلفة كعرض تعريفي.</p></details>
       <h4><svg class="ic"><use href="#i-shield"/></svg><span data-i18n="scam_title">مركز مكافحة الاحتيال</span></h4>
       <ul>
         <li data-i18n="scam_1">لن نطلب منك أبداً كلمة سر Alipay أو رمز تحقق أو عبارة استرداد.</li>
-        <li data-i18n="scam_2">لا تدفع أبداً للبائع مباشرة — الدينار يذهب لحساب الضمان (سيف) فقط.</li>
+        <li data-i18n="scam_2">لا تدفع أبداً للبائع مباشرة — الدينار يذهب لحساب الضمان (admin) فقط.</li>
         <li data-i18n="scam_3">تأكد دائماً أن البوت هو @YuanSwapbot بالضبط.</li>
         <li data-i18n="scam_4">لا توجد «رسوم تحرير» ولا «دفعة ثانية» — أي طلب كهذا احتيال.</li>
-        <li data-i18n="scam_5">شككت في شيء؟ تواصل مع سيف: @Saif_Farah_bot</li>
+        <li data-i18n="scam_5">شككت في شيء؟ تواصل مع admin في البوت.</li>
       </ul>
     </div>
   </section>
@@ -167,7 +197,7 @@
       <div class="step" data-step="2"><span class="step-dot">2</span><span class="step-label" data-i18n="step_2">قناة الاستلام</span></div>
       <div class="step" data-step="3"><span class="step-dot">3</span><span class="step-label" data-i18n="step_3">الدفع</span></div>
     </div>
-    <div class="next-hint"><svg class="ic"><use href="#i-send"/></svg><span data-i18n="next_hint">ماذا بعد؟ تكتب المبلغ ← تختار أين يصلك اليوان ← ترسل الطلب، سيف يقبله، تدفع بالدينار، ويصلك اليوان.</span></div>
+    <div class="next-hint"><svg class="ic"><use href="#i-send"/></svg><span data-i18n="next_hint">ماذا بعد؟ تكتب المبلغ ← تختار أين يصلك اليوان ← ترسل الطلب، يقبله admin، تدفع بالدينار، ويصلك اليوان.</span></div>
 
     <!-- Tiers -->
     <div class="tier-table">
@@ -175,7 +205,7 @@
       <div class="tier active" data-tier="40.50" data-amount="1000"><span>¥1,000 – ¥4,999</span><b>40.50</b><span class="tier-tag" data-i18n="tier_tag_2">الأكثر شيوعاً</span></div>
       <div class="tier" data-tier="40.30" data-amount="5000"><span>¥5,000+</span><b>40.30</b><span class="tier-tag" data-i18n="tier_tag_3">أفضل سعر</span></div>
     </div>
-    <p class="hint" data-i18n="tier_hint">السعر يتغيّر تلقائياً حسب المبلغ. أول طلب حتى ¥50 مجاني — مرة واحدة.</p>
+    <p class="hint" data-i18n="tier_hint">السعر يتغيّر تلقائياً حسب المبلغ. كل إحالة = طلب تجريبي ¥1 مجاني (بقيمة 40 دج).</p>
 
     <!-- Pay currency -->
     <p class="field-label"><svg class="ic ic-sm"><use href="#i-wallet"/></svg><span data-i18n="pay_currency_label">عملة الدفع — بأي عملة تدفع؟</span></p>
@@ -183,7 +213,7 @@
       <button data-pay="DZD" class="pay-cur active"><svg class="ic"><use href="#i-note"/></svg><span data-i18n="pay_dzd">دينار DZD — BaridiMob / CCP</span></button>
       <button data-pay="USD" class="pay-cur"><svg class="ic"><use href="#i-dollar"/></svg><span data-i18n="pay_usd">دولار USD — USDT (TRC20)</span></button>
     </div>
-    <p class="hint" id="usdRailNote" data-i18n="usd_rail_note">مسار الدولار قيد التأكيد من سيف — الخيار الافتراضي USDT (TRC20)، والعنوان XXXX حتى يؤكده سيف. سعر الدولار المرجعي: 1 USD = ‏6.67 CNY (لقطة 2026-12-05) — السعر النهائي يثبّته سيف عند قبول الطلب.</p>
+    <p class="hint" id="usdRailNote" data-i18n="usd_rail_note">مسار الدولار قيد التأكيد من admin — الخيار الافتراضي USDT (TRC20)، والعنوان XXXX حتى يؤكده admin. سعر الدولار المرجعي: 1 USD = ‏6.67 CNY (لقطة 2026-12-05) — السعر النهائي يثبّته admin عند قبول الطلب.</p>
 
     <!-- ===== CONVERT WIDGET (centrepiece) ===== -->
     <div class="convert">
@@ -258,7 +288,7 @@
       </label>
       <div class="qr-dest">
         <p class="qr-dest-title"><svg class="ic ic-sm"><use href="#i-scan"/></svg><span data-i18n="qr_dest_label">أو قدّم حسابك برمز QR</span></p>
-        <p data-i18n="qr_dest_hint">امسح رمز Alipay الخاص بك بالكاميرا أو ارفع صورته — نرسله مع الطلب ليقرأه سيف عند التأكيد.</p>
+        <p data-i18n="qr_dest_hint">امسح رمز Alipay الخاص بك بالكاميرا أو ارفع صورته — نرسله مع الطلب ليقرأه admin عند التأكيد.</p>
         <div class="qr-dest-actions">
           <button type="button" class="primary-qr" id="alipayScanBtn"><svg class="ic ic-sm"><use href="#i-scan"/></svg><span data-i18n="qr_scan">امسح رمز QR</span></button>
           <button type="button" id="alipayUploadBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="qr_upload">ارفع صورة الرمز</span></button>
@@ -282,7 +312,7 @@
       </label>
       <div class="qr-dest">
         <p class="qr-dest-title"><svg class="ic ic-sm"><use href="#i-scan"/></svg><span data-i18n="qr_dest_label">أو قدّم حسابك برمز QR</span></p>
-        <p data-i18n="qr_dest_hint">امسح رمز WeChat Pay الخاص بك بالكاميرا أو ارفع صورته — نرسله مع الطلب ليقرأه سيف عند التأكيد.</p>
+        <p data-i18n="qr_dest_hint">امسح رمز WeChat Pay الخاص بك بالكاميرا أو ارفع صورته — نرسله مع الطلب ليقرأه admin عند التأكيد.</p>
         <div class="qr-dest-actions">
           <button type="button" class="primary-qr" id="wechatScanBtn"><svg class="ic ic-sm"><use href="#i-scan"/></svg><span data-i18n="qr_scan">امسح رمز QR</span></button>
           <button type="button" id="wechatUploadBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="qr_upload">ارفع صورة الرمز</span></button>
@@ -317,14 +347,14 @@
 
     <button id="calcTopupBtn" class="primary"><svg class="ic ic-sm"><use href="#i-chart"/></svg><span data-i18n="topup_calc">اعرض السعر</span></button>
     <div id="topupCard" class="price-card hidden"></div>
-    <button id="startTopupBtn" class="primary hidden"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="topup_start">أرسل الطلب إلى سيف</span></button>
+    <button id="startTopupBtn" class="primary hidden"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="topup_start">أرسل الطلب إلى admin</span></button>
 
     <!-- Real order tracking -->
     <div id="topupTrack" class="hidden">
       <h3 class="section-title" style="display:flex;align-items:center;gap:7px"><svg class="ic" style="color:var(--yellow)"><use href="#i-box"/></svg><span data-i18n="track_title">تتبّع الطلب</span></h3>
       <p id="topupOrderId" class="num" style="font-size:13px"></p>
       <ol id="topupStages" class="stages"></ol>
-      <p class="hint" data-i18n="track_note">سيف يؤكد الطلب في محادثة البوت (@YuanSwapbot) بعد التحقق من مخزون اليوان — لا تدفع أي دينار قبل ظهور بيانات الدفع هناك.</p>
+      <p class="hint" data-i18n="track_note">يؤكد admin الطلب في محادثة البوت (@YuanSwapbot) بعد التحقق من مخزون اليوان — لا تدفع أي دينار قبل ظهور بيانات الدفع هناك.</p>
 
       <!-- Payment methods: BaridiMob / CCP / QR -->
       <p class="field-label"><svg class="ic ic-sm"><use href="#i-card"/></svg><span data-i18n="pay_method_label">طريقة الدفع بالدينار — اختر كيف تدفع</span></p>
@@ -336,28 +366,28 @@
 
       <div class="pay-panel" id="payPanel-baridimob">
         <div class="card pay-details">
-          <h4><svg class="ic"><use href="#i-note"/></svg><span data-i18n="pay_details_title">بيانات الدفع — تُستبدل بالقيم الحقيقية عندما يجهّزها سيف</span></h4>
+          <h4><svg class="ic"><use href="#i-note"/></svg><span data-i18n="pay_details_title">بيانات الدفع — تُستبدل بالقيم الحقيقية عندما يجهّزها admin</span></h4>
           <p><span data-i18n="pay_baridimob_line">رقم BaridiMob:</span> <b>XXXX</b></p>
-          <p class="hint" data-i18n="pay_details_hint">لا ترسل أي مبلغ قبل أن يؤكد سيف الطلب وتظهر بيانات الدفع الحقيقية في البوت.</p>
+          <p class="hint" data-i18n="pay_details_hint">لا ترسل أي مبلغ قبل أن يؤكد admin الطلب وتظهر بيانات الدفع الحقيقية في البوت.</p>
         </div>
       </div>
       <div class="pay-panel hidden" id="payPanel-ccp">
         <div class="card pay-details">
-          <h4><svg class="ic"><use href="#i-note"/></svg><span data-i18n="pay_details_title">بيانات الدفع — تُستبدل بالقيم الحقيقية عندما يجهّزها سيف</span></h4>
+          <h4><svg class="ic"><use href="#i-note"/></svg><span data-i18n="pay_details_title">بيانات الدفع — تُستبدل بالقيم الحقيقية عندما يجهّزها admin</span></h4>
           <p><span data-i18n="pay_ccp_line">CCP RIP:</span> <b>XXXX</b></p>
-          <p class="hint" data-i18n="pay_details_hint">لا ترسل أي مبلغ قبل أن يؤكد سيف الطلب وتظهر بيانات الدفع الحقيقية في البوت.</p>
+          <p class="hint" data-i18n="pay_details_hint">لا ترسل أي مبلغ قبل أن يؤكد admin الطلب وتظهر بيانات الدفع الحقيقية في البوت.</p>
         </div>
       </div>
       <div class="pay-panel hidden" id="payPanel-qr">
         <div class="qr-card">
           <svg class="qr-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 330" role="img" aria-label="QR placeholder"><rect width="330" height="330" fill="#ffffff"/><rect x="40" y="40" width="10" height="10" fill="#111111"/><rect x="50" y="40" width="10" height="10" fill="#111111"/><rect x="60" y="40" width="10" height="10" fill="#111111"/><rect x="70" y="40" width="10" height="10" fill="#111111"/><rect x="80" y="40" width="10" height="10" fill="#111111"/><rect x="90" y="40" width="10" height="10" fill="#111111"/><rect x="100" y="40" width="10" height="10" fill="#111111"/><rect x="140" y="40" width="10" height="10" fill="#111111"/><rect x="170" y="40" width="10" height="10" fill="#111111"/><rect x="200" y="40" width="10" height="10" fill="#111111"/><rect x="220" y="40" width="10" height="10" fill="#111111"/><rect x="230" y="40" width="10" height="10" fill="#111111"/><rect x="240" y="40" width="10" height="10" fill="#111111"/><rect x="250" y="40" width="10" height="10" fill="#111111"/><rect x="260" y="40" width="10" height="10" fill="#111111"/><rect x="270" y="40" width="10" height="10" fill="#111111"/><rect x="280" y="40" width="10" height="10" fill="#111111"/><rect x="40" y="50" width="10" height="10" fill="#111111"/><rect x="100" y="50" width="10" height="10" fill="#111111"/><rect x="130" y="50" width="10" height="10" fill="#111111"/><rect x="160" y="50" width="10" height="10" fill="#111111"/><rect x="180" y="50" width="10" height="10" fill="#111111"/><rect x="200" y="50" width="10" height="10" fill="#111111"/><rect x="220" y="50" width="10" height="10" fill="#111111"/><rect x="280" y="50" width="10" height="10" fill="#111111"/><rect x="40" y="60" width="10" height="10" fill="#111111"/><rect x="60" y="60" width="10" height="10" fill="#111111"/><rect x="70" y="60" width="10" height="10" fill="#111111"/><rect x="80" y="60" width="10" height="10" fill="#111111"/><rect x="100" y="60" width="10" height="10" fill="#111111"/><rect x="130" y="60" width="10" height="10" fill="#111111"/><rect x="190" y="60" width="10" height="10" fill="#111111"/><rect x="200" y="60" width="10" height="10" fill="#111111"/><rect x="220" y="60" width="10" height="10" fill="#111111"/><rect x="240" y="60" width="10" height="10" fill="#111111"/><rect x="250" y="60" width="10" height="10" fill="#111111"/><rect x="260" y="60" width="10" height="10" fill="#111111"/><rect x="280" y="60" width="10" height="10" fill="#111111"/><rect x="40" y="70" width="10" height="10" fill="#111111"/><rect x="60" y="70" width="10" height="10" fill="#111111"/><rect x="70" y="70" width="10" height="10" fill="#111111"/><rect x="80" y="70" width="10" height="10" fill="#111111"/><rect x="100" y="70" width="10" height="10" fill="#111111"/><rect x="140" y="70" width="10" height="10" fill="#111111"/><rect x="160" y="70" width="10" height="10" fill="#111111"/><rect x="180" y="70" width="10" height="10" fill="#111111"/><rect x="190" y="70" width="10" height="10" fill="#111111"/><rect x="220" y="70" width="10" height="10" fill="#111111"/><rect x="240" y="70" width="10" height="10" fill="#111111"/><rect x="250" y="70" width="10" height="10" fill="#111111"/><rect x="260" y="70" width="10" height="10" fill="#111111"/><rect x="280" y="70" width="10" height="10" fill="#111111"/><rect x="40" y="80" width="10" height="10" fill="#111111"/><rect x="60" y="80" width="10" height="10" fill="#111111"/><rect x="70" y="80" width="10" height="10" fill="#111111"/><rect x="80" y="80" width="10" height="10" fill="#111111"/><rect x="100" y="80" width="10" height="10" fill="#111111"/><rect x="140" y="80" width="10" height="10" fill="#111111"/><rect x="150" y="80" width="10" height="10" fill="#111111"/><rect x="170" y="80" width="10" height="10" fill="#111111"/><rect x="220" y="80" width="10" height="10" fill="#111111"/><rect x="240" y="80" width="10" height="10" fill="#111111"/><rect x="250" y="80" width="10" height="10" fill="#111111"/><rect x="260" y="80" width="10" height="10" fill="#111111"/><rect x="280" y="80" width="10" height="10" fill="#111111"/><rect x="40" y="90" width="10" height="10" fill="#111111"/><rect x="100" y="90" width="10" height="10" fill="#111111"/><rect x="130" y="90" width="10" height="10" fill="#111111"/><rect x="140" y="90" width="10" height="10" fill="#111111"/><rect x="180" y="90" width="10" height="10" fill="#111111"/><rect x="220" y="90" width="10" height="10" fill="#111111"/><rect x="280" y="90" width="10" height="10" fill="#111111"/><rect x="40" y="100" width="10" height="10" fill="#111111"/><rect x="50" y="100" width="10" height="10" fill="#111111"/><rect x="60" y="100" width="10" height="10" fill="#111111"/><rect x="70" y="100" width="10" height="10" fill="#111111"/><rect x="80" y="100" width="10" height="10" fill="#111111"/><rect x="90" y="100" width="10" height="10" fill="#111111"/><rect x="100" y="100" width="10" height="10" fill="#111111"/><rect x="120" y="100" width="10" height="10" fill="#111111"/><rect x="140" y="100" width="10" height="10" fill="#111111"/><rect x="160" y="100" width="10" height="10" fill="#111111"/><rect x="180" y="100" width="10" height="10" fill="#111111"/><rect x="200" y="100" width="10" height="10" fill="#111111"/><rect x="220" y="100" width="10" height="10" fill="#111111"/><rect x="230" y="100" width="10" height="10" fill="#111111"/><rect x="240" y="100" width="10" height="10" fill="#111111"/><rect x="250" y="100" width="10" height="10" fill="#111111"/><rect x="260" y="100" width="10" height="10" fill="#111111"/><rect x="270" y="100" width="10" height="10" fill="#111111"/><rect x="280" y="100" width="10" height="10" fill="#111111"/><rect x="160" y="110" width="10" height="10" fill="#111111"/><rect x="170" y="110" width="10" height="10" fill="#111111"/><rect x="100" y="120" width="10" height="10" fill="#111111"/><rect x="130" y="120" width="10" height="10" fill="#111111"/><rect x="140" y="120" width="10" height="10" fill="#111111"/><rect x="160" y="120" width="10" height="10" fill="#111111"/><rect x="180" y="120" width="10" height="10" fill="#111111"/><rect x="40" y="130" width="10" height="10" fill="#111111"/><rect x="50" y="130" width="10" height="10" fill="#111111"/><rect x="60" y="130" width="10" height="10" fill="#111111"/><rect x="120" y="130" width="10" height="10" fill="#111111"/><rect x="130" y="130" width="10" height="10" fill="#111111"/><rect x="170" y="130" width="10" height="10" fill="#111111"/><rect x="180" y="130" width="10" height="10" fill="#111111"/><rect x="190" y="130" width="10" height="10" fill="#111111"/><rect x="240" y="130" width="10" height="10" fill="#111111"/><rect x="250" y="130" width="10" height="10" fill="#111111"/><rect x="260" y="130" width="10" height="10" fill="#111111"/><rect x="270" y="130" width="10" height="10" fill="#111111"/><rect x="60" y="140" width="10" height="10" fill="#111111"/><rect x="100" y="140" width="10" height="10" fill="#111111"/><rect x="110" y="140" width="10" height="10" fill="#111111"/><rect x="140" y="140" width="10" height="10" fill="#111111"/><rect x="160" y="140" width="10" height="10" fill="#111111"/><rect x="180" y="140" width="10" height="10" fill="#111111"/><rect x="220" y="140" width="10" height="10" fill="#111111"/><rect x="260" y="140" width="10" height="10" fill="#111111"/><rect x="60" y="150" width="10" height="10" fill="#111111"/><rect x="70" y="150" width="10" height="10" fill="#111111"/><rect x="130" y="150" width="10" height="10" fill="#111111"/><rect x="140" y="150" width="10" height="10" fill="#111111"/><rect x="200" y="150" width="10" height="10" fill="#111111"/><rect x="220" y="150" width="10" height="10" fill="#111111"/><rect x="230" y="150" width="10" height="10" fill="#111111"/><rect x="250" y="150" width="10" height="10" fill="#111111"/><rect x="260" y="150" width="10" height="10" fill="#111111"/><rect x="270" y="150" width="10" height="10" fill="#111111"/><rect x="280" y="150" width="10" height="10" fill="#111111"/><rect x="50" y="160" width="10" height="10" fill="#111111"/><rect x="60" y="160" width="10" height="10" fill="#111111"/><rect x="90" y="160" width="10" height="10" fill="#111111"/><rect x="100" y="160" width="10" height="10" fill="#111111"/><rect x="120" y="160" width="10" height="10" fill="#111111"/><rect x="160" y="160" width="10" height="10" fill="#111111"/><rect x="170" y="160" width="10" height="10" fill="#111111"/><rect x="180" y="160" width="10" height="10" fill="#111111"/><rect x="200" y="160" width="10" height="10" fill="#111111"/><rect x="220" y="160" width="10" height="10" fill="#111111"/><rect x="250" y="160" width="10" height="10" fill="#111111"/><rect x="80" y="170" width="10" height="10" fill="#111111"/><rect x="110" y="170" width="10" height="10" fill="#111111"/><rect x="130" y="170" width="10" height="10" fill="#111111"/><rect x="150" y="170" width="10" height="10" fill="#111111"/><rect x="160" y="170" width="10" height="10" fill="#111111"/><rect x="190" y="170" width="10" height="10" fill="#111111"/><rect x="220" y="170" width="10" height="10" fill="#111111"/><rect x="240" y="170" width="10" height="10" fill="#111111"/><rect x="260" y="170" width="10" height="10" fill="#111111"/><rect x="270" y="170" width="10" height="10" fill="#111111"/><rect x="60" y="180" width="10" height="10" fill="#111111"/><rect x="70" y="180" width="10" height="10" fill="#111111"/><rect x="80" y="180" width="10" height="10" fill="#111111"/><rect x="90" y="180" width="10" height="10" fill="#111111"/><rect x="100" y="180" width="10" height="10" fill="#111111"/><rect x="130" y="180" width="10" height="10" fill="#111111"/><rect x="150" y="180" width="10" height="10" fill="#111111"/><rect x="160" y="180" width="10" height="10" fill="#111111"/><rect x="170" y="180" width="10" height="10" fill="#111111"/><rect x="190" y="180" width="10" height="10" fill="#111111"/><rect x="50" y="190" width="10" height="10" fill="#111111"/><rect x="60" y="190" width="10" height="10" fill="#111111"/><rect x="70" y="190" width="10" height="10" fill="#111111"/><rect x="80" y="190" width="10" height="10" fill="#111111"/><rect x="110" y="190" width="10" height="10" fill="#111111"/><rect x="160" y="190" width="10" height="10" fill="#111111"/><rect x="180" y="190" width="10" height="10" fill="#111111"/><rect x="190" y="190" width="10" height="10" fill="#111111"/><rect x="200" y="190" width="10" height="10" fill="#111111"/><rect x="230" y="190" width="10" height="10" fill="#111111"/><rect x="240" y="190" width="10" height="10" fill="#111111"/><rect x="260" y="190" width="10" height="10" fill="#111111"/><rect x="50" y="200" width="10" height="10" fill="#111111"/><rect x="60" y="200" width="10" height="10" fill="#111111"/><rect x="80" y="200" width="10" height="10" fill="#111111"/><rect x="100" y="200" width="10" height="10" fill="#111111"/><rect x="140" y="200" width="10" height="10" fill="#111111"/><rect x="160" y="200" width="10" height="10" fill="#111111"/><rect x="180" y="200" width="10" height="10" fill="#111111"/><rect x="190" y="200" width="10" height="10" fill="#111111"/><rect x="280" y="200" width="10" height="10" fill="#111111"/><rect x="130" y="210" width="10" height="10" fill="#111111"/><rect x="160" y="210" width="10" height="10" fill="#111111"/><rect x="210" y="210" width="10" height="10" fill="#111111"/><rect x="220" y="210" width="10" height="10" fill="#111111"/><rect x="280" y="210" width="10" height="10" fill="#111111"/><rect x="40" y="220" width="10" height="10" fill="#111111"/><rect x="50" y="220" width="10" height="10" fill="#111111"/><rect x="60" y="220" width="10" height="10" fill="#111111"/><rect x="70" y="220" width="10" height="10" fill="#111111"/><rect x="80" y="220" width="10" height="10" fill="#111111"/><rect x="90" y="220" width="10" height="10" fill="#111111"/><rect x="100" y="220" width="10" height="10" fill="#111111"/><rect x="130" y="220" width="10" height="10" fill="#111111"/><rect x="160" y="220" width="10" height="10" fill="#111111"/><rect x="170" y="220" width="10" height="10" fill="#111111"/><rect x="190" y="220" width="10" height="10" fill="#111111"/><rect x="220" y="220" width="10" height="10" fill="#111111"/><rect x="230" y="220" width="10" height="10" fill="#111111"/><rect x="260" y="220" width="10" height="10" fill="#111111"/><rect x="280" y="220" width="10" height="10" fill="#111111"/><rect x="40" y="230" width="10" height="10" fill="#111111"/><rect x="100" y="230" width="10" height="10" fill="#111111"/><rect x="130" y="230" width="10" height="10" fill="#111111"/><rect x="150" y="230" width="10" height="10" fill="#111111"/><rect x="170" y="230" width="10" height="10" fill="#111111"/><rect x="190" y="230" width="10" height="10" fill="#111111"/><rect x="210" y="230" width="10" height="10" fill="#111111"/><rect x="250" y="230" width="10" height="10" fill="#111111"/><rect x="280" y="230" width="10" height="10" fill="#111111"/><rect x="40" y="240" width="10" height="10" fill="#111111"/><rect x="60" y="240" width="10" height="10" fill="#111111"/><rect x="70" y="240" width="10" height="10" fill="#111111"/><rect x="80" y="240" width="10" height="10" fill="#111111"/><rect x="100" y="240" width="10" height="10" fill="#111111"/><rect x="140" y="240" width="10" height="10" fill="#111111"/><rect x="170" y="240" width="10" height="10" fill="#111111"/><rect x="210" y="240" width="10" height="10" fill="#111111"/><rect x="220" y="240" width="10" height="10" fill="#111111"/><rect x="240" y="240" width="10" height="10" fill="#111111"/><rect x="40" y="250" width="10" height="10" fill="#111111"/><rect x="60" y="250" width="10" height="10" fill="#111111"/><rect x="70" y="250" width="10" height="10" fill="#111111"/><rect x="80" y="250" width="10" height="10" fill="#111111"/><rect x="100" y="250" width="10" height="10" fill="#111111"/><rect x="130" y="250" width="10" height="10" fill="#111111"/><rect x="170" y="250" width="10" height="10" fill="#111111"/><rect x="190" y="250" width="10" height="10" fill="#111111"/><rect x="210" y="250" width="10" height="10" fill="#111111"/><rect x="250" y="250" width="10" height="10" fill="#111111"/><rect x="260" y="250" width="10" height="10" fill="#111111"/><rect x="270" y="250" width="10" height="10" fill="#111111"/><rect x="280" y="250" width="10" height="10" fill="#111111"/><rect x="40" y="260" width="10" height="10" fill="#111111"/><rect x="60" y="260" width="10" height="10" fill="#111111"/><rect x="70" y="260" width="10" height="10" fill="#111111"/><rect x="80" y="260" width="10" height="10" fill="#111111"/><rect x="100" y="260" width="10" height="10" fill="#111111"/><rect x="180" y="260" width="10" height="10" fill="#111111"/><rect x="200" y="260" width="10" height="10" fill="#111111"/><rect x="210" y="260" width="10" height="10" fill="#111111"/><rect x="260" y="260" width="10" height="10" fill="#111111"/><rect x="40" y="270" width="10" height="10" fill="#111111"/><rect x="100" y="270" width="10" height="10" fill="#111111"/><rect x="150" y="270" width="10" height="10" fill="#111111"/><rect x="200" y="270" width="10" height="10" fill="#111111"/><rect x="230" y="270" width="10" height="10" fill="#111111"/><rect x="240" y="270" width="10" height="10" fill="#111111"/><rect x="250" y="270" width="10" height="10" fill="#111111"/><rect x="260" y="270" width="10" height="10" fill="#111111"/><rect x="270" y="270" width="10" height="10" fill="#111111"/><rect x="40" y="280" width="10" height="10" fill="#111111"/><rect x="50" y="280" width="10" height="10" fill="#111111"/><rect x="60" y="280" width="10" height="10" fill="#111111"/><rect x="70" y="280" width="10" height="10" fill="#111111"/><rect x="80" y="280" width="10" height="10" fill="#111111"/><rect x="90" y="280" width="10" height="10" fill="#111111"/><rect x="100" y="280" width="10" height="10" fill="#111111"/><rect x="130" y="280" width="10" height="10" fill="#111111"/><rect x="140" y="280" width="10" height="10" fill="#111111"/><rect x="150" y="280" width="10" height="10" fill="#111111"/><rect x="210" y="280" width="10" height="10" fill="#111111"/><rect x="240" y="280" width="10" height="10" fill="#111111"/></svg>
           <div><span class="qr-badge"><svg class="ic ic-sm" style="stroke-width:2.2"><use href="#i-clock"/></svg><span data-i18n="qr_placeholder_badge">رمز مؤقت — يُضاف قريباً</span></span></div>
-          <p class="qr-caption" data-i18n="qr_placeholder_text">هذا رمز للعرض فقط ولا يُمسح. سيضيف سيف رمز BaridiMob / CCP الحقيقي هنا — امسحه من تطبيق BaridiMob أو CCP عندها للدفع مباشرة.</p>
+          <p class="qr-caption" data-i18n="qr_placeholder_text">هذا رمز للعرض فقط ولا يُمسح. سيضيف admin رمز BaridiMob / CCP الحقيقي هنا — امسحه من تطبيق BaridiMob أو CCP عندها للدفع مباشرة.</p>
         </div>
         <div class="card pay-details">
-          <h4><svg class="ic"><use href="#i-scan"/></svg><span data-i18n="pay_details_title">بيانات الدفع — تُستبدل بالقيم الحقيقية عندما يجهّزها سيف</span></h4>
-          <p>USDT (TRC20): <b>XXXX</b> <span data-i18n="pay_details_usd_flag">— مسار الدولار قيد التأكيد من سيف.</span></p>
-          <p class="hint" data-i18n="pay_details_hint">لا ترسل أي مبلغ قبل أن يؤكد سيف الطلب وتظهر بيانات الدفع الحقيقية في البوت.</p>
+          <h4><svg class="ic"><use href="#i-scan"/></svg><span data-i18n="pay_details_title">بيانات الدفع — تُستبدل بالقيم الحقيقية عندما يجهّزها admin</span></h4>
+          <p>USDT (TRC20): <b>XXXX</b> <span data-i18n="pay_details_usd_flag">— مسار الدولار قيد التأكيد من admin.</span></p>
+          <p class="hint" data-i18n="pay_details_hint">لا ترسل أي مبلغ قبل أن يؤكد admin الطلب وتظهر بيانات الدفع الحقيقية في البوت.</p>
         </div>
       </div>
 
@@ -371,6 +401,22 @@
   <section id="tab-market" class="tab">
     <h2 class="screen-title"><svg class="ic" style="vertical-align:-4px;color:var(--yellow)"><use href="#i-users"/></svg> <span data-i18n="market_title">سوق P2P — شراء وبيع اليوان</span></h2>
     <p class="screen-sub" data-i18n="market_note">الترتيب بالسعر دائماً. عرض الشركة مثبّت في الأعلى وموسوم بوضوح. السوق يبدأ فارغاً بصدق — الإعلانات هنا حقيقية فقط.</p>
+    <!-- ¥1 TRIAL ORDER promo card — same repeatable promo as Home, for P2P visitors -->
+    <div class="card trial-card" id="marketPromoCard">
+      <h3><svg class="ic"><use href="#i-gift"/></svg><span data-i18n="trial_title">طلب تجريبي مجاني ¥1 — كل إحالة = ¥1</span></h3>
+      <div class="gift-row"><span class="gift-amount">¥1</span><span class="hint" data-i18n="trial_text">جرّب الخدمة بلا مخاطرة: كل إحالة ناجحة تمنحك طلباً تجريبياً ¥1 مجانياً (بقيمة 40 دج) — بلا حد، وكلما دعوت أكثر حصلت على أكثر. admin يتحمّل التكلفة كعرض تعريفي.</span></div>
+      <p class="hint" id="marketTrialStatus" data-i18n="trial_no_credits">لا طلبات تجريبية بعد — ادعُ صديقاً عبر رابطك: كل إحالة = طلب تجريبي ¥1 مجاني (بقيمة 40 دج).</p>
+      <div class="trial-gate" id="marketTrialGate">
+        <p class="hint" data-i18n="trial_how">كيف تحصل عليه؟ كل شخص ينضم عبر رابطك = طلب تجريبي ¥1 مجاني لك (بقيمة 40 دج) — بلا حد وبلا شروط دفع.</p>
+        <div class="trial-share-row">
+          <button type="button" class="primary-qr" id="marketShareRefBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="trial_share_ref">شارك رابط الإحالة</span></button>
+          <button type="button" id="marketShareSiteBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="trial_share_site">شارك رابط الموقع</span></button>
+        </div>
+        <p class="hint" id="marketRefCount"></p>
+        <p class="hint" id="marketShareResult"></p>
+      </div>
+      <button class="primary" id="marketTrialCtaBtn" data-goto="topup"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="trial_cta">ابدأ طلبك التجريبي</span></button>
+    </div>
     <div class="seg">
       <button data-side="buy" class="side active buy-side"><svg class="ic"><use href="#i-trend"/></svg><span data-i18n="market_buy">شراء يوان</span></button>
       <button data-side="sell" class="side sell-side"><svg class="ic"><use href="#i-chart"/></svg><span data-i18n="market_sell">بيع يوان</span></button>
@@ -384,7 +430,7 @@
     <div id="orderBook" class="order-book"></div>
     <div id="marketEmpty" class="card empty-state"><svg class="ic"><use href="#i-search"/></svg><p data-i18n="market_empty">لا توجد إعلانات بعد — كن أول من ينشر إعلاناً في السوق.</p></div>
     <button class="primary" data-goto="create"><svg class="ic ic-sm"><use href="#i-plus"/></svg><span data-i18n="market_create">انشر إعلاناً</span></button>
-    <p class="hint" data-i18n="market_escrow">الضمان: المشتري يحوّل الدينار إلى حساب سيف (BaridiMob/CCP) — لا إلى البائع مباشرة أبداً. يُفرج عنه بعد تأكيد وصول اليوان أو تلقائياً بعد ساعتين بلا نزاع.</p>
+    <p class="hint" data-i18n="market_escrow">الضمان: المشتري يحوّل الدينار إلى حساب admin (BaridiMob/CCP) — لا إلى البائع مباشرة أبداً. يُفرج عنه بعد تأكيد وصول اليوان أو تلقائياً بعد ساعتين بلا نزاع.</p>
   </section>
 
   <!-- ===== CREATE AD ===== -->
@@ -441,7 +487,23 @@
         <div><span class="counter-num" id="refActive">0</span><span class="counter-label" data-i18n="agents_active">أكملوا أول طلب</span></div>
         <div><span class="counter-num" id="refEarned">0 دج</span><span class="counter-label" data-i18n="agents_earned">مكافأة مستحقة</span></div>
       </div>
-      <p class="hint" data-i18n="agents_levels">المستويات: مُحيل 100 دج/مدعو نشط · نشط (10 مدعوين) 150 دج + 0.1% لـ 90 يوماً · وكيل (50 مدعواً + موافقة سيف) 0.3% حجم + 200 دج/نشط.</p>
+      <p class="hint" data-i18n="agents_levels">المستويات: كل إحالة = طلب تجريبي ¥1 مجاني (بقيمة 40 دج) · نشط (10 مدعوين) 150 دج + 0.1% لـ 90 يوماً · وكيل (50 مدعواً + موافقة admin) 0.3% حجم + 200 دج/نشط.</p>
+    </div>
+    <!-- Invite friends — self-promotion: every referral = one free ¥1 order -->
+    <div class="card trial-card" id="inviteCard">
+      <h3><svg class="ic"><use href="#i-share"/></svg><span data-i18n="invite_title">ادعُ أصدقاءك</span></h3>
+      <p data-i18n="invite_text">كل صديق ينضم عبر رابطك = طلب تجريبي ¥1 مجاني لك (بقيمة 40 دج) — بلا حد. شارك رابطك في كل مكان.</p>
+      <div class="trial-share-row">
+        <button type="button" class="primary-qr" id="inviteShareRefBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="invite_share">شارك رابط الدعوة</span></button>
+        <button type="button" id="inviteShareSiteBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="trial_share_site">شارك رابط الموقع</span></button>
+      </div>
+      <p class="hint" id="inviteShareResult"></p>
+      <h4><svg class="ic"><use href="#i-users"/></svg><span data-i18n="invite_ideas_title">أفكار سهلة للترويج</span></h4>
+      <ul>
+        <li data-i18n="invite_idea_1">شارك رابطك مع عائلتك وأصدقائك في تيليغرام وواتساب.</li>
+        <li data-i18n="invite_idea_2">انشر بطاقة السعر اليومية من تبويب الخلاصة — السعر يجذب الانتباه.</li>
+        <li data-i18n="invite_idea_3">كل إحالة ناجحة تظهر في رصيدك التجريبي فوراً — تابع تقدّمك هنا.</li>
+      </ul>
     </div>
     <div class="card">
       <h3><svg class="ic"><use href="#i-trend"/></svg><span data-i18n="agents_board">لوحة المتصدرين (أسبوعية)</span></h3>
@@ -450,7 +512,7 @@
     </div>
     <div class="card">
       <h3><svg class="ic"><use href="#i-users"/></svg><span data-i18n="agents_apply">قدّم كوكيل</span></h3>
-      <p data-i18n="agents_apply_text">وكلاء التسويق (أفراد وشركات) يجلبون المستخدمين مقابل عمولة. سيف يوافق على كل وكيل فردياً.</p>
+      <p data-i18n="agents_apply_text">وكلاء التسويق (أفراد وشركات) يجلبون المستخدمين مقابل عمولة. admin يوافق على كل وكيل فردياً.</p>
       <button id="applyAgentBtn" class="primary"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="agents_apply_btn">قدّم طلب وكيل</span></button>
       <p id="applyResult" class="hint"></p>
       <p class="hint" data-i18n="agents_rules">قواعد الوكيل: ممنوع الوعود الكاذبة («اربح»، «مضمون 100%»)، ممنوع الرسائل الجماعية العشوائية، ممنوع انتحال صفة الشركة. مخالفة واحدة مثبتة = إيقاف العمولة + إلغاء الوكالة.</p>
@@ -479,7 +541,8 @@
   </section>
 
   <footer>
-    <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره سيف فرح — الجزائر | @Saif_Farah_bot</span></p>
+    <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/Saif_Farah_bot">@Saif_Farah_bot</a></p>
+    <p data-i18n="footer_promo">شارك YuanSwap مع أصدقائك — كل إحالة = طلب تجريبي ¥1 مجاني (بقيمة 40 دج).</p>
     <p data-i18n="footer_2">Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp</p>
   </footer>
 </div>
