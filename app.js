@@ -204,6 +204,7 @@ var STRINGS = {
     nav_agents: "الوكلاء",
     nav_wallet: "محفظتي",
     nav_more: "المزيد",
+    app_title: "YuanSwap — سوق اليوان P2P",
     wallet_tab_sub: "أرصدتك وتاريخ طلباتك — اليوان يصل مباشرة إلى حساب الاستلام الذي تختاره.",
     trust_1: "الدينار عند admin حتى وصول اليوان",
     trust_2: "نسخة حقيقية — طلباتك تصل إلى admin",
@@ -422,7 +423,7 @@ var STRINGS = {
     feed_receipts: "سجلّ الإيصالات العام",
     feed_receipts_empty: "أرقام طلبات متسلسلة (YS-0001…) مع الحالة والمبلغ — بلا أسماء. لا طلبات بعد.",
     footer_1: "يديره admin — الجزائر",
-    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v8"
+    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v8.1"
   },
   en: {
     nav_home: "Home",
@@ -432,6 +433,7 @@ var STRINGS = {
     nav_agents: "Agents",
     nav_wallet: "My wallet",
     nav_more: "More",
+    app_title: "YuanSwap — Yuan P2P Market",
     wallet_tab_sub: "Your balances and order history — CNY goes straight to the payout account you choose.",
     trust_1: "Your DZD stays with the admin until the CNY arrives",
     trust_2: "Real version — your orders reach the admin",
@@ -650,7 +652,7 @@ var STRINGS = {
     feed_receipts: "Public receipt log",
     feed_receipts_empty: "Sequential order numbers (YS-0001…) with status and amount — no names. No orders yet.",
     footer_1: "Run by the admin — Algeria",
-    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v8"
+    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v8.1"
   },
   fr: {
     nav_home: "Accueil",
@@ -660,6 +662,7 @@ var STRINGS = {
     nav_agents: "Agents",
     nav_wallet: "Mon portefeuille",
     nav_more: "Plus",
+    app_title: "YuanSwap — Marché P2P du yuan",
     wallet_tab_sub: "Vos soldes et l'historique de vos commandes — les CNY arrivent directement sur le compte de réception choisi.",
     trust_1: "Vos DZD restent chez l'admin jusqu'à l'arrivée des CNY",
     trust_2: "Version réelle — vos commandes arrivent à l'admin",
@@ -878,7 +881,7 @@ var STRINGS = {
     feed_receipts: "Registre public des reçus",
     feed_receipts_empty: "Numéros de commande séquentiels (YS-0001…) avec statut et montant — sans noms. Aucune commande pour l'instant.",
     footer_1: "Géré par l'admin — Algérie",
-    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp"
+    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v8.1"
   }
 };
 
@@ -1414,8 +1417,15 @@ var REG_STRINGS = {
     });
     document.documentElement.lang = lang === "ar" ? "ar" : lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-    var ll = $("langLabel"); if (ll) ll.textContent = lang === "ar" ? "EN" : (lang === "en" ? "FR" : "ع");
+    var ll = $("langLabel"); if (ll) ll.textContent = lang === "ar" ? "EN" : (lang === "en" ? "FR" : "AR");
     var pl = $("pfLang"); if (pl) pl.textContent = lang === "ar" ? "العربية" : (lang === "en" ? "English" : "Français");
+    /* v8.1.1: re-render every currency label that is not a data-i18n
+       node (converter chips, quick amounts, tab title) — these were
+       stuck in Arabic after a language switch because applyLang never
+       re-ran placeInput(). */
+    document.title = t("app_title");
+    placeInput();
+    renderQuickChips();
     renderPromo(); renderReferrals(); renderMarket(); renderOrders(); renderProfile(); refreshApp();
     /* v8.1: the price card is rendered once by previewTopup — re-render
        it here from lastTopup so its labels follow the new language
@@ -1603,6 +1613,8 @@ var REG_STRINGS = {
 
   /* ---------- wallet ---------- */
   function renderWallet() {
+    var wdc = $("walletDzdCur");
+    if (wdc) wdc.textContent = dzdLabel();
     var wc = $("walletReceived"), wo = $("walletOrders");
     if (wc) wc.textContent = "—";
     if (wo) wo.textContent = "—";
@@ -1707,7 +1719,7 @@ var REG_STRINGS = {
     var rateTxt = $("convRateText");
     if (rateTxt) rateTxt.textContent = "1 CNY = " + fmt(c.rate) + " DZD";
     if (recv) {
-      if (dir === "CNY") recv.textContent = fmt(c.dzd, 0) + " دج";
+      if (dir === "CNY") recv.textContent = fmt(c.dzd, 0) + " " + dzdLabel();
       else recv.textContent = "¥" + fmt(c.cny, 2);
     }
     var prev = $("payPreviewLine");
@@ -1739,6 +1751,18 @@ var REG_STRINGS = {
     var note = $("usdRailNote");
     if (note) note.classList.toggle("hidden", cur !== "USD");
     updateConverter();
+  }
+  /* v8.1.1: quick-amount chip labels are static HTML — re-render them
+     from the data-* amounts so the DZD label follows the UI language. */
+  function renderQuickChips() {
+    document.querySelectorAll("#dzdChips .chip").forEach(function (b) {
+      var a = parseFloat(b.getAttribute("data-dzd") || "0");
+      b.textContent = fmt(a, 0) + " " + dzdLabel();
+    });
+    document.querySelectorAll("#cnyChips .chip").forEach(function (b) {
+      var a = parseFloat(b.getAttribute("data-cny") || "0");
+      b.textContent = "¥" + fmt(a, 0);
+    });
   }
   function bindConverter() {
     var inp = $("topupCny");
