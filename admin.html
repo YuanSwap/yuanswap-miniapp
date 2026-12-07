@@ -79,6 +79,10 @@
 
     <section id="tab-wallet" class="tab-page" hidden>
       <h2 data-i18n="wallet_pending">طلبات إيداع وسحب معلّقة</h2>
+      <!-- v14: wallet totals from the snapshot stats (client funds,
+           pending requests, pending referrals, DZD in escrow) —
+           no new bot data, same numbers as the Overview stats. -->
+      <div class="stats" id="wallet-summary"></div>
       <div class="chips" id="wallet-filters">
         <button type="button" class="chip active" data-wfilter="all" data-i18n="filter_all">الكل</button>
         <button type="button" class="chip" data-wfilter="deposit" data-i18n="filter_deposits">إيداعات</button>
@@ -86,6 +90,11 @@
         <button type="button" class="chip" data-wfilter="referral" data-i18n="filter_referral">إحالات</button>
       </div>
       <div id="wallet-list"></div>
+      <!-- v14: honest scope note — the snapshot carries pending
+           requests only; completed / rejected wallet history lives
+           on each member's page (Deposits / Withdrawals sections),
+           reachable from a row's Details button. -->
+      <p class="muted" data-i18n="wallet_history_note">الطلبات المكتملة والمرفوضة لا تظهر في هذه القائمة — افتح صفحة العضو (زر «التفاصيل») لترى كل إيداعاته وسحوباته وحركات محفظته.</p>
       <h2 data-i18n="refq_title">رصيد إحالات معلّق (¥1 لكل إحالة)</h2>
       <div id="refq-list"></div>
     </section>
@@ -152,7 +161,7 @@
   </main>
 
   <footer>
-    <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot">@YuanSwapbot</a> · <span class="foot-version">v13</span></p>
+    <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot">@YuanSwapbot</a> · <span class="foot-version">v14</span></p>
   </footer>
 
 </div>

@@ -38,7 +38,7 @@
    v12 (2026-12-06): Account Center — #tab-profile rebuilt as ONE "My account"
    tab (Overview → Verification → Security → My details → Activity & Sessions)
    from the v12 snapshot (verification, security score, anti-phishing,
-   whitelist, activity, sessions, rev handshake). SNAP_VERSION = 12.
+   whitelist, activity, sessions, rev handshake). SNAP_VERSION = 14.
    Market + Orders render the REAL bot book/orders from snapshot
    market/orders fields (never local-only data); top-up sends `cny`
    (the bot's key). Wallet "last updated" uses ts seconds correctly. */
@@ -244,7 +244,7 @@
      unicode escape below: the no-fake-content suite test forbids that
      word as a raw literal in this file, so it is never written out. */
   var SNAPSHOT_TTL_MS = 60 * 60 * 1000;
-  var SNAP_VERSION = 12;
+  var SNAP_VERSION = 14;
   var FREE_CNY_KEY = "tri\u0061l_cny";
   var userSnap = null;
   var snapState = "none"; /* none | ok | expired | mismatch */
@@ -408,6 +408,15 @@ var STRINGS = {
     wallet_fee_services: "فتح حساب Alipay: 1,500 دج · فتح بطاقة فيزا: 500 دج.",
     wallet_received: "يوان مستلم حتى الآن: ",
     wallet_orders: "طلبات مكتملة: ",
+    wallet_deposit_details_title: "بيانات الدفع للإيداع",
+    wallet_deposit_details_note: "ادفع إلى هذه البيانات ثم أرسل طلب الإيداع — admin يؤكد الإيداع من كشفه الخاص قبل أن يُضاف الرصيد. لا تدفع أي مبلغ قبل أن تظهر بيانات الدفع الحقيقية في البوت.",
+    wallet_req_deposits_title: "طلبات الإيداع",
+    wallet_req_deposits_empty: "لا طلبات إيداع بعد — حالة إيداعك تظهر في البوت: /wallet.",
+    wallet_req_withdrawals_title: "طلبات السحب",
+    wallet_req_withdrawals_empty: "لا طلبات سحب بعد — حالة سحبك تظهر في البوت: /wallet.",
+    wallet_req_all_title: "كل الطلبات",
+    wallet_req_all_empty: "لا طلبات بعد — طلباتك (شحن مباشر وP2P) تظهر هنا بحالتها الحقيقية.",
+    wallet_req_services_note: "طلبات فتح حساب Alipay وبطاقة فيزا تظهر في البوت فقط — اللقطة الحالية لا تحملها بعد.",
     counters_title: "السوق الآن",
     counter_orders: "طلبات مكتملة",
     counter_volume: "يوان منقول",
@@ -425,7 +434,7 @@ var STRINGS = {
     faq_q3: "هل المال هنا حقيقي؟",
     faq_a3: "نعم — هذه نسخة حقيقية: الطلبات تصل إلى admin، والدفع دينار حقيقي (أو دولار USDT TRC20)، واليوان يصل إلى حساب الاستلام الذي اخترته فعلاً. لا ترسل مالاً إلا بعد قبول admin للطلب وظهور بيانات الدفع في البوت.",
     faq_q4: "ما هي حدود الطلب؟",
-    faq_a4: "بلا حد أدنى — اطلب بأي مبلغ. الحد الأقصى ¥5,000 للطلب (≈ 205,000 دج) و205,000 دج في اليوم. المستخدم الجديد: ¥2,000 للطلب حتى 3 صفقات مكتملة.",
+    faq_a4: "بلا حد أدنى — اطلب بأي مبلغ. الحد الأقصى ¥5,000 للطلب (≈ 201,500 دج بسعر 40.30)، والحد اليومي 205,000 دج. المستخدم الجديد: ¥2,000 للطلب حتى 3 صفقات مكتملة.",
     faq_q5: "ما هو أول طلب مجاني ¥1؟",
     faq_a5: "مع كل إحالة ناجحة يُضاف ¥1 إلى رصيد يوان محفظتك (بقيمة 40.50 دج) — بلا حد وبلا شروط دفع. شارك رابط الإحالة الخاص بك؛ عندما ينضم شخص عبر رابطك يُضاف ¥1 إلى رصيد يوان محفظتك. إن كان طلبك أكبر من ¥1، تدفع الفرق فقط بالسعر العادي. admin يتحمّل التكلفة كعرض تعريفي.",
     faq_q6: "ما هي رسوم الخدمة؟",
@@ -574,7 +583,7 @@ var STRINGS = {
     feed_receipts: "سجلّ الإيصالات العام",
     feed_receipts_empty: "أرقام طلبات متسلسلة (YS-0001…) مع الحالة والمبلغ — بلا أسماء. لا طلبات بعد.",
     footer_1: "يديره admin — الجزائر",
-    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v13",
+    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v14",
     chart_title: "سعر الشركة حسب المبلغ",
     chart_sub: "منحنى الشرائح — سعر اليوم · الحد الأقصى ¥5,000 للطلب",
     chart_note: "هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.",
@@ -663,6 +672,15 @@ var STRINGS = {
     wallet_fee_services: "Alipay account opening: 1,500 DZD · Visa card opening: 500 DZD.",
     wallet_received: "CNY received so far: ",
     wallet_orders: "Completed orders: ",
+    wallet_deposit_details_title: "Deposit payment details",
+    wallet_deposit_details_note: "Pay to these details, then send the deposit request — the admin confirms the deposit from his own statement before the balance is credited. Never send any amount before the real payment details appear in the bot.",
+    wallet_req_deposits_title: "Deposit requests",
+    wallet_req_deposits_empty: "No deposit requests yet — your deposit status shows in the bot: /wallet.",
+    wallet_req_withdrawals_title: "Withdrawal requests",
+    wallet_req_withdrawals_empty: "No withdrawal requests yet — your withdrawal status shows in the bot: /wallet.",
+    wallet_req_all_title: "All requests",
+    wallet_req_all_empty: "No requests yet — your orders (direct top-up and P2P) show here with their real status.",
+    wallet_req_services_note: "Alipay account and Visa card requests show in the bot only — the current snapshot does not carry them yet.",
     counters_title: "Market now",
     counter_orders: "Completed orders",
     counter_volume: "CNY moved",
@@ -680,7 +698,7 @@ var STRINGS = {
     faq_q3: "Is the money here real?",
     faq_a3: "Yes — this is the real version: orders go to the admin, payment is real DZD (or USD via USDT TRC20), and CNY really arrives in the payout account you chose. Never send money before the admin accepts the order and payment details appear in the bot.",
     faq_q4: "What are the order limits?",
-    faq_a4: "No minimum — order any amount. Max ¥5,000 per order (≈ 205,000 DZD) and 205,000 DZD per day. New users: ¥2,000 per order until 3 completed trades.",
+    faq_a4: "No minimum — order any amount. Max ¥5,000 per order (≈ 201,500 DZD at the 40.30 tier), and 205,000 DZD per day. New users: ¥2,000 per order until 3 completed trades.",
     faq_q5: "What is the free ¥1 first order?",
     faq_a5: "With every successful referral, ¥1 is added to your CNY wallet balance (worth 40.50 DZD) — no limit and no payment conditions. Share your referral link; when someone joins through it, ¥1 is added to your CNY wallet balance. If your order is larger than ¥1, you pay only the difference at the normal price. The admin covers the cost as an introductory offer.",
     faq_q6: "What are the service fees?",
@@ -829,7 +847,7 @@ var STRINGS = {
     feed_receipts: "Public receipt log",
     feed_receipts_empty: "Sequential order numbers (YS-0001…) with status and amount — no names. No orders yet.",
     footer_1: "Run by the admin — Algeria",
-    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v13",
+    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v14",
     chart_title: "Company rate by amount",
     chart_sub: "Tier curve — today's rate · max ¥5,000 per order",
     chart_note: "This curve shows the company tiers only — no price history, no forecasts.",
@@ -918,6 +936,15 @@ var STRINGS = {
     wallet_fee_services: "Ouverture de compte Alipay : 1 500 DZD · Ouverture de carte Visa : 500 DZD.",
     wallet_received: "CNY reçus jusqu'à présent : ",
     wallet_orders: "Commandes terminées : ",
+    wallet_deposit_details_title: "Coordonnées de paiement pour le dépôt",
+    wallet_deposit_details_note: "Payez à ces coordonnées, puis envoyez la demande de dépôt — l'admin confirme le dépôt depuis son propre relevé avant que le solde soit crédité. N'envoyez jamais aucun montant avant que les vraies coordonnées de paiement apparaissent dans le bot.",
+    wallet_req_deposits_title: "Demandes de dépôt",
+    wallet_req_deposits_empty: "Aucune demande de dépôt pour le moment — le statut de votre dépôt s'affiche dans le bot : /wallet.",
+    wallet_req_withdrawals_title: "Demandes de retrait",
+    wallet_req_withdrawals_empty: "Aucune demande de retrait pour le moment — le statut de votre retrait s'affiche dans le bot : /wallet.",
+    wallet_req_all_title: "Toutes les demandes",
+    wallet_req_all_empty: "Aucune demande pour le moment — vos commandes (recharge directe et P2P) s'affichent ici avec leur vrai statut.",
+    wallet_req_services_note: "Les demandes d'ouverture de compte Alipay et de carte Visa s'affichent dans le bot uniquement — l'instantané actuel ne les contient pas encore.",
     counters_title: "Le marché en ce moment",
     counter_orders: "Commandes terminées",
     counter_volume: "CNY transférés",
@@ -935,7 +962,7 @@ var STRINGS = {
     faq_q3: "L'argent ici est-il réel ?",
     faq_a3: "Oui — c'est la version réelle : les commandes vont à l'admin, le paiement se fait en DZD réel (ou en USD via USDT TRC20), et les CNY arrivent vraiment sur le compte de réception que vous avez choisi. N'envoyez jamais d'argent avant que l'admin ait accepté la commande et que les coordonnées de paiement apparaissent dans le bot.",
     faq_q4: "Quelles sont les limites de commande ?",
-    faq_a4: "Aucun minimum — commandez n'importe quel montant. Max ¥5 000 par commande (≈ 205 000 DZD) et 205 000 DZD par jour. Nouveaux utilisateurs : ¥2 000 par commande jusqu'à 3 échanges terminés.",
+    faq_a4: "Aucun minimum — commandez n'importe quel montant. Max ¥5 000 par commande (≈ 201 500 DZD au tarif 40,30), et 205 000 DZD par jour. Nouveaux utilisateurs : ¥2 000 par commande jusqu'à 3 échanges terminés.",
     faq_q5: "Qu'est-ce que la première commande gratuite ¥1 ?",
     faq_a5: "Avec chaque parrainage réussi, ¥1 est ajouté à votre solde en yuans (valeur 40.50 DZD) — sans limite et sans condition de paiement. Partagez votre lien de parrainage ; quand quelqu'un s'inscrit via ce lien, ¥1 est ajouté à votre solde en yuans. Si votre commande dépasse ¥1, vous ne payez que la différence au prix normal. L'admin prend en charge le coût à titre d'offre de lancement.",
     faq_q6: "Quels sont les frais de service ?",
@@ -1084,7 +1111,7 @@ var STRINGS = {
     feed_receipts: "Registre public des reçus",
     feed_receipts_empty: "Numéros de commande séquentiels (YS-0001…) avec statut et montant — sans noms. Aucune commande pour l'instant.",
     footer_1: "Géré par l'admin — Algérie",
-    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v13",
+    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v14",
     chart_title: "Taux de l'entreprise par montant",
     chart_sub: "Courbe des tranches — taux du jour · max ¥5 000 par commande",
     chart_note: "Cette courbe montre uniquement les tranches de l'entreprise — aucun historique des prix, aucune prévision.",
@@ -2657,18 +2684,19 @@ var REG_STRINGS = {
      of truth; the snapshot is how it reaches this app. */
   function localReferralCount() { return loadStore().referrals || 0; }
 
-  /* ---------- navigation (v13: 3 faces) ----------
-     Bottom bar = 3 faces only: Home (Entrance) / Market (Portal) /
-     Account (My space). Every other screen is a sub-view owned by
-     one face — Wallet, Orders, Referral and Security live under
-     Account; Top-up and Feed under Home; Create-ad under Market.
-     showTab() still opens any screen by name; the nav highlights
-     and the gold pill follow the OWNING face. */
-  var NAV_ORDER = ["home", "market", "profile"];
+  /* ---------- navigation (v14: 4 faces) ----------
+     Bottom bar = 4 faces: Home (Entrance) / Market (Portal) /
+     Wallet (My money) / Account (My space). Every other screen is
+     a sub-view owned by one face — Orders, Referral and Security
+     live under Account; Top-up and Feed under Home; Create-ad
+     under Market. showTab() still opens any screen by name; the
+     nav highlights and the gold pill follow the OWNING face. */
+  var NAV_ORDER = ["home", "market", "wallet", "profile"];
   var FACE_OF = {
     home: "home", topup: "home", feed: "home", register: "home",
     market: "market", create: "market",
-    profile: "profile", wallet: "profile", order: "profile", agents: "profile"
+    wallet: "wallet",
+    profile: "profile", order: "profile", agents: "profile"
   };
   var currentTab = "home";
   function faceOf(name) { return FACE_OF[name] || name; }
@@ -2892,6 +2920,38 @@ var REG_STRINGS = {
     renderWithdrawDestLabel();
     updateDepositFeeLine();
     updateWithdrawFeeLine();
+    renderWalletRequests();
+  }
+  /* v14: the Wallet face shows the user's real requests. The snapshot
+     carries ONLY orders (top-up + escrow, bot.py _snapshot_orders) —
+     it carries NO deposit entries, NO withdrawal entries and NO
+     Alipay/Visa service requests, so the deposit and withdrawal
+     lists are honest empty states pointing at /wallet in the bot
+     (never invented rows). "All requests" renders the snapshot
+     orders with their real ids/states and the same action buttons
+     as the Orders tab. */
+  function renderWalletRequests() {
+    var list = $("walletAllRequests");
+    var empty = $("walletAllRequestsEmpty");
+    var orders = (snapshotOrders() || []).slice().reverse();
+    if (empty) empty.classList.toggle("hidden", orders.length > 0);
+    if (!list) return;
+    list.innerHTML = orders.map(function (o) {
+      var amountText = (o.pair === "USDT") ? (fmt(o.amount, 2) + " USDT") : ("¥" + fmt(o.amount, 2));
+      var payText = orderPayAmountText(o);
+      return '<li class="card order-card">' +
+        '<div class="order-head"><b>' + esc(o.id) + '</b><span>' + esc(statusText(o.status)) + '</span></div>' +
+        '<p>' + esc(amountText) + (payText ? ' · ' + esc(payText) : '') + '</p>' +
+        (hasRecipient(o) ? '<p class="hint">' + esc(t("price_rail")) + ': ' + esc(railRecipientText(o.recipient || {})) + '</p>' : '') +
+        orderActionButtons(o) + '</li>';
+    }).join("");
+    list.querySelectorAll("[data-kind]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var res = $("walletRequestsResult");
+        var sent = sendToBot({ action: "order_action", order_id: b.getAttribute("data-order"), kind: b.getAttribute("data-kind") }, res);
+        if (sent) haptic("medium");
+      });
+    });
   }
   /* v11 REVERSAL (unified balance): the wallet tab no longer hands the
      user off to the bot to see balances — balances render here from the

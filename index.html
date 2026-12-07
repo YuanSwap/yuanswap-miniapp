@@ -295,7 +295,7 @@
       <details><summary><span data-i18n="faq_q1">كيف يعمل الشحن المباشر؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a1">تطلب المبلغ وتختار قناة الاستلام (Alipay أو WeChat Pay أو بنك صيني) وعملة الدفع (دينار أو دولار)، يقبل admin الطلب بعد تأكيد مخزون اليوان، تدفع (BaridiMob/CCP للدينار، USDT TRC20 للدولار) وترفع إثبات الدفع، فيصل اليوان إلى حساب الاستلام الذي اخترته في الجزائر. بلا حد أدنى، والحد الأقصى ¥5,000 للطلب الواحد.</p></details>
       <details><summary><span data-i18n="faq_q2">من يدير YuanSwap هنا؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a2">يديره admin من الجزائر — شحن مباشر وسوق P2P. للدعم: راسل admin عبر البوت.</p></details>
       <details><summary><span data-i18n="faq_q3">هل المال هنا حقيقي؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a3">نعم — هذه نسخة حقيقية: الطلبات تصل إلى admin، والدفع دينار حقيقي (أو دولار USDT TRC20)، واليوان يصل إلى حساب الاستلام الذي اخترته فعلاً. لا ترسل مالاً إلا بعد قبول admin للطلب وظهور بيانات الدفع في البوت.</p></details>
-      <details><summary><span data-i18n="faq_q4">ما هي حدود الطلب؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a4">بلا حد أدنى — اطلب بأي مبلغ. الحد الأقصى ¥5,000 للطلب (≈ 205,000 دج) و205,000 دج في اليوم. المستخدم الجديد: ¥2,000 للطلب حتى 3 صفقات مكتملة.</p></details>
+      <details><summary><span data-i18n="faq_q4">ما هي حدود الطلب؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a4">بلا حد أدنى — اطلب بأي مبلغ. الحد الأقصى ¥5,000 للطلب (≈ 201,500 دج بسعر 40.30)، والحد اليومي 205,000 دج. المستخدم الجديد: ¥2,000 للطلب حتى 3 صفقات مكتملة.</p></details>
       <details><summary><span data-i18n="faq_q5">ما هو أول طلب مجاني ¥1؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a5">مع كل إحالة ناجحة يُضاف ¥1 إلى رصيد يوان محفظتك (بقيمة 40.50 دج) — بلا حد وبلا شروط دفع. شارك رابط الإحالة الخاص بك؛ عندما ينضم شخص عبر رابطك يُضاف ¥1 إلى رصيد يوان محفظتك. إن كان طلبك أكبر من ¥1، تدفع الفرق فقط بالسعر العادي. admin يتحمّل التكلفة كعرض تعريفي.</p></details>
       <details><summary><span data-i18n="faq_q6">ما هي رسوم الخدمة؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a6">التوثيق مجاني. رسوم الإيداع في المحفظة 100 دج (تُخصم من المبلغ المودع؛ ما يعادلها باليوان/USDT يظهر في البوت بالأسعار المباشرة)، ورسوم السحب 100 دج. فتح حساب Alipay: 1,500 دج. فتح بطاقة فيزا: 500 دج. الشحن المباشر بلا رسوم (0 دج) — وكل الأسعار سعر السوق، بلا أي زيادة.</p></details>
       <h4 id="scamBlock"><svg class="ic"><use href="#i-shield"/></svg><span data-i18n="scam_title">مركز مكافحة الاحتيال</span></h4>
@@ -427,6 +427,14 @@
     <button type="button" id="walletDepositBtn" class="primary"><svg class="ic ic-sm"><use href="#i-plus"/></svg><span data-i18n="wallet_deposit_submit">أرسل طلب الإيداع</span></button>
     <p class="hint" id="walletDepositResult"></p>
   </div>
+  <!-- v14: deposit payment details (masked XXXX until the owner provides real ones — never invented). -->
+  <div class="card" id="walletDepositDetailsCard">
+    <h3><svg class="ic"><use href="#i-card"/></svg><span data-i18n="wallet_deposit_details_title">بيانات الدفع للإيداع</span></h3>
+    <p>BaridiMob: <b>XXXX</b></p>
+    <p>CCP RIP: <b>XXXX</b></p>
+    <p>USDT (TRC20): <b>XXXX</b></p>
+    <p class="hint" data-i18n="wallet_deposit_details_note">ادفع إلى هذه البيانات ثم أرسل طلب الإيداع — admin يؤكد الإيداع من كشفه الخاص قبل أن يُضاف الرصيد. لا تدفع أي مبلغ قبل أن تظهر بيانات الدفع الحقيقية في البوت.</p>
+  </div>
   <div class="card" id="walletFeesCard">
     <h3><svg class="ic"><use href="#i-info"/></svg><span data-i18n="wallet_fees_title">رسوم المحفظة والخدمات</span></h3>
     <ul>
@@ -460,6 +468,20 @@
     <p class="hint" id="walletWithdrawResult"></p>
     <p class="hint" data-i18n="wallet_verify_note">السحب يحتاج توثيقاً معتمداً — وثّق حسابك أولاً، ثم اطلب السحب.</p>
     <button id="walletVerifyBtn" type="button"><svg class="ic ic-sm"><use href="#i-shield"/></svg><span data-i18n="wallet_verify_btn">وثّق حسابي في البوت</span></button>
+  </div>
+  <!-- v14: requests — deposit + withdrawal lists are honest empty
+       states (the snapshot carries no deposit/withdrawal entries);
+       "All requests" renders the snapshot orders with real status. -->
+  <div class="card" id="walletRequestsCard">
+    <h3><svg class="ic"><use href="#i-plus"/></svg><span data-i18n="wallet_req_deposits_title">طلبات الإيداع</span></h3>
+    <p class="hint" id="walletDepositRequestsEmpty" data-i18n="wallet_req_deposits_empty">لا طلبات إيداع بعد — حالة إيداعك تظهر في البوت: /wallet.</p>
+    <h3><svg class="ic"><use href="#i-swap"/></svg><span data-i18n="wallet_req_withdrawals_title">طلبات السحب</span></h3>
+    <p class="hint" id="walletWithdrawRequestsEmpty" data-i18n="wallet_req_withdrawals_empty">لا طلبات سحب بعد — حالة سحبك تظهر في البوت: /wallet.</p>
+    <h3><svg class="ic"><use href="#i-box"/></svg><span data-i18n="wallet_req_all_title">كل الطلبات</span></h3>
+    <ul id="walletAllRequests" class="orders"></ul>
+    <div id="walletAllRequestsEmpty" class="card empty-state"><svg class="ic"><use href="#i-box"/></svg><p data-i18n="wallet_req_all_empty">لا طلبات بعد — طلباتك (شحن مباشر وP2P) تظهر هنا بحالتها الحقيقية.</p></div>
+    <p class="hint" data-i18n="wallet_req_services_note">طلبات فتح حساب Alipay وبطاقة فيزا تظهر في البوت فقط — اللقطة الحالية لا تحملها بعد.</p>
+    <p class="hint" id="walletRequestsResult"></p>
   </div>
   <div class="card">
     <h3><svg class="ic"><use href="#i-box"/></svg><span data-i18n="wallet_tab_rules_title">قواعد المحفظة</span></h3>
@@ -1298,19 +1320,20 @@
   </section>
 
   <footer id="appFooter">
-    <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot">@YuanSwapbot</a> · <span class="foot-version">v13</span></p>
+    <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot">@YuanSwapbot</a> · <span class="foot-version">v14</span></p>
     <p data-i18n="footer_promo">شارك YuanSwap مع أصدقائك — كل إحالة = ¥1 في رصيد يوان محفظتك.</p>
-    <p data-i18n="footer_2">Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v13</p>
+    <p data-i18n="footer_2">Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v14</p>
   </footer>
 </div>
 
-<!-- ===== BOTTOM NAV — v13: 3 faces only (Home / Market / Account).
-     Wallet, Top-up, Create-ad, Orders, Referral live under the face
-     that owns them — reached from inside the face, not from the bar. ===== -->
+<!-- ===== BOTTOM NAV — v14: 4 faces (Home / Market / Wallet / Account).
+     Top-up, Create-ad, Orders, Referral live under the face that
+     owns them — reached from inside the face, not from the bar. ===== -->
 <nav id="bottomNav">
   <span id="navPill" aria-hidden="true"></span>
   <button data-tab="home" class="active"><svg class="ic"><use href="#i-home"/></svg><span data-i18n="nav_home">الرئيسية</span></button>
   <button data-tab="market"><svg class="ic"><use href="#i-chart"/></svg><span data-i18n="nav_market">السوق</span></button>
+  <button data-tab="wallet"><svg class="ic"><use href="#i-wallet"/></svg><span data-i18n="nav_wallet">محفظتي</span></button>
   <button data-tab="profile"><svg class="ic"><use href="#i-user"/></svg><span data-i18n="nav_profile">حسابي</span></button>
 </nav>
 

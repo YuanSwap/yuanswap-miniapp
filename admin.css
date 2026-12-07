@@ -1,4 +1,4 @@
-/* YuanSwap admin control panel — v13.
+/* YuanSwap admin control panel — v14.
    Visual alignment with the v13 Mini App (style.css :root tokens):
    warm paper page, pure-white cards, dark text, gold accents.
    Same card style, same gold scale, same radii and shadows as the
@@ -6,7 +6,10 @@
    v13 changes are visual only: token-for-token alignment with
    style.css (--r-* radii, --shadow-* depth, --gold-grad, --border,
    footer metrics) + footer v13. All 8 tabs and every admin power
-   are untouched; the admin snapshot stays v:10. */
+   are untouched; the admin snapshot stays v:10.
+   v14: no style rules added — the Wallet-tab summary strip reuses
+   the existing .stats/.stat cards and the scope note reuses
+   .muted; footer v14 (display only). */
 
 :root {
   --bg: #FBFAF7;

@@ -1,4 +1,4 @@
-/* YuanSwap admin control panel — v13.
+/* YuanSwap admin control panel — v14.
    Static page, bot-as-backend: all data arrives as a snapshot in the
    URL fragment (#s= base64url JSON, sent by the bot); every action
    goes to the bot via tg.sendData and the bot confirms + sends a fresh
@@ -30,6 +30,17 @@
    v13: visual alignment only (admin.css tokens now match style.css:
    --r-* radii, --shadow-* depth, --gold-grad, --border, footer
    metrics) + footer v13. No power changed; snapshot stays v:10.
+   v14: Wallet-tab visibility for the new Wallet bottom-nav face —
+   a wallet summary strip (client funds / pending requests /
+   pending referrals / DZD in escrow, all from SNAP.stats, the
+   same numbers the Overview tab already shows), a per-row Details
+   button that opens the member's full page (admin_get_user — the
+   only place completed/rejected deposits, withdrawals and wallet
+   moves live), an honest scope note that the snapshot carries
+   pending requests only, and a referral-filter hint instead of a
+   misleading "nothing here". No new snapshot keys are read, no
+   action is added, the owner gate and all 8 tabs are untouched;
+   snapshot stays v:10, footer v14 (display only).
    No secrets, no payment details, no verification photos ever render
    here. No demo/trial wording. No green text. */
 (function () {
@@ -70,6 +81,8 @@
       how_body: "البيانات في هذه الصفحة لقطة من البوت وقت إرسال الرابط. كل زر يرسل الأمر إلى البوت، والبوت ينفّذه ويرسل لك تأكيداً ورابطاً جديداً بالبيانات المحدّثة في المحادثة. لا شيء يُحفظ في هذه الصفحة.",
       orders_pending: "طلبيات معلّقة", orders_recent: "آخر الطلبيات المنتهية",
       wallet_pending: "طلبات إيداع وسحب معلّقة",
+      wallet_history_note: "الطلبات المكتملة والمرفوضة لا تظهر في هذه القائمة — افتح صفحة العضو (زر «التفاصيل») لترى كل إيداعاته وسحوباته وحركات محفظته.",
+      wallet_refq_hint: "الإحالات المعلّقة تظهر أدناه — هذه القائمة للإيداعات والسحوبات فقط.",
       refq_title: "رصيد إحالات معلّق (¥1 لكل إحالة)",
       verify_pending: "طلبات توثيق معلّقة",
       verify_note: "صور الهوية تُعرض في محادثة البوت فقط (أمر /admin) — لا تظهر هنا أبداً.",
@@ -235,6 +248,8 @@
       how_body: "The data on this page is a snapshot from the bot taken when the link was sent. Every button sends the command to the bot, the bot executes it and sends you a confirmation plus a fresh link with updated data in chat. Nothing is stored on this page.",
       orders_pending: "Pending orders", orders_recent: "Recent finished orders",
       wallet_pending: "Pending deposit and withdrawal requests",
+      wallet_history_note: "Completed and rejected requests do not show in this list — open the member's page («Details») to see all of their deposits, withdrawals and wallet moves.",
+      wallet_refq_hint: "Pending referrals show below — this list is for deposits and withdrawals only.",
       refq_title: "Pending referral credits (¥1 per referral)",
       verify_pending: "Pending verification requests",
       verify_note: "ID photos are only shown in the bot chat (/admin) — never here.",
@@ -400,6 +415,8 @@
       how_body: "Les données de cette page sont un instantané du bot pris au moment de l'envoi du lien. Chaque bouton envoie la commande au bot, le bot l'exécute et t'envoie une confirmation plus un nouveau lien avec les données à jour dans la conversation. Rien n'est stocké sur cette page.",
       orders_pending: "Commandes en attente", orders_recent: "Dernières commandes terminées",
       wallet_pending: "Demandes de dépôt et de retrait en attente",
+      wallet_history_note: "Les demandes terminées et refusées n'apparaissent pas dans cette liste — ouvre la page du membre (« Détails ») pour voir tous ses dépôts, retraits et mouvements de portefeuille.",
+      wallet_refq_hint: "Les parrainages en attente s'affichent ci-dessous — cette liste concerne les dépôts et les retraits uniquement.",
       refq_title: "Crédits de parrainage en attente (¥1 par parrainage)",
       verify_pending: "Demandes de vérification en attente",
       verify_note: "Les photos d'identité ne s'affichent que dans la conversation du bot (/admin) — jamais ici.",
@@ -756,6 +773,20 @@
   }
 
   function renderWallet() {
+    /* v14: wallet summary strip — totals the snapshot already
+       carries in SNAP.stats (same numbers as the Overview tab):
+       client funds, pending wallet requests, pending referral
+       credits, DZD held in escrow. Nothing is computed here and
+       nothing is invented; a missing stats block leaves the strip
+       empty instead of showing "—" as a number. */
+    var ws = $("wallet-summary");
+    if (ws) {
+      var s = SNAP.stats || {};
+      ws.innerHTML = statCard(t("stat_float"), fmt(s.float_dzd) + " DZD")
+        + statCard(t("stat_wallet_p"), fmt(s.wallet_pending, 0))
+        + statCard(t("stat_refq"), fmt(s.referral_queue, 0))
+        + statCard(t("stat_escrow_held"), fmt(s.escrow_held_dzd) + " DZD");
+    }
     var list = (SNAP.wallet || []).filter(function (e) {
       if (WALLET_FILTER === "all") return true;
       if (WALLET_FILTER === "deposit") return e[3] !== "withdrawal_request";
@@ -763,7 +794,15 @@
       return false;
     });
     var html = "";
-    if (!list.length) html = emptyHtml();
+    /* v14: the referral filter used to render "nothing here" under
+       the pending deposits/withdrawals heading — misleading, since
+       the referrals are listed in the section below. Show the hint
+       instead; the empty state stays honest for the other filters. */
+    if (WALLET_FILTER === "referral") {
+      html = '<p class="muted">' + esc(t("wallet_refq_hint")) + "</p>";
+    } else if (!list.length) {
+      html = emptyHtml();
+    }
     list.forEach(function (e) {
       var kindLabel = e[3] === "withdrawal_request" ? t("kind_withdraw")
         : (e[3] === "usdt_deposit" ? t("kind_usdt") : t("kind_deposit"));
@@ -774,6 +813,12 @@
         + '<div class="actions">'
         + '<button type="button" class="btn btn-gold" data-act="admin_wallet_confirm" data-id="' + esc(e[0]) + '">' + esc(t("confirm")) + "</button>"
         + '<button type="button" class="btn btn-danger" data-act="admin_wallet_reject" data-id="' + esc(e[0]) + '">' + esc(t("reject")) + "</button>"
+        /* v14: open the member's full page — the only place the
+           snapshot carries that user's completed/rejected deposits,
+           withdrawals and wallet moves (user_detail.deposits /
+           withdrawals / moves). No new bot action: admin_get_user
+           already exists and is owner-gated server-side. */
+        + '<button type="button" class="btn" data-act="admin_get_user" data-id="' + esc(e[1]) + '">' + esc(t("details")) + "</button>"
         + "</div></div>";
     });
     $("wallet-list").innerHTML = html;
