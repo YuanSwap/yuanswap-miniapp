@@ -50,6 +50,9 @@
       "paymentAccepted": ["Alipay", "WeChat Pay", "BaridiMob", "CCP", "USDT TRC20"],
       "sameAs": [
         "https://t.me/YuanSwapbot",
+        "https://t.me/YuanSwapP2P",
+        "https://t.me/YuanSwapgroup",
+        "https://t.me/YuanSwapProofs",
         "https://www.youtube.com/@YuanSwap",
         "https://github.com/YuanSwap/yuanswap-miniapp"
       ]
@@ -60,7 +63,7 @@
 <link rel="preload" href="fonts/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-arabic-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-mono-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<style>:root{--bg:#FBFAF7;--surface-1:#FFFFFF;--surface-2:#F6F4EE;--surface-3:#E9E6DC;--surface-3-hover:#DDD8C9;--text:#14181D;--text-2:#3A4149;--muted:#6B7280;--muted-3:#9AA1AB;--gold-dark:#7A5C00;--yellow:#F0B90B;--yellow-2:#F7C948;--yellow-deep:#D9A400;--yellow-pressed:#C99400;--yellow-tint:rgba(240,185,11,0.12);--yellow-tint-strong:rgba(240,185,11,0.18);--red:#D92D20;--red-pressed:#B42318;--red-tint:rgba(217,45,32,0.10);--blue:#3B82F6;--border:#E3E6EA;--border-soft:rgba(227,230,234,0.7);--shadow-1:0 1px 2px rgba(16,24,40,0.05),0 4px 14px rgba(16,24,40,0.06);--shadow-2:0 2px 6px rgba(16,24,40,0.06),0 14px 30px rgba(16,24,40,0.11);--shadow-gold:0 8px 22px rgba(240,185,11,0.35),0 2px 6px rgba(217,164,0,0.22);--shadow-gold-soft:0 4px 14px rgba(240,185,11,0.28),0 1px 3px rgba(217,164,0,0.18);--gold-grad:linear-gradient(135deg,#F7C948 0%,#F0B90B 55%,#D9A400 100%);--r-sm:6px;--r-md:8px;--r-lg:12px;--r-xl:16px;--r-pill:999px;--ease:cubic-bezier(0.22,0.61,0.36,1);--t-fast:120ms;--t-med:200ms;--t-sheet:300ms;--font-sans:"IBM Plex Sans Arabic","Segoe UI",system-ui,-apple-system,Tahoma,sans-serif;--font-mono:"IBM Plex Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;}*{box-sizing:border-box;}html{-webkit-text-size-adjust:100%;}body{margin:0;font-family:var(--font-sans);background:radial-gradient(130% 320px at 50% -70px,rgba(240,185,11,0.12),rgba(240,185,11,0) 62%),var(--bg);color:var(--text);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;}#app{max-width:560px;margin:0 auto;padding:max(12px, env(safe-area-inset-top)) 16px 110px;}.num,.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums;letter-spacing:-0.01em;}.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none;}.ic-sm{width:18px;height:18px;}.ic-xs{width:14px;height:14px;}button{font-family:var(--font-sans);-webkit-tap-highlight-color:transparent;}.hidden{display:none !important;}.hint{font-size:12px;color:var(--muted);line-height:1.55;font-weight:400;}h2.screen-title{font-size:20px;font-weight:700;margin:4px 0 4px;letter-spacing:-0.02em;}.screen-sub{font-size:13px;color:var(--muted);margin:0 0 14px;line-height:1.55;}.section-title{font-size:16px;font-weight:600;margin:0 0 8px;letter-spacing:-0.01em;}.eyebrow{font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px;}.ticker{display:flex;gap:0;align-items:stretch;overflow-x:auto;background:var(--surface-1);border:1px solid var(--border);border-radius:var(--r-lg);padding:10px 4px;margin-bottom:12px;scrollbar-width:none;box-shadow:var(--shadow-1),inset 0 -2px 0 rgba(240,185,11,0.35);}.ticker-item{flex:1;min-width:104px;display:flex;flex-direction:column;gap:2px;padding:0 12px;border-inline-end:1px solid var(--border-soft);}.ticker-label{font-size:11px;font-weight:500;color:var(--muted);display:flex;align-items:center;gap:4px;}.ticker-value{font-family:var(--font-mono);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;}.ticker-change{display:inline-flex;align-items:center;gap:2px;font-family:var(--font-mono);font-size:11px;font-weight:600;padding:1px 6px;border-radius:4px;width:fit-content;}.ticker-change.up{color:#0B0E11;background:var(--yellow);}.ticker-change.down{color:#fff;background:var(--red);}.ticker-date{font-size:10px;color:var(--muted-3);align-self:center;white-space:nowrap;padding:0 8px;}.marquee{overflow:hidden;direction:ltr;background:var(--surface-1);border:1px solid var(--border);border-radius:var(--r-lg);margin-bottom:12px;box-shadow:var(--shadow-1);}.marquee-track{display:flex;width:max-content;will-change:transform;animation:mqMove 32s linear infinite;}@keyframes mqMove{to{transform:translateX(-50%);}}.brand-row{display:flex;justify-content:space-between;align-items:center;padding:2px 0 8px;}.brand-lockup{display:flex;align-items:center;gap:10px;}.brand-mark{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--yellow-2) 0%,var(--yellow) 55%,var(--yellow-deep) 100%);color:#0B0E11;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-weight:700;font-size:17px;flex:none;}.brand-lockup h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-0.02em;}.brand-lockup .brand-sub{font-size:11px;color:var(--muted);font-weight:500;}.hero{background:linear-gradient(135deg,var(--yellow-2) 0%,var(--yellow) 52%,var(--yellow-deep) 100%);color:#0B0E11;border:none;border-radius:20px;padding:20px;margin:0 0 12px;position:relative;overflow:hidden;box-shadow:0 12px 30px rgba(217,164,0,0.38),0 3px 10px rgba(16,24,40,0.14),inset 0 1px 0 rgba(255,255,255,0.55);}.hero-label{font-size:12px;font-weight:600;color:rgba(11,14,17,0.72);display:flex;align-items:center;gap:6px;}.hero-value{font-family:var(--font-mono);font-size:54px;font-weight:700;line-height:1.08;letter-spacing:-0.03em;margin:2px 0 0;}.hero-sub{font-size:12px;color:rgba(11,14,17,0.72);margin-top:4px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;}.hero-cta{display:flex;gap:8px;margin-top:16px;position:relative;z-index:1;}.card{background:var(--surface-1);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px;margin:12px 0;font-size:14px;line-height:1.55;box-shadow:var(--shadow-1);}.card h3{margin:0 0 8px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:7px;}.card h3 .ic{color:var(--gold-dark);}.tab{display:none;}.tab.active{display:block;animation:tabIn 180ms var(--ease);}@keyframes tabIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+<style>:root{--bg:#FBFAF7;--surface-1:#FFFFFF;--surface-2:#F6F4EE;--surface-3:#E9E6DC;--surface-3-hover:#DDD8C9;--text:#14181D;--text-2:#3A4149;--muted:#6B7280;--muted-3:#9AA1AB;--gold-dark:#7A5C00;--yellow:#F0B90B;--yellow-2:#F7C948;--yellow-deep:#D9A400;--yellow-pressed:#C99400;--yellow-tint:rgba(240,185,11,0.12);--yellow-tint-strong:rgba(240,185,11,0.18);--red:#D92D20;--red-pressed:#B42318;--red-tint:rgba(217,45,32,0.10);--blue:#3B82F6;--border:#E3E6EA;--border-soft:rgba(227,230,234,0.7);--shadow-1:0 1px 2px rgba(16,24,40,0.05),0 4px 14px rgba(16,24,40,0.06);--shadow-2:0 2px 6px rgba(16,24,40,0.06),0 14px 30px rgba(16,24,40,0.11);--shadow-gold:0 8px 22px rgba(240,185,11,0.35),0 2px 6px rgba(217,164,0,0.22);--shadow-gold-soft:0 4px 14px rgba(240,185,11,0.28),0 1px 3px rgba(217,164,0,0.18);--gold-grad:linear-gradient(135deg,#F7C948 0%,#F0B90B 55%,#D9A400 100%);--r-sm:6px;--r-md:8px;--r-lg:12px;--r-xl:16px;--r-pill:999px;--ease:cubic-bezier(0.22,0.61,0.36,1);--t-fast:120ms;--t-med:200ms;--t-sheet:300ms;--font-sans:"IBM Plex Sans Arabic","Segoe UI",system-ui,-apple-system,Tahoma,sans-serif;--font-mono:"IBM Plex Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;}*{box-sizing:border-box;}html{-webkit-text-size-adjust:100%;}body{margin:0;font-family:var(--font-sans);background:radial-gradient(130% 320px at 50% -70px,rgba(240,185,11,0.12),rgba(240,185,11,0) 62%),var(--bg);color:var(--text);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;}#app{max-width:560px;margin:0 auto;padding:max(12px, env(safe-area-inset-top)) 16px 110px;}.num,.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums;letter-spacing:-0.01em;}.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none;}.ic-sm{width:18px;height:18px;}.ic-xs{width:14px;height:14px;}button{font-family:var(--font-sans);-webkit-tap-highlight-color:transparent;}.hidden{display:none !important;}.hint{font-size:12px;color:var(--muted);line-height:1.55;font-weight:400;}h2.screen-title{font-size:20px;font-weight:700;margin:4px 0 4px;letter-spacing:-0.02em;}.screen-sub{font-size:13px;color:var(--muted);margin:0 0 14px;line-height:1.55;}.section-title{font-size:16px;font-weight:600;margin:0 0 8px;letter-spacing:-0.01em;}.eyebrow{font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px;}.brand-row{display:flex;justify-content:space-between;align-items:center;padding:2px 0 8px;}.brand-lockup{display:flex;align-items:center;gap:10px;}.brand-mark{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--yellow-2) 0%,var(--yellow) 55%,var(--yellow-deep) 100%);color:#0B0E11;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-weight:700;font-size:17px;flex:none;}.brand-lockup h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-0.02em;}.brand-lockup .brand-sub{font-size:11px;color:var(--muted);font-weight:500;}.hero{background:linear-gradient(135deg,var(--yellow-2) 0%,var(--yellow) 52%,var(--yellow-deep) 100%);color:#0B0E11;border:none;border-radius:20px;padding:20px;margin:0 0 12px;position:relative;overflow:hidden;box-shadow:0 12px 30px rgba(217,164,0,0.38),0 3px 10px rgba(16,24,40,0.14),inset 0 1px 0 rgba(255,255,255,0.55);}.hero-label{font-size:12px;font-weight:600;color:rgba(11,14,17,0.72);display:flex;align-items:center;gap:6px;}.hero-value{font-family:var(--font-mono);font-size:54px;font-weight:700;line-height:1.08;letter-spacing:-0.03em;margin:2px 0 0;}.hero-sub{font-size:12px;color:rgba(11,14,17,0.72);margin-top:4px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;}.hero-cta{display:flex;gap:8px;margin-top:16px;position:relative;z-index:1;}.card{background:var(--surface-1);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px;margin:12px 0;font-size:14px;line-height:1.55;box-shadow:var(--shadow-1);}.card h3{margin:0 0 8px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:7px;}.card h3 .ic{color:var(--gold-dark);}.tab{display:none;}.tab.active{display:block;animation:tabIn 180ms var(--ease);}@keyframes tabIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
 /* v5: directional tab transitions (JS adds .enter-fwd/.enter-back; transform+opacity only, 180ms) */
 .tab.enter-fwd{animation:tabInFwd 180ms var(--ease);}.tab.enter-back{animation:tabInBack 180ms var(--ease);}
 @keyframes tabInFwd{from{opacity:0;transform:translateX(14px);}to{opacity:1;transform:translateX(0);}}
@@ -128,42 +131,7 @@
 
 <div id="app">
 
-  <!-- ===== TOP TICKER BAR — company price only (undated): market
-       snapshots age daily, so P2P best / reference / day-change and
-       the snapshot date are NOT shown here. Live market prices are
-       in the bot: /rates. ===== -->
-  <div id="ticker" class="ticker">
-    <div class="ticker-item">
-      <span class="ticker-label"><svg class="ic"><use href="#i-building"/></svg><span data-i18n="ticker_company">الشركة</span></span>
-      <span class="ticker-value">40.50 <small data-i18n="ticker_cur">دج/¥</small></span>
-    </div>
-    <span class="ticker-date"><span data-i18n="ticker_live">أسعار السوق المباشرة في البوت: /rates</span></span>
-  </div>
-
-  <!-- v8 refresh + monitoring surface: re-renders local state,
-       stamps the time; live market prices live in the bot: /rates. -->
-  <div class="refresh-row" id="refreshRow">
-    <button id="refreshBtn" type="button"><svg class="ic ic-sm"><use href="#i-refresh"/></svg><span data-i18n="refresh_btn">تحديث</span></button>
-    <span class="hint" id="refreshStamp"></span>
-    <button id="ratesInBotBtn" type="button"><span data-i18n="ticker_live">أسعار السوق المباشرة في البوت: /rates</span></button>
-    <p class="hint" id="refreshResult"></p>
-  </div>
-
-  <!-- ===== MOVING MARQUEE — rates & announcements strip, pauses on touch ===== -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track" id="marqueeTrack">
-      <div class="marquee-group">
-        <span class="mq-item" data-i18n="mq_4">أول طلب مجاني ¥1 — كل إحالة = ¥1 مجاني</span><span class="mq-sep">◆</span>
-        <span class="mq-item" data-i18n="mq_1">¥1 = 40.50 دج · سعر الشركة</span><span class="mq-sep">◆</span>
-        <span class="mq-item" data-i18n="mq_5">ادفع بالدينار عبر BaridiMob / CCP — واستلم اليوان على Alipay أو WeChat Pay أو بنك صيني</span><span class="mq-sep">◆</span>
-        <span class="mq-item" data-i18n="mq_2">أسعار الشركة: 40.80 / 40.50 / 40.30 حسب المبلغ</span><span class="mq-sep">◆</span>
-        <span class="mq-item" data-i18n="mq_6">الضمان: الدينار عند admin حتى وصول اليوان</span><span class="mq-sep">◆</span>
-        <span class="mq-item" data-i18n="mq_3">أسعار السوق المباشرة في البوت — /rates</span><span class="mq-sep">◆</span>
-      </div>
-    </div>
-  </div>
-
-  <header>
+<header>
     <div class="brand-row">
       <div class="brand-lockup">
         <img class="brand-logo" src="yuanswap-logo.png" alt="YuanSwap" width="118">
@@ -190,7 +158,25 @@
       <button type="button" id="regWelcomeBrowse"><span data-i18n="reg_welcome_browse">تصفح أولاً</span></button>
       <button type="button" id="regWelcomeClose"><span data-i18n="nav_close">إغلاق</span></button>
     </div>
-    <!-- POLISH: Home price card + honest tier chart, in front of the hero
+    <div class="hero">
+      <div class="hero-label"><span class="live-dot" aria-hidden="true"></span><svg class="ic ic-sm"><use href="#i-trend"/></svg><span data-i18n="hero_label">سعر اليوم — ¥1 =</span></div>
+      <div class="hero-value">40.50 <small data-i18n="hero_cur">دج</small></div>
+      <div class="hero-lines"><span class="hero-line" data-i18n="v13_hero_company">سعر الشركة: 40.50 دج / ¥1</span></div>
+      <div class="hero-sub"><svg class="ic"><use href="#i-lock"/></svg><span data-i18n="hero_sub">الشركة · سعر مثبّت 30 دقيقة · إلغاء مجاني قبل الدفع</span></div>
+      <div class="hero-cta">
+        <button class="btn-buy" data-goto="topup"><svg class="ic ic-sm"><use href="#i-swap"/></svg><span data-i18n="cta_topup">اشحن يوان</span></button>
+        <button class="btn-sell" data-goto="market"><svg class="ic ic-sm"><use href="#i-users"/></svg><span data-i18n="cta_market">سوق P2P</span></button>
+      </div>
+      <div class="hero-coins" aria-hidden="true">
+        <span class="coin coin-a" data-depth="22">¥</span>
+        <span class="coin coin-b" data-depth="34" data-i18n="hero_cur">دج</span>
+        <span class="coin coin-c" data-depth="14">¥</span>
+      </div>
+      <div class="hero-glow" aria-hidden="true"></div>
+    </div>
+
+
+    <!-- POLISH: Home price card + honest tier chart, after the hero
          price. The chart is the company TIER CURVE only (rate by amount
          band, today's rate marked) — no price history exists anywhere,
          so none is drawn. All labels are numbers; the legend below
@@ -232,32 +218,6 @@
       <p class="hint" data-i18n="chart_note">هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.</p>
       <button class="primary" data-goto="topup"><svg class="ic ic-sm"><use href="#i-swap"/></svg><span data-i18n="cta_topup">اشحن يوان</span></button>
     </div>
-    <div class="hero">
-      <div class="hero-label"><span class="live-dot" aria-hidden="true"></span><svg class="ic ic-sm"><use href="#i-trend"/></svg><span data-i18n="hero_label">سعر اليوم — ¥1 =</span></div>
-      <div class="hero-value">40.50 <small data-i18n="hero_cur">دج</small></div>
-      <div class="hero-sub"><svg class="ic"><use href="#i-lock"/></svg><span data-i18n="hero_sub">الشركة · سعر مثبّت 30 دقيقة · إلغاء مجاني قبل الدفع</span></div>
-      <div class="hero-cta">
-        <button class="btn-buy" data-goto="topup"><svg class="ic ic-sm"><use href="#i-swap"/></svg><span data-i18n="cta_topup">اشحن يوان</span></button>
-        <button class="btn-sell" data-goto="market"><svg class="ic ic-sm"><use href="#i-users"/></svg><span data-i18n="cta_market">سوق P2P</span></button>
-      </div>
-      <div class="hero-coins" aria-hidden="true">
-        <span class="coin coin-a" data-depth="22">¥</span>
-        <span class="coin coin-b" data-depth="34" data-i18n="hero_cur">دج</span>
-        <span class="coin coin-c" data-depth="14">¥</span>
-      </div>
-      <div class="hero-glow" aria-hidden="true"></div>
-    </div>
-
-    <!-- v8 how-it-works + register CTA on Home -->
-    <div class="card how-card" id="howCard">
-      <h3><svg class="ic"><use href="#i-help"/></svg><span data-i18n="how_title">كيف يعمل؟</span></h3>
-      <ul class="how-steps">
-        <li data-i18n="how_step1">1 — اكتب المبلغ</li>
-        <li data-i18n="how_step2">2 — اختر أين يصلك اليوان</li>
-        <li data-i18n="how_step3">3 — أرسل الطلب، يقبله admin، تدفع، ويصلك اليوان</li>
-      </ul>
-      <button class="primary" data-goto="register"><svg class="ic ic-sm"><use href="#i-user"/></svg><span data-i18n="home_register_cta">أنشئ حسابك — دقيقة واحدة</span></button>
-    </div>
 
     <div class="trust-strip" id="trustStrip" data-v5-slot="trust-strip">
       <span class="trust-chip"><svg class="ic ic-xs"><use href="#i-shield"/></svg><span data-i18n="trust_1">الدينار عند admin حتى وصول اليوان</span></span>
@@ -265,6 +225,88 @@
       <span class="trust-chip"><svg class="ic ic-xs"><use href="#i-clock"/></svg><span data-i18n="trust_3">إلغاء مجاني قبل الدفع</span></span>
     </div>
     <div class="card hidden" id="socialProofSlot" data-v5-slot="social-proof" aria-hidden="true"></div>
+
+    <div class="card v13-steps-card" id="startStepsCard">
+      <h3><svg class="ic"><use href="#i-help"/></svg><span data-i18n="v13_steps_title">جديد هنا؟ ابدأ في 5 خطوات</span></h3>
+      <ol class="v13-steps">
+        <li><button type="button" data-goto="register"><span class="v13-step-num">1</span><span data-i18n="v13_step_1">أنشئ حسابك — تلقائياً عبر تيليغرام</span></button></li>
+        <li><button type="button" data-goto="profile"><span class="v13-step-num">2</span><span data-i18n="v13_step_2">وثّق حسابك (المستوى 1)</span></button></li>
+        <li><button type="button" data-goto="topup"><span class="v13-step-num">3</span><span data-i18n="v13_step_3">اشحن يوان</span></button></li>
+        <li><button type="button" data-goto="market"><span class="v13-step-num">4</span><span data-i18n="v13_step_4">اشترِ أو بِع في سوق P2P</span></button></li>
+        <li><button type="button" data-goto="agents"><span class="v13-step-num">5</span><span data-i18n="v13_step_5">ادعُ صديقاً، واربح ¥1</span></button></li>
+      </ol>
+    </div>
+
+    <div class="card" id="journeyCard">
+      <h3><svg class="ic"><use href="#i-box"/></svg><span data-i18n="v13_journey_title">رحلة التاجر</span></h3>
+      <p class="hint" data-i18n="v13_journey_sub">عشر خطوات من أول حساب إلى حقيبة تاجر كاملة.</p>
+      <div id="journeyCompact"></div>
+      <button type="button" id="journeySeeBag"><svg class="ic ic-sm"><use href="#i-box"/></svg><span data-i18n="v13_journey_see_bag">اعرض حقيبتي</span></button>
+    </div>
+
+    <div class="card" id="whatsNewCard">
+      <h3><svg class="ic"><use href="#i-feed"/></svg><span data-i18n="v13_whatsnew_title">ما الجديد</span></h3>
+      <ul class="v13-whatsnew">
+        <li><b data-i18n="v13_whatsnew_rate_label">سعر اليوم للشركة</b><span id="whatsNewRate">¥1 = 40.50 دج</span></li>
+        <li><b data-i18n="v13_whatsnew_proof_label">آخر طلب مكتمل</b><span id="whatsNewProof">—</span></li>
+        <li><b data-i18n="v13_whatsnew_news_label">آخر إعلان</b><span><span data-i18n="v13_whatsnew_news_empty">لا إعلانات جديدة — الإعلانات تظهر في القناة.</span> <a href="https://t.me/YuanSwapP2P" target="_blank" rel="noopener">@YuanSwapP2P</a></span></li>
+      </ul>
+      <button type="button" data-goto="feed"><span data-i18n="v13_whatsnew_see_all">اعرض الكل</span></button>
+    </div>
+
+    <!-- v13 numbers strip — REAL counts only, from the account snapshot:
+         completed orders + CNY moved (snapshot orders), best rate today
+         (company 40.50). Members have no snapshot field: the cell shows
+         "—" honestly, never an invented count. -->
+    <div class="card counters">
+      <h3><svg class="ic"><use href="#i-chart"/></svg><span data-i18n="counters_title">السوق الآن</span></h3>
+      <div class="counter-grid">
+        <div><span class="counter-num" id="counterOrders">—</span><span class="counter-label" data-i18n="counter_orders">طلبات مكتملة</span></div>
+        <div><span class="counter-num" id="counterVolume">—</span><span class="counter-label" data-i18n="counter_volume">يوان منقول</span></div>
+        <div><span class="counter-num" id="counterMembers">—</span><span class="counter-label" data-i18n="v13_num_members">أعضاء</span></div>
+        <div><span class="counter-num" id="counterBest">—</span><span class="counter-label" data-i18n="v13_num_best">أفضل سعر اليوم</span></div>
+      </div>
+      <p class="hint" data-i18n="v13_numbers_source">الأرقام من لقطة حسابك — الإجماليات العامة للسوق في البوت.</p>
+    </div>
+
+    <div class="card" id="railsRowCard">
+      <h3><svg class="ic"><use href="#i-wallet"/></svg><span data-i18n="v13_rails_title">اشحن — اختر قناتك</span></h3>
+      <p class="hint" data-i18n="v13_rails_sub">كل قناة تفتح شاشة الشحن الخاصة بها.</p>
+      <div class="v13-rails">
+        <button type="button" class="v13-rail" data-rail-goto="alipay"><span class="rail-ic"><svg class="ic"><use href="#i-wallet"/></svg></span><span data-i18n="rail_alipay">Alipay</span></button>
+        <button type="button" class="v13-rail" data-rail-goto="wechat"><span class="rail-ic"><svg class="ic"><use href="#i-chat"/></svg></span><span data-i18n="rail_wechat">WeChat Pay</span></button>
+        <button type="button" class="v13-rail" data-rail-goto="bank"><span class="rail-ic"><svg class="ic"><use href="#i-bank"/></svg></span><span data-i18n="rail_bank">بنك صيني</span></button>
+      </div>
+    </div>
+
+    <div class="card v13-links-card">
+      <h3><svg class="ic"><use href="#i-globe"/></svg><span data-i18n="v13_links_title">تجدنا في كل مكان</span></h3>
+      <div class="v13-links">
+        <a href="https://t.me/YuanSwapbot" target="_blank" rel="noopener"><span data-i18n="v13_links_bot">البوت</span></a>
+        <a href="https://t.me/YuanSwapP2P" target="_blank" rel="noopener"><span data-i18n="v13_links_channel">القناة</span></a>
+        <a href="https://t.me/YuanSwapgroup" target="_blank" rel="noopener"><span data-i18n="v13_links_group">المجموعة</span></a>
+        <a href="https://t.me/YuanSwapProofs" target="_blank" rel="noopener"><span data-i18n="v13_links_proofs">الإثباتات</span></a>
+        <a href="https://www.youtube.com/@YuanSwap" target="_blank" rel="noopener"><span data-i18n="v13_links_youtube">YouTube</span></a>
+      </div>
+    </div>
+
+    <div class="card" id="faqCard">
+      <h3><svg class="ic"><use href="#i-help"/></svg><span data-i18n="faq_title">الأسئلة الشائعة</span></h3>
+      <details><summary><span data-i18n="faq_q1">كيف يعمل الشحن المباشر؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a1">تطلب المبلغ وتختار قناة الاستلام (Alipay أو WeChat Pay أو بنك صيني) وعملة الدفع (دينار أو دولار)، يقبل admin الطلب بعد تأكيد مخزون اليوان، تدفع (BaridiMob/CCP للدينار، USDT TRC20 للدولار) وترفع إثبات الدفع، فيصل اليوان إلى حساب الاستلام الذي اخترته في الجزائر. بلا حد أدنى، والحد الأقصى ¥5,000 للطلب الواحد.</p></details>
+      <details><summary><span data-i18n="faq_q2">من يدير YuanSwap هنا؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a2">يديره admin من الجزائر — شحن مباشر وسوق P2P. للدعم: راسل admin عبر البوت.</p></details>
+      <details><summary><span data-i18n="faq_q3">هل المال هنا حقيقي؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a3">نعم — هذه نسخة حقيقية: الطلبات تصل إلى admin، والدفع دينار حقيقي (أو دولار USDT TRC20)، واليوان يصل إلى حساب الاستلام الذي اخترته فعلاً. لا ترسل مالاً إلا بعد قبول admin للطلب وظهور بيانات الدفع في البوت.</p></details>
+      <details><summary><span data-i18n="faq_q4">ما هي حدود الطلب؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a4">بلا حد أدنى — اطلب بأي مبلغ. الحد الأقصى ¥5,000 للطلب (≈ 205,000 دج) و205,000 دج في اليوم. المستخدم الجديد: ¥2,000 للطلب حتى 3 صفقات مكتملة.</p></details>
+      <details><summary><span data-i18n="faq_q5">ما هو أول طلب مجاني ¥1؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a5">مع كل إحالة ناجحة يُضاف ¥1 إلى رصيد يوان محفظتك (بقيمة 40.50 دج) — بلا حد وبلا شروط دفع. شارك رابط الإحالة الخاص بك؛ عندما ينضم شخص عبر رابطك يُضاف ¥1 إلى رصيد يوان محفظتك. إن كان طلبك أكبر من ¥1، تدفع الفرق فقط بالسعر العادي. admin يتحمّل التكلفة كعرض تعريفي.</p></details>
+      <details><summary><span data-i18n="faq_q6">ما هي رسوم الخدمة؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a6">التوثيق مجاني. رسوم الإيداع في المحفظة 100 دج (تُخصم من المبلغ المودع؛ ما يعادلها باليوان/USDT يظهر في البوت بالأسعار المباشرة)، ورسوم السحب 100 دج. فتح حساب Alipay: 1,500 دج. فتح بطاقة فيزا: 500 دج. الشحن المباشر بلا رسوم (0 دج) — وكل الأسعار سعر السوق، بلا أي زيادة.</p></details>
+      <h4 id="scamBlock"><svg class="ic"><use href="#i-shield"/></svg><span data-i18n="scam_title">مركز مكافحة الاحتيال</span></h4>
+      <ul>
+        <li data-i18n="scam_1">لن نطلب منك أبداً كلمة سر Alipay أو رمز تحقق أو عبارة استرداد.</li>
+        <li data-i18n="scam_2">لا تدفع أبداً للبائع مباشرة — الدينار يذهب لحساب الضمان (admin) فقط.</li>
+        <li data-i18n="scam_3">تأكد دائماً أن البوت هو @YuanSwapbot بالضبط.</li>
+        <li data-i18n="scam_4">لا توجد «رسوم تحرير» ولا «دفعة ثانية» — أي طلب كهذا احتيال.</li>
+        <li data-i18n="scam_5">شككت في شيء؟ تواصل مع admin في البوت.</li>
+      </ul>
+    </div>
 
     <div class="card">
       <h3><svg class="ic"><use href="#i-shield"/></svg><span data-i18n="escrow_title">الضمان — يُقال نصاً</span></h3>
@@ -344,35 +386,6 @@
       </div>
     </div>
 
-    <!-- Market snapshot — honest numbers only -->
-    <div class="card counters">
-      <h3><svg class="ic"><use href="#i-chart"/></svg><span data-i18n="counters_title">السوق الآن</span></h3>
-      <div class="counter-grid">
-        <div><span class="counter-num" id="counterOrders">—</span><span class="counter-label" data-i18n="counter_orders">طلبات مكتملة</span></div>
-        <div><span class="counter-num">¥0</span><span class="counter-label" data-i18n="counter_volume">يوان منقول</span></div>
-        <div><span class="counter-num neutral">—</span><span class="counter-label" data-i18n="counters_best_buy">أفضل شراء P2P</span></div>
-        <div><span class="counter-num neutral">—</span><span class="counter-label" data-i18n="counters_best_sell">أفضل بيع P2P</span></div>
-      </div>
-      <p class="hint" data-i18n="counters_hint">0 طلبات مكتملة — كن الأول. لا أرقام مختلقة أبداً.</p>
-    </div>
-
-    <div class="card" id="faqCard">
-      <h3><svg class="ic"><use href="#i-help"/></svg><span data-i18n="faq_title">الأسئلة الشائعة</span></h3>
-      <details><summary><span data-i18n="faq_q1">كيف يعمل الشحن المباشر؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a1">تطلب المبلغ وتختار قناة الاستلام (Alipay أو WeChat Pay أو بنك صيني) وعملة الدفع (دينار أو دولار)، يقبل admin الطلب بعد تأكيد مخزون اليوان، تدفع (BaridiMob/CCP للدينار، USDT TRC20 للدولار) وترفع إثبات الدفع، فيصل اليوان إلى حساب الاستلام الذي اخترته في الجزائر. بلا حد أدنى، والحد الأقصى ¥5,000 للطلب الواحد.</p></details>
-      <details><summary><span data-i18n="faq_q2">من يدير YuanSwap هنا؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a2">يديره admin من الجزائر — شحن مباشر وسوق P2P. للدعم: راسل admin عبر البوت.</p></details>
-      <details><summary><span data-i18n="faq_q3">هل المال هنا حقيقي؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a3">نعم — هذه نسخة حقيقية: الطلبات تصل إلى admin، والدفع دينار حقيقي (أو دولار USDT TRC20)، واليوان يصل إلى حساب الاستلام الذي اخترته فعلاً. لا ترسل مالاً إلا بعد قبول admin للطلب وظهور بيانات الدفع في البوت.</p></details>
-      <details><summary><span data-i18n="faq_q4">ما هي حدود الطلب؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a4">بلا حد أدنى — اطلب بأي مبلغ. الحد الأقصى ¥5,000 للطلب (≈ 205,000 دج) و205,000 دج في اليوم. المستخدم الجديد: ¥2,000 للطلب حتى 3 صفقات مكتملة.</p></details>
-      <details><summary><span data-i18n="faq_q5">ما هو أول طلب مجاني ¥1؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a5">مع كل إحالة ناجحة يُضاف ¥1 إلى رصيد يوان محفظتك (بقيمة 40.50 دج) — بلا حد وبلا شروط دفع. شارك رابط الإحالة الخاص بك؛ عندما ينضم شخص عبر رابطك يُضاف ¥1 إلى رصيد يوان محفظتك. إن كان طلبك أكبر من ¥1، تدفع الفرق فقط بالسعر العادي. admin يتحمّل التكلفة كعرض تعريفي.</p></details>
-      <details><summary><span data-i18n="faq_q6">ما هي رسوم الخدمة؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a6">التوثيق مجاني. رسوم الإيداع في المحفظة 100 دج (تُخصم من المبلغ المودع؛ ما يعادلها باليوان/USDT يظهر في البوت بالأسعار المباشرة)، ورسوم السحب 100 دج. فتح حساب Alipay: 1,500 دج. فتح بطاقة فيزا: 500 دج. الشحن المباشر بلا رسوم (0 دج) — وكل الأسعار سعر السوق، بلا أي زيادة.</p></details>
-      <h4 id="scamBlock"><svg class="ic"><use href="#i-shield"/></svg><span data-i18n="scam_title">مركز مكافحة الاحتيال</span></h4>
-      <ul>
-        <li data-i18n="scam_1">لن نطلب منك أبداً كلمة سر Alipay أو رمز تحقق أو عبارة استرداد.</li>
-        <li data-i18n="scam_2">لا تدفع أبداً للبائع مباشرة — الدينار يذهب لحساب الضمان (admin) فقط.</li>
-        <li data-i18n="scam_3">تأكد دائماً أن البوت هو @YuanSwapbot بالضبط.</li>
-        <li data-i18n="scam_4">لا توجد «رسوم تحرير» ولا «دفعة ثانية» — أي طلب كهذا احتيال.</li>
-        <li data-i18n="scam_5">شككت في شيء؟ تواصل مع admin في البوت.</li>
-      </ul>
-    </div>
   </section>
 
   <!-- ===== WALLET (main tab — DZD + CNY + USDT balances, free ¥1 credits, history) ===== -->
@@ -723,13 +736,35 @@
     <div class="seg">
       <button data-pair="CNY" class="filter active" data-i18n="market_pair_cny">يوان (CNY)</button>
       <button data-pair="USDT" class="filter" data-i18n="market_pair_usdt">USDT</button>
+      <button data-pair="ALL" class="filter" data-i18n="v13_market_pair_all">الكل</button>
     </div>
     <div class="seg filters">
       <button data-filter="cheapest" class="filter active" data-i18n="filter_cheapest">الأرخص أولاً</button>
       <button data-filter="all" class="filter" data-i18n="filter_all">الكل</button>
     </div>
+    <!-- v13 market rows: company offer (pinned, badged) → Most traded
+         (top-5 by volume; honest empty state until the bot sends
+         per-ad volume) → Latest CNY ads → Latest USDT ads. Each row
+         ends with "See all"; empty rows end with the Ask fallback. -->
     <div id="companyAd"></div>
-    <div id="orderBook" class="order-book"></div>
+    <div class="v13-market-row" id="mostTradedRow">
+      <h3><svg class="ic"><use href="#i-trend"/></svg><span data-i18n="v13_market_most_traded">الأكثر تداولاً</span></h3>
+      <ol class="v13-most-traded" id="mostTradedList"></ol>
+      <p class="hint hidden" id="mostTradedEmpty"><span data-i18n="v13_market_most_empty">لا أحجام تداول بعد — قائمة الأكثر تداولاً تظهر عند اكتمال الصفقات.</span> <button type="button" data-goto="create"><span data-i18n="market_create">انشر إعلاناً</span></button></p>
+      <button type="button" id="mostTradedSeeAll"><span data-i18n="v13_market_see_all">اعرض الكل</span></button>
+    </div>
+    <div class="v13-market-row" id="cnyAdsRow">
+      <h3><svg class="ic"><use href="#i-users"/></svg><span data-i18n="v13_market_latest_cny">أحدث إعلانات اليوان</span></h3>
+      <div id="orderBook" class="order-book"></div>
+      <p class="hint hidden" id="cnyAdsEmpty"><span data-i18n="v13_market_no_ads_pair">لا إعلانات بعد — كن الأول</span> <button type="button" data-goto="create"><span data-i18n="market_create">انشر إعلاناً</span></button></p>
+      <button type="button" id="cnySeeAll"><span data-i18n="v13_market_see_all">اعرض الكل</span></button>
+    </div>
+    <div class="v13-market-row" id="usdtAdsRow">
+      <h3><svg class="ic"><use href="#i-users"/></svg><span data-i18n="v13_market_latest_usdt">أحدث إعلانات USDT</span></h3>
+      <div id="usdtOrderBook" class="order-book"></div>
+      <p class="hint hidden" id="usdtAdsEmpty"><span data-i18n="v13_market_no_ads_pair">لا إعلانات بعد — كن الأول</span> <button type="button" data-goto="create"><span data-i18n="market_create">انشر إعلاناً</span></button></p>
+      <button type="button" id="usdtSeeAll"><span data-i18n="v13_market_see_all">اعرض الكل</span></button>
+    </div>
     <div id="marketEmpty" class="card empty-state"><svg class="ic"><use href="#i-search"/></svg><p data-i18n="market_empty">لا توجد إعلانات بعد — كن أول من ينشر إعلاناً في السوق.</p></div>
     <button class="primary" data-goto="create"><svg class="ic ic-sm"><use href="#i-plus"/></svg><span data-i18n="market_create">انشر إعلاناً</span></button>
     <button class="primary-qr" id="marketAlertBtn" type="button"><svg class="ic ic-sm"><use href="#i-clock"/></svg><span data-i18n="market_alert">تنبيه سعر</span></button>
@@ -739,6 +774,36 @@
     <p class="hint" data-i18n="market_alert_hint">حدّد السعر المستهدف في البوت — تصلك رسالة عندما يصل السوق إليه.</p>
     <p class="hint" data-i18n="market_verify_hint">التوثيق يزيد ثقة الطرف الآخر في صفقاتك — /verify في البوت.</p>
     <button type="button" id="marketVerifyBtn"><svg class="ic ic-sm"><use href="#i-shield"/></svg><span data-i18n="wallet_verify_btn">وثّق حسابي في البوت</span></button>
+    <!-- v13 tools wall: converter + fee calculator + rate chart + price
+         alerts — small cards, one line each. The fee calculator computes
+         inline (no separate Open step); the other three open their place. -->
+    <div class="card" id="toolsWall">
+      <h3><svg class="ic"><use href="#i-chart"/></svg><span data-i18n="v13_tools_title">أدوات السوق</span></h3>
+      <div class="v13-tools">
+        <div class="v13-tool">
+          <b data-i18n="v13_tool_converter">المحوّل</b>
+          <span class="hint" data-i18n="v13_tool_converter_sub">حوّل دج ↔ يوان بسعر الشركة.</span>
+          <button type="button" id="toolConverterOpen"><span data-i18n="v13_tool_open">فتح</span></button>
+        </div>
+        <div class="v13-tool">
+          <b data-i18n="v13_tool_fee">حاسبة الرسوم</b>
+          <span class="hint" data-i18n="v13_tool_fee_sub">رسوم الوسيط 0.5% — الحد الأدنى 50 دج، الأقصى 500 دج.</span>
+          <label class="fee-calc"><span data-i18n="v13_tool_fee_label">المبلغ بالدينار</span><input id="feeCalcInput" type="number" inputmode="decimal" min="0" placeholder="10000"></label>
+          <p class="hint" id="feeCalcResult"></p>
+        </div>
+        <div class="v13-tool">
+          <b data-i18n="v13_tool_chart">مخطط الأسعار</b>
+          <span class="hint" data-i18n="v13_tool_chart_sub">منحنى شرائح سعر الشركة.</span>
+          <button type="button" id="toolChartOpen"><span data-i18n="v13_tool_open">فتح</span></button>
+        </div>
+        <div class="v13-tool">
+          <b data-i18n="v13_tool_alerts">تنبيهات الأسعار</b>
+          <span class="hint" data-i18n="v13_tool_alerts_sub">حدّد السعر المستهدف في البوت.</span>
+          <button type="button" id="toolAlertsOpen"><span data-i18n="v13_tool_open">فتح</span></button>
+          <p class="hint" id="toolAlertsResult"></p>
+        </div>
+      </div>
+    </div>
     <p class="hint" data-i18n="market_escrow">الضمان: المشتري يحوّل الدينار إلى حساب admin (BaridiMob/CCP) — لا إلى البائع مباشرة أبداً. يُفرج عنه بعد تأكيد وصول اليوان أو تلقائياً بعد ساعتين بلا نزاع.</p>
   </section>
 
@@ -768,7 +833,7 @@
     <label><span data-i18n="create_max">الحد الأقصى للصفقة (¥)</span>
       <input id="adMax" type="number" min="0" step="any" value="5000" inputmode="decimal" class="num-input">
     </label>
-    <p class="hint" data-i18n="create_ref">أسعار الشركة: 40.80 / 40.50 / 40.30 حسب المبلغ · رسم المنفّذ 0.5% (50–500 دج)، الصانع 0% — أسعار السوق المباشرة في البوت: /rates.</p>
+    <p class="hint" data-i18n="create_ref">أسعار الشركة: 40.80 / 40.50 / 40.30 حسب المبلغ · رسم المنفّذ 0.5% (50–500 دج)، الصانع 0%.</p>
     <button id="publishAdBtn" class="primary"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="create_publish">انشر إعلاني</span></button>
     <div id="adResult" class="card hidden"></div>
   </section>
@@ -848,7 +913,7 @@
     <p class="hint hidden acct-toast" id="acctToast"></p>
 
     <!-- 1. Overview -->
-    <div class="card acct-section" id="acctOverviewCard">
+    <div class="card acct-section acct-member-card" id="acctOverviewCard">
       <h3><svg class="ic"><use href="#i-user"/></svg><span data-i18n="acct_overview_title">نظرة عامة</span></h3>
       <p class="hint hidden" id="acctNoSnap" data-i18n="acct_no_snapshot">افتح التطبيق من رابط البوت لعرض حسابك.</p>
       <div class="pf-id">
@@ -866,6 +931,14 @@
       <p class="hint"><span id="acctProtectionsOn">—</span></p>
       <p class="hint acct-row"><span data-i18n="acct_member_since">عضو منذ</span>: <b id="acctMemberSince">—</b></p>
       <p class="hint" id="acctUnlocks"></p>
+      <p class="hint" id="acctSinceJoined" data-i18n="v13_since_joined_empty">لا جديد منذ انضمامك بعد.</p>
+    </div>
+
+    <!-- v13 "My bag" — the full Trader's Journey lives in Account. -->
+    <div class="card acct-section" id="acctJourneyCard">
+      <h3><svg class="ic"><use href="#i-box"/></svg><span data-i18n="v13_journey_full_title">حقيبتي</span></h3>
+      <p class="hint" data-i18n="v13_journey_sub">عشر خطوات من أول حساب إلى حقيبة تاجر كاملة.</p>
+      <div id="journeyFull"></div>
     </div>
 
     <!-- 2. Identity verification (levels wired to the existing /verify
@@ -1027,6 +1100,44 @@
       <p class="hint" id="pfSaveResult"></p>
     </div>
 
+    <!-- v13 Account hubs: live previews that open the sub-views.
+         Wallet / Orders stay as sections — these cards only link. -->
+    <div class="card acct-section acct-hub" id="acctWalletHub">
+      <h3><svg class="ic"><use href="#i-wallet"/></svg><span data-i18n="v13_hub_wallet">المحفظة</span></h3>
+      <p class="hint" data-i18n="v13_hub_wallet_sub">الأرصدة والإيداع والسحب.</p>
+      <p class="hint acct-row">DZD: <b id="hubWalletDzd" class="mono">—</b> · ¥: <b id="hubWalletCny" class="mono">—</b> · USDT: <b id="hubWalletUsdt" class="mono">—</b></p>
+      <button type="button" data-goto="wallet"><span data-i18n="v13_hub_wallet_open">افتح المحفظة</span></button>
+    </div>
+    <div class="card acct-section acct-hub" id="acctOrdersHub">
+      <h3><svg class="ic"><use href="#i-box"/></svg><span data-i18n="v13_hub_orders">الطلبات</span></h3>
+      <p class="hint" data-i18n="v13_hub_orders_sub">طلباتك الحقيقية مع حالتها وإجراءاتها.</p>
+      <p class="hint acct-row"><span data-i18n="v13_hub_orders">الطلبات</span>: <b id="hubOrdersCount" class="mono">—</b> · <span data-i18n="v13_hub_orders_latest">الأحدث</span>: <span id="hubOrdersLatest">—</span></p>
+      <button type="button" data-goto="order"><span data-i18n="v13_hub_orders_open">اعرض طلباتي</span></button>
+    </div>
+
+    <!-- Referral code + link -->
+    <div class="card">
+      <h3><svg class="ic"><use href="#i-gift"/></svg><span data-i18n="profile_referral_title">كود الإحالة</span></h3>
+      <p class="big"><span id="pfRefCode" class="mono">—</span></p>
+      <p class="hint">t.me/YuanSwapbot?start=<span id="pfRefLink">—</span></p>
+      <p class="hint" data-i18n="profile_referral_hint">كل صديق ينضم عبر رابطك = ¥1 في رصيد يوان محفظتك (بقيمة 40.50 دج) — بلا حد.</p>
+      <div class="promo-share-row">
+        <button type="button" class="primary-qr" id="pfCopyBtn"><svg class="ic ic-sm"><use href="#i-copy"/></svg><span data-i18n="profile_copy">نسخ رابط الإحالة</span></button>
+        <button type="button" id="pfShareBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="profile_share">شارك رابط الدعوة</span></button>
+      </div>
+      <p id="pfCopyResult" class="hint"></p>
+    </div>
+
+    <div class="card acct-section" id="acctToolsCard">
+      <h3><svg class="ic"><use href="#i-chart"/></svg><span data-i18n="v13_tools_my_title">أدواتي</span></h3>
+      <div class="promo-share-row">
+        <button type="button" id="myToolsAlertsBtn"><span data-i18n="my_alerts_btn">تنبيهاتي</span></button>
+        <button type="button" id="myToolsSavedBtn"><span data-i18n="v13_tools_my_saved">تصفح السوق</span></button>
+        <button type="button" id="myToolsHistoryBtn"><span data-i18n="v13_tools_my_history">السجلّ</span></button>
+      </div>
+      <p class="hint" id="myToolsResult"></p>
+    </div>
+
     <!-- 5. Activity & Sessions -->
     <div class="card acct-section" id="acctActivityCard">
       <h3><svg class="ic"><use href="#i-clock"/></svg><span data-i18n="acct_activity_title">النشاط الأخير</span></h3>
@@ -1056,18 +1167,17 @@
       <button type="button" id="pfProfileBtn"><svg class="ic ic-sm"><use href="#i-user"/></svg><span data-i18n="profile_view_in_bot">عرض حسابي الكامل في البوت</span></button>
     </div>
 
-    <!-- Referral code + link -->
-    <div class="card">
-      <h3><svg class="ic"><use href="#i-gift"/></svg><span data-i18n="profile_referral_title">كود الإحالة</span></h3>
-      <p class="big"><span id="pfRefCode" class="mono">—</span></p>
-      <p class="hint">t.me/YuanSwapbot?start=<span id="pfRefLink">—</span></p>
-      <p class="hint" data-i18n="profile_referral_hint">كل صديق ينضم عبر رابطك = ¥1 في رصيد يوان محفظتك (بقيمة 40.50 دج) — بلا حد.</p>
-      <div class="promo-share-row">
-        <button type="button" class="primary-qr" id="pfCopyBtn"><svg class="ic ic-sm"><use href="#i-copy"/></svg><span data-i18n="profile_copy">نسخ رابط الإحالة</span></button>
-        <button type="button" id="pfShareBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="profile_share">شارك رابط الدعوة</span></button>
+    <div class="card v13-links-card">
+      <h3><svg class="ic"><use href="#i-globe"/></svg><span data-i18n="v13_links_title">تجدنا في كل مكان</span></h3>
+      <div class="v13-links">
+        <a href="https://t.me/YuanSwapbot" target="_blank" rel="noopener"><span data-i18n="v13_links_bot">البوت</span></a>
+        <a href="https://t.me/YuanSwapP2P" target="_blank" rel="noopener"><span data-i18n="v13_links_channel">القناة</span></a>
+        <a href="https://t.me/YuanSwapgroup" target="_blank" rel="noopener"><span data-i18n="v13_links_group">المجموعة</span></a>
+        <a href="https://t.me/YuanSwapProofs" target="_blank" rel="noopener"><span data-i18n="v13_links_proofs">الإثباتات</span></a>
+        <a href="https://www.youtube.com/@YuanSwap" target="_blank" rel="noopener"><span data-i18n="v13_links_youtube">YouTube</span></a>
       </div>
-      <p id="pfCopyResult" class="hint"></p>
     </div>
+
   </section>
 
   <!-- ===== REGISTER (v9 login design §6 — clean spec, rebuilt from scratch)
@@ -1181,27 +1291,26 @@
     <h2 class="screen-title"><svg class="ic" style="vertical-align:-4px;color:var(--yellow)"><use href="#i-feed"/></svg> <span data-i18n="feed_title">الخلاصة — الطلبات العامة</span></h2>
     <div class="card">
       <h3><svg class="ic"><use href="#i-share"/></svg><span data-i18n="feed_card">بطاقة السعر اليومية — قابلة للمشاركة</span></h3>
-      <p id="dailyCard" class="daily-card">¥1 = <span class="num">40.50</span> دج (الشركة) | أسعار السوق المباشرة في البوت: /rates</p>
+      <p id="dailyCard" class="daily-card">¥1 = <span class="num">40.50</span> دج (الشركة)</p>
       <button id="shareDailyBtn" class="primary"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="feed_share">شارك بطاقة اليوم</span></button>
       <p id="shareDailyResult" class="hint"></p>
     </div>
   </section>
 
   <footer id="appFooter">
-    <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot">@YuanSwapbot</a> · <span class="foot-version">v11</span></p>
+    <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot">@YuanSwapbot</a> · <span class="foot-version">v13</span></p>
     <p data-i18n="footer_promo">شارك YuanSwap مع أصدقائك — كل إحالة = ¥1 في رصيد يوان محفظتك.</p>
-    <p data-i18n="footer_2">Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v11</p>
+    <p data-i18n="footer_2">Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v13</p>
   </footer>
 </div>
 
-<!-- ===== BOTTOM NAV — v5 fixed contract: 6 main tabs (Profile is a main tab, never hidden again) ===== -->
+<!-- ===== BOTTOM NAV — v13: 3 faces only (Home / Market / Account).
+     Wallet, Top-up, Create-ad, Orders, Referral live under the face
+     that owns them — reached from inside the face, not from the bar. ===== -->
 <nav id="bottomNav">
   <span id="navPill" aria-hidden="true"></span>
   <button data-tab="home" class="active"><svg class="ic"><use href="#i-home"/></svg><span data-i18n="nav_home">الرئيسية</span></button>
-  <button data-tab="wallet"><svg class="ic"><use href="#i-wallet"/></svg><span data-i18n="nav_wallet">محفظتي</span></button>
-  <button data-tab="topup" class="nav-cta"><span class="cta-disc"><svg class="ic"><use href="#i-swap"/></svg></span><span data-i18n="nav_topup">اشحن</span></button>
   <button data-tab="market"><svg class="ic"><use href="#i-chart"/></svg><span data-i18n="nav_market">السوق</span></button>
-  <button data-tab="order"><svg class="ic"><use href="#i-box"/></svg><span data-i18n="nav_orders">طلباتي</span></button>
   <button data-tab="profile"><svg class="ic"><use href="#i-user"/></svg><span data-i18n="nav_profile">حسابي</span></button>
 </nav>
 

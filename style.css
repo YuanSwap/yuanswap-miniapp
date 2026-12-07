@@ -201,37 +201,6 @@ button:active { transform: scale(0.98); transition: transform var(--t-fast) var(
 h2.screen-title { font-size: 20px; font-weight: 700; margin: 4px 0 4px; letter-spacing: -0.02em; }
 .screen-sub { font-size: 13px; color: var(--muted); margin: 0 0 14px; line-height: 1.55; }
 
-/* ================= Ticker ================= */
-.ticker {
-  display: flex; gap: 0; align-items: stretch; overflow-x: auto;
-  background: var(--surface-1); border: 1px solid var(--border);
-  border-radius: var(--r-lg); padding: 10px 4px; margin-bottom: 12px;
-  scrollbar-width: none;
-  box-shadow: var(--shadow-1), inset 0 -2px 0 rgba(240,185,11,0.35);
-}
-.ticker::-webkit-scrollbar { display: none; }
-.ticker-item {
-  flex: 1; min-width: 104px; display: flex; flex-direction: column; gap: 2px;
-  padding: 0 12px; border-inline-end: 1px solid var(--border-soft);
-}
-.ticker-item:last-of-type { border-inline-end: none; }
-.ticker-label { font-size: 11px; font-weight: 500; color: var(--muted); display: flex; align-items: center; gap: 4px; }
-.ticker-label .ic { width: 13px; height: 13px; }
-.ticker-value { font-family: var(--font-mono); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.ticker-value small { font-size: 10px; color: var(--muted); font-family: var(--font-sans); font-weight: 500; }
-.ticker-change {
-  display: inline-flex; align-items: center; gap: 2px;
-  font-family: var(--font-mono); font-size: 11px; font-weight: 600;
-  padding: 1px 6px; border-radius: 4px; width: fit-content;
-}
-.ticker-change.up { color: #0B0E11; background: var(--yellow); }
-.ticker-change.down { color: #fff; background: var(--red); }
-.ticker-date { font-size: 10px; color: var(--muted-3); align-self: center; white-space: nowrap; padding: 0 8px; }
-@keyframes tickFlashUp { 0% { background: rgba(240,185,11,0.20); } 100% { background: transparent; } }
-@keyframes tickFlashDown { 0% { background: rgba(217,45,32,0.12); } 100% { background: transparent; } }
-.tick-flash-up { animation: tickFlashUp 160ms var(--ease); border-radius: 6px; }
-.tick-flash-down { animation: tickFlashDown 160ms var(--ease); border-radius: 6px; }
-
 /* ================= Header / brand ================= */
 .brand-row { display: flex; justify-content: space-between; align-items: center; padding: 2px 0 8px; }
 .brand-lockup { display: flex; align-items: center; gap: 10px; }
@@ -841,23 +810,6 @@ footer .foot-link { color: var(--gold-dark); font-weight: 600; text-decoration: 
    with scroll (JS sets --py) — all composed in one CSS transform.
    ========================================================================== */
 
-/* ---- Moving marquee strip: ONE translateX loop, cheap by design ---- */
-.marquee {
-  overflow: hidden; direction: ltr; /* one loop direction; Arabic text inside still renders RTL */
-  background: var(--surface-1); border: 1px solid var(--border);
-  border-radius: var(--r-lg); margin-bottom: 12px;
-  box-shadow: var(--shadow-1);
-}
-.marquee-track {
-  display: flex; width: max-content; will-change: transform;
-  animation: mqMove 32s linear infinite;
-}
-.marquee:hover .marquee-track, .marquee:active .marquee-track { animation-play-state: paused; } /* touch-hold to read a rate */
-.marquee-group { display: flex; align-items: center; white-space: nowrap; }
-.mq-item { padding: 9px 2px; font-size: 12.5px; font-weight: 600; color: var(--text-2); font-variant-numeric: tabular-nums; }
-.mq-sep { color: var(--gold-dark); padding: 0 14px; font-size: 9px; }
-@keyframes mqMove { to { transform: translateX(-50%); } } /* two identical groups = seamless loop */
-
 /* ---- Hero 3D: tilt (pointer devices only, JS) + floating coins + sheen ---- */
 .hero {
   perspective: 1000px;
@@ -932,7 +884,7 @@ footer .foot-link { color: var(--gold-dark); font-weight: 600; text-decoration: 
 /* ---- Converter digit flash on live recalc (150ms, research §11.4) ---- */
 @keyframes digitFlash { 0% { background: rgba(240,185,11,0.18); } 100% { background: transparent; } }
 .digit-flash { animation: digitFlash 150ms var(--ease); border-radius: 6px; }
-.conv-amount-big, .ticker-value, .hero-value, .counter-num, .wallet-amount { font-variant-numeric: tabular-nums; }
+.conv-amount-big, .hero-value, .counter-num, .wallet-amount { font-variant-numeric: tabular-nums; }
 
 /* ---- Rail switch 180ms cross-fade (no reload, research §11.7) ---- */
 @keyframes railIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
@@ -977,9 +929,6 @@ footer .foot-link { color: var(--gold-dark); font-weight: 600; text-decoration: 
 .promo-share-row button.primary-qr:active { background: var(--yellow-pressed); }
 
 /* ---- Low-end degrade: kill 3D/sheen, keep the app fast ---- */
-/* v8.1: the marquee is CONTENT (announcements/offers), not decoration —
-   it keeps moving even on low-end devices (one cheap translateX loop).
-   Only decorative motion (coins, hero sheen, dots) is killed here. */
 body.low-end .coin, body.low-end .hero::before,
 body.low-end .live-dot, body.low-end #bottomNav button.nav-cta .cta-disc::after,
 body.low-end .stages li.current::before { animation: none !important; }
@@ -994,7 +943,7 @@ body.hero-off .hero::before, body.hero-off .coin, body.hero-off .live-dot { anim
 /* ---- Reduced motion: everything still, everything visible ---- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-  .marquee-track, .coin, .hero::before { animation: none !important; }
+  .coin, .hero::before { animation: none !important; }
   .reveal { opacity: 1 !important; transform: none !important; }
   .hero { transform: none !important; }
 }
@@ -1201,10 +1150,7 @@ body.hero-off .hero-glow { animation-play-state: paused; }
   .tab.enter-fwd, .tab.enter-back { animation: none !important; }
 }
 
-/* v8: refresh row, how-it-works steps, QR placeholder, USDT dot */
-.refresh-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--surface-1);border:1px solid var(--border);border-radius:var(--r-lg);padding:10px 12px;margin-bottom:12px;box-shadow:var(--shadow-1);}
-.refresh-row button{display:inline-flex;align-items:center;gap:6px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-pill);padding:6px 12px;font-size:13px;font-weight:600;color:var(--gold-dark);cursor:pointer;}
-.refresh-row button .ic{color:var(--gold-dark);}
+/* v8: how-it-works steps, QR placeholder, USDT dot */
 .how-steps{margin:0 0 12px;padding-inline-start:18px;}
 .how-steps li{margin:4px 0;}
 .qr-placeholder{border:1px dashed var(--border);border-radius:var(--r-lg);padding:18px;text-align:center;color:var(--muted);background:var(--surface-2);}
@@ -1268,3 +1214,76 @@ body.hero-off .hero-glow { animation-play-state: paused; }
 #acctOverviewEmailAdd { background: none; border: 1px solid var(--yellow-deep); color: var(--gold-dark); border-radius: var(--r-pill); padding: 3px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
 .danger-btn { background: #FFFFFF; border: 1px solid var(--red); color: var(--red); border-radius: var(--r-md); padding: 10px 14px; font-size: 14px; font-weight: 700; cursor: pointer; }
 #acctWlTypeSeg, #secTotpDisableModeSeg { margin: 8px 0; }
+
+/* ===== v13: Trader's Journey, Home rows, Market rows, Account hubs =====
+   Tokens only — warm paper, white cards, gold scale. No new colours. */
+.hero-lines { margin-top: 6px; }
+.hero-line { font-size: 12px; font-weight: 600; color: rgba(11,14,17,0.72); }
+
+/* 5 steps (Home) */
+.v13-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.v13-steps li button { display: flex; align-items: center; gap: 10px; width: 100%; text-align: start; background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: var(--r-md); padding: 10px 12px; font-size: 14px; font-weight: 600; color: var(--text); cursor: pointer; }
+.v13-step-num { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--gold-grad); color: #0B0E11; font-family: var(--font-mono); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+/* Trader's Journey — compact (Home) + full (Account) */
+.journey-bar { height: 8px; border-radius: var(--r-pill); background: var(--surface-3); overflow: hidden; margin: 8px 0 4px; }
+.journey-fill { height: 100%; background: var(--gold-grad); border-radius: var(--r-pill); transition: width 300ms var(--ease); }
+.journey-count { margin: 0 0 4px; }
+.journey-full .journey-bar { box-shadow: var(--shadow-gold-soft); }
+.journey-stage { font-size: 13px; font-weight: 700; color: var(--gold-dark); margin: 12px 0 6px; }
+.journey-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.journey-card { display: flex; align-items: center; gap: 10px; background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: var(--r-md); padding: 9px 12px; font-size: 13px; font-weight: 600; color: var(--text-2); }
+.journey-check { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #0B0E11; }
+.journey-done { border-color: var(--yellow-deep); background: var(--yellow-tint); }
+.journey-done .journey-check { background: var(--gold-grad); border-color: var(--yellow-deep); }
+.journey-done-line { font-weight: 700; color: var(--gold-dark); margin: 10px 0 0; }
+#journeySeeBag, #whatsNewCard > button[type="button"] { background: var(--gold-grad); border: none; color: #0B0E11; border-radius: var(--r-pill); padding: 8px 16px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; }
+
+/* What's new (Home) */
+.v13-whatsnew { list-style: none; margin: 0 0 4px; padding: 0; display: grid; gap: 8px; }
+.v13-whatsnew li { display: flex; flex-direction: column; gap: 2px; background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: var(--r-md); padding: 9px 12px; }
+.v13-whatsnew li b { font-size: 13px; }
+.v13-whatsnew li span { font-size: 13px; color: var(--text-2); overflow-wrap: anywhere; }
+
+/* Payment rails (Home) */
+.v13-rails { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.v13-rail { display: flex; flex-direction: column; align-items: center; gap: 6px; background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: var(--r-md); padding: 12px 6px; font-size: 13px; font-weight: 700; color: var(--text); cursor: pointer; }
+.v13-rail .rail-ic { color: var(--gold-dark); display: flex; }
+
+/* "Find us everywhere" (Home + Account) */
+.v13-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.v13-links a { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: var(--r-pill); padding: 7px 13px; font-size: 13px; font-weight: 700; color: var(--gold-dark); text-decoration: none; }
+
+/* Market rows */
+.v13-market-row { margin: 14px 0; }
+.v13-market-row h3 { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 7px; margin: 0 0 8px; }
+.v13-market-row h3 .ic { color: var(--gold-dark); }
+.v13-market-row .hint button { background: none; border: none; color: var(--gold-dark); font-weight: 700; cursor: pointer; padding: 0; font-size: 12px; text-decoration: underline; }
+#mostTradedSeeAll, #cnySeeAll, #usdtSeeAll { background: none; border: none; color: var(--gold-dark); font-weight: 700; cursor: pointer; padding: 6px 0; font-size: 13px; }
+.v13-most-traded { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.most-row { display: flex; align-items: center; gap: 10px; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--r-md); padding: 9px 12px; font-size: 13px; flex-wrap: wrap; }
+.most-rank { font-family: var(--font-mono); font-weight: 700; color: var(--gold-dark); }
+.most-price { font-family: var(--font-mono); font-weight: 700; }
+.most-vol { font-family: var(--font-mono); color: var(--gold-dark); margin-inline-start: auto; }
+
+/* Tools wall (Market) */
+.v13-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.v13-tool { background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: var(--r-md); padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+.v13-tool b { font-size: 13px; }
+.v13-tool .hint { margin: 0; }
+.v13-tool button { align-self: flex-start; background: var(--gold-grad); border: none; color: #0B0E11; border-radius: var(--r-pill); padding: 6px 14px; font-size: 12px; font-weight: 700; cursor: pointer; }
+.fee-calc { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.fee-calc input { font-family: var(--font-mono); font-size: 14px; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--r-md); background: #FFFFFF; color: var(--text); }
+
+/* Account member card (gold) + hubs */
+.acct-member-card { background: linear-gradient(135deg, var(--yellow-2) 0%, var(--yellow) 55%, var(--yellow-deep) 100%); color: #0B0E11; border: none; }
+.acct-member-card h3 .ic { color: #0B0E11; }
+.acct-member-card .hint { color: rgba(11,14,17,0.72); }
+.acct-member-card .pf-name { color: #0B0E11; }
+.acct-member-card .pf-avatar { background: #0B0E11; color: var(--yellow-2); }
+.acct-member-card .acct-score-bar { background: rgba(11,14,17,0.15); }
+.acct-member-card .acct-score-fill { background: #0B0E11; }
+.acct-member-card #acctCopyIdBtn { background: #0B0E11; color: var(--yellow-2); border-color: #0B0E11; }
+.acct-member-card #acctOverviewEmailAdd { border-color: #0B0E11; color: #0B0E11; }
+.acct-hub .acct-row { margin: 6px 0; }
+.acct-hub button[type="button"] { background: var(--gold-grad); border: none; color: #0B0E11; border-radius: var(--r-pill); padding: 8px 16px; font-size: 13px; font-weight: 700; cursor: pointer; }

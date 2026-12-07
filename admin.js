@@ -1,4 +1,4 @@
-/* YuanSwap admin control panel — v10.
+/* YuanSwap admin control panel — v13.
    Static page, bot-as-backend: all data arrives as a snapshot in the
    URL fragment (#s= base64url JSON, sent by the bot); every action
    goes to the bot via tg.sendData and the bot confirms + sends a fresh
@@ -27,6 +27,9 @@
    whitelist stats. Admin snapshot stays v:10. Support TOTP disable
    (admin_totp_disable) needs a typed reason. Visa tab fixed (D6):
    switchTab now lists all 8 tabs.
+   v13: visual alignment only (admin.css tokens now match style.css:
+   --r-* radii, --shadow-* depth, --gold-grad, --border, footer
+   metrics) + footer v13. No power changed; snapshot stays v:10.
    No secrets, no payment details, no verification photos ever render
    here. No demo/trial wording. No green text. */
 (function () {

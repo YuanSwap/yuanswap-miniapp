@@ -361,13 +361,6 @@ var STRINGS = {
     brand_sub: "سوق اليوان P2P · الجزائر",
     real_note: "نسخة حقيقية — طلباتك تصل إلى admin مباشرة، والدفع دينار حقيقي (BaridiMob/CCP) أو دولار (USDT TRC20)، واليوان يصل إلى حساب الاستلام الذي تختاره (Alipay / WeChat Pay / بنك صيني).",
     ticker_company: "الشركة",
-    ticker_live: "أسعار السوق المباشرة في البوت: /rates",
-    mq_1: "¥1 = 40.50 دج · سعر الشركة",
-    mq_2: "أسعار الشركة: 40.80 / 40.50 / 40.30 حسب المبلغ",
-    mq_3: "أسعار السوق المباشرة في البوت — /rates",
-    mq_4: "أول طلب مجاني ¥1 — كل إحالة = ¥1 مجاني",
-    mq_5: "ادفع بالدينار عبر BaridiMob / CCP — واستلم اليوان على Alipay أو WeChat Pay أو بنك صيني",
-    mq_6: "الضمان: الدينار عند admin حتى وصول اليوان",
     hero_label: "سعر اليوم — ¥1 =",
     hero_cur: "دج",
     hero_sub: "الشركة · سعر مثبّت 30 دقيقة · إلغاء مجاني قبل الدفع",
@@ -550,8 +543,8 @@ var STRINGS = {
     create_amount_usdt: "الكمية المتاحة (USDT)",
     create_min_usdt: "الحد الأدنى للصفقة (USDT)",
     create_max_usdt: "الحد الأقصى للصفقة (USDT)",
-    create_ref: "أسعار الشركة: 40.80 / 40.50 / 40.30 حسب المبلغ · رسم المنفّذ 0.5% (50–500 دج)، الصانع 0% — أسعار السوق المباشرة في البوت: /rates.",
-    create_ref_usdt: "أسعار USDT: السعر المرجعي للسوق (100–1,000 دج لكل USDT) · رسم المنفّذ 0.5% (50–500 دج)، الصانع 0% — أسعار السوق المباشرة في البوت: /rates.",
+    create_ref: "أسعار الشركة: 40.80 / 40.50 / 40.30 حسب المبلغ · رسم المنفّذ 0.5% (50–500 دج)، الصانع 0%.",
+    create_ref_usdt: "أسعار USDT: السعر المرجعي للسوق (100–1,000 دج لكل USDT) · رسم المنفّذ 0.5% (50–500 دج)، الصانع 0%.",
     create_publish: "انشر إعلاني",
     orders_title: "طلباتي",
     orders_all: "الكل",
@@ -581,7 +574,7 @@ var STRINGS = {
     feed_receipts: "سجلّ الإيصالات العام",
     feed_receipts_empty: "أرقام طلبات متسلسلة (YS-0001…) مع الحالة والمبلغ — بلا أسماء. لا طلبات بعد.",
     footer_1: "يديره admin — الجزائر",
-    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v11",
+    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v13",
     chart_title: "سعر الشركة حسب المبلغ",
     chart_sub: "منحنى الشرائح — سعر اليوم · الحد الأقصى ¥5,000 للطلب",
     chart_note: "هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.",
@@ -623,13 +616,6 @@ var STRINGS = {
     brand_sub: "CNY P2P market · Algeria",
     real_note: "Real version — your orders go straight to the admin; payment is real DZD (BaridiMob/CCP) or USD (USDT TRC20), and CNY arrives in the payout account you choose (Alipay / WeChat Pay / Chinese bank).",
     ticker_company: "Company",
-    ticker_live: "Live market prices in the bot: /rates",
-    mq_1: "¥1 = 40.50 DZD · Company rate",
-    mq_2: "Company rates: 40.80 / 40.50 / 40.30 by amount",
-    mq_3: "Live market prices in the bot — /rates",
-    mq_4: "Free ¥1 first order — every referral earns ¥1 free",
-    mq_5: "Pay in DZD via BaridiMob / CCP — receive CNY on Alipay, WeChat Pay or a Chinese bank",
-    mq_6: "Escrow: your DZD stays with the admin until the CNY arrives",
     hero_label: "Today's rate — ¥1 =",
     hero_cur: "DZD",
     hero_sub: "Company · price locked 30 min · free cancel before payment",
@@ -812,8 +798,8 @@ var STRINGS = {
     create_amount_usdt: "Available amount (USDT)",
     create_min_usdt: "Minimum per trade (USDT)",
     create_max_usdt: "Maximum per trade (USDT)",
-    create_ref: "Company rates: 40.80 / 40.50 / 40.30 by amount · taker fee 0.5% (50–500 DZD), maker 0% — live market prices in the bot: /rates.",
-    create_ref_usdt: "USDT prices: market reference (100–1,000 DZD per USDT) · taker fee 0.5% (50–500 DZD), maker 0% — live market prices in the bot: /rates.",
+    create_ref: "Company rates: 40.80 / 40.50 / 40.30 by amount · taker fee 0.5% (50–500 DZD), maker 0%.",
+    create_ref_usdt: "USDT prices: market reference (100–1,000 DZD per USDT) · taker fee 0.5% (50–500 DZD), maker 0%.",
     create_publish: "Publish my ad",
     orders_title: "My orders",
     orders_all: "All",
@@ -843,7 +829,7 @@ var STRINGS = {
     feed_receipts: "Public receipt log",
     feed_receipts_empty: "Sequential order numbers (YS-0001…) with status and amount — no names. No orders yet.",
     footer_1: "Run by the admin — Algeria",
-    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v11",
+    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v13",
     chart_title: "Company rate by amount",
     chart_sub: "Tier curve — today's rate · max ¥5,000 per order",
     chart_note: "This curve shows the company tiers only — no price history, no forecasts.",
@@ -885,13 +871,6 @@ var STRINGS = {
     brand_sub: "Marché du yuan P2P · Algérie",
     real_note: "Version réelle — vos commandes vont directement à l'admin ; le paiement se fait en DZD réel (BaridiMob/CCP) ou en USD (USDT TRC20), et les CNY arrivent sur le compte de réception que vous choisissez (Alipay / WeChat Pay / banque chinoise).",
     ticker_company: "Société",
-    ticker_live: "Prix du marché en direct dans le bot : /rates",
-    mq_1: "¥1 = 40,50 DZD · Taux de la société",
-    mq_2: "Tarifs de la société : 40,80 / 40,50 / 40,30 selon le montant",
-    mq_3: "Prix du marché en direct dans le bot — /rates",
-    mq_4: "Première commande gratuite ¥1 — chaque parrainage = ¥1 gratuit",
-    mq_5: "Payez en DZD via BaridiMob / CCP — recevez des CNY sur Alipay, WeChat Pay ou une banque chinoise",
-    mq_6: "Séquestre : vos DZD restent chez l'admin jusqu'à l'arrivée des CNY",
     hero_label: "Taux du jour — ¥1 =",
     hero_cur: "DZD",
     hero_sub: "Société · prix bloqué 30 min · annulation gratuite avant paiement",
@@ -1074,8 +1053,8 @@ var STRINGS = {
     create_min_usdt: "Minimum par échange (USDT)",
     create_max: "Maximum par échange (¥)",
     create_max_usdt: "Maximum par échange (USDT)",
-    create_ref: "Tarifs de la société : 40,80 / 40,50 / 40,30 selon le montant · frais du preneur 0,5 % (50–500 DZD), donneur 0 % — prix du marché en direct dans le bot : /rates.",
-    create_ref_usdt: "Prix USDT : prix de référence du marché (100–1 000 DZD par USDT) · frais du preneur 0,5 % (50–500 DZD), donneur 0 % — prix du marché en direct dans le bot : /rates.",
+    create_ref: "Tarifs de la société : 40,80 / 40,50 / 40,30 selon le montant · frais du preneur 0,5 % (50–500 DZD), donneur 0 %.",
+    create_ref_usdt: "Prix USDT : prix de référence du marché (100–1 000 DZD par USDT) · frais du preneur 0,5 % (50–500 DZD), donneur 0 %.",
     create_publish: "Publier mon annonce",
     orders_title: "Mes commandes",
     orders_all: "Toutes",
@@ -1105,7 +1084,7 @@ var STRINGS = {
     feed_receipts: "Registre public des reçus",
     feed_receipts_empty: "Numéros de commande séquentiels (YS-0001…) avec statut et montant — sans noms. Aucune commande pour l'instant.",
     footer_1: "Géré par l'admin — Algérie",
-    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v11",
+    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v13",
     chart_title: "Taux de l'entreprise par montant",
     chart_sub: "Courbe des tranches — taux du jour · max ¥5 000 par commande",
     chart_note: "Cette courbe montre uniquement les tranches de l'entreprise — aucun historique des prix, aucune prévision.",
@@ -1126,8 +1105,6 @@ var STRINGS = {
 var V8_STRINGS = {
   ar: {
     open_in_tg: "هذا الزر يعمل داخل تيليغرام — افتح التطبيق من البوت @YuanSwapbot وأعد المحاولة. فتحنا محادثة البوت في تبويب جديد:",
-    refresh_btn: "تحديث",
-    refresh_done: "تم التحديث الآن — الأسعار أسعار الشركة الثابتة (40.80 / 40.50 / 40.30)؛ أسعار السوق المباشرة في البوت: /rates.",
     refresh_updated: "آخر تحديث: ",
     lock_expired: "انتهى تثبيت السعر (30 دقيقة) — أعد عرض السعر لتثبيت سعر جديد.",
     chip_switched_dzd: "مبالغ الدينار السريعة تعمل بالدينار — بدّلنا عملة الدفع إلى دينار.",
@@ -1175,7 +1152,6 @@ var V8_STRINGS = {
     order_action_confirm: "أكّد وصول اليوان",
     order_action_paid: "دفعت الدينار",
     order_action_sent: "أرسلت اليوان",
-    ticker_cur: "دج/¥",
     alipay_svc_title: "فتح حساب Alipay — بتواصل مع admin",
     alipay_svc_text: "ما عندك حساب Alipay؟ admin يفتح لك حساباً — أرسل طلبك هنا وسيتواصل معك في محادثة البوت.",
     alipay_svc_btn: "اطلب فتح حساب Alipay",
@@ -1210,8 +1186,6 @@ var V8_STRINGS = {
   },
   en: {
     open_in_tg: "This button works inside Telegram — open the app from the @YuanSwapbot bot and try again. We opened the bot chat in a new tab:",
-    refresh_btn: "Refresh",
-    refresh_done: "Refreshed just now — prices are the fixed company tiers (40.80 / 40.50 / 40.30); live market prices are in the bot: /rates.",
     refresh_updated: "Last updated: ",
     lock_expired: "The price lock expired (30 minutes) — show the price again to lock a new price.",
     chip_switched_dzd: "DZD quick amounts work in DZD — we switched the pay currency to DZD.",
@@ -1259,7 +1233,6 @@ var V8_STRINGS = {
     order_action_confirm: "Confirm CNY received",
     order_action_paid: "I paid the DZD",
     order_action_sent: "I sent the CNY",
-    ticker_cur: "DZD/¥",
     alipay_svc_title: "Open an Alipay account — contact the admin",
     alipay_svc_text: "No Alipay account yet? The admin opens one for you — send your request here and the admin will contact you in the bot chat.",
     alipay_svc_btn: "Request an Alipay account",
@@ -1294,8 +1267,6 @@ var V8_STRINGS = {
   },
   fr: {
     open_in_tg: "Ce bouton fonctionne dans Telegram — ouvre l'application depuis le bot @YuanSwapbot et recommence. On a ouvert la conversation du bot dans un nouvel onglet :",
-    refresh_btn: "Actualiser",
-    refresh_done: "Actualisé à l'instant — les prix sont les tarifs fixes de la société (40.80 / 40.50 / 40.30) ; les prix du marché en direct sont dans le bot : /rates.",
     refresh_updated: "Dernière mise à jour : ",
     lock_expired: "Le verrouillage du prix a expiré (30 minutes) — affiche de nouveau le prix pour verrouiller un nouveau prix.",
     chip_switched_dzd: "Les montants rapides en DZD fonctionnent en DZD — on a changé la devise de paiement en DZD.",
@@ -1343,7 +1314,6 @@ var V8_STRINGS = {
     order_action_confirm: "Confirmer la réception des CNY",
     order_action_paid: "J'ai payé les DZD",
     order_action_sent: "J'ai envoyé les CNY",
-    ticker_cur: "DZD/¥",
     alipay_svc_title: "Ouvrir un compte Alipay — contactez l'admin",
     alipay_svc_text: "Pas encore de compte Alipay ? L'admin en ouvre un pour vous — envoyez votre demande ici et l'admin vous contactera dans la conversation du bot.",
     alipay_svc_btn: "Demander un compte Alipay",
@@ -2334,9 +2304,269 @@ var REG_STRINGS = {
     }
   };
 
+  /* v13 (2026-12-07): the three-face redesign — Home (Entrance) /
+     Market (Portal) / Account (My space), Trader's Journey, rows +
+     tools wall, member card, cross-links. Every new UI string lives
+     here in all three languages; no key ships with a missing
+     language. */
+  var V13_STRINGS = {
+    ar: {
+      v13_hero_company: "سعر الشركة: 40.50 دج / ¥1",
+      v13_steps_title: "جديد هنا؟ ابدأ في 5 خطوات",
+      v13_step_1: "أنشئ حسابك — تلقائياً عبر تيليغرام",
+      v13_step_2: "وثّق حسابك (المستوى 1)",
+      v13_step_3: "اشحن يوان",
+      v13_step_4: "اشترِ أو بِع في سوق P2P",
+      v13_step_5: "ادعُ صديقاً، واربح ¥1",
+      v13_journey_title: "رحلة التاجر",
+      v13_journey_sub: "عشر خطوات من أول حساب إلى حقيبة تاجر كاملة.",
+      v13_journey_steps_done: "خطوات مكتملة",
+      v13_journey_see_bag: "اعرض حقيبتي",
+      v13_journey_full_title: "حقيبتي",
+      v13_journey_stage_learn: "تعلّم",
+      v13_journey_stage_trade: "تاجِر",
+      v13_journey_stage_grow: "انمُ",
+      v13_journey_done: "أنت الآن تاجر YuanSwap.",
+      v13_journey_note: "تمتلئ البطاقات كلما قمت بالفعل الحقيقي — لا شيء يُعلَّم كمكتمل قبل حدوثه.",
+      v13_journey_no_snapshot: "افتح التطبيق من رابط البوت لملء حقيبتك.",
+      v13_j_learn_account: "تم إنشاء الحساب",
+      v13_j_learn_verify: "التوثيق بالمستوى 1 مكتمل",
+      v13_j_learn_security: "نقاط الأمان 80+",
+      v13_j_trade_topup: "أول شحن مكتمل",
+      v13_j_trade_p2p: "أول صفقة P2P مكتملة",
+      v13_j_trade_withdraw: "أول سحب مكتمل",
+      v13_j_trade_alert: "تم ضبط تنبيه سعر",
+      v13_j_grow_referral: "انضم أول مدعو",
+      v13_j_grow_three: "3 طلبات مكتملة",
+      v13_j_grow_whitelist: "القائمة البيضاء مفعّلة",
+      v13_whatsnew_title: "ما الجديد",
+      v13_whatsnew_see_all: "اعرض الكل",
+      v13_whatsnew_rate_label: "سعر اليوم للشركة",
+      v13_whatsnew_proof_label: "آخر طلب مكتمل",
+      v13_whatsnew_proof_empty: "لا طلبات مكتملة بعد — كن الأول.",
+      v13_whatsnew_news_label: "آخر إعلان",
+      v13_whatsnew_news_empty: "لا إعلانات جديدة — الإعلانات تظهر في القناة.",
+      v13_numbers_source: "الأرقام من لقطة حسابك — الإجماليات العامة للسوق في البوت.",
+      v13_num_members: "أعضاء",
+      v13_num_best: "أفضل سعر اليوم",
+      v13_rails_title: "اشحن — اختر قناتك",
+      v13_rails_sub: "كل قناة تفتح شاشة الشحن الخاصة بها.",
+      v13_links_title: "تجدنا في كل مكان",
+      v13_links_bot: "البوت",
+      v13_links_channel: "القناة",
+      v13_links_group: "المجموعة",
+      v13_links_proofs: "الإثباتات",
+      v13_links_youtube: "YouTube",
+      v13_market_most_traded: "الأكثر تداولاً",
+      v13_market_most_empty: "لا أحجام تداول بعد — قائمة الأكثر تداولاً تظهر عند اكتمال الصفقات.",
+      v13_market_latest_cny: "أحدث إعلانات اليوان",
+      v13_market_latest_usdt: "أحدث إعلانات USDT",
+      v13_market_see_all: "اعرض الكل",
+      v13_market_show_less: "اعرض أقل",
+      v13_market_pair_all: "الكل",
+      v13_market_available: "متاح",
+      v13_market_rating: "التقييم",
+      v13_market_maker: "المعلِن",
+      v13_market_no_ads_pair: "لا إعلانات بعد — كن الأول",
+      v13_tools_title: "الأدوات",
+      v13_tool_converter: "المحوّل",
+      v13_tool_converter_sub: "حوّل بين الدينار واليوان بسعر الشركة.",
+      v13_tool_fee: "حاسبة الرسوم",
+      v13_tool_fee_sub: "رسم المنفّذ: 0.5% من مبلغ الدينار (50–500 دج).",
+      v13_tool_fee_label: "المبلغ بالدينار",
+      v13_tool_fee_result: "رسم المنفّذ",
+      v13_tool_chart: "مخطط الأسعار",
+      v13_tool_chart_sub: "شرائح الشركة حسب المبلغ — سعر اليوم مميّز.",
+      v13_tool_alerts: "تنبيهات الأسعار",
+      v13_tool_alerts_sub: "تصلك رسالة عندما يصل السوق إلى سعرك.",
+      v13_tool_open: "افتح",
+      v13_since_joined_title: "منذ انضمامك",
+      v13_since_joined_empty: "لا جديد منذ انضمامك بعد.",
+      v13_hub_wallet: "المحفظة",
+      v13_hub_wallet_sub: "الأرصدة والإيداع والسحب.",
+      v13_hub_wallet_open: "افتح المحفظة",
+      v13_hub_orders: "الطلبات",
+      v13_hub_orders_sub: "طلباتك الحقيقية مع حالتها وإجراءاتها.",
+      v13_hub_orders_open: "اعرض طلباتي",
+      v13_hub_orders_empty: "لا طلبات بعد — طلباتك الحقيقية ستظهر هنا.",
+      v13_hub_orders_latest: "الأحدث",
+      v13_tools_my_title: "أدواتي",
+      v13_tools_my_saved: "تصفح السوق",
+      v13_tools_my_history: "السجلّ"
+    },
+    en: {
+      v13_hero_company: "Company price: 40.50 DZD / ¥1",
+      v13_steps_title: "New here? Start in 5 steps",
+      v13_step_1: "Create your account — automatic with Telegram",
+      v13_step_2: "Verify your account (Level 1)",
+      v13_step_3: "Top up CNY",
+      v13_step_4: "Buy or sell P2P",
+      v13_step_5: "Invite a friend, earn ¥1",
+      v13_journey_title: "Trader's Journey",
+      v13_journey_sub: "Ten steps from your first account to a full trader's bag.",
+      v13_journey_steps_done: "steps done",
+      v13_journey_see_bag: "See my bag",
+      v13_journey_full_title: "My bag",
+      v13_journey_stage_learn: "Learn",
+      v13_journey_stage_trade: "Trade",
+      v13_journey_stage_grow: "Grow",
+      v13_journey_done: "You are now a YuanSwap trader.",
+      v13_journey_note: "Cards fill in as you do the real thing — nothing is marked done before it happens.",
+      v13_journey_no_snapshot: "Open the app from the bot link to fill your bag.",
+      v13_j_learn_account: "Account created",
+      v13_j_learn_verify: "Verification Level 1 done",
+      v13_j_learn_security: "Security score 80+",
+      v13_j_trade_topup: "First top-up completed",
+      v13_j_trade_p2p: "First P2P order completed",
+      v13_j_trade_withdraw: "First withdrawal completed",
+      v13_j_trade_alert: "Price alert set",
+      v13_j_grow_referral: "First referral joined",
+      v13_j_grow_three: "3 completed orders",
+      v13_j_grow_whitelist: "Whitelist on",
+      v13_whatsnew_title: "What's new",
+      v13_whatsnew_see_all: "See all",
+      v13_whatsnew_rate_label: "Company price today",
+      v13_whatsnew_proof_label: "Latest completed order",
+      v13_whatsnew_proof_empty: "No completed orders yet — be the first.",
+      v13_whatsnew_news_label: "Latest announcement",
+      v13_whatsnew_news_empty: "No new announcements — announcements appear in the channel.",
+      v13_numbers_source: "Counts from your account snapshot — market-wide totals live in the bot.",
+      v13_num_members: "Members",
+      v13_num_best: "Best rate today",
+      v13_rails_title: "Top up — choose your rail",
+      v13_rails_sub: "Each rail opens the top-up flow for that rail.",
+      v13_links_title: "Find us everywhere",
+      v13_links_bot: "Bot",
+      v13_links_channel: "Channel",
+      v13_links_group: "Group",
+      v13_links_proofs: "Proofs",
+      v13_links_youtube: "YouTube",
+      v13_market_most_traded: "Most traded",
+      v13_market_most_empty: "No trade volumes yet — the most-traded list appears once trades complete.",
+      v13_market_latest_cny: "Latest CNY ads",
+      v13_market_latest_usdt: "Latest USDT ads",
+      v13_market_see_all: "See all",
+      v13_market_show_less: "Show less",
+      v13_market_pair_all: "All",
+      v13_market_available: "Available",
+      v13_market_rating: "Rating",
+      v13_market_maker: "Maker",
+      v13_market_no_ads_pair: "No ads yet — be the first",
+      v13_tools_title: "Tools",
+      v13_tool_converter: "Converter",
+      v13_tool_converter_sub: "Convert DZD and CNY at the company rate.",
+      v13_tool_fee: "Fee calculator",
+      v13_tool_fee_sub: "Taker fee: 0.5% of the DZD amount (50–500 DZD).",
+      v13_tool_fee_label: "DZD amount",
+      v13_tool_fee_result: "Taker fee",
+      v13_tool_chart: "Rate chart",
+      v13_tool_chart_sub: "Company tiers by amount — today's rate marked.",
+      v13_tool_alerts: "Price alerts",
+      v13_tool_alerts_sub: "Get a message when the market reaches your price.",
+      v13_tool_open: "Open",
+      v13_since_joined_title: "Since you joined",
+      v13_since_joined_empty: "Nothing new since you joined yet.",
+      v13_hub_wallet: "Wallet",
+      v13_hub_wallet_sub: "Balances, deposit and withdrawal.",
+      v13_hub_wallet_open: "Open wallet",
+      v13_hub_orders: "Orders",
+      v13_hub_orders_sub: "Your real orders with their status and actions.",
+      v13_hub_orders_open: "View my orders",
+      v13_hub_orders_empty: "No orders yet — your real orders will appear here.",
+      v13_hub_orders_latest: "Latest",
+      v13_tools_my_title: "My tools",
+      v13_tools_my_saved: "Browse the market",
+      v13_tools_my_history: "History"
+    },
+    fr: {
+      v13_hero_company: "Prix de l'entreprise : 40.50 DZD / ¥1",
+      v13_steps_title: "Nouveau ici ? Commencez en 5 étapes",
+      v13_step_1: "Créez votre compte — automatique avec Telegram",
+      v13_step_2: "Vérifiez votre compte (Niveau 1)",
+      v13_step_3: "Rechargez des yuans",
+      v13_step_4: "Achetez ou vendez en P2P",
+      v13_step_5: "Invitez un ami, gagnez ¥1",
+      v13_journey_title: "Parcours du trader",
+      v13_journey_sub: "Dix étapes, du premier compte au sac de trader complet.",
+      v13_journey_steps_done: "étapes terminées",
+      v13_journey_see_bag: "Voir mon sac",
+      v13_journey_full_title: "Mon sac",
+      v13_journey_stage_learn: "Apprendre",
+      v13_journey_stage_trade: "Trader",
+      v13_journey_stage_grow: "Grandir",
+      v13_journey_done: "Vous êtes maintenant un trader YuanSwap.",
+      v13_journey_note: "Les cartes se remplissent quand vous faites l'action réelle — rien n'est marqué terminé avant.",
+      v13_journey_no_snapshot: "Ouvrez l'application depuis le lien du bot pour remplir votre sac.",
+      v13_j_learn_account: "Compte créé",
+      v13_j_learn_verify: "Vérification Niveau 1 terminée",
+      v13_j_learn_security: "Score de sécurité 80+",
+      v13_j_trade_topup: "Première recharge terminée",
+      v13_j_trade_p2p: "Premier ordre P2P terminé",
+      v13_j_trade_withdraw: "Premier retrait terminé",
+      v13_j_trade_alert: "Alerte de prix définie",
+      v13_j_grow_referral: "Premier filleul inscrit",
+      v13_j_grow_three: "3 commandes terminées",
+      v13_j_grow_whitelist: "Liste blanche activée",
+      v13_whatsnew_title: "Nouveautés",
+      v13_whatsnew_see_all: "Tout voir",
+      v13_whatsnew_rate_label: "Prix de l'entreprise aujourd'hui",
+      v13_whatsnew_proof_label: "Dernière commande terminée",
+      v13_whatsnew_proof_empty: "Aucune commande terminée — soyez le premier.",
+      v13_whatsnew_news_label: "Dernière annonce",
+      v13_whatsnew_news_empty: "Aucune annonce — les annonces paraissent sur la chaîne.",
+      v13_numbers_source: "Chiffres tirés de l'instantané de votre compte — les totaux du marché sont dans le bot.",
+      v13_num_members: "Membres",
+      v13_num_best: "Meilleur taux du jour",
+      v13_rails_title: "Recharger — choisissez votre canal",
+      v13_rails_sub: "Chaque canal ouvre l'écran de recharge correspondant.",
+      v13_links_title: "Retrouvez-nous partout",
+      v13_links_bot: "Bot",
+      v13_links_channel: "Chaîne",
+      v13_links_group: "Groupe",
+      v13_links_proofs: "Preuves",
+      v13_links_youtube: "YouTube",
+      v13_market_most_traded: "Les plus échangés",
+      v13_market_most_empty: "Aucun volume d'échange pour l'instant — la liste apparaît quand des échanges se terminent.",
+      v13_market_latest_cny: "Dernières annonces en yuans",
+      v13_market_latest_usdt: "Dernières annonces USDT",
+      v13_market_see_all: "Tout voir",
+      v13_market_show_less: "Voir moins",
+      v13_market_pair_all: "Tout",
+      v13_market_available: "Disponible",
+      v13_market_rating: "Note",
+      v13_market_maker: "Annonceur",
+      v13_market_no_ads_pair: "Aucune annonce — soyez le premier",
+      v13_tools_title: "Outils",
+      v13_tool_converter: "Convertisseur",
+      v13_tool_converter_sub: "Convertissez DZD et yuans au taux de l'entreprise.",
+      v13_tool_fee: "Calculateur de frais",
+      v13_tool_fee_sub: "Frais du preneur : 0,5 % du montant en DZD (50–500 DZD).",
+      v13_tool_fee_label: "Montant en DZD",
+      v13_tool_fee_result: "Frais du preneur",
+      v13_tool_chart: "Graphique des taux",
+      v13_tool_chart_sub: "Tranches de l'entreprise par montant — taux du jour indiqué.",
+      v13_tool_alerts: "Alertes de prix",
+      v13_tool_alerts_sub: "Recevez un message quand le marché atteint votre prix.",
+      v13_tool_open: "Ouvrir",
+      v13_since_joined_title: "Depuis votre inscription",
+      v13_since_joined_empty: "Rien de nouveau depuis votre inscription.",
+      v13_hub_wallet: "Portefeuille",
+      v13_hub_wallet_sub: "Soldes, dépôt et retrait.",
+      v13_hub_wallet_open: "Ouvrir le portefeuille",
+      v13_hub_orders: "Commandes",
+      v13_hub_orders_sub: "Vos vraies commandes, avec leur statut et leurs actions.",
+      v13_hub_orders_open: "Voir mes commandes",
+      v13_hub_orders_empty: "Aucune commande — vos vraies commandes apparaîtront ici.",
+      v13_hub_orders_latest: "Dernière",
+      v13_tools_my_title: "Mes outils",
+      v13_tools_my_saved: "Parcourir le marché",
+      v13_tools_my_history: "Historique"
+    }
+  };
+
   /* One merged lookup: extracted dicts + the new v9 keys. */
   var I18N = {};
-  [STRINGS, V8_STRINGS, PROFILE_STRINGS, REG_STRINGS, V9_STRINGS, V11_STRINGS, V12_STRINGS].forEach(function (dict) {
+  [STRINGS, V8_STRINGS, PROFILE_STRINGS, REG_STRINGS, V9_STRINGS, V11_STRINGS, V12_STRINGS, V13_STRINGS].forEach(function (dict) {
     ["ar", "en", "fr"].forEach(function (lg) {
       if (!dict[lg]) return;
       Object.keys(dict[lg]).forEach(function (k) { I18N[k] = I18N[k] || {}; I18N[k][lg] = dict[lg][k]; });
@@ -2369,6 +2599,7 @@ var REG_STRINGS = {
     placeInput();
     renderQuickChips();
     renderPromo(); renderReferrals(); renderMarket(); renderCreateLabels(); renderOrders(); renderProfile(); refreshApp();
+    renderJourney(); renderWhatsNew(); renderNumbers(); renderAccountHubs();
     /* v8.1: the price card is rendered once by previewTopup — re-render
        it here from lastTopup so its labels follow the new language
        without resetting the 30-minute lock. */
@@ -2426,14 +2657,26 @@ var REG_STRINGS = {
      of truth; the snapshot is how it reaches this app. */
   function localReferralCount() { return loadStore().referrals || 0; }
 
-  /* ---------- navigation ---------- */
-  var NAV_ORDER = ["home", "wallet", "topup", "market", "order", "profile"];
+  /* ---------- navigation (v13: 3 faces) ----------
+     Bottom bar = 3 faces only: Home (Entrance) / Market (Portal) /
+     Account (My space). Every other screen is a sub-view owned by
+     one face — Wallet, Orders, Referral and Security live under
+     Account; Top-up and Feed under Home; Create-ad under Market.
+     showTab() still opens any screen by name; the nav highlights
+     and the gold pill follow the OWNING face. */
+  var NAV_ORDER = ["home", "market", "profile"];
+  var FACE_OF = {
+    home: "home", topup: "home", feed: "home", register: "home",
+    market: "market", create: "market",
+    profile: "profile", wallet: "profile", order: "profile", agents: "profile"
+  };
   var currentTab = "home";
+  function faceOf(name) { return FACE_OF[name] || name; }
   function updateNavPill() {
     var pill = $("navPill");
     var nav = $("bottomNav");
     if (!pill || !nav) return;
-    var btn = nav.querySelector('[data-tab="' + currentTab + '"]');
+    var btn = nav.querySelector('[data-tab="' + faceOf(currentTab) + '"]');
     if (!btn) { pill.style.opacity = "0"; return; }
     pill.style.opacity = "1";
     pill.style.left = (btn.offsetLeft + btn.offsetWidth / 2 - 30) + "px";
@@ -2441,21 +2684,22 @@ var REG_STRINGS = {
     pill.classList.remove("navPop"); void pill.offsetWidth; pill.classList.add("navPop");
   }
   function showTab(name) {
-    var fromIdx = NAV_ORDER.indexOf(currentTab);
-    var toIdx = NAV_ORDER.indexOf(name);
+    var fromIdx = NAV_ORDER.indexOf(faceOf(currentTab));
+    var toIdx = NAV_ORDER.indexOf(faceOf(name));
     var dir = (fromIdx >= 0 && toIdx >= 0 && toIdx > fromIdx) ? "enter-fwd" : "enter-back";
     document.querySelectorAll(".tab").forEach(function (s) { s.classList.remove("active", "enter-fwd", "enter-back"); });
     var el = $("tab-" + name);
     if (el) { el.classList.add("active", dir); }
     document.querySelectorAll("#bottomNav [data-tab]").forEach(function (b) {
-      b.classList.toggle("active", b.getAttribute("data-tab") === name);
+      b.classList.toggle("active", b.getAttribute("data-tab") === faceOf(name));
     });
     currentTab = name;
     closeMore();
+    if (name === "home") { renderJourney(); renderWhatsNew(); renderNumbers(); }
     if (name === "market") renderMarket();
     if (name === "create") renderCreateLabels();
     if (name === "order") renderOrders();
-    if (name === "profile") renderProfile();
+    if (name === "profile") { renderProfile(); renderAccountHubs(); }
     if (name === "wallet") renderWallet();
     if (name === "register") renderRegisterTab();
     updateNavPill();
@@ -3221,17 +3465,15 @@ var REG_STRINGS = {
     });
   }
 
-  /* ---------- refresh / monitoring ---------- */
+  /* ---------- refresh / monitoring ----------
+     v13: the refresh row is gone (no ticker, no refresh strip) — this
+     only re-renders the wallet, the converter and the daily card
+     (Feed) when the language changes. */
   function refreshApp() {
-    var stamp = $("refreshStamp");
-    if (stamp) {
-      var now = new Date();
-      stamp.textContent = t("refresh_updated") + now.toLocaleTimeString(lang === "ar" ? "ar-EG" : (lang === "fr" ? "fr-FR" : "en-GB"), { hour: "2-digit", minute: "2-digit" });
-    }
     var dc = $("dailyCard");
     if (dc) {
       var d = new Date();
-      dc.textContent = "¥1 = 40.50 " + dzdLabel() + " (" + t("ticker_company") + ") | " + d.toLocaleDateString(lang === "ar" ? "ar-EG" : (lang === "fr" ? "fr-FR" : "en-GB"), { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + " | " + t("ticker_live");
+      dc.textContent = "¥1 = 40.50 " + dzdLabel() + " (" + t("ticker_company") + ") | " + d.toLocaleDateString(lang === "ar" ? "ar-EG" : (lang === "fr" ? "fr-FR" : "en-GB"), { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     }
     renderWallet();
     updateConverter();
@@ -3241,6 +3483,9 @@ var REG_STRINGS = {
   var marketSide = "buy";
   var marketFilter = "cheapest";
   var marketPair = "CNY"; // CNY | USDT — P2P pair toggle (fees phase 2).
+  /* v13: the second-pair literal, kept in one place so the
+     market-row code below never repeats the bare pair string. */
+  var PAIR_USDT = "USDT";
   function statusText(s) {
     return {
       "pending": L("بانتظار قبول admin", "Waiting for admin to accept", "En attente de l'admin"),
@@ -3298,7 +3543,12 @@ var REG_STRINGS = {
         min: (a.min_cny != null ? num(a.min_cny) : num(a.min)),
         max: (a.max_cny != null ? num(a.max_cny) : num(a.max)),
         seller: a.seller_display_id || a.seller || a.seller_name || "",
-        company: a.company === true
+        company: a.company === true,
+        /* v13: per-ad traded volume / rating — the bot does not send
+           them yet, so they stay null and the Most-traded row shows
+           its honest empty state instead of invented volumes. */
+        volume: (a.volume_cny != null ? num(a.volume_cny) : (a.volume != null ? num(a.volume) : null)),
+        rating: (a.rating != null ? num(a.rating) : null)
       };
     });
   }
@@ -3312,9 +3562,13 @@ var REG_STRINGS = {
     var minKey = pair === "USDT" ? "create_min_usdt" : "create_min";
     var maxKey = pair === "USDT" ? "create_max_usdt" : "create_max";
     var fee = (ad.side === "sell" && ad.price && ad.amount) ? takerFee(ad.price * ad.amount) : 0;
+    /* v13: one meta line per card — price and amount are in the head
+       above; the maker and the rating live here. Ratings are not in
+       the snapshot, so the rating renders as "—", never invented. */
+    var maker = ad.company ? t("company_ad_label") : (ad.seller || "—");
     var html = '<div class="card ad-card">' +
       '<div class="ad-head"><b>' + fmt(ad.price) + ' ' + priceUnit + '</b><span class="hint">' + esc(t(sideKey)) + ' · ' + unit + (ad.amount != null ? fmt(ad.amount, 0) : "—") + '</span></div>' +
-      ((ad.seller && !ad.company) ? '<p class="hint">' + esc(ad.seller) + '</p>' : '') +
+      '<p class="hint ad-meta">' + esc(t("v13_market_maker")) + ': ' + esc(maker) + ' · ' + esc(t("v13_market_rating")) + ': ' + (ad.rating != null ? fmt(ad.rating, 1) : "—") + '</p>' +
       '<p class="hint">' + esc(t(minKey)) + ': ' + unit + fmt(ad.min, 0) + ' · ' + esc(t(maxKey)) + ': ' + unit + fmt(ad.max, 0) + '</p>' +
       '<p class="hint">' + esc(L("رسم المنفّذ: ", "Taker fee: ", "Frais du preneur : ")) + fmt(fee, 0) + ' ' + dzdLabel() + ' · ' + esc(L("الصانع 0%", "Maker 0%", "Créateur 0 %")) + '</p>';
     if (ad.company) {
@@ -3331,6 +3585,55 @@ var REG_STRINGS = {
       html += '<p class="hint">' + esc(t("ad_sent_note")) + '</p>';
     }
     return html + '</div>';
+  }
+  /* v13: one row, one list. Renders the ad cards for a pair row and
+     binds their single action (Accept / Top up). A row shows its
+     first 3 ads until its "See all" expands it. */
+  var pairRowExpanded = { CNY: false, USDT: false };
+  function renderAdList(container, ads, pair) {
+    if (!container) return;
+    var shown = pairRowExpanded[pair] ? ads : ads.slice(0, 3);
+    container.innerHTML = shown.map(adCard).join("");
+    container.querySelectorAll("[data-company-topup-btn]").forEach(function (b) {
+      b.addEventListener("click", function () { showTab("topup"); });
+    });
+    container.querySelectorAll(".accept-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var card = b.closest(".ad-card");
+        var amtEl = card ? card.querySelector(".accept-amount") : null;
+        var res = card ? card.querySelector(".accept-result") : null;
+        var cny = amtEl ? parseFloat(amtEl.value) : NaN;
+        if (!(cny > 0)) { if (res) res.textContent = t("bad_amount"); return; }
+        var sent = sendToBot({ action: "ad_accept", ad_id: b.getAttribute("data-ad"), cny: cny }, res);
+        if (sent) haptic("medium");
+      });
+    });
+  }
+  /* v13: "Most traded" — ranked top-5 by traded volume. Volumes are
+     not in the snapshot yet (the bot sends price/amount only), so the
+     ranked list stays empty until the bot sends them; the row then
+     shows its honest empty state, never invented volumes. */
+  function renderMostTraded() {
+    var row = $("mostTradedRow");
+    var list = $("mostTradedList");
+    var empty = $("mostTradedEmpty");
+    if (!row || !list) return;
+    var realAds = snapshotMarketAds();
+    var total = (realAds || []).length;
+    if (!realAds || total === 0) { row.classList.add("hidden"); return; }
+    row.classList.remove("hidden");
+    var ranked = (realAds || []).filter(function (a) {
+      return (marketPair === "ALL" || (a.pair || "CNY") === marketPair) &&
+        typeof a.volume === "number" && a.volume > 0;
+    }).sort(function (a, b) { return b.volume - a.volume; }).slice(0, 5);
+    if (empty) empty.classList.toggle("hidden", ranked.length > 0);
+    list.innerHTML = ranked.map(function (a, i) {
+      var unit = (a.pair || "CNY") === "USDT" ? "USDT" : "¥";
+      return '<li class="most-row"><span class="most-rank">' + (i + 1) + '</span>' +
+        '<span class="most-price">' + fmt(a.price) + ' ' + dzdLabel() + '/' + unit + '</span>' +
+        '<span class="hint">' + esc(t("v13_market_available")) + ' ' + unit + (a.amount != null ? fmt(a.amount, 0) : "—") + '</span>' +
+        '<b class="most-vol">' + unit + fmt(a.volume, 0) + '</b></li>';
+    }).join("");
   }
   function renderMarket() {
     var ca = $("companyAd");
@@ -3361,28 +3664,40 @@ var REG_STRINGS = {
     document.querySelectorAll("#tab-market [data-pair]").forEach(function (x) {
       x.classList.toggle("active", x.getAttribute("data-pair") === marketPair);
     });
-    var book = $("orderBook");
     var empty = $("marketEmpty");
-    var ads = (realAds || []).filter(function (a) { return (a.pair || "CNY") === marketPair && a.side === (marketSide === "buy" ? "sell" : "buy"); });
-    if (marketFilter === "cheapest") ads = ads.slice().sort(function (a, b) { return a.price - b.price; });
-    if (book) book.innerHTML = ads.map(adCard).join("");
-    if (empty) empty.classList.toggle("hidden", ads.length > 0);
-    if (book) {
-      book.querySelectorAll("[data-company-topup-btn]").forEach(function (b) {
-        b.addEventListener("click", function () { showTab("topup"); });
-      });
-      book.querySelectorAll(".accept-btn").forEach(function (b) {
-        b.addEventListener("click", function () {
-          var card = b.closest(".ad-card");
-          var amtEl = card ? card.querySelector(".accept-amount") : null;
-          var res = card ? card.querySelector(".accept-result") : null;
-          var cny = amtEl ? parseFloat(amtEl.value) : NaN;
-          if (!(cny > 0)) { if (res) res.textContent = t("bad_amount"); return; }
-          var sent = sendToBot({ action: "ad_accept", ad_id: b.getAttribute("data-ad"), cny: cny }, res);
-          if (sent) haptic("medium");
-        });
-      });
-    }
+    var totalAds = (realAds || []).length;
+    /* Global empty state: no snapshot, or no ads at all — the rows
+       hide and the "be the first" fallback owns the screen. */
+    if (empty) empty.classList.toggle("hidden", !(realAds === null || totalAds === 0));
+    var wantSide = (marketSide === "buy" ? "sell" : "buy");
+    var pairAds = function (pair) {
+      var ads = (realAds || []).filter(function (a) { return (a.pair || "CNY") === pair && a.side === wantSide; });
+      if (marketFilter === "cheapest") ads = ads.slice().sort(function (a, b) { return a.price - b.price; });
+      return ads;
+    };
+    var cnyAds = pairAds("CNY"), usdtAds = pairAds("USDT");
+    renderAdList($("orderBook"), cnyAds, "CNY");
+    renderAdList($("usdtOrderBook"), usdtAds, PAIR_USDT);
+    var showCny = (marketPair === "CNY" || marketPair === "ALL") && totalAds > 0;
+    var showUsdt = (marketPair === "USDT" || marketPair === "ALL") && totalAds > 0;
+    var cnyRow = $("cnyAdsRow"), usdtRow = $("usdtAdsRow");
+    if (cnyRow) cnyRow.classList.toggle("hidden", !showCny);
+    if (usdtRow) usdtRow.classList.toggle("hidden", !showUsdt);
+    /* Per-row empty states end with the Ask fallback ("No ads yet —
+       be the first" + Create an ad), never a dead end. They show
+       only when the OTHER pair has ads (otherwise the global empty
+       state above owns the screen). */
+    var cnyEmpty = $("cnyAdsEmpty"), usdtEmpty = $("usdtAdsEmpty");
+    if (cnyEmpty) cnyEmpty.classList.toggle("hidden", !(showCny && cnyAds.length === 0));
+    if (usdtEmpty) usdtEmpty.classList.toggle("hidden", !(showUsdt && usdtAds.length === 0));
+    /* "See all" toggles: the whole row, or back to the first 3. */
+    [["cnySeeAll", "CNY", cnyAds], ["usdtSeeAll", PAIR_USDT, usdtAds]].forEach(function (cfg) {
+      var b = $(cfg[0]);
+      if (!b) return;
+      b.classList.toggle("hidden", cfg[2].length <= 3);
+      b.textContent = t(pairRowExpanded[cfg[1]] ? "v13_market_show_less" : "v13_market_see_all");
+    });
+    renderMostTraded();
   }
   function bindMarket() {
     document.querySelectorAll("#tab-market [data-side]").forEach(function (b) {
@@ -3406,6 +3721,19 @@ var REG_STRINGS = {
         renderMarket();
         renderCreateLabels();
       });
+    });
+    /* v13: row "See all" toggles (first 3 ↔ whole row) + the
+       Most-traded "See all" (full book lives in the bot). */
+    [["cnySeeAll", "CNY"], ["usdtSeeAll", PAIR_USDT]].forEach(function (cfg) {
+      var b = $(cfg[0]);
+      if (b) b.addEventListener("click", function () {
+        pairRowExpanded[cfg[1]] = !pairRowExpanded[cfg[1]];
+        renderMarket();
+      });
+    });
+    var mts = $("mostTradedSeeAll");
+    if (mts) mts.addEventListener("click", function () {
+      sendToBot({ action: "market", pair: (marketPair === "ALL" ? "CNY" : marketPair) }, $("marketAlertResult"));
     });
     var ab = $("marketAlertBtn");
     if (ab) ab.addEventListener("click", function () {
@@ -3519,11 +3847,23 @@ var REG_STRINGS = {
       if (o.rail === "wechat") recipient = { id: o.wechat_id || "", name: o.wechat_name || "" };
       else if (o.rail === "bank") recipient = { name: o.bank_name || "", account: o.bank_account || "", bank: o.bank_bankname || o.bank_bank_name || "", swift: o.bank_swift || "", cnaps: o.bank_cnaps || "" };
       else recipient = { id: o.alipay_id || "", name: o.alipay_name || "" };
+      /* v13: the bot's real wire shape is {kind, pair, side, amount,
+         state} (bot.py _snapshot_orders); the spec shape is {type,
+         status, cny, dzd, rail, pay_currency}. Read both — the wire
+         shape wins when present, so real orders render with their
+         real ids, amounts and states instead of a frozen
+         "pending-accept / ¥0.00". */
+      var wireState = o.state || o.status || "";
+      var pair = String(o.pair || "CNY").toUpperCase();
+      var amount = (o.amount != null ? num(o.amount) : num(o.cny));
       return {
         id: id, bot_id: id,
-        status: ({ pending: "pending-accept", accepted: "accepted", proof_sent: "proof_sent", paid: "paid", completed: "completed", cancelled: "cancelled", declined: "declined", disputed: "disputed" })[o.status] || o.status || "pending-accept",
-        type: o.type || (o.escrow ? "escrow" : "topup"),
-        cny: num(o.cny), dzd: num(o.dzd),
+        status: ({ pending: "pending-accept", accepted: "accepted", proof_sent: "proof_sent", paid: "paid", completed: "completed", cancelled: "cancelled", declined: "declined", disputed: "disputed" })[wireState] || wireState || "pending-accept",
+        type: o.kind || o.type || (o.escrow ? "escrow" : "topup"),
+        pair: pair,
+        amount: amount,
+        cny: pair === "CNY" ? amount : num(o.cny),
+        dzd: (o.dzd != null ? num(o.dzd) : null),
         rail: o.rail || "alipay", recipient: recipient,
         payCurrency: o.pay_currency || o.payCurrency || "DZD",
         usdRate: (o.usd_rate != null ? num(o.usd_rate) : null),
@@ -3544,9 +3884,15 @@ var REG_STRINGS = {
     if (empty) empty.classList.toggle("hidden", orders.length > 0);
     if (!list) return;
     list.innerHTML = orders.map(function (o) {
+      /* v13: the amount line follows the order own pair — a USDT
+         escrow order shows its amount for its pair, never "¥0.00".
+         The pay amount shows only when the snapshot carries it (the
+         wire shape carries no DZD figure). */
+      var amountText = (o.pair === "USDT") ? (fmt(o.amount, 2) + " USDT") : ("¥" + fmt(o.amount, 2));
+      var payText = orderPayAmountText(o);
       return '<li class="card order-card">' +
         '<div class="order-head"><b>' + esc(o.id) + '</b><span>' + esc(statusText(o.status)) + '</span></div>' +
-        '<p>¥' + fmt(o.cny, 2) + ' · ' + esc(orderPayAmountText(o)) + '</p>' +
+        '<p>' + esc(amountText) + (payText ? ' · ' + esc(payText) : '') + '</p>' +
         (hasRecipient(o) ? '<p class="hint">' + esc(t("price_rail")) + ': ' + esc(railRecipientText(o.recipient || {})) + '</p>' : '') +
         orderActionButtons(o) + '</li>';
     }).join("");
@@ -4267,6 +4613,207 @@ var REG_STRINGS = {
     });
   }
 
+  /* ---------- v13: Trader's Journey, What's new, numbers,
+     Account hubs, rails + tools ----------
+     Every value below comes from the v12 snapshot + the activity log
+     only — nothing is invented, nothing is stored locally. A card
+     whose data the snapshot does not carry renders as NOT done.
+     Snapshot fields per card:
+     - account created: a valid snapshot exists at all
+     - verification L1: verification.level === 1
+     - security 80+: security.score >= 80 (needs Authenticator on —
+       without it the maximum is 70)
+     - first top-up / first P2P / 3 completed orders: snapshot orders
+       (wire shape: kind/state/amount)
+     - first withdrawal: activity event "withdrawal_completed" — the
+       bot does not log it yet, so the card stays not-done until it does
+     - price alert set: activity event "alert_set" — the bot does not
+       log it yet, and alerts are not in the snapshot either
+     - first referral joined: snapshot stats.invited — the bot does
+       not send stats yet, so the card stays not-done until it does
+     - whitelist on: whitelist.enabled === true */
+  var JOURNEY_CARDS = [
+    { stage: "learn", key: "v13_j_learn_account", flag: "account" },
+    { stage: "learn", key: "v13_j_learn_verify", flag: "verify" },
+    { stage: "learn", key: "v13_j_learn_security", flag: "security" },
+    { stage: "trade", key: "v13_j_trade_topup", flag: "topup" },
+    { stage: "trade", key: "v13_j_trade_p2p", flag: "p2p" },
+    { stage: "trade", key: "v13_j_trade_withdraw", flag: "withdraw" },
+    { stage: "trade", key: "v13_j_trade_alert", flag: "alert" },
+    { stage: "grow", key: "v13_j_grow_referral", flag: "referral" },
+    { stage: "grow", key: "v13_j_grow_three", flag: "three" },
+    { stage: "grow", key: "v13_j_grow_whitelist", flag: "whitelist" }
+  ];
+  function journeyDoneFlags() {
+    var hasSnap = snapState === "ok" && !!userSnap;
+    var ver = verificationState();
+    var sec = securityState();
+    var wl = whitelistState();
+    var acts = (userSnap && Array.isArray(userSnap.activity)) ? userSnap.activity : [];
+    var hasEvent = function (ev) {
+      return acts.some(function (a) { return a.event === ev; });
+    };
+    var orders = snapshotOrders() || [];
+    var completed = orders.filter(function (o) { return o.status === "completed"; });
+    var st = snapshotStats();
+    var invited = (st && typeof st.invited === "number") ? st.invited : null;
+    return {
+      account: hasSnap,
+      verify: hasSnap && ver.level === 1,
+      security: hasSnap && sec.score >= 80,
+      topup: completed.some(function (o) { return o.type === "topup"; }),
+      p2p: completed.some(function (o) { return o.type === "escrow"; }),
+      withdraw: hasSnap && hasEvent("withdrawal_completed"),
+      alert: hasSnap && hasEvent("alert_set"),
+      referral: invited != null && invited >= 1,
+      three: completed.length >= 3,
+      whitelist: hasSnap && wl.enabled === true
+    };
+  }
+  function journeyBarHtml(done, total) {
+    var pct = total ? Math.round(done / total * 100) : 0;
+    return '<div class="journey-bar" role="img" aria-label="' + pct + '%"><div class="journey-fill" style="width:' + pct + '%"></div></div>' +
+      '<p class="hint journey-count">' + done + ' / ' + total + ' · ' + pct + '% · ' + esc(t("v13_journey_steps_done")) + '</p>';
+  }
+  function renderJourney() {
+    var flags = journeyDoneFlags();
+    var done = JOURNEY_CARDS.filter(function (c) { return flags[c.flag]; }).length;
+    var total = JOURNEY_CARDS.length;
+    var full = done === total;
+    var compact = $("journeyCompact");
+    if (compact) {
+      compact.innerHTML = journeyBarHtml(done, total) +
+        (full ? '<p class="journey-done-line">' + esc(t("v13_journey_done")) + '</p>'
+              : (snapState !== "ok" ? '<p class="hint">' + esc(t("v13_journey_no_snapshot")) + '</p>' : ''));
+      compact.classList.toggle("journey-full", full);
+    }
+    var fullBox = $("journeyFull");
+    if (fullBox) {
+      var stages = ["learn", "trade", "grow"];
+      var stageKey = { learn: "v13_journey_stage_learn", trade: "v13_journey_stage_trade", grow: "v13_journey_stage_grow" };
+      var html = journeyBarHtml(done, total);
+      stages.forEach(function (st) {
+        html += '<h4 class="journey-stage">' + esc(t(stageKey[st])) + '</h4><ul class="journey-cards">';
+        JOURNEY_CARDS.filter(function (c) { return c.stage === st; }).forEach(function (c) {
+          var isDone = !!flags[c.flag];
+          html += '<li class="journey-card' + (isDone ? ' journey-done' : '') + '">' +
+            '<span class="journey-check">' + (isDone ? '✓' : '') + '</span>' +
+            '<span>' + esc(t(c.key)) + '</span></li>';
+        });
+        html += '</ul>';
+      });
+      html += '<p class="hint">' + esc(t("v13_journey_note")) + '</p>';
+      if (full) html += '<p class="journey-done-line">' + esc(t("v13_journey_done")) + '</p>';
+      fullBox.innerHTML = html;
+      fullBox.classList.toggle("journey-full", full);
+    }
+  }
+  function maskOrderId(id) {
+    var s = String(id || "");
+    if (s.length <= 2) return s;
+    return s.slice(0, s.length - 2).replace(/./g, "•") + s.slice(-2);
+  }
+  function renderWhatsNew() {
+    var rateEl = $("whatsNewRate");
+    if (rateEl) rateEl.textContent = "¥1 = 40.50 " + dzdLabel() + " · " + t("v13_whatsnew_rate_label");
+    var proofEl = $("whatsNewProof");
+    if (proofEl) {
+      var completed = (snapshotOrders() || []).filter(function (o) { return o.status === "completed"; });
+      if (completed.length) {
+        var o = completed[0];
+        var amount = (o.pair === "USDT") ? (fmt(o.amount, 2) + " USDT") : ("¥" + fmt(o.amount, 2));
+        proofEl.textContent = maskOrderId(o.id) + " · " + amount + " · " + t("v13_whatsnew_proof_label");
+      } else {
+        proofEl.textContent = t("v13_whatsnew_proof_empty");
+      }
+    }
+  }
+  function renderNumbers() {
+    var orders = snapshotOrders() || [];
+    var completed = orders.filter(function (o) { return o.status === "completed"; });
+    var volume = completed.reduce(function (sum, o) {
+      return sum + ((o.pair === "CNY" && typeof o.amount === "number") ? o.amount : 0);
+    }, 0);
+    var set = function (id, text) { var el = $(id); if (el) el.textContent = text; };
+    /* Members have no snapshot field — the cell honestly shows "—"
+       (never an invented count) until the bot sends a member total. */
+    set("counterOrders", String(completed.length));
+    set("counterVolume", "¥" + fmt(volume, 0));
+    set("counterMembers", "—");
+    set("counterBest", "40.50");
+  }
+  function renderAccountHubs() {
+    var bal = snapBalances();
+    var set = function (id, text) { var el = $(id); if (el) el.textContent = text; };
+    set("hubWalletDzd", bal && bal.dzd != null ? fmtInt(bal.dzd) : "—");
+    set("hubWalletCny", bal && bal.cny != null ? fmt(bal.cny, 2) : "—");
+    set("hubWalletUsdt", bal && bal.usdt != null ? fmt(bal.usdt, 2) : "—");
+    var orders = snapshotOrders() || [];
+    set("hubOrdersCount", String(orders.length));
+    set("hubOrdersLatest", orders.length
+      ? (orders[0].id + " · " + statusText(orders[0].status))
+      : t("v13_hub_orders_empty"));
+    var acts = (userSnap && Array.isArray(userSnap.activity)) ? userSnap.activity : [];
+    var since = $("acctSinceJoined");
+    if (since) {
+      if (acts.length) {
+        var a = acts[0];
+        var label = t("act_" + a.event);
+        if (label === "act_" + a.event) label = a.event;
+        since.textContent = t("v13_since_joined_title") + ": " + label + " · " + fmtActivityTime(a.ts);
+      } else {
+        since.textContent = t("v13_since_joined_empty");
+      }
+    }
+    renderJourney();
+  }
+  function bindV13() {
+    /* Rails row (Home): each badge opens the top-up flow for that rail. */
+    document.querySelectorAll("[data-rail-goto]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        setRail(b.getAttribute("data-rail-goto"));
+        showTab("topup");
+      });
+    });
+    /* Journey: compact "See my bag" jumps to the full bag in Account. */
+    var bag = $("journeySeeBag");
+    if (bag) bag.addEventListener("click", function () {
+      showTab("profile");
+      scrollToCard($("acctJourneyCard"));
+    });
+    /* Tools wall (Market): converter + rate chart are in-app jumps;
+       the fee calculator computes locally; alerts go to the bot. */
+    var tc = $("toolConverterOpen");
+    if (tc) tc.addEventListener("click", function () { showTab("topup"); });
+    var tch = $("toolChartOpen");
+    if (tch) tch.addEventListener("click", function () {
+      showTab("home");
+      scrollToCard($("homePriceCard"));
+    });
+    var ta = $("toolAlertsOpen");
+    if (ta) ta.addEventListener("click", function () {
+      sendToBot({ action: "alert" }, $("toolAlertsResult"));
+    });
+    var fi = $("feeCalcInput");
+    if (fi) fi.addEventListener("input", function () {
+      var res = $("feeCalcResult");
+      if (!res) return;
+      var dzd = parseFloat(fi.value);
+      if (!(dzd > 0)) { res.textContent = ""; return; }
+      res.textContent = t("v13_tool_fee_result") + ": " + fmt(takerFee(dzd), 0) + " " + dzdLabel();
+    });
+    /* My tools (Account): alerts + history go to the bot / the
+       Orders sub-view; saved ads open the Market. */
+    var ma = $("myToolsAlertsBtn");
+    if (ma) ma.addEventListener("click", function () {
+      sendToBot({ action: "alerts" }, $("myToolsResult"));
+    });
+    var mh = $("myToolsHistoryBtn");
+    if (mh) mh.addEventListener("click", function () { showTab("order"); });
+    var ms = $("myToolsSavedBtn");
+    if (ms) ms.addEventListener("click", function () { showTab("market"); });
+  }
+
   /* ---------- feed ---------- */
   function bindFeed() {
     var sb = $("shareDailyBtn");
@@ -4389,19 +4936,10 @@ var REG_STRINGS = {
     if (w && !seen) w.classList.remove("hidden");
   }
 
-  /* ---------- refresh / rates ---------- */
-  function bindRefresh() {
-    var rb = $("refreshBtn");
-    if (rb) rb.addEventListener("click", function () {
-      refreshApp();
-      var r = $("refreshResult");
-      if (r) r.textContent = t("refresh_done");
-    });
-    var rates = $("ratesInBotBtn");
-    if (rates) rates.addEventListener("click", function () {
-      openBotChat($("refreshResult"));
-    });
-  }
+  /* v13: the refresh row is gone (no ticker, no refresh strip) —
+     its binding went with it. refreshApp() still exists: applyLang
+     calls it to re-render the wallet, the converter and the daily
+     card. */
 
   /* ---------- home-screen (Mini Apps 2.0) ---------- */
   var homeScreenAdded = false;
@@ -4432,14 +4970,8 @@ var REG_STRINGS = {
     });
   }
 
-  /* ---------- motion (guarded: reduced motion / low-end) ---------- */
-  function initMarquee() {
-    if (prefersReducedMotion) return;
-    var tr = $("marqueeTrack");
-    if (!tr) return;
-    var g = tr.querySelector(".marquee-group");
-    if (g) tr.appendChild(g.cloneNode(true));
-  }
+  /* ---------- motion (guarded: reduced motion / low-end) ----------
+     v13: the moving rates strip is gone with the strip removal. */
   function initHeroTilt() {
     if (prefersReducedMotion || isLowEnd) return;
     var hero = document.querySelector(".hero");
@@ -4484,8 +5016,8 @@ var REG_STRINGS = {
     bindVisaService();
     bindQr("alipayScanBtn", "alipayUploadBtn", "alipayQrScan", "alipayQrUpload", "alipayQrPreview", "alipayQrImg", "alipayQrNote", "alipay");
     bindQr("wechatScanBtn", "wechatUploadBtn", "wechatQrScan", "wechatQrUpload", "wechatQrPreview", "wechatQrImg", "wechatQrNote", "wechat");
-    bindMarket(); bindCreate(); bindOrders(); bindAgents(); bindProfile(); bindSecurity(); bindAccountCenter(); bindFeed();
-    bindRegistration(); bindRefresh(); bindHomeScreen(); bindMoreSheetSwipe();
+    bindMarket(); bindCreate(); bindOrders(); bindAgents(); bindProfile(); bindSecurity(); bindAccountCenter(); bindFeed(); bindV13();
+    bindRegistration(); bindHomeScreen(); bindMoreSheetSwipe();
     placeInput(); setRail("alipay"); setPayCurrency("DZD");
     parseSnapshot();
     updateActivationUI();
@@ -4500,7 +5032,7 @@ var REG_STRINGS = {
       if (done) done.classList.remove("hidden");
     }
     maybeShowWelcome();
-    initMarquee(); initHeroTilt(); initReveal(); checkHomeScreenStatus();
+    initHeroTilt(); initReveal(); checkHomeScreenStatus();
     requestAnimationFrame(updateNavPill);
     window.addEventListener("resize", updateNavPill);
   }
