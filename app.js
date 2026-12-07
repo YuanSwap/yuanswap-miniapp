@@ -509,8 +509,11 @@ var STRINGS = {
     topup_bank_cnaps: "CNAPS (رمز المقاصة الصيني)",
     topup_start: "أرسل الطلب إلى admin",
     qr_dest_label: "أو قدّم حسابك برمز QR",
-    qr_dest_hint: "امسح رمز حسابك بالكاميرا أو ارفع صورته — سيطلب منك البوت إرسالها في المحادثة بعد إنشاء الطلب.",
+    qr_dest_hint: "امسح رمز حسابك بالكاميرا — يُملأ رقم الحساب تلقائياً؛ أو ارفع صورته وسيطلب منك البوت إرسالها في المحادثة بعد إنشاء الطلب.",
     qr_scan: "امسح رمز QR",
+    qr_scanned: "تم مسح الرمز — راجع رقم الحساب ثم تابع",
+    qr_scan_prompt: "وجّه الكاميرا نحو رمز QR الخاص بحساب الاستلام",
+    qr_scan_unavailable: "المسح المباشر غير متوفر في نسخة تيليغرام هذه — التقط صورة للرمز بدلاً من ذلك",
     qr_upload: "ارفع صورة الرمز",
     qr_attached: "اختيرت صورة الرمز — ستُرسل في محادثة البوت بعد إنشاء الطلب",
     pay_method_label: "طريقة الدفع بالدينار — اختر كيف تدفع",
@@ -599,7 +602,7 @@ var STRINGS = {
     feed_receipts: "سجلّ الإيصالات العام",
     feed_receipts_empty: "أرقام طلبات متسلسلة (YS-0001…) مع الحالة والمبلغ — بلا أسماء. لا طلبات بعد.",
     footer_1: "يديره admin — الجزائر",
-    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v17",
+    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v18",
     chart_title: "سعر الشركة حسب المبلغ",
     chart_sub: "منحنى الشرائح — سعر اليوم · الحد الأقصى ¥5,000 للطلب",
     chart_note: "هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.",
@@ -773,8 +776,11 @@ var STRINGS = {
     topup_bank_cnaps: "CNAPS (Chinese clearing code)",
     topup_start: "Send the order to the admin",
     qr_dest_label: "Or provide your account by QR code",
-    qr_dest_hint: "Scan your account QR with the camera or upload its photo — the bot will ask you to send it in the chat after the order is created.",
+    qr_dest_hint: "Scan your account QR with the camera — the account number fills in automatically; or upload its photo and the bot will ask you to send it in the chat after the order is created.",
     qr_scan: "Scan QR code",
+    qr_scanned: "QR scanned — check the account number, then continue",
+    qr_scan_prompt: "Point the camera at your payout account's QR code",
+    qr_scan_unavailable: "Live scanning is not available in this Telegram version — take a photo of the code instead",
     qr_upload: "Upload QR photo",
     qr_attached: "QR photo chosen — it will be sent in the bot chat after the order is created",
     pay_method_label: "How to pay in DZD — pick your way",
@@ -863,7 +869,7 @@ var STRINGS = {
     feed_receipts: "Public receipt log",
     feed_receipts_empty: "Sequential order numbers (YS-0001…) with status and amount — no names. No orders yet.",
     footer_1: "Run by the admin — Algeria",
-    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v17",
+    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v18",
     chart_title: "Company rate by amount",
     chart_sub: "Tier curve — today's rate · max ¥5,000 per order",
     chart_note: "This curve shows the company tiers only — no price history, no forecasts.",
@@ -1037,8 +1043,11 @@ var STRINGS = {
     topup_bank_cnaps: "CNAPS (code de compensation chinois)",
     topup_start: "Envoyer la commande à l'admin",
     qr_dest_label: "Ou fournissez votre compte par code QR",
-    qr_dest_hint: "Scannez le QR de votre compte avec l'appareil photo ou téléversez sa photo — le bot te demandera de l'envoyer dans la conversation après la création de la commande.",
+    qr_dest_hint: "Scanne le QR de ton compte avec l'appareil photo — le numéro se remplit automatiquement ; ou téléverse sa photo et le bot te demandera de l'envoyer dans la conversation après la création de la commande.",
     qr_scan: "Scanner le QR",
+    qr_scanned: "QR scanné — vérifie le numéro de compte, puis continue",
+    qr_scan_prompt: "Pointe l'appareil photo vers le QR de ton compte de réception",
+    qr_scan_unavailable: "Le scan en direct n'est pas disponible dans cette version de Telegram — prends une photo du code à la place",
     qr_upload: "Téléverser la photo du QR",
     qr_attached: "Photo QR choisie — elle sera envoyée dans la conversation du bot après la création de la commande",
     pay_method_label: "Comment payer en DZD — choisissez votre moyen",
@@ -1127,7 +1136,7 @@ var STRINGS = {
     feed_receipts: "Registre public des reçus",
     feed_receipts_empty: "Numéros de commande séquentiels (YS-0001…) avec statut et montant — sans noms. Aucune commande pour l'instant.",
     footer_1: "Géré par l'admin — Algérie",
-    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v17",
+    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v18",
     chart_title: "Taux de l'entreprise par montant",
     chart_sub: "Courbe des tranches — taux du jour · max ¥5 000 par commande",
     chart_note: "Cette courbe montre uniquement les tranches de l'entreprise — aucun historique des prix, aucune prévision.",
@@ -3193,6 +3202,10 @@ var REG_STRINGS = {
   var lockExpiry = 0;
   var lockTimer = null;
   var lastQr = { alipay: null, wechat: null };
+  var lastQrText = { alipay: null, wechat: null }; /* v18: decoded text
+    from the native in-app QR scanner (Telegram WebApp 6.4+).
+    Travels WITH the order (payload qr_text) so the admin gets the
+    payout account immediately — no photo round-trip in the chat. */
   function tierForCny(cny) {
     if (cny >= 5000) return TIER_BIG;
     if (cny >= 1000) return TIER_MID;
@@ -3417,7 +3430,45 @@ var REG_STRINGS = {
       };
       reader.readAsDataURL(file);
     }
-    if (scanBtn && scanIn) scanBtn.addEventListener("click", function () { scanIn.click(); });
+    function onQrScanned(text) {
+      /* v18: native in-app scan result. The decoded text IS the payout
+         account (a plain ID/phone, or the full Alipay/WeChat QR link
+         the admin opens to pay) — fill the account field with it so
+         the user only has to check it, and keep the raw text for the
+         order payload. */
+      text = (text || "").trim();
+      if (!text) return;
+      lastQrText[slot] = text;
+      lastQr[slot] = "text:" + text;
+      var idInput = $(slot === "alipay" ? "alipayId" : "wechatId");
+      if (idInput) {
+        idInput.value = text;
+        idInput.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      var n = $(noteId);
+      if (n) n.textContent = t("qr_scanned") + " · " +
+        (text.length > 48 ? text.slice(0, 48) + "…" : text);
+      haptic("light");
+    }
+    if (scanBtn) scanBtn.addEventListener("click", function () {
+      /* v18: the "Scan QR" button used to only open the camera/file
+         picker for a photo — the label promised a scan it never did.
+         Now it opens Telegram's native QR scanner when the client
+         supports it (WebApp 6.4+, showScanQrPopup) and falls back to
+         the photo picker on old clients / desktop. */
+      if (tg && typeof tg.showScanQrPopup === "function") {
+        try {
+          tg.showScanQrPopup({ text: t("qr_scan_prompt") }, function (scanned) {
+            onQrScanned(scanned);
+            return true; /* close the scanner popup */
+          });
+          return;
+        } catch (e) { /* fall through to the photo picker */ }
+      }
+      if (scanIn) { scanIn.click(); return; }
+      var n2 = $(noteId);
+      if (n2) n2.textContent = t("qr_scan_unavailable");
+    });
     if (upBtn && upIn) upBtn.addEventListener("click", function () { upIn.click(); });
     if (scanIn) scanIn.addEventListener("change", function () { onFile(scanIn.files && scanIn.files[0]); });
     if (upIn) upIn.addEventListener("change", function () { onFile(upIn.files && upIn.files[0]); });
@@ -3501,7 +3552,10 @@ var REG_STRINGS = {
       pay_currency: lastTopup.payCurrency,
       usd_rate: lastTopup.usdRate,
       usd_rate_confirmed: lastTopup.usdRateConfirmed,
-      qr: !!(lastQr[rail])
+      qr: !!(lastQr[rail]),
+      qr_text: lastQrText[rail] || "" /* v18: decoded text from the
+        native in-app scan — the bot forwards it to the admin with
+        the order, so no QR photo is needed in the chat. */
     };
     if (lastTopup.rail === "alipay") { payload.alipay_id = r.id; payload.alipay_name = r.name; }
     if (lastTopup.rail === "wechat") { payload.wechat_id = r.id; payload.wechat_name = r.name; }

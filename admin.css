@@ -1,4 +1,4 @@
-/* YuanSwap admin control panel — v17.
+/* YuanSwap admin control panel — v18.
    Visual alignment with the v13 Mini App (style.css :root tokens):
    warm paper page, pure-white cards, dark text, gold accents.
    Same card style, same gold scale, same radii and shadows as the
@@ -9,7 +9,7 @@
    are untouched; the admin snapshot stays v:10.
    v14: no style rules added — the Wallet-tab summary strip reuses
    the existing .stats/.stat cards and the scope note reuses
-   .muted; footer v17 (display only). */
+   .muted; footer v18 (display only). */
 
 :root {
   --bg: #FBFAF7;
