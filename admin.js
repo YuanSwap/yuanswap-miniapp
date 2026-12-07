@@ -1,4 +1,4 @@
-/* YuanSwap admin control panel — v16.
+/* YuanSwap admin control panel — v17.
    Static page, bot-as-backend: all data arrives as a snapshot in the
    URL fragment (#s= base64url JSON, sent by the bot); every action
    goes to the bot via tg.sendData and the bot confirms + sends a fresh
@@ -40,7 +40,7 @@
    pending requests only, and a referral-filter hint instead of a
    misleading "nothing here". No new snapshot keys are read, no
    action is added, the owner gate and all 8 tabs are untouched;
-   snapshot stays v:10, footer v16 (display only).
+   snapshot stays v:10, footer v17 (display only).
    No secrets, no payment details, no verification photos ever render
    here. No demo/trial wording. No green text. */
 (function () {

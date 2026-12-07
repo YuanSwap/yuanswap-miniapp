@@ -275,11 +275,27 @@
   function snapBalances() {
     if (snapState !== "ok" || !userSnap) return null;
     var b = userSnap.balances || {};
+    /* Gap 5: the bot sends the cooling-aware withdrawable figure
+       (24 h cooling + reserved escrow excluded), the escrow-reserved
+       total and today's deposited/withdrawn per currency. Any field
+       the snapshot does not carry reads as null — never invented. */
+    function curMap(v) {
+      if (!v || typeof v !== "object") return null;
+      return {
+        dzd: typeof v.dzd === "number" ? v.dzd : null,
+        cny: typeof v.cny === "number" ? v.cny : null,
+        usdt: typeof v.usdt === "number" ? v.usdt : null
+      };
+    }
     return {
       dzd: typeof b.dzd === "number" ? b.dzd : null,
       cny: typeof b.cny === "number" ? b.cny : null,
       usdt: typeof b.usdt === "number" ? b.usdt : null,
-      freeCny: typeof b[FREE_CNY_KEY] === "number" ? b[FREE_CNY_KEY] : null
+      freeCny: typeof b[FREE_CNY_KEY] === "number" ? b[FREE_CNY_KEY] : null,
+      withdrawable: curMap(b.withdrawable),
+      reservedCny: typeof b.reserved_cny === "number" ? b.reserved_cny : null,
+      withdrawnToday: curMap(b.withdrawn_today),
+      depositedToday: curMap(b.deposited_today)
     };
   }
   function displayId() {
@@ -583,7 +599,7 @@ var STRINGS = {
     feed_receipts: "سجلّ الإيصالات العام",
     feed_receipts_empty: "أرقام طلبات متسلسلة (YS-0001…) مع الحالة والمبلغ — بلا أسماء. لا طلبات بعد.",
     footer_1: "يديره admin — الجزائر",
-    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v16",
+    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v17",
     chart_title: "سعر الشركة حسب المبلغ",
     chart_sub: "منحنى الشرائح — سعر اليوم · الحد الأقصى ¥5,000 للطلب",
     chart_note: "هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.",
@@ -847,7 +863,7 @@ var STRINGS = {
     feed_receipts: "Public receipt log",
     feed_receipts_empty: "Sequential order numbers (YS-0001…) with status and amount — no names. No orders yet.",
     footer_1: "Run by the admin — Algeria",
-    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v16",
+    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v17",
     chart_title: "Company rate by amount",
     chart_sub: "Tier curve — today's rate · max ¥5,000 per order",
     chart_note: "This curve shows the company tiers only — no price history, no forecasts.",
@@ -1111,7 +1127,7 @@ var STRINGS = {
     feed_receipts: "Registre public des reçus",
     feed_receipts_empty: "Numéros de commande séquentiels (YS-0001…) avec statut et montant — sans noms. Aucune commande pour l'instant.",
     footer_1: "Géré par l'admin — Algérie",
-    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v16",
+    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v17",
     chart_title: "Taux de l'entreprise par montant",
     chart_sub: "Courbe des tranches — taux du jour · max ¥5 000 par commande",
     chart_note: "Cette courbe montre uniquement les tranches de l'entreprise — aucun historique des prix, aucune prévision.",
@@ -2031,6 +2047,11 @@ var REG_STRINGS = {
       wallet_withdraw_min_dzd: "الحد الأدنى للسحب: 2,000 دج.",
       wallet_withdraw_min_cny: "الحد الأدنى للسحب: ¥50.",
       wallet_withdraw_min_usdt: "الحد الأدنى للسحب: 10 USDT.",
+      wallet_withdraw_available: "المتاح للسحب الآن:",
+      wallet_reserved_label: "محجوز في صفقات P2P:",
+      wallet_today_label: "اليوم:",
+      wallet_today_deposit: "إيداع",
+      wallet_today_withdraw: "سحب",
       act_account_created: "أُنشئ الحساب",
       act_app_opened: "فُتح التطبيق",
       act_profile_saved: "حُفظت البيانات",
@@ -2168,6 +2189,11 @@ var REG_STRINGS = {
       wallet_withdraw_min_dzd: "Minimum withdrawal: 2,000 DZD.",
       wallet_withdraw_min_cny: "Minimum withdrawal: ¥50.",
       wallet_withdraw_min_usdt: "Minimum withdrawal: 10 USDT.",
+      wallet_withdraw_available: "Available to withdraw now:",
+      wallet_reserved_label: "Reserved in P2P trades:",
+      wallet_today_label: "Today:",
+      wallet_today_deposit: "Deposited",
+      wallet_today_withdraw: "Withdrawn",
       act_account_created: "Account created",
       act_app_opened: "App opened",
       act_profile_saved: "Details saved",
@@ -2305,6 +2331,11 @@ var REG_STRINGS = {
       wallet_withdraw_min_dzd: "Retrait minimum : 2 000 DZD.",
       wallet_withdraw_min_cny: "Retrait minimum : ¥50.",
       wallet_withdraw_min_usdt: "Retrait minimum : 10 USDT.",
+      wallet_withdraw_available: "Disponible au retrait :",
+      wallet_reserved_label: "Réservé dans les trades P2P :",
+      wallet_today_label: "Aujourd'hui :",
+      wallet_today_deposit: "Déposé",
+      wallet_today_withdraw: "Retiré",
       act_account_created: "Compte créé",
       act_app_opened: "Application ouverte",
       act_profile_saved: "Coordonnées enregistrées",
@@ -2879,6 +2910,17 @@ var REG_STRINGS = {
     var freeRow = $("walletFreeRow"), freeAmt = $("walletFreeCny");
     if (freeRow) freeRow.classList.toggle("hidden", !(bal && bal.freeCny != null && bal.freeCny > 0));
     if (freeAmt && bal && bal.freeCny != null) freeAmt.textContent = "¥" + fmt(bal.freeCny, 2);
+    /* Gap 5: reserved CNY (locked in open escrow trades) shows
+       only when > 0; today's deposited/withdrawn shows only when
+       either figure is non-zero — all from the bot-signed snapshot,
+       never local numbers. */
+    var resRow = $("walletReservedRow"), resAmt = $("walletReservedCny");
+    if (resRow) resRow.classList.toggle("hidden", !(bal && bal.reservedCny != null && bal.reservedCny > 0));
+    if (resAmt && bal && bal.reservedCny != null) resAmt.textContent = "¥" + fmt(bal.reservedCny, 2);
+    var todayRow = $("walletTodayRow"), todayText = $("walletTodayText");
+    var todayStr = walletTodayLine(bal);
+    if (todayRow) todayRow.classList.toggle("hidden", !todayStr);
+    if (todayText) todayText.textContent = todayStr;
     var info = $("walletSnapInfo");
     if (info) {
       if (snapState === "ok" && userSnap) {
@@ -2997,13 +3039,23 @@ var REG_STRINGS = {
       : (withdrawCurrency === "USDT" ? "wallet_withdraw_dest_usdt" : "wallet_withdraw_dest_dzd"));
     var ml = $("walletWithdrawMinLine");
     if (ml) ml.textContent = t(withdrawCurrency === "DZD" ? "wallet_withdraw_min_dzd" : (withdrawCurrency === "CNY" ? "wallet_withdraw_min_cny" : "wallet_withdraw_min_usdt"));
+    updateWithdrawAvailLine();
   }
-  /* Withdrawable balance from the snapshot (free CNY is orders-only,
-     never withdrawable). No snapshot → null: the bot enforces the
-     limit server-side. */
+  /* Withdrawable balance from the snapshot. Gap 5: the bot sends
+     the cooling-aware figure (24 h cooling + reserved escrow
+     excluded) — use it when the snapshot carries it. The old
+     balance-minus-free estimate overstated what the bot would
+     actually release, so a user could pass this check and still
+     get refused in the bot. Old snapshots fall back to the
+     estimate; no snapshot → null: the bot enforces the limit
+     server-side. */
   function withdrawableBalance(cur) {
     var bal = snapBalances();
     if (!bal) return null;
+    if (bal.withdrawable) {
+      var key = cur === "DZD" ? "dzd" : (cur === "CNY" ? "cny" : "usdt");
+      if (typeof bal.withdrawable[key] === "number") return Math.max(0, bal.withdrawable[key]);
+    }
     if (cur === "DZD") return bal.dzd;
     if (cur === "USDT") return bal.usdt; /* USDT pair: paid balance only */
     if (cur === "CNY") {
@@ -3011,6 +3063,42 @@ var REG_STRINGS = {
       return Math.max(0, bal.cny - (bal.freeCny || 0));
     }
     return null;
+  }
+  /* Currency unit label for the USDT pair and the fiat rails. */
+  function curUnitLabel(cur) {
+    if (cur === "CNY") return "¥";
+    if (cur === "USDT") return "USDT"; /* USDT pair unit */
+    return dzdLabel();
+  }
+  /* Gap 5: the withdrawal form shows the amount the bot will
+     actually release right now (cooling + reserved already
+     applied) — refreshed on every currency change and wallet
+     render. Hidden without a snapshot: never an invented number. */
+  function updateWithdrawAvailLine() {
+    var line = $("walletWithdrawAvailLine");
+    if (!line) return;
+    var avail = withdrawableBalance(withdrawCurrency);
+    if (avail == null) { line.classList.add("hidden"); line.textContent = ""; return; }
+    line.textContent = t("wallet_withdraw_available") + " " + (withdrawCurrency === "DZD" ? fmtInt(avail) : fmt(avail, 2)) + " " + curUnitLabel(withdrawCurrency);
+    line.classList.remove("hidden");
+  }
+  /* Gap 5: today's wallet movements from the snapshot — one compact
+     line, shown only when either figure is non-zero for any
+     currency. Empty string when there is nothing to show. */
+  function walletTodayLine(bal) {
+    if (!bal) return "";
+    var parts = [];
+    ["dzd", "cny", "usdt"].forEach(function (key) {
+      var cur = key.toUpperCase();
+      var dep = bal.depositedToday && typeof bal.depositedToday[key] === "number" ? bal.depositedToday[key] : 0;
+      var wd = bal.withdrawnToday && typeof bal.withdrawnToday[key] === "number" ? bal.withdrawnToday[key] : 0;
+      if (!(dep > 0 || wd > 0)) return;
+      var unit = curUnitLabel(cur);
+      var fmtAmt = function (v) { return cur === "DZD" ? fmtInt(v) : fmt(v, 2); };
+      if (dep > 0) parts.push(t("wallet_today_deposit") + " " + fmtAmt(dep) + " " + unit);
+      if (wd > 0) parts.push(t("wallet_today_withdraw") + " " + fmtAmt(wd) + " " + unit);
+    });
+    return parts.length ? (t("wallet_today_label") + " " + parts.join(" · ")) : "";
   }
   function bindWallet() {
     var rf = $("walletRefreshBtn");

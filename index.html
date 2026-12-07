@@ -402,6 +402,8 @@
           <div class="wallet-bal"><span class="wallet-cur"><span class="cur-dot usdt">₮</span><span>USDT</span></span><span class="wallet-amount" id="walletUsdt">—</span></div>
         </div>
         <p class="hint hidden" id="walletFreeRow"><span data-i18n="wallet_free_label">منها يوان مجاني (إحالات):</span> <b id="walletFreeCny">—</b> · <span data-i18n="wallet_free_note">اليوان المجاني يُستعمل في الطلبات فقط — لا يُسحب ولا يُباع.</span></p>
+        <p class="hint hidden" id="walletReservedRow"><span data-i18n="wallet_reserved_label">محجوز في صفقات P2P:</span> <b id="walletReservedCny">—</b></p>
+        <p class="hint hidden" id="walletTodayRow"><span id="walletTodayText"></span></p>
         <p class="hint" id="walletSnapInfo"></p>
         <button id="walletRefreshBtn" class="primary"><svg class="ic ic-sm"><use href="#i-wallet"/></svg><span data-i18n="wallet_refresh">تحديث الأرصدة</span></button>
         <p class="hint" id="walletRefreshResult"></p>
@@ -456,6 +458,7 @@
     <label><span data-i18n="wallet_withdraw_amount">المبلغ</span>
       <input id="walletWithdrawAmount" type="number" min="0" step="any" inputmode="decimal" class="num-input" autocomplete="off"></label>
     <p class="hint" id="walletWithdrawMinLine" data-i18n="wallet_withdraw_min_dzd">الحد الأدنى للسحب: 2,000 دج.</p>
+    <p class="hint hidden" id="walletWithdrawAvailLine"></p>
     <label><span id="walletWithdrawDestLabel" data-i18n="wallet_withdraw_dest_dzd">رقم BaridiMob أو CCP لاستلام الدينار</span>
       <input id="walletWithdrawDest" type="text" class="num-input" autocomplete="off"></label>
     <!-- v11 Wave 2: TOTP code for the withdrawal — shown only when
@@ -1320,9 +1323,9 @@
   </section>
 
   <footer id="appFooter">
-    <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot">@YuanSwapbot</a> · <span class="foot-version">v16</span></p>
+    <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot">@YuanSwapbot</a> · <span class="foot-version">v17</span></p>
     <p data-i18n="footer_promo">شارك YuanSwap مع أصدقائك — كل إحالة = ¥1 في رصيد يوان محفظتك.</p>
-    <p data-i18n="footer_2">Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v16</p>
+    <p data-i18n="footer_2">Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v17</p>
   </footer>
 </div>
 
