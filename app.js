@@ -1,7 +1,11 @@
-/* YuanSwap Mini App — v22 (2026-12-08): the What's-new card's market
-   row now shows the top real market offer from snapshot market ads
-   (was a static "no announcements" line even when ads existed); footer
-   v22 everywhere. Built on the v21 Wallet service-request lists
+/* YuanSwap Mini App — v23 (2026-12-08): the "find us everywhere" lists
+   no longer link to the dead YouTube channel (@YuanSwap returns 404 —
+   the channel page shows terminated) and link to the live Facebook
+   Page instead (profile.php?id=61597450614193), completing the
+   Page ↔ Mini App link-back loop. JSON-LD sameAs still lists the
+   YouTube URL — left untouched until Saif decides appeal vs new
+   channel. Footer v23 everywhere. Built on the v22 What's-new top
+   market offer, the v21 Wallet service-request lists
    (bot.py _snapshot_service_requests) and the v20 SEO head (Algeria/
    DZD/BaridiMob keywords, Facebook Page in JSON-LD sameAs,
    summary_large_image card) and the v8 FULL REBUILD (2026-12-06),
@@ -613,7 +617,7 @@ var STRINGS = {
     feed_receipts: "سجلّ الإيصالات العام",
     feed_receipts_empty: "أرقام طلبات متسلسلة (YS-0001…) مع الحالة والمبلغ — بلا أسماء. لا طلبات بعد.",
     footer_1: "يديره admin — الجزائر",
-    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v22",
+    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v23",
     chart_title: "سعر الشركة حسب المبلغ",
     chart_sub: "منحنى الشرائح — سعر اليوم · الحد الأقصى ¥5,000 للطلب",
     chart_note: "هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.",
@@ -884,7 +888,7 @@ var STRINGS = {
     feed_receipts: "Public receipt log",
     feed_receipts_empty: "Sequential order numbers (YS-0001…) with status and amount — no names. No orders yet.",
     footer_1: "Run by the admin — Algeria",
-    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v22",
+    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v23",
     chart_title: "Company rate by amount",
     chart_sub: "Tier curve — today's rate · max ¥5,000 per order",
     chart_note: "This curve shows the company tiers only — no price history, no forecasts.",
@@ -1155,7 +1159,7 @@ var STRINGS = {
     feed_receipts: "Registre public des reçus",
     feed_receipts_empty: "Numéros de commande séquentiels (YS-0001…) avec statut et montant — sans noms. Aucune commande pour l'instant.",
     footer_1: "Géré par l'admin — Algérie",
-    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v22",
+    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v23",
     chart_title: "Taux de l'entreprise par montant",
     chart_sub: "Courbe des tranches — taux du jour · max ¥5 000 par commande",
     chart_note: "Cette courbe montre uniquement les tranches de l'entreprise — aucun historique des prix, aucune prévision.",
@@ -2442,7 +2446,7 @@ var REG_STRINGS = {
       v13_links_channel: "القناة",
       v13_links_group: "المجموعة",
       v13_links_proofs: "الإثباتات",
-      v13_links_youtube: "YouTube",
+      v13_links_facebook: "فيسبوك",
       v13_market_most_traded: "الأكثر تداولاً",
       v13_market_most_empty: "لا أحجام تداول بعد — قائمة الأكثر تداولاً تظهر عند اكتمال الصفقات.",
       v13_market_latest_cny: "أحدث إعلانات اليوان",
@@ -2526,7 +2530,7 @@ var REG_STRINGS = {
       v13_links_channel: "Channel",
       v13_links_group: "Group",
       v13_links_proofs: "Proofs",
-      v13_links_youtube: "YouTube",
+      v13_links_facebook: "Facebook",
       v13_market_most_traded: "Most traded",
       v13_market_most_empty: "No trade volumes yet — the most-traded list appears once trades complete.",
       v13_market_latest_cny: "Latest CNY ads",
@@ -2610,7 +2614,7 @@ var REG_STRINGS = {
       v13_links_channel: "Chaîne",
       v13_links_group: "Groupe",
       v13_links_proofs: "Preuves",
-      v13_links_youtube: "YouTube",
+      v13_links_facebook: "Facebook",
       v13_market_most_traded: "Les plus échangés",
       v13_market_most_empty: "Aucun volume d'échange pour l'instant — la liste apparaît quand des échanges se terminent.",
       v13_market_latest_cny: "Dernières annonces en yuans",
