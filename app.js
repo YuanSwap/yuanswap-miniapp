@@ -1,6 +1,9 @@
-/* YuanSwap Mini App — v8 FULL REBUILD (2026-12-06), with the v9 login
-   design (2026-12-06): Telegram direct linking (primary, one tap),
-   email/phone step 1 only, Google as a disabled honest row.
+/* YuanSwap Mini App — v20 (2026-12-08): SEO head (Algeria/DZD/BaridiMob
+   keywords, Facebook Page in JSON-LD sameAs, summary_large_image card),
+   hero trust line reworded in AR/EN/FR. Built on the v8 FULL REBUILD
+   (2026-12-06), with the v9 login design (2026-12-06): Telegram direct
+   linking (primary, one tap), email/phone step 1 only, Google as a
+   disabled honest row.
    Written fresh from the v8 audit + fix + verify reports and the v9
    login design spec. The v8 patch files are reference only.
    Rules baked into this file, verbatim from the rebuild brief:
@@ -362,7 +365,7 @@ var STRINGS = {
     app_title: "YuanSwap — سوق اليوان P2P",
     wallet_tab_sub: "أرصدتك وتاريخ طلباتك — اليوان يصل مباشرة إلى حساب الاستلام الذي تختاره.",
     trust_1: "الدينار عند admin حتى وصول اليوان",
-    trust_2: "نسخة حقيقية — طلباتك تصل إلى admin",
+    trust_2: "طلباتك حقيقية — توصل مباشرة إلى admin",
     trust_3: "إلغاء مجاني قبل الدفع",
     more_faq: "الأسئلة الشائعة",
     more_antiscam: "مكافحة الاحتيال",
@@ -602,7 +605,7 @@ var STRINGS = {
     feed_receipts: "سجلّ الإيصالات العام",
     feed_receipts_empty: "أرقام طلبات متسلسلة (YS-0001…) مع الحالة والمبلغ — بلا أسماء. لا طلبات بعد.",
     footer_1: "يديره admin — الجزائر",
-    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v19",
+    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v20",
     chart_title: "سعر الشركة حسب المبلغ",
     chart_sub: "منحنى الشرائح — سعر اليوم · الحد الأقصى ¥5,000 للطلب",
     chart_note: "هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.",
@@ -629,7 +632,7 @@ var STRINGS = {
     app_title: "YuanSwap — Yuan P2P Market",
     wallet_tab_sub: "Your balances and order history — CNY goes straight to the payout account you choose.",
     trust_1: "Your DZD stays with the admin until the CNY arrives",
-    trust_2: "Real version — your orders reach the admin",
+    trust_2: "Real orders — they go straight to the admin",
     trust_3: "Free cancel before payment",
     more_faq: "FAQ",
     more_antiscam: "Anti-scam centre",
@@ -869,7 +872,7 @@ var STRINGS = {
     feed_receipts: "Public receipt log",
     feed_receipts_empty: "Sequential order numbers (YS-0001…) with status and amount — no names. No orders yet.",
     footer_1: "Run by the admin — Algeria",
-    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v19",
+    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v20",
     chart_title: "Company rate by amount",
     chart_sub: "Tier curve — today's rate · max ¥5,000 per order",
     chart_note: "This curve shows the company tiers only — no price history, no forecasts.",
@@ -896,7 +899,7 @@ var STRINGS = {
     app_title: "YuanSwap — Marché P2P du yuan",
     wallet_tab_sub: "Vos soldes et l'historique de vos commandes — les CNY arrivent directement sur le compte de réception choisi.",
     trust_1: "Vos DZD restent chez l'admin jusqu'à l'arrivée des CNY",
-    trust_2: "Version réelle — vos commandes arrivent à l'admin",
+    trust_2: "Commandes réelles — elles arrivent directement à l'admin",
     trust_3: "Annulation gratuite avant paiement",
     more_faq: "FAQ",
     more_antiscam: "Centre anti-arnaque",
@@ -1136,7 +1139,7 @@ var STRINGS = {
     feed_receipts: "Registre public des reçus",
     feed_receipts_empty: "Numéros de commande séquentiels (YS-0001…) avec statut et montant — sans noms. Aucune commande pour l'instant.",
     footer_1: "Géré par l'admin — Algérie",
-    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v19",
+    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v20",
     chart_title: "Taux de l'entreprise par montant",
     chart_sub: "Courbe des tranches — taux du jour · max ¥5 000 par commande",
     chart_note: "Cette courbe montre uniquement les tranches de l'entreprise — aucun historique des prix, aucune prévision.",
