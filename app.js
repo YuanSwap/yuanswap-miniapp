@@ -1,16 +1,17 @@
-/* YuanSwap Mini App — v27 (2026-12-08): SEO head, second pass.
-   JSON-LD FinancialService gains a real "priceRange"
-   ("40.30 - 40.80 DZD per CNY", taken straight from the locked
-   company tiers 40.80/40.50/40.30 — no rate change), and the meta
-   keywords gain the two missing Algerian search phrases: the full
-   "سعر اليوان مقابل الدينار الجزائري" and WeChat Pay top-up in
-   Algeria ("شحن WeChat Pay الجزائر"). Bot long description already
-   carries the Facebook Page link (verified live via Bot API this
-   round), so the §4 step-6 bot link-back is done. Footer v27
-   everywhere. Built on the v26 counters static fallbacks and the
-   JSON-LD areaServed DZ fix, the v25 Arabic-first SEO head, the
-   v24 og:locale fix, the v23 dead-YouTube link purge, the v22 What's-new top
-   market offer, the v21 Wallet service-request lists
+/* YuanSwap Mini App — v28 (2026-12-08): SEO head, third pass.
+   JSON-LD sameAs drops the dead YouTube URL (@YuanSwap was terminated
+   2026-12-08 — the link 404s; re-add it the moment a live channel
+   exists, appeal or new), og:image gains its image/png type and the
+   Twitter card gains an image alt, and the meta keywords gain two
+   more Algerian search phrases: "سعر اليوان في الجزائر" and
+   "شراء يوان بالدينار". Bot short + long descriptions and the menu
+   button verified live via Bot API this round (short description set,
+   long description already carries the Facebook Page link). Footer v28
+   everywhere. Built on the v27 JSON-LD priceRange + keywords, the v26
+   counters static fallbacks and the JSON-LD areaServed DZ fix, the v25
+   Arabic-first SEO head, the v24 og:locale fix, the v23 dead-YouTube
+   link purge, the v22 What's-new top market offer, the v21 Wallet
+   service-request lists
    (bot.py _snapshot_service_requests) and the v20 SEO head (Algeria/
    DZD/BaridiMob keywords, Facebook Page in JSON-LD sameAs,
    summary_large_image card) and the v8 FULL REBUILD (2026-12-06),
@@ -622,7 +623,7 @@ var STRINGS = {
     feed_receipts: "سجلّ الإيصالات العام",
     feed_receipts_empty: "أرقام طلبات متسلسلة (YS-0001…) مع الحالة والمبلغ — بلا أسماء. لا طلبات بعد.",
     footer_1: "يديره admin — الجزائر",
-    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v27",
+    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v28",
     chart_title: "سعر الشركة حسب المبلغ",
     chart_sub: "منحنى الشرائح — سعر اليوم · الحد الأقصى ¥5,000 للطلب",
     chart_note: "هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.",
@@ -893,7 +894,7 @@ var STRINGS = {
     feed_receipts: "Public receipt log",
     feed_receipts_empty: "Sequential order numbers (YS-0001…) with status and amount — no names. No orders yet.",
     footer_1: "Run by the admin — Algeria",
-    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v27",
+    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v28",
     chart_title: "Company rate by amount",
     chart_sub: "Tier curve — today's rate · max ¥5,000 per order",
     chart_note: "This curve shows the company tiers only — no price history, no forecasts.",
@@ -1164,7 +1165,7 @@ var STRINGS = {
     feed_receipts: "Registre public des reçus",
     feed_receipts_empty: "Numéros de commande séquentiels (YS-0001…) avec statut et montant — sans noms. Aucune commande pour l'instant.",
     footer_1: "Géré par l'admin — Algérie",
-    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v27",
+    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v28",
     chart_title: "Taux de l'entreprise par montant",
     chart_sub: "Courbe des tranches — taux du jour · max ¥5 000 par commande",
     chart_note: "Cette courbe montre uniquement les tranches de l'entreprise — aucun historique des prix, aucune prévision.",
