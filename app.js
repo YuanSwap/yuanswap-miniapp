@@ -1,9 +1,12 @@
-/* YuanSwap Mini App — v20 (2026-12-08): SEO head (Algeria/DZD/BaridiMob
-   keywords, Facebook Page in JSON-LD sameAs, summary_large_image card),
-   hero trust line reworded in AR/EN/FR. Built on the v8 FULL REBUILD
-   (2026-12-06), with the v9 login design (2026-12-06): Telegram direct
-   linking (primary, one tap), email/phone step 1 only, Google as a
-   disabled honest row.
+/* YuanSwap Mini App — v21 (2026-12-08): Alipay/Visa service requests
+   now render in the Wallet face from snapshot service_requests (bot.py
+   _snapshot_service_requests) — no more "shows in the bot only"; footer
+   v21 everywhere (the v20 round left the footer tests red). Built on the
+   v20 SEO head (Algeria/DZD/BaridiMob keywords, Facebook Page in JSON-LD
+   sameAs, summary_large_image card) and the v8 FULL REBUILD (2026-12-06),
+   with the v9 login design (2026-12-06): Telegram direct linking
+   (primary, one tap), email/phone step 1 only, Google as a disabled
+   honest row.
    Written fresh from the v8 audit + fix + verify reports and the v9
    login design spec. The v8 patch files are reference only.
    Rules baked into this file, verbatim from the rebuild brief:
@@ -435,7 +438,11 @@ var STRINGS = {
     wallet_req_withdrawals_empty: "لا طلبات سحب بعد.",
     wallet_req_all_title: "كل الطلبات",
     wallet_req_all_empty: "لا طلبات بعد — طلباتك (شحن مباشر وP2P) تظهر هنا بحالتها الحقيقية.",
-    wallet_req_services_note: "طلبات فتح حساب Alipay وبطاقة فيزا تظهر في البوت فقط — اللقطة الحالية لا تحملها بعد.",
+    wallet_req_services_title: "طلبات الخدمات",
+    wallet_req_services_empty: "لا طلبات خدمات بعد — اطلب فتح حساب Alipay أو بطاقة فيزا من تبويب الشحن.",
+    wallet_req_services_note: "طلبات فتح حساب Alipay وبطاقة فيزا تظهر هنا بحالتها الحقيقية.",
+    svc_alipay: "فتح حساب Alipay",
+    svc_visa: "فتح بطاقة فيزا",
     counters_title: "السوق الآن",
     counter_orders: "طلبات مكتملة",
     counter_volume: "يوان منقول",
@@ -605,7 +612,7 @@ var STRINGS = {
     feed_receipts: "سجلّ الإيصالات العام",
     feed_receipts_empty: "أرقام طلبات متسلسلة (YS-0001…) مع الحالة والمبلغ — بلا أسماء. لا طلبات بعد.",
     footer_1: "يديره admin — الجزائر",
-    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v20",
+    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v21",
     chart_title: "سعر الشركة حسب المبلغ",
     chart_sub: "منحنى الشرائح — سعر اليوم · الحد الأقصى ¥5,000 للطلب",
     chart_note: "هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.",
@@ -702,7 +709,11 @@ var STRINGS = {
     wallet_req_withdrawals_empty: "No withdrawal requests yet.",
     wallet_req_all_title: "All requests",
     wallet_req_all_empty: "No requests yet — your orders (direct top-up and P2P) show here with their real status.",
-    wallet_req_services_note: "Alipay account and Visa card requests show in the bot only — the current snapshot does not carry them yet.",
+    wallet_req_services_title: "Service requests",
+    wallet_req_services_empty: "No service requests yet — request an Alipay account or a Visa card from the Top-up tab.",
+    wallet_req_services_note: "Alipay account and Visa card requests show here with their real status.",
+    svc_alipay: "Alipay account opening",
+    svc_visa: "Visa card opening",
     counters_title: "Market now",
     counter_orders: "Completed orders",
     counter_volume: "CNY moved",
@@ -872,7 +883,7 @@ var STRINGS = {
     feed_receipts: "Public receipt log",
     feed_receipts_empty: "Sequential order numbers (YS-0001…) with status and amount — no names. No orders yet.",
     footer_1: "Run by the admin — Algeria",
-    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v20",
+    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v21",
     chart_title: "Company rate by amount",
     chart_sub: "Tier curve — today's rate · max ¥5,000 per order",
     chart_note: "This curve shows the company tiers only — no price history, no forecasts.",
@@ -969,7 +980,11 @@ var STRINGS = {
     wallet_req_withdrawals_empty: "Aucune demande de retrait pour le moment.",
     wallet_req_all_title: "Toutes les demandes",
     wallet_req_all_empty: "Aucune demande pour le moment — vos commandes (recharge directe et P2P) s'affichent ici avec leur vrai statut.",
-    wallet_req_services_note: "Les demandes d'ouverture de compte Alipay et de carte Visa s'affichent dans le bot uniquement — l'instantané actuel ne les contient pas encore.",
+    wallet_req_services_title: "Demandes de services",
+    wallet_req_services_empty: "Aucune demande de service pour le moment — demandez un compte Alipay ou une carte Visa depuis l'onglet Recharge.",
+    wallet_req_services_note: "Les demandes d'ouverture de compte Alipay et de carte Visa s'affichent ici avec leur vrai statut.",
+    svc_alipay: "Ouverture de compte Alipay",
+    svc_visa: "Ouverture de carte Visa",
     counters_title: "Le marché en ce moment",
     counter_orders: "Commandes terminées",
     counter_volume: "CNY transférés",
@@ -1139,7 +1154,7 @@ var STRINGS = {
     feed_receipts: "Registre public des reçus",
     feed_receipts_empty: "Numéros de commande séquentiels (YS-0001…) avec statut et montant — sans noms. Aucune commande pour l'instant.",
     footer_1: "Géré par l'admin — Algérie",
-    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v20",
+    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v21",
     chart_title: "Taux de l'entreprise par montant",
     chart_sub: "Courbe des tranches — taux du jour · max ¥5 000 par commande",
     chart_note: "Cette courbe montre uniquement les tranches de l'entreprise — aucun historique des prix, aucune prévision.",
@@ -2976,12 +2991,11 @@ var REG_STRINGS = {
     updateWithdrawFeeLine();
     renderWalletRequests();
   }
-  /* v19: the Wallet face shows the user's real deposit/withdrawal
-     requests from the snapshot (bot.py _snapshot_wallet_requests) —
-     no more "shows in the bot: /wallet" for these two lists. "All
-     requests" still renders the snapshot orders with their real
-     ids/states. Alipay/Visa service requests still live in the bot
-     only — the snapshot does not carry them yet. */
+  /* v21: the Wallet face also shows the user's real Alipay/Visa
+     service requests from the snapshot (bot.py
+     _snapshot_service_requests) — no more "shows in the bot only" for
+     these either. "All requests" still renders the snapshot orders
+     with their real ids/states. */
   function renderWalletRequests() {
     var reqs = snapshotWalletRequests();
     var deps = reqs.filter(function (r) { return r.kind === "deposit"; });
@@ -2992,6 +3006,10 @@ var REG_STRINGS = {
     var wdrList = $("walletWithdrawRequests"), wdrEmpty = $("walletWithdrawRequestsEmpty");
     if (wdrEmpty) wdrEmpty.classList.toggle("hidden", wdrs.length > 0);
     if (wdrList) wdrList.innerHTML = wdrs.map(walletRequestRow).join("");
+    var svcs = snapshotServiceRequests();
+    var svcList = $("walletServiceRequests"), svcEmpty = $("walletServiceRequestsEmpty");
+    if (svcEmpty) svcEmpty.classList.toggle("hidden", svcs.length > 0);
+    if (svcList) svcList.innerHTML = svcs.map(serviceRequestRow).join("");
     var list = $("walletAllRequests");
     var empty = $("walletAllRequestsEmpty");
     var orders = (snapshotOrders() || []).slice().reverse();
@@ -3702,6 +3720,7 @@ var REG_STRINGS = {
     return {
       "pending": L("بانتظار قبول admin", "Waiting for admin to accept", "En attente de l'admin"),
       "pending-accept": L("بانتظار قبول admin", "Waiting for admin to accept", "En attente de l'admin"),
+      "approved": L("مقبول من admin", "Approved by admin", "Approuvé par l'admin"),
       "accepted": L("مقبول — بانتظار الدفع", "Accepted — waiting for payment", "Accepté — en attente du paiement"),
       "proof_sent": L("أُرسل الإثبات — بانتظار تأكيد admin", "Proof sent — waiting for admin to confirm", "Preuve envoyée — en attente de confirmation de l'admin"),
       "paid": L("مدفوع — بانتظار اليوان", "Paid — waiting for CNY", "Payé — en attente des yuans"),
@@ -4116,6 +4135,31 @@ var REG_STRINGS = {
     return '<li class="card order-card">' +
       '<div class="order-head"><b>' + esc(r.id) + '</b><span>' + esc(statusText(r.status)) + '</span></div>' +
       '<p>' + esc(walletRequestAmountText(r)) + (when ? ' · ' + esc(when) : '') + '</p></li>';
+  }
+  /* v21: the REAL Alipay/Visa service requests from the snapshot
+     (bot.py _snapshot_service_requests) — {id, kind, status, fee_dzd,
+     at}. Safe fields only: no name, phone, wechat or note ever crosses
+     the wire. When the snapshot has no service_requests field the list
+     stays honestly EMPTY. */
+  function snapshotServiceRequests() {
+    if (snapState !== "ok" || !userSnap || !Array.isArray(userSnap.service_requests)) return [];
+    return userSnap.service_requests.map(function (r) {
+      var fee = parseFloat(r.fee_dzd);
+      return {
+        id: r.id || "", kind: r.kind || "alipay",
+        status: r.status || "pending",
+        fee_dzd: isFinite(fee) ? fee : 0,
+        at: r.at || ""
+      };
+    });
+  }
+  function serviceRequestRow(r) {
+    var when = (r.at || "").replace(" UTC", "").slice(0, 16);
+    var label = r.kind === "visa" ? t("svc_visa") : t("svc_alipay");
+    var feeText = fmtInt(r.fee_dzd) + " " + dzdLabel();
+    return '<li class="card order-card">' +
+      '<div class="order-head"><b>' + esc(r.id) + '</b><span>' + esc(statusText(r.status)) + '</span></div>' +
+      '<p>' + esc(label) + ' · ' + esc(feeText) + (when ? ' · ' + esc(when) : '') + '</p></li>';
   }
   function hasRecipient(o) {
     var r = o.recipient || {};
