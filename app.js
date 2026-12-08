@@ -1,9 +1,10 @@
-/* YuanSwap Mini App — v21 (2026-12-08): Alipay/Visa service requests
-   now render in the Wallet face from snapshot service_requests (bot.py
-   _snapshot_service_requests) — no more "shows in the bot only"; footer
-   v21 everywhere (the v20 round left the footer tests red). Built on the
-   v20 SEO head (Algeria/DZD/BaridiMob keywords, Facebook Page in JSON-LD
-   sameAs, summary_large_image card) and the v8 FULL REBUILD (2026-12-06),
+/* YuanSwap Mini App — v22 (2026-12-08): the What's-new card's market
+   row now shows the top real market offer from snapshot market ads
+   (was a static "no announcements" line even when ads existed); footer
+   v22 everywhere. Built on the v21 Wallet service-request lists
+   (bot.py _snapshot_service_requests) and the v20 SEO head (Algeria/
+   DZD/BaridiMob keywords, Facebook Page in JSON-LD sameAs,
+   summary_large_image card) and the v8 FULL REBUILD (2026-12-06),
    with the v9 login design (2026-12-06): Telegram direct linking
    (primary, one tap), email/phone step 1 only, Google as a disabled
    honest row.
@@ -612,7 +613,7 @@ var STRINGS = {
     feed_receipts: "سجلّ الإيصالات العام",
     feed_receipts_empty: "أرقام طلبات متسلسلة (YS-0001…) مع الحالة والمبلغ — بلا أسماء. لا طلبات بعد.",
     footer_1: "يديره admin — الجزائر",
-    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v21",
+    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v22",
     chart_title: "سعر الشركة حسب المبلغ",
     chart_sub: "منحنى الشرائح — سعر اليوم · الحد الأقصى ¥5,000 للطلب",
     chart_note: "هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.",
@@ -883,7 +884,7 @@ var STRINGS = {
     feed_receipts: "Public receipt log",
     feed_receipts_empty: "Sequential order numbers (YS-0001…) with status and amount — no names. No orders yet.",
     footer_1: "Run by the admin — Algeria",
-    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v21",
+    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v22",
     chart_title: "Company rate by amount",
     chart_sub: "Tier curve — today's rate · max ¥5,000 per order",
     chart_note: "This curve shows the company tiers only — no price history, no forecasts.",
@@ -1154,7 +1155,7 @@ var STRINGS = {
     feed_receipts: "Registre public des reçus",
     feed_receipts_empty: "Numéros de commande séquentiels (YS-0001…) avec statut et montant — sans noms. Aucune commande pour l'instant.",
     footer_1: "Géré par l'admin — Algérie",
-    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v21",
+    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v22",
     chart_title: "Taux de l'entreprise par montant",
     chart_sub: "Courbe des tranches — taux du jour · max ¥5 000 par commande",
     chart_note: "Cette courbe montre uniquement les tranches de l'entreprise — aucun historique des prix, aucune prévision.",
@@ -2429,7 +2430,7 @@ var REG_STRINGS = {
       v13_whatsnew_rate_label: "سعر اليوم للشركة",
       v13_whatsnew_proof_label: "آخر طلب مكتمل",
       v13_whatsnew_proof_empty: "لا طلبات مكتملة بعد — كن الأول.",
-      v13_whatsnew_news_label: "آخر إعلان",
+      v13_whatsnew_news_label: "أفضل عرض في السوق",
       v13_whatsnew_news_empty: "لا إعلانات جديدة — الإعلانات تظهر في القناة.",
       v13_numbers_source: "الأرقام من لقطة حسابك — الإجماليات العامة للسوق في البوت.",
       v13_num_members: "أعضاء",
@@ -2513,7 +2514,7 @@ var REG_STRINGS = {
       v13_whatsnew_rate_label: "Company price today",
       v13_whatsnew_proof_label: "Latest completed order",
       v13_whatsnew_proof_empty: "No completed orders yet — be the first.",
-      v13_whatsnew_news_label: "Latest announcement",
+      v13_whatsnew_news_label: "Best market offer",
       v13_whatsnew_news_empty: "No new announcements — announcements appear in the channel.",
       v13_numbers_source: "Counts from your account snapshot — market-wide totals live in the bot.",
       v13_num_members: "Members",
@@ -2597,7 +2598,7 @@ var REG_STRINGS = {
       v13_whatsnew_rate_label: "Prix de l'entreprise aujourd'hui",
       v13_whatsnew_proof_label: "Dernière commande terminée",
       v13_whatsnew_proof_empty: "Aucune commande terminée — soyez le premier.",
-      v13_whatsnew_news_label: "Dernière annonce",
+      v13_whatsnew_news_label: "Meilleure offre du marché",
       v13_whatsnew_news_empty: "Aucune annonce — les annonces paraissent sur la chaîne.",
       v13_numbers_source: "Chiffres tirés de l'instantané de votre compte — les totaux du marché sont dans le bot.",
       v13_num_members: "Membres",
@@ -5015,6 +5016,26 @@ var REG_STRINGS = {
         proofEl.textContent = maskOrderId(o.id) + " · " + amount + " · " + t("v13_whatsnew_proof_label");
       } else {
         proofEl.textContent = t("v13_whatsnew_proof_empty");
+      }
+    }
+    /* v22: the market row shows the TOP real market offer from the
+       snapshot (best-first: company pinned, sells cheapest first) —
+       it was a static "no announcements" line even when ads existed.
+       No ads (or no snapshot) keeps the honest empty text. */
+    var offerEl = $("whatsNewOffer");
+    if (offerEl) {
+      var ads = snapshotMarketAds() || [];
+      if (ads.length) {
+        var a = ads[0];
+        var unit = (a.pair === "USDT") ? "USDT" : "¥";
+        var priceUnit = (a.pair === "USDT") ? "DZD/USDT" : dzdLabel() + "/¥";
+        var sideKey = a.side === "sell"
+          ? (a.pair === "USDT" ? "create_sell_usdt" : "create_sell")
+          : (a.pair === "USDT" ? "create_buy_usdt" : "create_buy");
+        offerEl.textContent = t(sideKey) + " " + unit + " — " +
+          fmt(a.price) + " " + priceUnit;
+      } else {
+        offerEl.textContent = t("v13_whatsnew_news_empty");
       }
     }
   }
