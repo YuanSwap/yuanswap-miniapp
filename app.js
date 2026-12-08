@@ -427,9 +427,9 @@ var STRINGS = {
     wallet_deposit_details_title: "بيانات الدفع للإيداع",
     wallet_deposit_details_note: "ادفع إلى هذه البيانات ثم أرسل طلب الإيداع — admin يؤكد الإيداع من كشفه الخاص قبل أن يُضاف الرصيد. لا تدفع أي مبلغ قبل أن تظهر بيانات الدفع الحقيقية في البوت.",
     wallet_req_deposits_title: "طلبات الإيداع",
-    wallet_req_deposits_empty: "لا طلبات إيداع بعد — حالة إيداعك تظهر في البوت: /wallet.",
+    wallet_req_deposits_empty: "لا طلبات إيداع بعد.",
     wallet_req_withdrawals_title: "طلبات السحب",
-    wallet_req_withdrawals_empty: "لا طلبات سحب بعد — حالة سحبك تظهر في البوت: /wallet.",
+    wallet_req_withdrawals_empty: "لا طلبات سحب بعد.",
     wallet_req_all_title: "كل الطلبات",
     wallet_req_all_empty: "لا طلبات بعد — طلباتك (شحن مباشر وP2P) تظهر هنا بحالتها الحقيقية.",
     wallet_req_services_note: "طلبات فتح حساب Alipay وبطاقة فيزا تظهر في البوت فقط — اللقطة الحالية لا تحملها بعد.",
@@ -602,7 +602,7 @@ var STRINGS = {
     feed_receipts: "سجلّ الإيصالات العام",
     feed_receipts_empty: "أرقام طلبات متسلسلة (YS-0001…) مع الحالة والمبلغ — بلا أسماء. لا طلبات بعد.",
     footer_1: "يديره admin — الجزائر",
-    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v18",
+    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v19",
     chart_title: "سعر الشركة حسب المبلغ",
     chart_sub: "منحنى الشرائح — سعر اليوم · الحد الأقصى ¥5,000 للطلب",
     chart_note: "هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.",
@@ -694,9 +694,9 @@ var STRINGS = {
     wallet_deposit_details_title: "Deposit payment details",
     wallet_deposit_details_note: "Pay to these details, then send the deposit request — the admin confirms the deposit from his own statement before the balance is credited. Never send any amount before the real payment details appear in the bot.",
     wallet_req_deposits_title: "Deposit requests",
-    wallet_req_deposits_empty: "No deposit requests yet — your deposit status shows in the bot: /wallet.",
+    wallet_req_deposits_empty: "No deposit requests yet.",
     wallet_req_withdrawals_title: "Withdrawal requests",
-    wallet_req_withdrawals_empty: "No withdrawal requests yet — your withdrawal status shows in the bot: /wallet.",
+    wallet_req_withdrawals_empty: "No withdrawal requests yet.",
     wallet_req_all_title: "All requests",
     wallet_req_all_empty: "No requests yet — your orders (direct top-up and P2P) show here with their real status.",
     wallet_req_services_note: "Alipay account and Visa card requests show in the bot only — the current snapshot does not carry them yet.",
@@ -869,7 +869,7 @@ var STRINGS = {
     feed_receipts: "Public receipt log",
     feed_receipts_empty: "Sequential order numbers (YS-0001…) with status and amount — no names. No orders yet.",
     footer_1: "Run by the admin — Algeria",
-    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v18",
+    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v19",
     chart_title: "Company rate by amount",
     chart_sub: "Tier curve — today's rate · max ¥5,000 per order",
     chart_note: "This curve shows the company tiers only — no price history, no forecasts.",
@@ -961,9 +961,9 @@ var STRINGS = {
     wallet_deposit_details_title: "Coordonnées de paiement pour le dépôt",
     wallet_deposit_details_note: "Payez à ces coordonnées, puis envoyez la demande de dépôt — l'admin confirme le dépôt depuis son propre relevé avant que le solde soit crédité. N'envoyez jamais aucun montant avant que les vraies coordonnées de paiement apparaissent dans le bot.",
     wallet_req_deposits_title: "Demandes de dépôt",
-    wallet_req_deposits_empty: "Aucune demande de dépôt pour le moment — le statut de votre dépôt s'affiche dans le bot : /wallet.",
+    wallet_req_deposits_empty: "Aucune demande de dépôt pour le moment.",
     wallet_req_withdrawals_title: "Demandes de retrait",
-    wallet_req_withdrawals_empty: "Aucune demande de retrait pour le moment — le statut de votre retrait s'affiche dans le bot : /wallet.",
+    wallet_req_withdrawals_empty: "Aucune demande de retrait pour le moment.",
     wallet_req_all_title: "Toutes les demandes",
     wallet_req_all_empty: "Aucune demande pour le moment — vos commandes (recharge directe et P2P) s'affichent ici avec leur vrai statut.",
     wallet_req_services_note: "Les demandes d'ouverture de compte Alipay et de carte Visa s'affichent dans le bot uniquement — l'instantané actuel ne les contient pas encore.",
@@ -1136,7 +1136,7 @@ var STRINGS = {
     feed_receipts: "Registre public des reçus",
     feed_receipts_empty: "Numéros de commande séquentiels (YS-0001…) avec statut et montant — sans noms. Aucune commande pour l'instant.",
     footer_1: "Géré par l'admin — Algérie",
-    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v18",
+    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v19",
     chart_title: "Taux de l'entreprise par montant",
     chart_sub: "Courbe des tranches — taux du jour · max ¥5 000 par commande",
     chart_note: "Cette courbe montre uniquement les tranches de l'entreprise — aucun historique des prix, aucune prévision.",
@@ -2973,15 +2973,22 @@ var REG_STRINGS = {
     updateWithdrawFeeLine();
     renderWalletRequests();
   }
-  /* v14: the Wallet face shows the user's real requests. The snapshot
-     carries ONLY orders (top-up + escrow, bot.py _snapshot_orders) —
-     it carries NO deposit entries, NO withdrawal entries and NO
-     Alipay/Visa service requests, so the deposit and withdrawal
-     lists are honest empty states pointing at /wallet in the bot
-     (never invented rows). "All requests" renders the snapshot
-     orders with their real ids/states and the same action buttons
-     as the Orders tab. */
+  /* v19: the Wallet face shows the user's real deposit/withdrawal
+     requests from the snapshot (bot.py _snapshot_wallet_requests) —
+     no more "shows in the bot: /wallet" for these two lists. "All
+     requests" still renders the snapshot orders with their real
+     ids/states. Alipay/Visa service requests still live in the bot
+     only — the snapshot does not carry them yet. */
   function renderWalletRequests() {
+    var reqs = snapshotWalletRequests();
+    var deps = reqs.filter(function (r) { return r.kind === "deposit"; });
+    var wdrs = reqs.filter(function (r) { return r.kind === "withdrawal"; });
+    var depList = $("walletDepositRequests"), depEmpty = $("walletDepositRequestsEmpty");
+    if (depEmpty) depEmpty.classList.toggle("hidden", deps.length > 0);
+    if (depList) depList.innerHTML = deps.map(walletRequestRow).join("");
+    var wdrList = $("walletWithdrawRequests"), wdrEmpty = $("walletWithdrawRequestsEmpty");
+    if (wdrEmpty) wdrEmpty.classList.toggle("hidden", wdrs.length > 0);
+    if (wdrList) wdrList.innerHTML = wdrs.map(walletRequestRow).join("");
     var list = $("walletAllRequests");
     var empty = $("walletAllRequestsEmpty");
     var orders = (snapshotOrders() || []).slice().reverse();
@@ -3698,6 +3705,8 @@ var REG_STRINGS = {
       "completed": L("مكتمل", "Completed", "Terminé"),
       "cancelled": L("ملغي", "Cancelled", "Annulé"),
       "declined": L("مرفوض", "Declined", "Refusé"),
+      "rejected": L("مرفوض", "Rejected", "Rejeté"),
+      "queued": L("في الانتظار", "Queued", "En file d'attente"),
       "disputed": L("نزاع", "Disputed", "Litige")
     }[s] || s;
   }
@@ -4072,6 +4081,38 @@ var REG_STRINGS = {
         createdAt: o.created_at || null
       };
     });
+  }
+  /* v19: the REAL wallet deposit/withdrawal requests from the snapshot
+     (bot.py _snapshot_wallet_requests) — {id, kind, currency, amount,
+     status, at}. Safe fields only: no destination, tx hash or proof
+     ever crosses the wire. When the snapshot has no wallet_requests
+     field the lists stay honestly EMPTY. */
+  function snapshotWalletRequests() {
+    if (snapState !== "ok" || !userSnap || !Array.isArray(userSnap.wallet_requests)) return [];
+    return userSnap.wallet_requests.map(function (r) {
+      var amt = parseFloat(r.amount);
+      return {
+        id: r.id || "", kind: r.kind || "deposit",
+        currency: String(r.currency || "DZD").toUpperCase(),
+        amount: isFinite(amt) ? amt : 0,
+        status: r.status || "pending",
+        at: r.at || ""
+      };
+    });
+  }
+  function walletRequestAmountText(r) {
+    /* Same pair-amount rendering as the Orders tab: a USDT request
+       shows its amount for its pair, never "¥0.00". */
+    var pair = r.currency;
+    if (pair === "CNY") return "¥" + fmt(r.amount, 2);
+    if (pair === "USDT") return fmt(r.amount, 2) + " USDT";
+    return fmtInt(r.amount) + " " + dzdLabel();
+  }
+  function walletRequestRow(r) {
+    var when = (r.at || "").replace(" UTC", "").slice(0, 16);
+    return '<li class="card order-card">' +
+      '<div class="order-head"><b>' + esc(r.id) + '</b><span>' + esc(statusText(r.status)) + '</span></div>' +
+      '<p>' + esc(walletRequestAmountText(r)) + (when ? ' · ' + esc(when) : '') + '</p></li>';
   }
   function hasRecipient(o) {
     var r = o.recipient || {};
