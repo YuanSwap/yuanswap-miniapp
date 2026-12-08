@@ -1,14 +1,13 @@
-/* YuanSwap Mini App — v25 (2026-12-08): Arabic-first SEO head (the
-   v24 og:locale ar_AR fix left the meta/og/Twitter descriptions English
-   — the app is AR-first, so the description is now Arabic-first with an
-   English tail, and the keywords gain the Arabic phrases people actually
-   search: سعر اليوان اليوم، شراء يوان، بيع يوان); the "آخر طلب مكتمل"
-   row in What's new carried a bare "—" as its static fallback even
-   though the localised empty string existed — it now carries the
-   data-i18n empty string, so crawlers and no-snapshot loads see the
-   real message in the user's language.
+/* YuanSwap Mini App — v26 (2026-12-08): the "السوق الآن" numbers strip
+   showed four bare "—" to crawlers and no-snapshot loads — the same
+   dead-dash class v25 fixed in What's new. The static fallbacks now
+   match exactly what renderNumbers() writes (0 completed orders, ¥0
+   moved, 40.50 best company rate); the members cell keeps its honest
+   "—" (no snapshot field, never an invented count). JSON-LD
+   areaServed corrected Worldwide → DZ: the market serves Algeria,
+   and the Algeria signal is what the page should rank for.
    JSON-LD sameAs still lists the YouTube URL — left untouched until
-   Saif decides appeal vs new channel. Footer v25 everywhere. Built on
+   Saif decides appeal vs new channel. Footer v26 everywhere. Built on
    the v24 og:locale fix, the v23 dead-YouTube link purge, the v22 What's-new top
    market offer, the v21 Wallet service-request lists
    (bot.py _snapshot_service_requests) and the v20 SEO head (Algeria/
@@ -622,7 +621,7 @@ var STRINGS = {
     feed_receipts: "سجلّ الإيصالات العام",
     feed_receipts_empty: "أرقام طلبات متسلسلة (YS-0001…) مع الحالة والمبلغ — بلا أسماء. لا طلبات بعد.",
     footer_1: "يديره admin — الجزائر",
-    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v25",
+    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v26",
     chart_title: "سعر الشركة حسب المبلغ",
     chart_sub: "منحنى الشرائح — سعر اليوم · الحد الأقصى ¥5,000 للطلب",
     chart_note: "هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.",
@@ -893,7 +892,7 @@ var STRINGS = {
     feed_receipts: "Public receipt log",
     feed_receipts_empty: "Sequential order numbers (YS-0001…) with status and amount — no names. No orders yet.",
     footer_1: "Run by the admin — Algeria",
-    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v25",
+    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v26",
     chart_title: "Company rate by amount",
     chart_sub: "Tier curve — today's rate · max ¥5,000 per order",
     chart_note: "This curve shows the company tiers only — no price history, no forecasts.",
@@ -1164,7 +1163,7 @@ var STRINGS = {
     feed_receipts: "Registre public des reçus",
     feed_receipts_empty: "Numéros de commande séquentiels (YS-0001…) avec statut et montant — sans noms. Aucune commande pour l'instant.",
     footer_1: "Géré par l'admin — Algérie",
-    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v25",
+    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v26",
     chart_title: "Taux de l'entreprise par montant",
     chart_sub: "Courbe des tranches — taux du jour · max ¥5 000 par commande",
     chart_note: "Cette courbe montre uniquement les tranches de l'entreprise — aucun historique des prix, aucune prévision.",

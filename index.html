@@ -48,7 +48,7 @@
       "serviceType": "Yuan P2P exchange",
       "description": "Yuan P2P market on Telegram in Algeria: buy and sell Chinese yuan (CNY) person-to-person with escrow protection, top up Alipay, WeChat Pay and Chinese bank accounts with DZD via BaridiMob/CCP, and trade USDT at live market prices with no markup.",
       "url": "https://yuanswap.github.io/yuanswap-miniapp/",
-      "areaServed": "Worldwide",
+      "areaServed": "DZ",
       "availableLanguage": ["en", "ar", "fr"],
       "currenciesAccepted": ["CNY", "USDT", "DZD"],
       "paymentAccepted": ["Alipay", "WeChat Pay", "BaridiMob", "CCP", "USDT TRC20"],
@@ -262,14 +262,17 @@
     <!-- v13 numbers strip — REAL counts only, from the account snapshot:
          completed orders + CNY moved (snapshot orders), best rate today
          (company 40.50). Members have no snapshot field: the cell shows
-         "—" honestly, never an invented count. -->
+         "—" honestly, never an invented count.
+         v26: the static fallbacks now match what renderNumbers() writes
+         (0 orders, ¥0 moved, 40.50 best) instead of four bare "—" —
+         crawlers and no-snapshot loads used to see a dead-looking strip. -->
     <div class="card counters">
       <h3><svg class="ic"><use href="#i-chart"/></svg><span data-i18n="counters_title">السوق الآن</span></h3>
       <div class="counter-grid">
-        <div><span class="counter-num" id="counterOrders">—</span><span class="counter-label" data-i18n="counter_orders">طلبات مكتملة</span></div>
-        <div><span class="counter-num" id="counterVolume">—</span><span class="counter-label" data-i18n="counter_volume">يوان منقول</span></div>
+        <div><span class="counter-num" id="counterOrders">0</span><span class="counter-label" data-i18n="counter_orders">طلبات مكتملة</span></div>
+        <div><span class="counter-num" id="counterVolume">¥0</span><span class="counter-label" data-i18n="counter_volume">يوان منقول</span></div>
         <div><span class="counter-num" id="counterMembers">—</span><span class="counter-label" data-i18n="v13_num_members">أعضاء</span></div>
-        <div><span class="counter-num" id="counterBest">—</span><span class="counter-label" data-i18n="v13_num_best">أفضل سعر اليوم</span></div>
+        <div><span class="counter-num" id="counterBest">40.50</span><span class="counter-label" data-i18n="v13_num_best">أفضل سعر اليوم</span></div>
       </div>
       <p class="hint" data-i18n="v13_numbers_source">الأرقام من لقطة حسابك — الإجماليات العامة للسوق في البوت.</p>
     </div>
@@ -1335,9 +1338,9 @@
   </section>
 
   <footer id="appFooter">
-    <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot">@YuanSwapbot</a> · <span class="foot-version">v25</span></p>
+    <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot">@YuanSwapbot</a> · <span class="foot-version">v26</span></p>
     <p data-i18n="footer_promo">شارك YuanSwap مع أصدقائك — كل إحالة = ¥1 في رصيد يوان محفظتك.</p>
-    <p data-i18n="footer_2">Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v25</p>
+    <p data-i18n="footer_2">Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v26</p>
   </footer>
 </div>
 
