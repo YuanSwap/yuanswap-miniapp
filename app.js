@@ -1,10 +1,11 @@
-/* YuanSwap Mini App — v23 (2026-12-08): the "find us everywhere" lists
-   no longer link to the dead YouTube channel (@YuanSwap returns 404 —
-   the channel page shows terminated) and link to the live Facebook
-   Page instead (profile.php?id=61597450614193), completing the
-   Page ↔ Mini App link-back loop. JSON-LD sameAs still lists the
-   YouTube URL — left untouched until Saif decides appeal vs new
-   channel. Footer v23 everywhere. Built on the v22 What's-new top
+/* YuanSwap Mini App — v24 (2026-12-08): og:locale corrected to ar_AR
+   (the app is AR-first, html lang="ar" — the en_US primary locale was
+   a leftover); the Facebook poster gains the two v22 educational promo
+   topics (how the rate is made, spotting a fake yuan seller) that the
+   Telegram poster already had, so both rotations run 18 topics.
+   JSON-LD sameAs still lists the YouTube URL — left untouched until
+   Saif decides appeal vs new channel. Footer v24 everywhere. Built on
+   the v23 dead-YouTube link purge, the v22 What's-new top
    market offer, the v21 Wallet service-request lists
    (bot.py _snapshot_service_requests) and the v20 SEO head (Algeria/
    DZD/BaridiMob keywords, Facebook Page in JSON-LD sameAs,
@@ -617,7 +618,7 @@ var STRINGS = {
     feed_receipts: "سجلّ الإيصالات العام",
     feed_receipts_empty: "أرقام طلبات متسلسلة (YS-0001…) مع الحالة والمبلغ — بلا أسماء. لا طلبات بعد.",
     footer_1: "يديره admin — الجزائر",
-    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v23",
+    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v24",
     chart_title: "سعر الشركة حسب المبلغ",
     chart_sub: "منحنى الشرائح — سعر اليوم · الحد الأقصى ¥5,000 للطلب",
     chart_note: "هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.",
@@ -888,7 +889,7 @@ var STRINGS = {
     feed_receipts: "Public receipt log",
     feed_receipts_empty: "Sequential order numbers (YS-0001…) with status and amount — no names. No orders yet.",
     footer_1: "Run by the admin — Algeria",
-    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v23",
+    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v24",
     chart_title: "Company rate by amount",
     chart_sub: "Tier curve — today's rate · max ¥5,000 per order",
     chart_note: "This curve shows the company tiers only — no price history, no forecasts.",
@@ -1159,7 +1160,7 @@ var STRINGS = {
     feed_receipts: "Registre public des reçus",
     feed_receipts_empty: "Numéros de commande séquentiels (YS-0001…) avec statut et montant — sans noms. Aucune commande pour l'instant.",
     footer_1: "Géré par l'admin — Algérie",
-    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v23",
+    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v24",
     chart_title: "Taux de l'entreprise par montant",
     chart_sub: "Courbe des tranches — taux du jour · max ¥5 000 par commande",
     chart_note: "Cette courbe montre uniquement les tranches de l'entreprise — aucun historique des prix, aucune prévision.",
