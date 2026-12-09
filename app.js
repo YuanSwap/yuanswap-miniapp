@@ -1,4 +1,4 @@
-/* YuanSwap Mini App — v31 (2026-12-09): QR scan, Feed, pay methods.
+/* YuanSwap Mini App — v32 (2026-12-09): rate labels, deposit label, taker fee, new-user cap, tier nudge, copy/share, QR honesty, phone normalize, TOTP mask.
    Scanned Alipay/WeChat QR links no longer stuff a URL into the
    "ID or phone" field (the link travels as qr_text and counts as the
    account identifier); the Feed tab now renders its promised public
@@ -7,7 +7,8 @@
    and the stray USDT card is out of the DZD pay panel; qrcode.min.js
    lazy-loads only for TOTP setup; ad amounts are sanity-capped;
    header logo + favicon are resized (~800 KB lighter on first load).
-   Footer v31 everywhere.
+   Footer v32 everywhere.
+   v31 (2026-12-09): QR scan, Feed, pay methods.
    v30 (2026-12-09): converter unit fix.
    v29 (2026-12-09): converter, third direction.
    Type in USD (dir USD, 1 USD = 6.67 CNY provisional — the same
@@ -58,14 +59,15 @@
    - LOGIN: an account is only real when the bot created it in accounts.json
      keyed by Telegram id. Anything in localStorage is UI state, never an
      account. No password, code or account data is ever written to
-     localStorage. No password or code field exists in this app.
+     localStorage. Password and code fields exist in the security
+     center — they are sent to the bot via web_app_data and never stored locally.
    - ONE loud-fail handoff (sendToBot / openBotNotice): outside Telegram
      the user gets an inline notice + a real link + window.open — never a
      silent no-op, never a false success line.
    - Design: Binance convert tiles + live-quote countdown + gold-gradient
      hero. Icons: custom inline SVG sprite (no emoji in UI).
    v11 (2026-12-06): UNIFIED BALANCE — the wallet tab renders balances
-   from the bot-signed user snapshot (#s= in the URL fragment); the v8
+   from the bot-issued user snapshot (#s= in the URL fragment); the v8
    "balances live in the bot only" rule is reversed. Telegram-opened
    users are auto-activated (no registration gate on top-up / ad
    creation / deposit / withdrawal). Profile fields (email, wilaya,
@@ -255,7 +257,7 @@
       (navigator.deviceMemory && navigator.deviceMemory <= 2);
   } catch (e) {}
 
-  /* ---------- v12: bot-signed user snapshot (#s=...) ----------
+  /* ---------- v12: bot-issued user snapshot (#s=...) ----------
      The bot builds the Mini App link with a base64url JSON snapshot in
      the URL fragment: {v:12, user_id, display_id, display_name,
      telegram_username, member_since, rev, balances:{dzd, cny, usdt,
@@ -416,7 +418,7 @@ var STRINGS = {
     brand_sub: "سوق اليوان P2P · الجزائر",
     real_note: "نسخة حقيقية — طلباتك تصل إلى admin مباشرة، والدفع دينار حقيقي (BaridiMob/CCP) أو دولار (USDT TRC20)، واليوان يصل إلى حساب الاستلام الذي تختاره (Alipay / WeChat Pay / بنك صيني).",
     ticker_company: "الشركة",
-    hero_label: "سعر اليوم — ¥1 =",
+    hero_label: "سعر الشركة اليوم — ¥1 =",
     hero_cur: "دج",
     hero_sub: "الشركة · سعر مثبّت 30 دقيقة · إلغاء مجاني قبل الدفع",
     cta_topup: "اشحن يوان",
@@ -560,6 +562,7 @@ var STRINGS = {
     qr_scan_prompt: "وجّه الكاميرا نحو رمز QR الخاص بحساب الاستلام",
     qr_scan_unavailable: "المسح المباشر غير متوفر في نسخة تيليغرام هذه — التقط صورة للرمز بدلاً من ذلك",
     qr_upload: "ارفع صورة الرمز",
+    qr_upload_only_hint: "ارفع صورة رمز حسابك — سيطلب منك البوت إرسالها في المحادثة بعد إنشاء الطلب.",
     qr_attached: "اختيرت صورة الرمز — ستُرسل في محادثة البوت بعد إنشاء الطلب",
     pay_method_label: "طريقة الدفع بالدينار — اختر كيف تدفع",
     pay_method_baridimob_hint: "حوّل من تطبيق BaridiMob",
@@ -647,7 +650,7 @@ var STRINGS = {
     feed_receipts: "سجلّ الإيصالات العام",
     feed_receipts_empty: "أرقام طلبات متسلسلة (YS-0001…) مع الحالة والمبلغ — بلا أسماء. لا طلبات بعد.",
     footer_1: "يديره admin — الجزائر",
-    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v31",
+    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v32",
     chart_title: "سعر الشركة حسب المبلغ",
     chart_sub: "منحنى الشرائح — سعر اليوم · الحد الأقصى ¥5,000 للطلب",
     chart_note: "هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.",
@@ -689,7 +692,7 @@ var STRINGS = {
     brand_sub: "CNY P2P market · Algeria",
     real_note: "Real version — your orders go straight to the admin; payment is real DZD (BaridiMob/CCP) or USD (USDT TRC20), and CNY arrives in the payout account you choose (Alipay / WeChat Pay / Chinese bank).",
     ticker_company: "Company",
-    hero_label: "Today's rate — ¥1 =",
+    hero_label: "Company rate today — ¥1 =",
     hero_cur: "DZD",
     hero_sub: "Company · price locked 30 min · free cancel before payment",
     cta_topup: "Top up CNY",
@@ -833,6 +836,7 @@ var STRINGS = {
     qr_scan_prompt: "Point the camera at your payout account's QR code",
     qr_scan_unavailable: "Live scanning is not available in this Telegram version — take a photo of the code instead",
     qr_upload: "Upload QR photo",
+    qr_upload_only_hint: "Upload a photo of your account QR code — the bot will ask you to send it in chat after creating the order.",
     qr_attached: "QR photo chosen — it will be sent in the bot chat after the order is created",
     pay_method_label: "How to pay in DZD — pick your way",
     pay_method_baridimob_hint: "Send from the BaridiMob app",
@@ -920,7 +924,7 @@ var STRINGS = {
     feed_receipts: "Public receipt log",
     feed_receipts_empty: "Sequential order numbers (YS-0001…) with status and amount — no names. No orders yet.",
     footer_1: "Run by the admin — Algeria",
-    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v31",
+    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v32",
     chart_title: "Company rate by amount",
     chart_sub: "Tier curve — today's rate · max ¥5,000 per order",
     chart_note: "This curve shows the company tiers only — no price history, no forecasts.",
@@ -962,7 +966,7 @@ var STRINGS = {
     brand_sub: "Marché du yuan P2P · Algérie",
     real_note: "Version réelle — vos commandes vont directement à l'admin ; le paiement se fait en DZD réel (BaridiMob/CCP) ou en USD (USDT TRC20), et les CNY arrivent sur le compte de réception que vous choisissez (Alipay / WeChat Pay / banque chinoise).",
     ticker_company: "Société",
-    hero_label: "Taux du jour — ¥1 =",
+    hero_label: "Taux de l'entreprise aujourd'hui — ¥1 =",
     hero_cur: "DZD",
     hero_sub: "Société · prix bloqué 30 min · annulation gratuite avant paiement",
     cta_topup: "Recharger en CNY",
@@ -1106,6 +1110,7 @@ var STRINGS = {
     qr_scan_prompt: "Pointe l'appareil photo vers le QR de ton compte de réception",
     qr_scan_unavailable: "Le scan en direct n'est pas disponible dans cette version de Telegram — prends une photo du code à la place",
     qr_upload: "Téléverser la photo du QR",
+    qr_upload_only_hint: "Envoyez une photo du QR de votre compte — le bot vous demandera de l'envoyer dans le chat après la création de la commande.",
     qr_attached: "Photo QR choisie — elle sera envoyée dans la conversation du bot après la création de la commande",
     pay_method_label: "Comment payer en DZD — choisissez votre moyen",
     pay_method_baridimob_hint: "Envoyez depuis l'app BaridiMob",
@@ -1193,7 +1198,7 @@ var STRINGS = {
     feed_receipts: "Registre public des reçus",
     feed_receipts_empty: "Numéros de commande séquentiels (YS-0001…) avec statut et montant — sans noms. Aucune commande pour l'instant.",
     footer_1: "Géré par l'admin — Algérie",
-    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v31",
+    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v32",
     chart_title: "Taux de l'entreprise par montant",
     chart_sub: "Courbe des tranches — taux du jour · max ¥5 000 par commande",
     chart_note: "Cette courbe montre uniquement les tranches de l'entreprise — aucun historique des prix, aucune prévision.",
@@ -1663,6 +1668,7 @@ var REG_STRINGS = {
       receipt_title: "إيصال الطلب",
       topup_error_amount: "❌ اكتب مبلغاً أكبر من صفر.",
       topup_error_max: "❌ الحد الأقصى ¥5,000 للطلب الواحد.",
+      topup_error_new_user_max: "❌ الطلبات الأولى: الحد الأقصى ¥2,000 حتى تكمل 3 طلبات.",
       topup_error_daily: "❌ الحد اليومي 205,000 دج.",
       topup_error_rail: "❌ أكمل بيانات قناة الاستلام (الحساب + الاسم).",
     },
@@ -1709,6 +1715,7 @@ var REG_STRINGS = {
       receipt_title: "Order receipt",
       topup_error_amount: "Enter an amount greater than zero.",
       topup_error_max: "Maximum ¥5,000 per order.",
+      topup_error_new_user_max: "First orders: max ¥2,000 until you complete 3 orders.",
       topup_error_daily: "Daily limit 205,000 DZD.",
       topup_error_rail: "Complete the payout rail details (account + name).",
     },
@@ -1755,6 +1762,7 @@ var REG_STRINGS = {
       receipt_title: "Reçu de commande",
       topup_error_amount: "Entre un montant supérieur à zéro.",
       topup_error_max: "Maximum ¥5,000 par commande.",
+      topup_error_new_user_max: "Premières commandes : max ¥2 000 jusqu'à 3 commandes terminées.",
       topup_error_daily: "Limite quotidienne : 205 000 DZD.",
       topup_error_rail: "Complète les détails du canal de réception (compte + nom).",
     }
@@ -1792,6 +1800,7 @@ var REG_STRINGS = {
       profile_sec_off: "غير مفعّل",
       profile_security_note: "إعداد كلمة السر وGoogle Authenticator يتم في البوت — الحالة أعلاه من حسابك مباشرة.",
       wallet_deposit_amount: "مبلغ الإيداع (دج)",
+      wallet_deposit_amount_usdt: "مبلغ الإيداع (USDT)",
       wallet_deposit_method: "طريقة الدفع",
       wallet_deposit_dzd: "دينار — BaridiMob / CCP",
       wallet_deposit_usdt: "USDT (TRC20)",
@@ -1871,6 +1880,7 @@ var REG_STRINGS = {
       profile_sec_off: "Off",
       profile_security_note: "Password and Google Authenticator setup happens in the bot — the status above comes straight from your account.",
       wallet_deposit_amount: "Deposit amount (DZD)",
+      wallet_deposit_amount_usdt: "Deposit amount (USDT)",
       wallet_deposit_method: "Payment method",
       wallet_deposit_dzd: "DZD — BaridiMob / CCP",
       wallet_deposit_usdt: "USDT (TRC20)",
@@ -1950,6 +1960,7 @@ var REG_STRINGS = {
       profile_sec_off: "Désactivé",
       profile_security_note: "La configuration du mot de passe et de Google Authenticator se fait dans le bot — le statut ci-dessus vient directement de ton compte.",
       wallet_deposit_amount: "Montant du dépôt (DZD)",
+      wallet_deposit_amount_usdt: "Montant du dépôt (USDT)",
       wallet_deposit_method: "Moyen de paiement",
       wallet_deposit_dzd: "DZD — BaridiMob / CCP",
       wallet_deposit_usdt: "USDT (TRC20)",
@@ -2728,6 +2739,8 @@ var REG_STRINGS = {
     document.title = t("app_title");
     placeInput();
     renderQuickChips();
+    updateDepositAmountLabel();
+    refreshQrButtons();
     renderPromo(); renderReferrals(); renderMarket(); renderCreateLabels(); renderOrders(); renderProfile(); refreshApp();
     renderJourney(); renderWhatsNew(); renderNumbers(); renderAccountHubs();
     /* v8.1: the price card is rendered once by previewTopup — re-render
@@ -2782,7 +2795,7 @@ var REG_STRINGS = {
   /* Promo model: each referral earns ¥1 in the referrer's CNY WALLET
      balance. The Mini App NEVER computes credits or balances locally
      (localStorage is forgeable). Balances render ONLY from the
-     bot-signed snapshot (#s= in the URL fragment, v11) — without one,
+     bot-issued snapshot (#s= in the URL fragment, v11) — without one,
      balances stay "—". The bot's wallet ledger is the single source
      of truth; the snapshot is how it reaches this app. */
   function localReferralCount() { return loadStore().referrals || 0; }
@@ -2946,12 +2959,12 @@ var REG_STRINGS = {
   }
 
   /* ---------- share (clipboard first in a browser; Telegram inline share inside) ---------- */
-  function shareText(text, outEl) {
-    var done = false;
-    if (isInTelegram() && typeof tg.switchInlineQuery === "function") {
-      try { tg.switchInlineQuery(text, ["users", "groups", "channels"]); done = true; } catch (e) {}
-    }
-    if (!done && navigator.clipboard && navigator.clipboard.writeText) {
+  /* v32 (M7): copy buttons copy DIRECTLY to the clipboard — the old
+     path opened the inline-query picker (inline mode is not live yet,
+     so the text went nowhere). Share buttons use Telegram's native
+     share sheet (t.me/share/url), which needs no inline mode. */
+  function copyText(text, outEl) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () {
         if (outEl) outEl.textContent = t("copy_ok");
       }, function () {
@@ -2959,7 +2972,17 @@ var REG_STRINGS = {
       });
       return;
     }
-    if (outEl) outEl.textContent = done ? t("share_ok") : t("copy_fail");
+    if (outEl) outEl.textContent = t("copy_fail");
+  }
+  function shareText(text, outEl) {
+    if (isInTelegram() && tg && typeof tg.openTelegramLink === "function") {
+      try {
+        tg.openTelegramLink("https://t.me/share/url?url=" + encodeURIComponent(SITE_URL) + "&text=" + encodeURIComponent(text));
+        if (outEl) outEl.textContent = t("share_ok");
+        return;
+      } catch (e) { /* fall through to the clipboard */ }
+    }
+    copyText(text, outEl);
   }
   function referralLink() {
     var code = refCode();
@@ -2972,7 +2995,7 @@ var REG_STRINGS = {
   function renderWallet() {
     var wdc = $("walletDzdCur");
     if (wdc) wdc.textContent = dzdLabel();
-    /* Balances render ONLY from the bot-signed snapshot — never local
+    /* Balances render ONLY from the bot-issued snapshot — never local
        numbers. Without a fresh snapshot every amount stays "—". */
     var bal = snapBalances();
     var dzdEl = $("walletDzd"), cnyEl = $("walletCny"), usdtEl = $("walletUsdt");
@@ -2984,7 +3007,7 @@ var REG_STRINGS = {
     if (freeAmt && bal && bal.freeCny != null) freeAmt.textContent = "¥" + fmt(bal.freeCny, 2);
     /* Gap 5: reserved CNY (locked in open escrow trades) shows
        only when > 0; today's deposited/withdrawn shows only when
-       either figure is non-zero — all from the bot-signed snapshot,
+       either figure is non-zero — all from the bot-issued snapshot,
        never local numbers. */
     var resRow = $("walletReservedRow"), resAmt = $("walletReservedCny");
     if (resRow) resRow.classList.toggle("hidden", !(bal && bal.reservedCny != null && bal.reservedCny > 0));
@@ -3066,7 +3089,7 @@ var REG_STRINGS = {
       return '<li class="card order-card">' +
         '<div class="order-head"><b>' + esc(o.id) + '</b><span>' + esc(statusText(o.status)) + '</span></div>' +
         '<p>' + esc(amountText) + (payText ? ' · ' + esc(payText) : '') + '</p>' +
-        (hasRecipient(o) ? '<p class="hint">' + esc(t("price_rail")) + ': ' + esc(railRecipientText(o.recipient || {})) + '</p>' : '') +
+        (hasRecipient(o) ? '<p class="hint">' + esc(t("price_rail")) + ': ' + esc(railRecipientText(o.recipient || {}, o.rail)) + '</p>' : '') +
         orderActionButtons(o) + '</li>';
     }).join("");
     list.querySelectorAll("[data-kind]").forEach(function (b) {
@@ -3079,7 +3102,7 @@ var REG_STRINGS = {
   }
   /* v11 REVERSAL (unified balance): the wallet tab no longer hands the
      user off to the bot to see balances — balances render here from the
-     bot-signed snapshot, and the old "show in the bot" affordance is
+     bot-issued snapshot, and the old "show in the bot" affordance is
      gone. The v8 call sendWallet("wallet") and the walletShowBtn id are
      retired; the refresh button below asks the bot for a fresh snapshot
      link instead (action get_state). The v8 suite test that asserts
@@ -3182,6 +3205,12 @@ var REG_STRINGS = {
     });
     return parts.length ? (t("wallet_today_label") + " " + parts.join(" · ")) : "";
   }
+  /* v32 (M1): the deposit amount label must follow the method — a
+     USDT deposit typed as DZD would be read as USDT by the bot. */
+  function updateDepositAmountLabel() {
+    var lbl = $("walletDepositAmountLabel");
+    if (lbl) lbl.textContent = t(depositMethod === "usdt" ? "wallet_deposit_amount_usdt" : "wallet_deposit_amount");
+  }
   function bindWallet() {
     var rf = $("walletRefreshBtn");
     if (rf) rf.addEventListener("click", function () {
@@ -3195,8 +3224,10 @@ var REG_STRINGS = {
         depositMethod = b.getAttribute("data-dep-method");
         document.querySelectorAll("#walletDepositMethodSeg [data-dep-method]").forEach(function (x) { x.classList.toggle("active", x === b); });
         updateDepositFeeLine();
+        updateDepositAmountLabel();
       });
     });
+    updateDepositAmountLabel();
     var depAmt = $("walletDepositAmount");
     if (depAmt) depAmt.addEventListener("input", updateDepositFeeLine);
     var depBtn = $("walletDepositBtn");
@@ -3275,6 +3306,7 @@ var REG_STRINGS = {
   var lockExpiry = 0;
   var lockTimer = null;
   var lastQr = { alipay: null, wechat: null };
+  var qrFilling = false; /* v32 (L1): true while onQrScanned fills the ID field programmatically. */
   var lastQrText = { alipay: null, wechat: null }; /* v18: decoded text
     from the native in-app QR scanner (Telegram WebApp 6.4+).
     Travels WITH the order (payload qr_text) so the admin gets the
@@ -3395,6 +3427,22 @@ var REG_STRINGS = {
     document.querySelectorAll(".tier").forEach(function (el) {
       el.classList.toggle("active", parseFloat(el.getAttribute("data-tier")) === c.rate);
     });
+    /* v32 (M11): tier-boundary nudge — ¥999 costs MORE in total than
+       ¥1,000 (40,759 vs 40,500), same at ¥4,999/¥5,000. Only shown
+       when the bigger amount is actually cheaper in total. */
+    var tip = $("convTierTip");
+    if (tip) {
+      var tipTxt = "";
+      if (payCurrency === "DZD" && c.cny > 0) {
+        var target = (c.cny >= 990 && c.cny < 1000) ? 1000 : ((c.cny >= 4970 && c.cny < 5000) ? 5000 : 0);
+        if (target) {
+          var targetDzd = target === 1000 ? 1000 * TIER_MID : 5000 * TIER_BIG;
+          var save = Math.round(c.dzd - targetDzd);
+          if (save > 0) tipTxt = L("أضف ¥" + fmt(target - c.cny, 0) + " ووفّر " + fmt(save, 0) + " " + dzdLabel(), "Add ¥" + fmt(target - c.cny, 0) + " and save " + fmt(save, 0) + " " + dzdLabel(), "Ajoutez ¥" + fmt(target - c.cny, 0) + " et économisez " + fmt(save, 0) + " " + dzdLabel());
+        }
+      }
+      tip.textContent = tipTxt;
+    }
   }
   function setDir(d) {
     dir = d;
@@ -3516,9 +3564,13 @@ var REG_STRINGS = {
     if (payoutRail === "alipay" || payoutRail === "wechat") return !!((r.id || lastQrText[payoutRail]) && r.name);
     return !!(r.name && r.account && r.bank && (r.swift || r.cnaps));
   }
-  function railRecipientText(r) {
-    if (payoutRail === "alipay") return "Alipay: " + (r.id || (lastQrText.alipay ? L("رابط QR ممسوح", "scanned QR link", "lien QR scanné") : "—")) + " (" + (r.name || "—") + ")";
-    if (payoutRail === "wechat") return "WeChat Pay: " + (r.id || (lastQrText.wechat ? L("رابط QR ممسوح", "scanned QR link", "lien QR scanné") : "—")) + " (" + (r.name || "—") + ")";
+  /* v32 (M3): the rail comes from the ORDER, not the global payoutRail
+     — a stored WeChat order viewed after switching to Alipay used to
+     render as "Alipay: <wechat id>". Callers pass o.rail / lastTopup.rail. */
+  function railRecipientText(r, rail) {
+    rail = rail || payoutRail;
+    if (rail === "alipay") return "Alipay: " + (r.id || (lastQrText.alipay ? L("رابط QR ممسوح", "scanned QR link", "lien QR scanné") : "—")) + " (" + (r.name || "—") + ")";
+    if (rail === "wechat") return "WeChat Pay: " + (r.id || (lastQrText.wechat ? L("رابط QR ممسوح", "scanned QR link", "lien QR scanné") : "—")) + " (" + (r.name || "—") + ")";
     return L("بنك صيني: ", "Chinese bank: ", "Banque chinoise : ") + (r.name || "—") + " · " + (r.account || "—") + " · " + (r.bank || "—");
   }
   function setRail(rail) {
@@ -3540,11 +3592,35 @@ var REG_STRINGS = {
       var el = $(id);
       if (el) el.addEventListener("input", updateConverter);
     });
+    /* v32 (L1): a manually typed ID replaces any scanned QR link — a
+       stale qr_text must not ride into the next order. */
+    ["alipay", "wechat"].forEach(function (slot) {
+      var el = $(slot === "alipay" ? "alipayId" : "wechatId");
+      if (el) el.addEventListener("input", function () {
+        if (!qrFilling) { lastQrText[slot] = null; lastQr[slot] = null; }
+      });
+    });
   }
 
+  /* v32 (M8): hide the "Scan QR" button where Telegram's native
+     scanner is unavailable, and reword the hint to the upload-only
+     path. The photo picker never decodes, so the button must not
+     promise a scan. Called at init (bindQr) and on language switch. */
+  function refreshQrButtons() {
+    if (tg && typeof tg.showScanQrPopup === "function") return;
+    [["alipayScanBtn"], ["wechatScanBtn"]].forEach(function (pair) {
+      var b = $(pair[0]);
+      if (!b) return;
+      b.classList.add("hidden");
+      var dest = b.closest(".qr-dest");
+      var hint = dest && dest.querySelector('[data-i18n="qr_dest_hint"]');
+      if (hint) hint.textContent = t("qr_upload_only_hint");
+    });
+  }
   /* ---------- QR destination (scan / upload) ---------- */
   function bindQr(scanBtnId, uploadBtnId, inputScanId, inputUploadId, previewId, imgId, noteId, slot) {
     var scanBtn = $(scanBtnId), upBtn = $(uploadBtnId);
+    refreshQrButtons();
     var scanIn = $(inputScanId), upIn = $(inputUploadId);
     function onFile(file) {
       if (!file) return;
@@ -3580,8 +3656,10 @@ var REG_STRINGS = {
       } else {
         var idInput = $(slot === "alipay" ? "alipayId" : "wechatId");
         if (idInput) {
+          qrFilling = true;
           idInput.value = text;
           idInput.dispatchEvent(new Event("input", { bubbles: true }));
+          qrFilling = false;
         }
         if (n) n.textContent = t("qr_scanned") + " · " +
           (text.length > 48 ? text.slice(0, 48) + "…" : text);
@@ -3648,12 +3726,12 @@ var REG_STRINGS = {
     var payAmount = lastTopup.payCurrency === "DZD" ? (fmt(lastTopup.dzd, 0) + " " + dzdLabel()) : ("$" + fmt(lastTopup.usd, 2));
     card.classList.remove("hidden");
     card.innerHTML =
-      '<div class="price-row"><span>' + esc(t("price_rate")) + '</span><b>1 CNY = ' + fmt(lastTopup.rate) + ' DZD</b></div>' +
+      '<div class="price-row"><span>' + esc(t("price_rate")) + '</span><b>1 CNY = ' + fmt(lastTopup.rate) + ' ' + dzdLabel() + '</b></div>' +
       '<div class="price-row"><span>' + esc(t("price_amount")) + '</span><b>¥' + fmt(lastTopup.cny, 2) + '</b></div>' +
       '<div class="price-row"><span>' + esc(t("price_pay")) + '</span><b>' + esc(payAmount) + '</b></div>' +
       '<div class="price-row"><span>' + esc(t("price_fee")) + '</span><b>0 ' + dzdLabel() + '</b></div>' +
       '<div class="price-row"><span>' + esc(t("price_margin")) + '</span><b>' + esc(L("هامش الشركة مدمج في السعر", "Company margin is built into the rate", "La marge de l'entreprise est incluse dans le taux")) + '</b></div>' +
-      '<div class="price-row"><span>' + esc(t("price_rail")) + '</span><b>' + esc(railRecipientText(lastTopup.recipient)) + '</b></div>' +
+      '<div class="price-row"><span>' + esc(t("price_rail")) + '</span><b>' + esc(railRecipientText(lastTopup.recipient, lastTopup.rail)) + '</b></div>' +
       (lastTopup.payCurrency === "USD" ? '<p class="hint">' + esc(t("usd_rail_note")) + '</p>' : '') +
       '<p class="hint lock-countdown"></p>';
   }
@@ -3663,6 +3741,15 @@ var REG_STRINGS = {
     var c = computeTopup();
     if (!(c.cny > 0)) { if (err) err.textContent = t("topup_error_amount"); return; }
     if (c.cny > MAX_ORDER_CNY) { if (err) err.textContent = t("topup_error_max"); return; }
+    /* v32 (M5): new users are capped at ¥2,000/order until 3 completed
+       trades (bot rule). Count from the snapshot when present, else
+       this device's completed orders; no data at all = treat as new. */
+    var completedTopups = (function () {
+      var so = snapshotOrders();
+      if (so) return so.filter(function (o) { return o.status === "completed"; }).length;
+      return completedCount();
+    })();
+    if (completedTopups < 3 && c.cny > NEW_USER_MAX_CNY) { if (err) err.textContent = t("topup_error_new_user_max"); return; }
     if (c.dzd > DAILY_LIMIT_DZD) { if (err) err.textContent = t("topup_error_daily"); return; }
     if (!railRecipientComplete()) { if (err) err.textContent = t("topup_error_rail"); return; }
     lastTopup = {
@@ -3722,6 +3809,10 @@ var REG_STRINGS = {
     renderTopupStages(order);
     renderReceipt(order);
     renderOrders();
+    /* v32 (L1): the scanned QR link belongs to this order only. */
+    lastQrText[rail] = null; lastQr[rail] = null;
+    var qpv = $(rail === "wechat" ? "wechatQrPreview" : "alipayQrPreview");
+    if (qpv) qpv.classList.add("hidden");
     if (err) err.textContent = t("topup_sent_note");
   }
   function renderTopupStages(order) {
@@ -3769,7 +3860,7 @@ var REG_STRINGS = {
     return "YuanSwap — " + L("إيصال طلب", "Order receipt", "Reçu de commande") + "\n" +
       L("المبلغ: ", "Amount: ", "Montant : ") + "¥" + fmt(order.cny, 2) + " · " +
       L("الدفع: ", "Paid: ", "Payé : ") + orderPayAmountText(order) + "\n" +
-      L("قناة الاستلام: ", "Payout rail: ", "Canal de réception : ") + railRecipientText(order.recipient || {}) + "\n" +
+      L("قناة الاستلام: ", "Payout rail: ", "Canal de réception : ") + railRecipientText(order.recipient || {}, order.rail) + "\n" +
       L("الحالة: ", "Status: ", "Statut : ") + statusText(order.status) + "\n" + SITE_URL;
   }
   function renderReceipt(order) {
@@ -3904,7 +3995,8 @@ var REG_STRINGS = {
       : (pair === "USDT" ? "create_buy_usdt" : "create_buy");
     var minKey = pair === "USDT" ? "create_min_usdt" : "create_min";
     var maxKey = pair === "USDT" ? "create_max_usdt" : "create_max";
-    var fee = (ad.side === "sell" && ad.price && ad.amount) ? takerFee(ad.price * ad.amount) : 0;
+    /* v32 (M4): the taker pays 0.5% whichever side they accept — a buy ad used to show 0. */
+    var fee = (ad.price && ad.amount) ? takerFee(ad.price * ad.amount) : 0;
     /* v13: one meta line per card — price and amount are in the head
        above; the maker and the rating live here. Ratings are not in
        the snapshot, so the rating renders as "—", never invented. */
@@ -4295,7 +4387,7 @@ var REG_STRINGS = {
       return '<li class="card order-card">' +
         '<div class="order-head"><b>' + esc(o.id) + '</b><span>' + esc(statusText(o.status)) + '</span></div>' +
         '<p>' + esc(amountText) + (payText ? ' · ' + esc(payText) : '') + '</p>' +
-        (hasRecipient(o) ? '<p class="hint">' + esc(t("price_rail")) + ': ' + esc(railRecipientText(o.recipient || {})) + '</p>' : '') +
+        (hasRecipient(o) ? '<p class="hint">' + esc(t("price_rail")) + ': ' + esc(railRecipientText(o.recipient || {}, o.rail)) + '</p>' : '') +
         orderActionButtons(o) + '</li>';
     }).join("");
     list.querySelectorAll("[data-kind]").forEach(function (b) {
@@ -4324,11 +4416,11 @@ var REG_STRINGS = {
   function bindAgents() {
     var cp = $("copyRefBtn");
     if (cp) cp.addEventListener("click", function () {
-      shareText(referralLink(), $("copyResult"));
+      copyText(referralLink(), $("copyResult"));
     });
     var pfCp = $("pfCopyBtn");
     if (pfCp) pfCp.addEventListener("click", function () {
-      shareText(referralLink(), $("pfCopyResult"));
+      copyText(referralLink(), $("pfCopyResult"));
     });
     var pfSh = $("pfShareBtn");
     if (pfSh) pfSh.addEventListener("click", function () {
@@ -4537,6 +4629,11 @@ var REG_STRINGS = {
         qr.make();
         box.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 8, scalable: true });
         box.classList.remove("hidden");
+        /* v32 (L5): the seed must not sit in plaintext on screen once
+           the QR renders — mask it and clear the pasted key. */
+        if (show) show.textContent = clean.slice(0, 4) + " •••• •••• •••• ••••";
+        var tki = $("secTotpKey");
+        if (tki) tki.value = "";
       } catch (e) { box.classList.add("hidden"); }
     }
     return true;
@@ -4546,7 +4643,8 @@ var REG_STRINGS = {
     if (pwBtn) pwBtn.addEventListener("click", function () {
       var res = $("secPwResult");
       var nw = $("secPwNew") ? $("secPwNew").value : "";
-      if (nw.length < 8) { if (res) res.textContent = t("sec_password_hint"); return; }
+      /* v32 (L4): mirror the bot's rule (registration.password_errors) — upper + lower + digit, 8–128 chars — instead of length only. */
+      if (!/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d).{8,128}$/.test(nw)) { if (res) res.textContent = t("sec_password_hint"); return; }
       var payload;
       if (secSnap().password_set === true) {
         var cur = $("secPwCurrent") ? $("secPwCurrent").value : "";
@@ -5307,6 +5405,14 @@ var REG_STRINGS = {
       if (err) err.textContent = "";
       var contact = $("regContact") ? $("regContact").value.trim() : "";
       var ref = $("regReferral") ? $("regReferral").value.trim().toUpperCase() : "";
+      /* v32 (M9): Algerians type 0550123456, not +213... — normalise
+         to E.164 before validating (the bot requires '+' + country
+         code, registration.normalize_contact). */
+      if (regMethod === "phone") {
+        contact = contact.replace(/[\s\-()]/g, "");
+        if (/^0[567]\d{8}$/.test(contact)) contact = "+213" + contact.slice(1);
+        else if (/^213[567]\d{8}$/.test(contact)) contact = "+" + contact;
+      }
       var ok = regMethod === "email"
         ? /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact)
         : /^\+[1-9]\d{6,14}$/.test(contact);

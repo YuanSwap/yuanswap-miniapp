@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <title>YuanSwap — Yuan P2P Market | Buy &amp; Sell CNY</title>
-<meta name="description" content="اشترِ وبِع اليوان الصيني (CNY) في الجزائر بضمان. اشحن Alipay وWeChat Pay بالدينار عبر BaridiMob/CCP بأسعار السوق المباشرة — بلا زيادة.">
+<meta name="description" content="اشترِ وبِع اليوان الصيني (CNY) في الجزائر بضمان. اشحن Alipay وWeChat Pay بالدينار عبر BaridiMob/CCP بأسعار السوق المباشرة — بلا زيادة. Buy &amp; sell CNY in Algeria with escrow.">
 <meta name="keywords" content="Yuan P2P, CNY P2P, buy yuan, sell yuan, Chinese yuan exchange, Alipay top-up, WeChat Pay, USDT P2P, yuan exchange Telegram, Algeria, DZD to CNY, DZD, BaridiMob, CCP, اليوان, الدينار الجزائري, الجزائر, صرف العملات, شحن Alipay, سعر اليوان اليوم, سعر اليوان مقابل الدينار الجزائري, سعر اليوان في الجزائر, شراء يوان, شراء يوان بالدينار, بيع يوان, شحن Alipay الجزائر, شحن WeChat Pay الجزائر, تحويل دينار يوان, يوان مقابل دينار">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#F0B90B">
@@ -48,7 +48,7 @@
       "@type": "FinancialService",
       "name": "YuanSwap",
       "serviceType": "Yuan P2P exchange",
-      "description": "Yuan P2P market on Telegram in Algeria: buy and sell Chinese yuan (CNY) person-to-person with escrow protection, top up Alipay, WeChat Pay and Chinese bank accounts with DZD via BaridiMob/CCP, and trade USDT at live market prices with no markup.",
+      "description": "Yuan P2P market on Telegram in Algeria: buy and sell Chinese yuan (CNY) person-to-person with escrow protection, top up Alipay, WeChat Pay and Chinese bank accounts with DZD via BaridiMob/CCP, and trade USD at live market prices with no markup.",
       "url": "https://yuanswap.github.io/yuanswap-miniapp/",
       "areaServed": "DZ",
       "priceRange": "40.30 - 40.80 DZD per CNY",
@@ -166,7 +166,7 @@
       <button type="button" id="regWelcomeClose"><span data-i18n="nav_close">إغلاق</span></button>
     </div>
     <div class="hero">
-      <div class="hero-label"><span class="live-dot" aria-hidden="true"></span><svg class="ic ic-sm"><use href="#i-trend"/></svg><span data-i18n="hero_label">سعر اليوم — ¥1 =</span></div>
+      <div class="hero-label"><span class="live-dot" aria-hidden="true"></span><svg class="ic ic-sm"><use href="#i-trend"/></svg><span data-i18n="hero_label">سعر الشركة اليوم — ¥1 =</span></div>
       <div class="hero-value">40.50 <small data-i18n="hero_cur">دج</small></div>
       <div class="hero-lines"><span class="hero-line" data-i18n="v13_hero_company">سعر الشركة: 40.50 دج / ¥1</span></div>
       <div class="hero-sub"><svg class="ic"><use href="#i-lock"/></svg><span data-i18n="hero_sub">الشركة · سعر مثبّت 30 دقيقة · إلغاء مجاني قبل الدفع</span></div>
@@ -427,7 +427,7 @@
   <div class="card">
     <h3><svg class="ic"><use href="#i-plus"/></svg><span data-i18n="wallet_tab_add_title">شحن المحفظة</span></h3>
     <p class="hint" data-i18n="wallet_tab_add_text">ادفع من BaridiMob / CCP أو حوّل USDT (TRC20) — admin يؤكد الإيداع من كشفه الخاص قبل أن يُضاف الرصيد.</p>
-    <label><span data-i18n="wallet_deposit_amount">مبلغ الإيداع (دج)</span>
+    <label><span data-i18n="wallet_deposit_amount" id="walletDepositAmountLabel">مبلغ الإيداع (دج)</span>
       <input id="walletDepositAmount" type="number" min="0" step="any" inputmode="decimal" class="num-input" autocomplete="off"></label>
     <p class="hint" data-i18n="wallet_deposit_min_hint_usdt">الحد الأدنى للإيداع: 500 دج أو 10 USDT.</p>
     <p class="field-label"><span data-i18n="wallet_deposit_method">طريقة الدفع</span></p>
@@ -555,6 +555,7 @@
           <input id="topupCny" type="number" min="0" step="any" value="1000" inputmode="decimal" placeholder="0.00" autocomplete="off">
         </div>
         <div class="conv-sub" id="payPreviewLine"><span data-i18n="conv_pay_hint">اكتب المبلغ — أو اختر مبلغاً سريعاً بالأسفل</span></div>
+        <p class="hint" id="convTierTip"></p>
       </div>
 
       <!-- v29: swap button — tap to flip the converter direction
@@ -1362,9 +1363,9 @@
   </section>
 
   <footer id="appFooter">
-    <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot">@YuanSwapbot</a> · <span class="foot-version">v31</span></p>
+    <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot">@YuanSwapbot</a> · <span class="foot-version">v32</span></p>
     <p data-i18n="footer_promo">شارك YuanSwap مع أصدقائك — كل إحالة = ¥1 في رصيد يوان محفظتك.</p>
-    <p data-i18n="footer_2">Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v31</p>
+    <p data-i18n="footer_2">Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v32</p>
   </footer>
 </div>
 
