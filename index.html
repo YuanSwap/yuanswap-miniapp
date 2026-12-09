@@ -8,7 +8,7 @@
 <meta name="keywords" content="Yuan P2P, CNY P2P, buy yuan, sell yuan, Chinese yuan exchange, Alipay top-up, WeChat Pay, USDT P2P, yuan exchange Telegram, Algeria, DZD to CNY, DZD, BaridiMob, CCP, اليوان, الدينار الجزائري, الجزائر, صرف العملات, شحن Alipay, سعر اليوان اليوم, سعر اليوان مقابل الدينار الجزائري, سعر اليوان في الجزائر, شراء يوان, شراء يوان بالدينار, بيع يوان, شحن Alipay الجزائر, شحن WeChat Pay الجزائر, تحويل دينار يوان, يوان مقابل دينار">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#F0B90B">
-<link rel="icon" type="image/png" href="yuanswap-icon.png">
+<link rel="icon" type="image/png" href="yuanswap-icon-192.png">
 <link rel="canonical" href="https://yuanswap.github.io/yuanswap-miniapp/">
 
 <!-- Open Graph -->
@@ -141,7 +141,7 @@
 <header>
     <div class="brand-row">
       <div class="brand-lockup">
-        <img class="brand-logo" src="yuanswap-logo.png" alt="YuanSwap" width="118">
+        <img class="brand-logo" src="yuanswap-logo-sm.png" alt="YuanSwap" width="118">
         <div class="brand-sub" data-i18n="brand_sub">سوق اليوان P2P · الجزائر</div>
       </div>
       <div class="header-actions">
@@ -228,7 +228,7 @@
 
     <div class="trust-strip" id="trustStrip" data-v5-slot="trust-strip">
       <span class="trust-chip"><svg class="ic ic-xs"><use href="#i-shield"/></svg><span data-i18n="trust_1">الدينار عند admin حتى وصول اليوان</span></span>
-      <span class="trust-chip"><svg class="ic ic-xs"><use href="#i-check"/></svg><span data-i18n="trust_2">نسخة حقيقية — طلباتك تصل إلى admin</span></span>
+      <span class="trust-chip"><svg class="ic ic-xs"><use href="#i-check"/></svg><span data-i18n="trust_2">طلباتك حقيقية — توصل مباشرة إلى admin</span></span>
       <span class="trust-chip"><svg class="ic ic-xs"><use href="#i-clock"/></svg><span data-i18n="trust_3">إلغاء مجاني قبل الدفع</span></span>
     </div>
     <div class="card hidden" id="socialProofSlot" data-v5-slot="social-proof" aria-hidden="true"></div>
@@ -509,7 +509,7 @@
       <li data-i18n="wallet_rule_1">كل إحالة ناجحة = ¥1 في رصيد يوان المحفظة — تُستعمل في الطلبات فقط، ولا تُسحب ولا تُباع في P2P.</li>
       <li data-i18n="wallet_rule_2">¥1 المجاني يستحق بعد 24 ساعة + تفاعل ثانٍ من المدعو.</li>
       <li data-i18n="wallet_rule_3">الدفع من المحفظة: يوان المحفظة يُخصم أولاً من الرصيد المجاني ثم المدفوع.</li>
-      <li data-i18n="wallet_rule_4">السجلّ الكامل (كل إيداع وسحب وطلب) يظهر في البوت: /wallet</li>
+      <li data-i18n="wallet_rule_4">السجلّ الكامل (كل إيداع وسحب وطلب) محفوظ في حسابك — وطلباتك تظهر في تبويب «طلباتي».</li>
     </ul>
   </div>
   </section>
@@ -629,7 +629,7 @@
       </label>
       <div class="qr-dest">
         <p class="qr-dest-title"><svg class="ic ic-sm"><use href="#i-scan"/></svg><span data-i18n="qr_dest_label">أو قدّم حسابك برمز QR</span></p>
-        <p data-i18n="qr_dest_hint">امسح رمز حسابك بالكاميرا أو ارفع صورته — سيطلب منك البوت إرسالها في المحادثة بعد إنشاء الطلب.</p>
+        <p data-i18n="qr_dest_hint">امسح رمز حسابك بالكاميرا — يُملأ رقم الحساب تلقائياً؛ أو ارفع صورته وسيطلب منك البوت إرسالها في المحادثة بعد إنشاء الطلب.</p>
         <div class="qr-dest-actions">
           <button type="button" class="primary-qr" id="alipayScanBtn"><svg class="ic ic-sm"><use href="#i-scan"/></svg><span data-i18n="qr_scan">امسح رمز QR</span></button>
           <button type="button" id="alipayUploadBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="qr_upload">ارفع صورة الرمز</span></button>
@@ -654,7 +654,7 @@
       </label>
       <div class="qr-dest">
         <p class="qr-dest-title"><svg class="ic ic-sm"><use href="#i-scan"/></svg><span data-i18n="qr_dest_label">أو قدّم حسابك برمز QR</span></p>
-        <p data-i18n="qr_dest_hint">امسح رمز حسابك بالكاميرا أو ارفع صورته — سيطلب منك البوت إرسالها في المحادثة بعد إنشاء الطلب.</p>
+        <p data-i18n="qr_dest_hint">امسح رمز حسابك بالكاميرا — يُملأ رقم الحساب تلقائياً؛ أو ارفع صورته وسيطلب منك البوت إرسالها في المحادثة بعد إنشاء الطلب.</p>
         <div class="qr-dest-actions">
           <button type="button" class="primary-qr" id="wechatScanBtn"><svg class="ic ic-sm"><use href="#i-scan"/></svg><span data-i18n="qr_scan">امسح رمز QR</span></button>
           <button type="button" id="wechatUploadBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="qr_upload">ارفع صورة الرمز</span></button>
@@ -694,12 +694,12 @@
       <button data-pay="DZD" class="pay-cur active"><svg class="ic"><use href="#i-note"/></svg><span data-i18n="pay_dzd">دينار DZD — BaridiMob / CCP</span></button>
       <button data-pay="USD" class="pay-cur"><svg class="ic"><use href="#i-dollar"/></svg><span data-i18n="pay_usd">دولار USD — USDT (TRC20)</span></button>
     </div>
-    <p class="hint" id="usdRailNote" data-i18n="usd_rail_note">مسار الدولار قيد التأكيد من admin — الخيار الافتراضي USDT (TRC20)، والعنوان XXXX حتى يؤكده admin. سعر الدولار المرجعي: 1 USD = ‏6.67 CNY — السعر النهائي يثبّته admin عند قبول الطلب.</p>
+    <p class="hint hidden" id="usdRailNote" data-i18n="usd_rail_note">مسار الدولار قيد التأكيد من admin — الخيار الافتراضي USDT (TRC20)، والعنوان XXXX حتى يؤكده admin. سعر الدولار المرجعي: 1 USD = ‏6.67 CNY — السعر النهائي يثبّته admin عند قبول الطلب.</p>
 
     <!-- v8 pay-methods preview: visible BEFORE ordering, not only after -->
     <div class="card pay-preview">
       <h3><svg class="ic"><use href="#i-card"/></svg><span data-i18n="pay_method_label">طريقة الدفع بالدينار — اختر كيف تدفع</span></h3>
-      <p>BaridiMob / CCP / QR — <b>XXXX</b></p>
+      <p>BaridiMob / CCP — <b>XXXX</b></p>
       <p class="hint" data-i18n="pay_details_hint">لا ترسل أي مبلغ قبل أن يؤكد admin الطلب وتظهر بيانات الدفع الحقيقية في البوت.</p>
     </div>
     <button id="calcTopupBtn" class="primary"><svg class="ic ic-sm"><use href="#i-chart"/></svg><span data-i18n="topup_calc">اعرض السعر</span></button>
@@ -720,7 +720,10 @@
       <div class="pay-methods" id="payMethods">
         <button type="button" class="pay-method active" data-method="baridimob"><span class="pm-ic">BM</span><span class="pm-name">BaridiMob</span><span class="pm-sub" data-i18n="pay_method_baridimob_hint">حوّل من تطبيق BaridiMob</span></button>
         <button type="button" class="pay-method" data-method="ccp"><span class="pm-ic">CCP</span><span class="pm-name">CCP</span><span class="pm-sub" data-i18n="pay_method_ccp_hint">حوّل من تطبيق CCP</span></button>
-        <button type="button" class="pay-method" data-method="qr"><span class="pm-ic"><svg class="ic"><use href="#i-scan"/></svg></span><span class="pm-name" data-i18n="pay_method_qr">امسح رمز QR</span><span class="pm-sub" data-i18n="pay_method_qr_hint">امسح رمز الدفع بالكاميرا</span></button>
+        <!-- v31: the QR pay method is hidden until admin adds a real
+             payment QR — the button below is hidden and this panel is
+             unreachable. The placeholder stays for when it arrives. -->
+        <button type="button" class="pay-method hidden" data-method="qr"><span class="pm-ic"><svg class="ic"><use href="#i-scan"/></svg></span><span class="pm-name" data-i18n="pay_method_qr">امسح رمز QR</span><span class="pm-sub" data-i18n="pay_method_qr_hint">امسح رمز الدفع بالكاميرا</span></button>
       </div>
 
       <div class="pay-panel" id="payPanel-baridimob">
@@ -745,11 +748,8 @@
           <div><span class="qr-badge"><svg class="ic ic-sm" style="stroke-width:2.2"><use href="#i-clock"/></svg><span data-i18n="qr_placeholder_badge">رمز مؤقت — يُضاف قريباً</span></span></div>
           <p class="qr-caption" data-i18n="qr_placeholder_text">هذا رمز للعرض فقط ولا يُمسح. سيضيف admin رمز BaridiMob / CCP الحقيقي هنا — امسحه من تطبيق BaridiMob أو CCP عندها للدفع مباشرة.</p>
         </div>
-        <div class="card pay-details">
-          <h4><svg class="ic"><use href="#i-scan"/></svg><span data-i18n="pay_details_title">بيانات الدفع — تُستبدل بالقيم الحقيقية عندما يجهّزها admin</span></h4>
-          <p>USDT (TRC20): <b>XXXX</b> <span data-i18n="pay_details_usd_flag">— مسار الدولار قيد التأكيد من admin.</span></p>
-          <p class="hint" data-i18n="pay_details_hint">لا ترسل أي مبلغ قبل أن يؤكد admin الطلب وتظهر بيانات الدفع الحقيقية في البوت.</p>
-        </div>
+        <!-- v31: the USDT card that used to sit here is deleted — USD
+             details do not belong inside a DZD pay-method panel. -->
       </div>
 
       <div id="topupReceipt" class="receipt-card hidden"></div>
@@ -938,6 +938,11 @@
       <p class="hint" data-i18n="agents_levels">كل إحالة ناجحة = ¥1 في رصيد يوان محفظتك. مستويات الوكلاء والعمولات تُعلن لاحقاً من admin في البوت — لا أرقام هنا بعد.</p>
       <button type="button" id="agentsProfileBtn"><svg class="ic ic-sm"><use href="#i-user"/></svg><span data-i18n="agents_view_in_bot">عرض إحالاتي في البوت</span></button>
       <p class="hint" id="agentsProfileResult"></p>
+    </div>
+    <!-- v31: the leaderboard strings existed but no section rendered them. -->
+    <div class="card">
+      <h3><svg class="ic"><use href="#i-chart"/></svg><span data-i18n="agents_board">لوحة المتصدرين (أسبوعية)</span></h3>
+      <p class="hint" data-i18n="agents_board_empty">لا متصدرين بعد — تُعرض هنا أرقام حقيقية فقط من السجلّ. لا أرقام مختلقة أبداً.</p>
     </div>
     <div class="card">
       <h3><svg class="ic"><use href="#i-users"/></svg><span data-i18n="agents_apply">قدّم كوكيل</span></h3>
@@ -1344,12 +1349,22 @@
       <button id="shareDailyBtn" class="primary"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="feed_share">شارك بطاقة اليوم</span></button>
       <p id="shareDailyResult" class="hint"></p>
     </div>
+    <!-- v31: the tab title already promised these — render the honest
+         empty states instead of leaving the feed a price card only. -->
+    <div class="card">
+      <h3><svg class="ic"><use href="#i-feed"/></svg><span data-i18n="feed_list">خلاصة الطلبات العامة</span></h3>
+      <p class="hint" data-i18n="feed_empty">لا طلبات عامة بعد — تُنشر هنا الطلبات بموافقة صريحة من أصحابها فقط (الاسم الأول + أول حرف فقط). كن الأول.</p>
+    </div>
+    <div class="card">
+      <h3><svg class="ic"><use href="#i-box"/></svg><span data-i18n="feed_receipts">سجلّ الإيصالات العام</span></h3>
+      <p class="hint" data-i18n="feed_receipts_empty">أرقام طلبات متسلسلة (YS-0001…) مع الحالة والمبلغ — بلا أسماء. لا طلبات بعد.</p>
+    </div>
   </section>
 
   <footer id="appFooter">
-    <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot">@YuanSwapbot</a> · <span class="foot-version">v30</span></p>
+    <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot">@YuanSwapbot</a> · <span class="foot-version">v31</span></p>
     <p data-i18n="footer_promo">شارك YuanSwap مع أصدقائك — كل إحالة = ¥1 في رصيد يوان محفظتك.</p>
-    <p data-i18n="footer_2">Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v30</p>
+    <p data-i18n="footer_2">Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v31</p>
   </footer>
 </div>
 
@@ -1380,7 +1395,6 @@
 
 <!-- First-run welcome is now an inline card inside #tab-home (v8.1) — see above. -->
 
-<script src="qrcode.min.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>

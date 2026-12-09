@@ -1,9 +1,14 @@
-/* YuanSwap Mini App — v30 (2026-12-09): converter unit fix.
-   The big receive amount is now the number only — the <small> unit
-   beside it carries the currency. v29 wrote the unit into the amount
-   too, so the live line read "40,500 دج دج", and the Arabic unit
-   inside the mono font rendered as tofu boxes on desktop browsers.
-   Footer v30 everywhere.
+/* YuanSwap Mini App — v31 (2026-12-09): QR scan, Feed, pay methods.
+   Scanned Alipay/WeChat QR links no longer stuff a URL into the
+   "ID or phone" field (the link travels as qr_text and counts as the
+   account identifier); the Feed tab now renders its promised public
+   orders feed + receipts register (honest empty states) and the
+   Agents tab its leaderboard; the dead-end QR pay method is hidden
+   and the stray USDT card is out of the DZD pay panel; qrcode.min.js
+   lazy-loads only for TOTP setup; ad amounts are sanity-capped;
+   header logo + favicon are resized (~800 KB lighter on first load).
+   Footer v31 everywhere.
+   v30 (2026-12-09): converter unit fix.
    v29 (2026-12-09): converter, third direction.
    Type in USD (dir USD, 1 USD = 6.67 CNY provisional — the same
    reference the price card already used), a swap button between the
@@ -85,6 +90,8 @@
   var REFERRAL_REWARD_DZD = 40.50; // per successful referral (= ¥1 at the 40.50 mid tier)
   var SITE_URL = "https://yuanswap.github.io/yuanswap-miniapp";
   var MAX_ORDER_CNY = 5000;
+  var MAX_AD_CNY = 50000;      // v31: sanity cap on a CNY ad's total amount (10x one order)
+  var MAX_AD_USDT = 10000;     // v31: sanity cap on a USDT ad's total amount
   var DAILY_LIMIT_DZD = 205000;
   var NEW_USER_MAX_CNY = 2000;
   var TAKER_FEE_RATE = 0.005; // 0.5%, min 50 / max 500 DZD; maker 0%
@@ -549,6 +556,7 @@ var STRINGS = {
     qr_dest_hint: "امسح رمز حسابك بالكاميرا — يُملأ رقم الحساب تلقائياً؛ أو ارفع صورته وسيطلب منك البوت إرسالها في المحادثة بعد إنشاء الطلب.",
     qr_scan: "امسح رمز QR",
     qr_scanned: "تم مسح الرمز — راجع رقم الحساب ثم تابع",
+    qr_link_saved: "تم مسح رابط الحساب — سيُرسل إلى admin مع الطلب، ولا حاجة لكتابة رقم الحساب. اكتب الاسم الحقيقي على الحساب ثم تابع",
     qr_scan_prompt: "وجّه الكاميرا نحو رمز QR الخاص بحساب الاستلام",
     qr_scan_unavailable: "المسح المباشر غير متوفر في نسخة تيليغرام هذه — التقط صورة للرمز بدلاً من ذلك",
     qr_upload: "ارفع صورة الرمز",
@@ -639,7 +647,7 @@ var STRINGS = {
     feed_receipts: "سجلّ الإيصالات العام",
     feed_receipts_empty: "أرقام طلبات متسلسلة (YS-0001…) مع الحالة والمبلغ — بلا أسماء. لا طلبات بعد.",
     footer_1: "يديره admin — الجزائر",
-    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v30",
+    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v31",
     chart_title: "سعر الشركة حسب المبلغ",
     chart_sub: "منحنى الشرائح — سعر اليوم · الحد الأقصى ¥5,000 للطلب",
     chart_note: "هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.",
@@ -821,6 +829,7 @@ var STRINGS = {
     qr_dest_hint: "Scan your account QR with the camera — the account number fills in automatically; or upload its photo and the bot will ask you to send it in the chat after the order is created.",
     qr_scan: "Scan QR code",
     qr_scanned: "QR scanned — check the account number, then continue",
+    qr_link_saved: "Account link scanned — it will be sent to the admin with the order, no need to type the account number. Type the real name on the account, then continue",
     qr_scan_prompt: "Point the camera at your payout account's QR code",
     qr_scan_unavailable: "Live scanning is not available in this Telegram version — take a photo of the code instead",
     qr_upload: "Upload QR photo",
@@ -911,7 +920,7 @@ var STRINGS = {
     feed_receipts: "Public receipt log",
     feed_receipts_empty: "Sequential order numbers (YS-0001…) with status and amount — no names. No orders yet.",
     footer_1: "Run by the admin — Algeria",
-    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v30",
+    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v31",
     chart_title: "Company rate by amount",
     chart_sub: "Tier curve — today's rate · max ¥5,000 per order",
     chart_note: "This curve shows the company tiers only — no price history, no forecasts.",
@@ -1093,6 +1102,7 @@ var STRINGS = {
     qr_dest_hint: "Scanne le QR de ton compte avec l'appareil photo — le numéro se remplit automatiquement ; ou téléverse sa photo et le bot te demandera de l'envoyer dans la conversation après la création de la commande.",
     qr_scan: "Scanner le QR",
     qr_scanned: "QR scanné — vérifie le numéro de compte, puis continue",
+    qr_link_saved: "Lien du compte scanné — il sera envoyé à l'admin avec la commande, pas besoin de taper le numéro de compte. Tape le vrai nom sur le compte, puis continue",
     qr_scan_prompt: "Pointe l'appareil photo vers le QR de ton compte de réception",
     qr_scan_unavailable: "Le scan en direct n'est pas disponible dans cette version de Telegram — prends une photo du code à la place",
     qr_upload: "Téléverser la photo du QR",
@@ -1183,7 +1193,7 @@ var STRINGS = {
     feed_receipts: "Registre public des reçus",
     feed_receipts_empty: "Numéros de commande séquentiels (YS-0001…) avec statut et montant — sans noms. Aucune commande pour l'instant.",
     footer_1: "Géré par l'admin — Algérie",
-    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v30",
+    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v31",
     chart_title: "Taux de l'entreprise par montant",
     chart_sub: "Courbe des tranches — taux du jour · max ¥5 000 par commande",
     chart_note: "Cette courbe montre uniquement les tranches de l'entreprise — aucun historique des prix, aucune prévision.",
@@ -1633,6 +1643,8 @@ var REG_STRINGS = {
       senddata_stalled: "إن لم يصلك رد في المحادثة، فالرسالة لم تصل إلى البوت — افتح التطبيق من زر «فتح YuanSwap» في محادثة البوت وحاول مجدداً.",
       ad_error_price: "❌ السعر خارج النطاق — بين 30 و50 دج لكل ¥1.",
       ad_error_amount: "❌ الكمية غير صحيحة — اكتب كمية أكبر من صفر.",
+      ad_error_amount_max_cny: "❌ الكمية كبيرة جداً — الحد الأقصى لإعلان اليوان ¥50,000.",
+      ad_error_amount_max_usdt: "❌ الكمية كبيرة جداً — الحد الأقصى لإعلان USDT ‏10,000.",
       ad_error_min: "❌ الحد الأدنى غير صحيح — يجب أن يكون أكبر من صفر وأقل من الكمية أو مساوياً لها.",
       ad_error_max: "❌ الحد الأقصى غير صحيح — يجب أن يكون بين الحد الأدنى و¥5,000.",
       ad_error_price_usdt: "❌ السعر خارج النطاق — بين 100 و1,000 دج لكل USDT.",
@@ -1677,6 +1689,8 @@ var REG_STRINGS = {
       senddata_stalled: "If no reply arrives in the chat, the message didn't reach the bot — open the app from the «Open YuanSwap» button in the bot chat and try again.",
       ad_error_price: "Price out of range — between 30 and 50 DZD per ¥1.",
       ad_error_amount: "Invalid amount — enter an amount greater than zero.",
+      ad_error_amount_max_cny: "Amount too large — the maximum for a CNY ad is ¥50,000.",
+      ad_error_amount_max_usdt: "Amount too large — the maximum for a USDT ad is 10,000.",
       ad_error_min: "Invalid minimum — it must be greater than zero and no more than the amount.",
       ad_error_max: "Invalid maximum — it must be between the minimum and ¥5,000.",
       ad_error_price_usdt: "Price out of range — between 100 and 1,000 DZD per USDT.",
@@ -1721,6 +1735,8 @@ var REG_STRINGS = {
       senddata_stalled: "Si aucune réponse n'arrive dans la conversation, le message n'a pas atteint le bot — ouvre l'appli depuis le bouton « Ouvrir YuanSwap » dans la conversation du bot et recommence.",
       ad_error_price: "Prix hors limites — entre 30 et 50 DZD par ¥1.",
       ad_error_amount: "Quantité invalide — entre une quantité supérieure à zéro.",
+      ad_error_amount_max_cny: "Quantité trop grande — le maximum pour une annonce CNY est ¥50,000.",
+      ad_error_amount_max_usdt: "Quantité trop grande — le maximum pour une annonce USDT est 10 000.",
       ad_error_min: "Minimum invalide — il doit être supérieur à zéro et ne pas dépasser la quantité.",
       ad_error_max: "Maximum invalide — il doit être entre le minimum et ¥5,000.",
       ad_error_price_usdt: "Prix hors limites — entre 100 et 1 000 DZD par USDT.",
@@ -3495,12 +3511,14 @@ var REG_STRINGS = {
   }
   function railRecipientComplete() {
     var r = railRecipient();
-    if (payoutRail === "alipay" || payoutRail === "wechat") return !!(r.id && r.name);
+    /* v31: a scanned QR link counts as the account identifier — the
+       admin opens the link to pay, so no typed ID is needed. */
+    if (payoutRail === "alipay" || payoutRail === "wechat") return !!((r.id || lastQrText[payoutRail]) && r.name);
     return !!(r.name && r.account && r.bank && (r.swift || r.cnaps));
   }
   function railRecipientText(r) {
-    if (payoutRail === "alipay") return "Alipay: " + (r.id || "—") + " (" + (r.name || "—") + ")";
-    if (payoutRail === "wechat") return "WeChat Pay: " + (r.id || "—") + " (" + (r.name || "—") + ")";
+    if (payoutRail === "alipay") return "Alipay: " + (r.id || (lastQrText.alipay ? L("رابط QR ممسوح", "scanned QR link", "lien QR scanné") : "—")) + " (" + (r.name || "—") + ")";
+    if (payoutRail === "wechat") return "WeChat Pay: " + (r.id || (lastQrText.wechat ? L("رابط QR ممسوح", "scanned QR link", "lien QR scanné") : "—")) + " (" + (r.name || "—") + ")";
     return L("بنك صيني: ", "Chinese bank: ", "Banque chinoise : ") + (r.name || "—") + " · " + (r.account || "—") + " · " + (r.bank || "—");
   }
   function setRail(rail) {
@@ -3546,22 +3564,28 @@ var REG_STRINGS = {
     }
     function onQrScanned(text) {
       /* v18: native in-app scan result. The decoded text IS the payout
-         account (a plain ID/phone, or the full Alipay/WeChat QR link
-         the admin opens to pay) — fill the account field with it so
-         the user only has to check it, and keep the raw text for the
-         order payload. */
+         account — a plain ID/phone, or the full Alipay/WeChat QR link
+         the admin opens to pay. v31: a URL must NOT be stuffed into
+         the "ID or phone" field (it is not an account number) — the
+         link travels with the order as qr_text and counts as the
+         account identifier; only a plain ID/phone auto-fills the
+         field. The name is still typed by the user in both cases. */
       text = (text || "").trim();
       if (!text) return;
       lastQrText[slot] = text;
       lastQr[slot] = "text:" + text;
-      var idInput = $(slot === "alipay" ? "alipayId" : "wechatId");
-      if (idInput) {
-        idInput.value = text;
-        idInput.dispatchEvent(new Event("input", { bubbles: true }));
-      }
       var n = $(noteId);
-      if (n) n.textContent = t("qr_scanned") + " · " +
-        (text.length > 48 ? text.slice(0, 48) + "…" : text);
+      if (/^https?:\/\//i.test(text)) {
+        if (n) n.textContent = t("qr_link_saved");
+      } else {
+        var idInput = $(slot === "alipay" ? "alipayId" : "wechatId");
+        if (idInput) {
+          idInput.value = text;
+          idInput.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+        if (n) n.textContent = t("qr_scanned") + " · " +
+          (text.length > 48 ? text.slice(0, 48) + "…" : text);
+      }
       haptic("light");
     }
     if (scanBtn) scanBtn.addEventListener("click", function () {
@@ -4105,11 +4129,13 @@ var REG_STRINGS = {
          100–1,000 DZD per USDT (USDT_AD_PRICE_MIN/MAX); amounts in USDT. */
       if (!(price >= USDT_AD_PRICE_MIN && price <= USDT_AD_PRICE_MAX)) err = t("ad_error_price_usdt");
       else if (!(amount > 0)) err = t("ad_error_amount");
+      else if (amount > MAX_AD_USDT) err = t("ad_error_amount_max_usdt");
       else if (!(min > 0) || min > amount) err = t("ad_error_min");
       else if (!(max > 0) || max > amount || max < min) err = t("ad_error_max_usdt");
     } else {
       if (!(price >= 30 && price <= 50)) err = t("ad_error_price");
       else if (!(amount > 0)) err = t("ad_error_amount");
+      else if (amount > MAX_AD_CNY) err = t("ad_error_amount_max_cny");
       else if (!(min > 0) || min > amount) err = t("ad_error_min");
       else if (!(max > 0) || max > MAX_ORDER_CNY || max < min) err = t("ad_error_max");
     }
@@ -4495,15 +4521,23 @@ var REG_STRINGS = {
       var label = displayId() || "YuanSwap";
       var url = "otpauth://totp/YuanSwap:" + encodeURIComponent(label) +
         "?secret=" + clean + "&issuer=YuanSwap&digits=6&period=30";
-      if (typeof window.qrcode === "function") {
-        try {
-          var qr = qrcode(0, "M");
-          qr.addData(url);
-          qr.make();
-          box.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 8, scalable: true });
-          box.classList.remove("hidden");
-        } catch (e) { box.classList.add("hidden"); }
+      /* v31: qrcode.min.js lazy-loads only here (TOTP setup) — there
+         is no <script> tag for it on every view any more. */
+      if (typeof window.qrcode !== "function") {
+        var s = document.createElement("script");
+        s.src = "qrcode.min.js";
+        s.onload = function () { renderTotpQr(secret); };
+        s.onerror = function () { box.classList.add("hidden"); };
+        document.head.appendChild(s);
+        return true;
       }
+      try {
+        var qr = qrcode(0, "M");
+        qr.addData(url);
+        qr.make();
+        box.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 8, scalable: true });
+        box.classList.remove("hidden");
+      } catch (e) { box.classList.add("hidden"); }
     }
     return true;
   }
