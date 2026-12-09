@@ -699,8 +699,8 @@
 
     <!-- v8 pay-methods preview: visible BEFORE ordering, not only after -->
     <div class="card pay-preview">
-      <h3><svg class="ic"><use href="#i-card"/></svg><span data-i18n="pay_method_label">طريقة الدفع بالدينار — اختر كيف تدفع</span></h3>
-      <p>BaridiMob / CCP — <b>XXXX</b></p>
+      <h3><svg class="ic"><use href="#i-card"/></svg><span data-i18n="pay_method_label" id="payPreviewLabel">طريقة الدفع بالدينار — اختر كيف تدفع</span></h3>
+      <p id="payPreviewLine">BaridiMob / CCP — <b>XXXX</b></p>
       <p class="hint" data-i18n="pay_details_hint">لا ترسل أي مبلغ قبل أن يؤكد admin الطلب وتظهر بيانات الدفع الحقيقية في البوت.</p>
     </div>
     <button id="calcTopupBtn" class="primary"><svg class="ic ic-sm"><use href="#i-chart"/></svg><span data-i18n="topup_calc">اعرض السعر</span></button>
@@ -722,10 +722,14 @@
       <p class="hint" data-i18n="track_note">يؤكد admin الطلب في محادثة البوت (@YuanSwapbot) بعد التحقق من مخزون اليوان — لا تدفع أي دينار قبل ظهور بيانات الدفع هناك.</p>
 
       <!-- Payment methods: BaridiMob / CCP / QR -->
-      <p class="field-label"><svg class="ic ic-sm"><use href="#i-card"/></svg><span data-i18n="pay_method_label">طريقة الدفع بالدينار — اختر كيف تدفع</span></p>
+      <p class="field-label"><svg class="ic ic-sm"><use href="#i-card"/></svg><span data-i18n="pay_method_label" id="payTrackLabel">طريقة الدفع بالدينار — اختر كيف تدفع</span></p>
       <div class="pay-methods" id="payMethods">
         <button type="button" class="pay-method active" data-method="baridimob"><span class="pm-ic">BM</span><span class="pm-name">BaridiMob</span><span class="pm-sub" data-i18n="pay_method_baridimob_hint">حوّل من تطبيق BaridiMob</span></button>
         <button type="button" class="pay-method" data-method="ccp"><span class="pm-ic">CCP</span><span class="pm-name">CCP</span><span class="pm-sub" data-i18n="pay_method_ccp_hint">حوّل من تطبيق CCP</span></button>
+        <!-- v34 (M1): the USDT method is hidden until the tracked order
+             pays in USD — a USD payer must never see BaridiMob/CCP as
+             the way to pay. Shown + activated by renderTrackPayMethods. -->
+        <button type="button" class="pay-method hidden" data-method="usdt" id="payMethodUsdtBtn"><span class="pm-ic">₮</span><span class="pm-name">USDT (TRC20)</span><span class="pm-sub" data-i18n="pay_method_usdt_hint">حوّل USDT عبر شبكة TRC20</span></button>
         <!-- v31: the QR pay method is hidden until admin adds a real
              payment QR — the button below is hidden and this panel is
              unreachable. The placeholder stays for when it arrives. -->
@@ -743,6 +747,15 @@
         <div class="card pay-details">
           <h4><svg class="ic"><use href="#i-note"/></svg><span data-i18n="pay_details_title">بيانات الدفع — تُستبدل بالقيم الحقيقية عندما يجهّزها admin</span></h4>
           <p><span data-i18n="pay_ccp_line">CCP RIP:</span> <b>XXXX</b></p>
+          <p class="hint" data-i18n="pay_details_hint">لا ترسل أي مبلغ قبل أن يؤكد admin الطلب وتظهر بيانات الدفع الحقيقية في البوت.</p>
+        </div>
+      </div>
+      <!-- v34 (M1): USDT panel for USD orders only — shown by
+           renderTrackPayMethods, never inside a DZD flow. -->
+      <div class="pay-panel hidden" id="payPanel-usdt">
+        <div class="card pay-details">
+          <h4><svg class="ic"><use href="#i-note"/></svg><span data-i18n="pay_details_title">بيانات الدفع — تُستبدل بالقيم الحقيقية عندما يجهّزها admin</span></h4>
+          <p><span data-i18n="pay_usdt_line">USDT (TRC20):</span> <b>XXXX</b></p>
           <p class="hint" data-i18n="pay_details_hint">لا ترسل أي مبلغ قبل أن يؤكد admin الطلب وتظهر بيانات الدفع الحقيقية في البوت.</p>
         </div>
       </div>
@@ -1368,9 +1381,9 @@
   </section>
 
   <footer id="appFooter">
-    <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot">@YuanSwapbot</a> · <span class="foot-version">v33</span></p>
+    <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot">@YuanSwapbot</a> · <span class="foot-version">v34</span></p>
     <p data-i18n="footer_promo">شارك YuanSwap مع أصدقائك — كل إحالة = ¥1 في رصيد يوان محفظتك.</p>
-    <p data-i18n="footer_2">Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v33</p>
+    <p data-i18n="footer_2">Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v34</p>
   </footer>
 </div>
 

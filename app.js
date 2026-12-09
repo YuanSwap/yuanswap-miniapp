@@ -1,4 +1,5 @@
-/* YuanSwap Mini App — v33 (2026-12-09): pay-currency mirror guard, QR-photo send notice, no-data cap skip, TIER_MID single source, USD-leg provisional marker.
+/* YuanSwap Mini App — v34 (2026-12-09): pay-method section follows the pay currency (preview card + tracked-order methods/USDT panel).
+   v33 (2026-12-09): pay-currency mirror guard, QR-photo send notice, no-data cap skip, TIER_MID single source, USD-leg provisional marker.
    v32 (2026-12-09): rate labels, deposit label, taker fee, new-user cap, tier nudge, copy/share, QR honesty, phone normalize, TOTP mask.
    Scanned Alipay/WeChat QR links no longer stuff a URL into the
    "ID or phone" field (the link travels as qr_text and counts as the
@@ -568,6 +569,9 @@ var STRINGS = {
     qr_send_photo_now: "أرسل صورة رمز QR الآن في محادثة البوت — admin يحتاجها ليعرف حساب الاستلام الخاص بك.",
     qr_send_open_bot: "افتح محادثة البوت وأرسل الصورة",
     pay_method_label: "طريقة الدفع بالدينار — اختر كيف تدفع",
+    pay_method_label_usd: "طريقة الدفع بالدولار — USDT (TRC20)",
+    pay_method_usdt_hint: "حوّل USDT عبر شبكة TRC20",
+    pay_usdt_line: "USDT (TRC20):",
     pay_method_baridimob_hint: "حوّل من تطبيق BaridiMob",
     pay_method_ccp_hint: "حوّل من تطبيق CCP",
     pay_method_qr: "امسح رمز QR",
@@ -653,7 +657,7 @@ var STRINGS = {
     feed_receipts: "سجلّ الإيصالات العام",
     feed_receipts_empty: "أرقام طلبات متسلسلة (YS-0001…) مع الحالة والمبلغ — بلا أسماء. لا طلبات بعد.",
     footer_1: "يديره admin — الجزائر",
-    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v33",
+    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v34",
     chart_title: "سعر الشركة حسب المبلغ",
     chart_sub: "منحنى الشرائح — سعر اليوم · الحد الأقصى ¥5,000 للطلب",
     chart_note: "هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.",
@@ -844,6 +848,9 @@ var STRINGS = {
     qr_send_photo_now: "Send the QR photo now in the bot chat — the admin needs it to know your payout account.",
     qr_send_open_bot: "Open the bot chat and send the photo",
     pay_method_label: "How to pay in DZD — pick your way",
+    pay_method_label_usd: "How to pay in USD — USDT (TRC20)",
+    pay_method_usdt_hint: "Send USDT on the TRC20 network",
+    pay_usdt_line: "USDT (TRC20):",
     pay_method_baridimob_hint: "Send from the BaridiMob app",
     pay_method_ccp_hint: "Send from the CCP app",
     pay_method_qr: "Scan QR code",
@@ -929,7 +936,7 @@ var STRINGS = {
     feed_receipts: "Public receipt log",
     feed_receipts_empty: "Sequential order numbers (YS-0001…) with status and amount — no names. No orders yet.",
     footer_1: "Run by the admin — Algeria",
-    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v33",
+    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v34",
     chart_title: "Company rate by amount",
     chart_sub: "Tier curve — today's rate · max ¥5,000 per order",
     chart_note: "This curve shows the company tiers only — no price history, no forecasts.",
@@ -1120,6 +1127,9 @@ var STRINGS = {
     qr_send_photo_now: "Envoyez la photo du QR maintenant dans la conversation du bot — l'admin en a besoin pour connaître votre compte de réception.",
     qr_send_open_bot: "Ouvrez la conversation du bot et envoyez la photo",
     pay_method_label: "Comment payer en DZD — choisissez votre moyen",
+    pay_method_label_usd: "Comment payer en USD — USDT (TRC20)",
+    pay_method_usdt_hint: "Envoyez des USDT sur le réseau TRC20",
+    pay_usdt_line: "USDT (TRC20) :",
     pay_method_baridimob_hint: "Envoyez depuis l'app BaridiMob",
     pay_method_ccp_hint: "Envoyez depuis l'app CCP",
     pay_method_qr: "Scanner le QR",
@@ -1205,7 +1215,7 @@ var STRINGS = {
     feed_receipts: "Registre public des reçus",
     feed_receipts_empty: "Numéros de commande séquentiels (YS-0001…) avec statut et montant — sans noms. Aucune commande pour l'instant.",
     footer_1: "Géré par l'admin — Algérie",
-    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v33",
+    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v34",
     chart_title: "Taux de l'entreprise par montant",
     chart_sub: "Courbe des tranches — taux du jour · max ¥5 000 par commande",
     chart_note: "Cette courbe montre uniquement les tranches de l'entreprise — aucun historique des prix, aucune prévision.",
@@ -2747,6 +2757,7 @@ var REG_STRINGS = {
     placeInput();
     renderQuickChips();
     updateDepositAmountLabel();
+    updatePayMethodLabel();
     refreshQrButtons();
     renderPromo(); renderReferrals(); renderMarket(); renderCreateLabels(); renderOrders(); renderProfile(); refreshApp();
     renderJourney(); renderWhatsNew(); renderNumbers(); renderAccountHubs();
@@ -3223,6 +3234,41 @@ var REG_STRINGS = {
     var lbl = $("walletDepositAmountLabel");
     if (lbl) lbl.textContent = t(depositMethod === "usdt" ? "wallet_deposit_amount_usdt" : "wallet_deposit_amount");
   }
+  /* v34 (M1): the pay-method section must follow the pay currency —
+     the v33 deploy check found the top-up screen still titled
+     "طريقة الدفع بالدينار" after switching to USD, with a
+     BaridiMob/CCP preview under it. The pre-order preview card
+     follows the converter's payCurrency; the track label follows the
+     submitted order's currency (trackedPayCurrency) so a later
+     currency switch cannot relabel a live order. Runs after
+     applyLang's data-i18n loop, same as updateDepositAmountLabel. */
+  function updatePayMethodLabel() {
+    var usd = payCurrency === "USD";
+    var pv = $("payPreviewLabel");
+    if (pv) pv.textContent = t(usd ? "pay_method_label_usd" : "pay_method_label");
+    var pl = $("payPreviewLine");
+    if (pl) pl.innerHTML = (usd ? "USDT (TRC20)" : "BaridiMob / CCP") + " — <b>XXXX</b>";
+    var tl = $("payTrackLabel");
+    if (tl && trackedPayCurrency) tl.textContent = t(trackedPayCurrency === "USD" ? "pay_method_label_usd" : "pay_method_label");
+  }
+  /* v34 (M1): the tracked order's pay methods must match its own
+     currency — a USD order shows the USDT (TRC20) method + panel and
+     hides BaridiMob/CCP; a DZD order restores the DZD methods. The
+     QR method stays hidden either way (v31: no real payment QR yet). */
+  function renderTrackPayMethods(order) {
+    trackedPayCurrency = (order && order.payCurrency) || "DZD";
+    var usd = trackedPayCurrency === "USD";
+    document.querySelectorAll("#payMethods .pay-method").forEach(function (b) {
+      var m = b.getAttribute("data-method");
+      if (m === "usdt") { b.classList.toggle("hidden", !usd); b.classList.toggle("active", usd); }
+      else if (m !== "qr") { b.classList.toggle("hidden", usd); b.classList.toggle("active", !usd && m === "baridimob"); }
+    });
+    ["baridimob", "ccp", "qr", "usdt"].forEach(function (k) {
+      var p = $("payPanel-" + k);
+      if (p) p.classList.toggle("hidden", usd ? k !== "usdt" : k !== "baridimob");
+    });
+    updatePayMethodLabel();
+  }
   function bindWallet() {
     var rf = $("walletRefreshBtn");
     if (rf) rf.addEventListener("click", function () {
@@ -3313,6 +3359,7 @@ var REG_STRINGS = {
   /* ---------- converter ---------- */
   var payoutRail = "alipay";
   var payCurrency = "DZD";
+  var trackedPayCurrency = null; // v34 (M1): pay currency of the order shown in the track section
   var dir = "CNY"; // CNY = type in CNY, PAY = type in DZD, USD = type in USD (v29)
   var lastTopup = null;
   var lockExpiry = 0;
@@ -3500,6 +3547,7 @@ var REG_STRINGS = {
     });
     var note = $("usdRailNote");
     if (note) note.classList.toggle("hidden", cur !== "USD");
+    updatePayMethodLabel();
     updateConverter();
   }
   /* v8.1.1: quick-amount chip labels are static HTML — re-render them
@@ -3839,6 +3887,7 @@ var REG_STRINGS = {
     var oid = $("topupOrderId");
     if (oid) oid.textContent = t("orders_sent") + " — " + order.id + " · " + t("topup_sent_note");
     renderTopupStages(order);
+    renderTrackPayMethods(order);
     renderReceipt(order);
     renderOrders();
     /* v32 (L1): the scanned QR link belongs to this order only. */
@@ -3941,7 +3990,7 @@ var REG_STRINGS = {
         document.querySelectorAll("#payMethods .pay-method").forEach(function (x) { x.classList.remove("active"); });
         b.classList.add("active");
         var m = b.getAttribute("data-method");
-        ["baridimob", "ccp", "qr"].forEach(function (k) {
+        ["baridimob", "ccp", "qr", "usdt"].forEach(function (k) {
           var p = $("payPanel-" + k);
           if (p) p.classList.toggle("hidden", k !== m);
         });
