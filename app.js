@@ -1,4 +1,4 @@
-/* YuanSwap Mini App — v38 (2026-12-09): v38 fixes — create-ad price defaults per pair (270 USDT / TIER_MID CNY); company gold styling now applies (.company-ad); counters retitled to your own numbers + members cell hidden; What's New label deduped; QR host allowlist + phone spacing; CNY band tier-derived (30-50); dead CSS purge; dead feed cards removed. v37: duplicate payPreviewLine id fixed (USD preview card showed BaridiMob/CCP), DZD quick chips force payCurrency DZD, 57 dead i18n keys deleted, rate literals in prose now interpolate from tier constants ({LOW}/{MID}/{BIG}/{USD}), QR scan rejects non-payment codes, nav pill slides on left + dead navPop removed, dead reveal system removed, fee-calc input 16px (iOS zoom), company ad hides the meaningless taker-fee line, daily card keeps its mono rate span. (M15/USD tier nudge still NOT applied: USD leg is flat 6.67, no tier saving exists.)
+/* YuanSwap Mini App — v39 (2026-12-09): v39 fixes — stale price card now clears on rail/pay-currency/direction/chip change (H1 money-flow trap); What's New proof label deduped; profile stats note tells snapshot truth; tier chart/tier rows/JSON-LD priceRange now render from TIER_* constants; counter grid 3 cols (members cell hidden); order-book depth bar live from amount; hero tilt removed (float animation overrode it); CNY ad max > amount rejected; ar-EG dates → Western digits; applyLang clears all one-shot lines; TOTP seed fully masked; REFERRAL_REWARD_DZD = TIER_MID; $0.00 order-pay edge guarded. v38: create-ad price defaults per pair (270 USDT / TIER_MID CNY); company gold styling now applies (.company-ad); counters retitled to your own numbers + members cell hidden; What's New label deduped; QR host allowlist + phone spacing; CNY band tier-derived (30-50); dead CSS purge; dead feed cards removed. v37: duplicate payPreviewLine id fixed (USD preview card showed BaridiMob/CCP), DZD quick chips force payCurrency DZD, 57 dead i18n keys deleted, rate literals in prose now interpolate from tier constants ({LOW}/{MID}/{BIG}/{USD}), QR scan rejects non-payment codes, nav pill slides on left + dead navPop removed, dead reveal system removed, fee-calc input 16px (iOS zoom), company ad hides the meaningless taker-fee line, daily card keeps its mono rate span. (M15/USD tier nudge still NOT applied: USD leg is flat 6.67, no tier saving exists — verified in computeTopup, v39.)
    v33 (2026-12-09): pay-currency mirror guard, QR-photo send notice, no-data cap skip, TIER_MID single source, USD-leg provisional marker.
    v32 (2026-12-09): rate labels, deposit label, taker fee, new-user cap, tier nudge, copy/share, QR honesty, phone normalize, TOTP mask.
    Scanned Alipay/WeChat QR links no longer stuff a URL into the
@@ -91,7 +91,7 @@
   var TIER_MID = 40.50;       // ¥1,000 - ¥4,999
   var TIER_BIG = 40.30;       // ¥5,000 (exactly — the maximum order)
   var FREE_ORDER_MAX_CNY = 1;      // first free order = ¥1 per referral credit (repeatable)
-  var REFERRAL_REWARD_DZD = 40.50; // per successful referral (= ¥1 at the 40.50 mid tier)
+  var REFERRAL_REWARD_DZD = TIER_MID; // per successful referral (= ¥1 at the mid tier; v39: derived, not a literal)
   var SITE_URL = "https://yuanswap.github.io/yuanswap-miniapp";
   var MAX_ORDER_CNY = 5000;
   var MAX_AD_CNY = 50000;      // v31: sanity cap on a CNY ad's total amount (10x one order)
@@ -635,7 +635,7 @@ var STRINGS = {
     feed_card: "بطاقة السعر اليومية — قابلة للمشاركة",
     feed_share: "شارك بطاقة اليوم",
     footer_1: "يديره admin — الجزائر",
-    footer_2: "Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v38",
+    footer_2: "Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v39",
     chart_title: "سعر الشركة حسب المبلغ",
     chart_sub: "منحنى الشرائح — سعر اليوم · الحد الأقصى ¥5,000 للطلب",
     chart_note: "هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.",
@@ -886,7 +886,7 @@ var STRINGS = {
     feed_card: "Daily price card — shareable",
     feed_share: "Share today's card",
     footer_1: "Run by the admin — Algeria",
-    footer_2: "Real Mini App · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v38",
+    footer_2: "Real Mini App · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v39",
     chart_title: "Company rate by amount",
     chart_sub: "Tier curve — today's rate · max ¥5,000 per order",
     chart_note: "This curve shows the company tiers only — no price history, no forecasts.",
@@ -1137,7 +1137,7 @@ var STRINGS = {
     feed_card: "Carte de prix du jour — partageable",
     feed_share: "Partager la carte du jour",
     footer_1: "Géré par l'admin — Algérie",
-    footer_2: "Vraie Mini App · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v38",
+    footer_2: "Vraie Mini App · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v39",
     chart_title: "Taux de l'entreprise par montant",
     chart_sub: "Courbe des tranches — taux du jour · max ¥5 000 par commande",
     chart_note: "Cette courbe montre uniquement les tranches de l'entreprise — aucun historique des prix, aucune prévision.",
@@ -1372,7 +1372,7 @@ var PROFILE_STRINGS = {
     profile_stat_orders: "طلبات مكتملة",
     profile_stat_free_orders: "طلبات مجانية مستعملة",
     profile_stat_p2p: "صفقات P2P مكتملة",
-    profile_local_note: "الأرقام أعلاه من هذا الجهاز — أما بيانات حسابك وأرصدتك فتظهر هنا من حسابك مباشرة.",
+    profile_local_note: "الأرقام أعلاه من حسابك في البوت — لا شيء منها من هذا الجهاز.",
   },
   en: {
     nav_profile: "Profile",
@@ -1389,7 +1389,7 @@ var PROFILE_STRINGS = {
     profile_stat_orders: "Completed orders",
     profile_stat_free_orders: "Free orders used",
     profile_stat_p2p: "Completed P2P trades",
-    profile_local_note: "The numbers above are from this device — your account details and balances show here straight from your account.",
+    profile_local_note: "The numbers above come from your bot account — none of them come from this device.",
   },
   fr: {
     nav_profile: "Profil",
@@ -1406,7 +1406,7 @@ var PROFILE_STRINGS = {
     profile_stat_orders: "Commandes terminées",
     profile_stat_free_orders: "Commandes gratuites utilisées",
     profile_stat_p2p: "Échanges P2P terminés",
-    profile_local_note: "Les chiffres ci-dessus viennent de cet appareil — les détails de ton compte et tes soldes s'affichent ici, directement depuis ton compte.",
+    profile_local_note: "Les chiffres ci-dessus viennent de ton compte dans le bot — aucun ne vient de cet appareil.",
   }
 };
 
@@ -2585,6 +2585,7 @@ var REG_STRINGS = {
        stuck in Arabic after a language switch because applyLang never
        re-ran placeInput(). */
     document.title = t("app_title");
+    renderTierLiterals(); /* v39 (M3): chart/tier/JSON-LD from constants */
     placeInput();
     renderQuickChips();
     updateDepositAmountLabel();
@@ -2601,13 +2602,21 @@ var REG_STRINGS = {
        re-rendered by applyLang. Clear them on a language switch so no
        stale-language text stays visible; the user re-runs the action
        and gets the message in the new language. */
+    /* v39 (L7): +17 more one-shot lines the old list missed — they
+       stayed in the old language until re-run. */
     ["regError", "topupError", "adResult",
      "walletRefreshResult", "walletDepositResult", "walletWithdrawResult",
      "pfSaveResult", "secPwResult", "secEmailResult", "secTotpResult",
      "secTotpDisableResult", "acctAntiphishResult", "acctWlResult",
      "acctFreezeResult",
      "ordersViewResult", "pfVerifyResult", "alipaySvcResult", "visaSvcResult",
-     "shareDailyResult"].forEach(function (id) {
+     "shareDailyResult",
+     "marketAlertResult", "toolAlertsResult", "myToolsResult",
+     "agentsProfileResult", "copyResult", "pfCopyResult",
+     "promoShareResult", "marketShareResult", "inviteShareResult",
+     "applyResult", "shareResult", "regLinkResult", "regResendResult",
+     "regAlreadyResult", "regDoneResult", "homeScreenResult",
+     "walletRequestsResult"].forEach(function (id) {
       var el = $(id);
       if (el) el.textContent = "";
     });
@@ -2877,7 +2886,7 @@ var REG_STRINGS = {
           v11 ts bug; the expiry check next to parseSnapshot already
           used ts * 1000, the display line did not. */
         info.textContent = t("wallet_snapshot_source") + " " + t("refresh_updated") +
-          when.toLocaleTimeString(lang === "ar" ? "ar-EG" : (lang === "fr" ? "fr-FR" : "en-GB"), { hour: "2-digit", minute: "2-digit" });
+          when.toLocaleTimeString(lang === "ar" ? "ar-u-nu-latn" : (lang === "fr" ? "fr-FR" : "en-GB"), { hour: "2-digit", minute: "2-digit" });
       } else if (snapState === "expired") {
         info.textContent = t("wallet_snapshot_expired");
       } else if (snapState === "mismatch") {
@@ -3289,6 +3298,38 @@ var REG_STRINGS = {
     if (swapBtn) swapBtn.setAttribute("aria-label", t("conv_swap"));
     updateConverter();
   }
+  /* v39 (M3): tier literals now render from the constants — the SVG
+     axis/callout numbers, chart-row <b>s and tier-table <b>s + data-tier
+     attributes carry data-tier-val="small|mid|big" in the HTML, and the
+     JSON-LD priceRange is rewritten from TIER_BIG/TIER_SMALL. Before,
+     a tier change left the chart, tier table and JSON-LD stale — and
+     updateConverter() compares data-tier to the computed rate, so with
+     changed tiers NO tier row would ever highlight. (The SVG step
+     geometry stays illustrative for the current tier spread.) */
+  function renderTierLiterals() {
+    var vals = { small: TIER_SMALL, mid: TIER_MID, big: TIER_BIG };
+    document.querySelectorAll("[data-tier-val]").forEach(function (el) {
+      var v = vals[el.getAttribute("data-tier-val")];
+      if (v != null) el.textContent = fmt(v);
+    });
+    document.querySelectorAll(".tier").forEach(function (el) {
+      var b = el.querySelector("b");
+      if (!b) return;
+      var key = b.getAttribute("data-tier-val");
+      if (key && vals[key] != null) el.setAttribute("data-tier", String(vals[key]));
+    });
+    var ld = document.getElementById("ldJson");
+    if (ld) {
+      try {
+        var data = JSON.parse(ld.textContent);
+        var graph = data && data["@graph"];
+        if (graph) graph.forEach(function (node) {
+          if (node && node["@type"] === "FinancialService") node.priceRange = fmt(TIER_BIG) + " - " + fmt(TIER_SMALL) + " DZD per CNY";
+        });
+        ld.textContent = JSON.stringify(data, null, 2);
+      } catch (e) { /* keep the static JSON-LD if it cannot be parsed */ }
+    }
+  }
   function updateConverter() {
     var c = computeTopup();
     var recv = $("receiveAmount");
@@ -3346,7 +3387,24 @@ var REG_STRINGS = {
       tip.textContent = tipTxt;
     }
   }
+  /* v39 (H1): changing rail / pay-currency / direction / quick-chip
+     after "show price" invalidates the locked price card — the amount
+     handler (v12/D16) already cleared it, but the setters never did,
+     so Submit sent the old deal (old rail + old recipient id) while the
+     form above showed the new selection. One shared clearer, called by
+     setDir / setPayCurrency / setRail (chip handlers go through them). */
+  function clearTopupPreview() {
+    if (lastTopup) {
+      lastTopup = null;
+      var card = $("topupCard");
+      if (card) card.classList.add("hidden");
+      var btn = $("startTopupBtn");
+      if (btn) btn.classList.add("hidden");
+      if (lockTimer) { clearInterval(lockTimer); lockTimer = null; }
+    }
+  }
   function setDir(d) {
+    clearTopupPreview();
     dir = d;
     var b1 = $("dirCnyBtn"), b2 = $("dirPayBtn"), b3 = $("dirUsdBtn");
     if (b1) b1.classList.toggle("active", d === "CNY");
@@ -3358,6 +3416,7 @@ var REG_STRINGS = {
     placeInput();
   }
   function setPayCurrency(cur) {
+    clearTopupPreview(); /* v39 (H1): new currency = new deal */
     /* v29: switching back to DZD while typing in USD is contradictory
        (the typed amount is dollars) — convert the deal to DZD typing
        first so the amount the user sees stays the same deal. */
@@ -3406,15 +3465,9 @@ var REG_STRINGS = {
       /* v12 (D16): editing the amount after "show price" invalidates
          the locked price card — the old code left the stale card up
          and submit sent the old amount while the input showed a new
-         one. Clear the preview; the user taps "show price" again. */
-      if (lastTopup) {
-        lastTopup = null;
-        var card = $("topupCard");
-        if (card) card.classList.add("hidden");
-        var btn = $("startTopupBtn");
-        if (btn) btn.classList.add("hidden");
-        if (lockTimer) { clearInterval(lockTimer); lockTimer = null; }
-      }
+         one. Clear the preview; the user taps "show price" again.
+         v39: shared clearTopupPreview() (same for rail/currency/dir). */
+      clearTopupPreview();
     });
     var b1 = $("dirCnyBtn"), b2 = $("dirPayBtn"), b3 = $("dirUsdBtn");
     if (b1) b1.addEventListener("click", function () { setDir("CNY"); });
@@ -3491,6 +3544,7 @@ var REG_STRINGS = {
     return L("بنك صيني: ", "Chinese bank: ", "Banque chinoise : ") + (r.name || "—") + " · " + (r.account || "—") + " · " + (r.bank || "—");
   }
   function setRail(rail) {
+    clearTopupPreview(); /* v39 (H1): new rail = new deal */
     payoutRail = rail;
     document.querySelectorAll("#railSeg .rail-card").forEach(function (b) {
       b.classList.toggle("active", b.getAttribute("data-rail") === rail);
@@ -3808,6 +3862,8 @@ var REG_STRINGS = {
      Arabic in the Orders tab after a switch to EN/FR. */
   function orderPayAmountText(o) {
     if (o.payCurrency === "USD") {
+      /* v39 (L13): a USDT-pair order with no cny field rendered "$0.00". */
+      if (typeof o.cny !== "number" || !(o.cny > 0)) return "";
       var rate = o.usdRate || USD_CNY_RATE;
       return "$" + fmt(o.cny / rate, 2);
     }
@@ -3871,7 +3927,7 @@ var REG_STRINGS = {
       var d = new Date();
       /* v37: keep the mono <span class="num"> around the rate — the old
          textContent wipe deleted it, so the rate fell back to sans. */
-      dc.innerHTML = "¥1 = <span class=\"num\">" + fmt(TIER_MID) + "</span> " + dzdLabel() + " (" + t("ticker_company") + ") | " + d.toLocaleDateString(lang === "ar" ? "ar-EG" : (lang === "fr" ? "fr-FR" : "en-GB"), { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      dc.innerHTML = "¥1 = <span class=\"num\">" + fmt(TIER_MID) + "</span> " + dzdLabel() + " (" + t("ticker_company") + ") | " + d.toLocaleDateString(lang === "ar" ? "ar-u-nu-latn" : (lang === "fr" ? "fr-FR" : "en-GB"), { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     }
     /* v33 (L1): the hero number and line render from TIER_MID too —
        one source of truth for the ¥1,000–¥4,999 tier price. (The
@@ -3977,7 +4033,12 @@ var REG_STRINGS = {
        above; the maker and the rating live here. Ratings are not in
        the snapshot, so the rating renders as "—", never invented. */
     var maker = ad.company ? t("company_ad_label") : (ad.seller || "—");
-    var html = '<div class="card ad-card">' +
+    /* v39 (L2): the depth bar (.ad-card::before) was always 0% — --depth
+       was never set. Scale it by the ad amount vs the pair's cap. */
+    var depthCap = (ad.pair === "USDT") ? MAX_AD_USDT : MAX_AD_CNY;
+    var depthPct = (typeof ad.amount === "number" && depthCap > 0)
+      ? Math.max(0, Math.min(100, Math.round(ad.amount / depthCap * 100))) : 0;
+    var html = '<div class="card ad-card" style="--depth:' + depthPct + '%">' +
       '<div class="ad-head"><b>' + fmt(ad.price) + ' ' + priceUnit + '</b><span class="hint">' + esc(t(sideKey)) + ' · ' + unit + (ad.amount != null ? fmt(ad.amount, 0) : "—") + '</span></div>' +
       '<p class="hint ad-meta">' + esc(t("v13_market_maker")) + ': ' + esc(maker) + ' · ' + esc(t("v13_market_rating")) + ': ' + (ad.rating != null ? fmt(ad.rating, 1) : "—") + '</p>' +
       '<p class="hint">' + esc(t(minKey)) + ': ' + unit + fmt(ad.min, 0) + ' · ' + esc(t(maxKey)) + ': ' + unit + fmt(ad.max, 0) + '</p>';
@@ -4231,7 +4292,7 @@ var REG_STRINGS = {
       else if (!(amount > 0)) err = t("ad_error_amount");
       else if (amount > MAX_AD_CNY) err = t("ad_error_amount_max_cny");
       else if (!(min > 0) || min > amount) err = t("ad_error_min");
-      else if (!(max > 0) || max > MAX_ORDER_CNY || max < min) err = t("ad_error_max");
+      else if (!(max > 0) || max > MAX_ORDER_CNY || max < min || max > amount) err = t("ad_error_max"); /* v39 (L4): CNY max > amount rejected, like the USDT branch */
     }
     if (err) { if (res) { res.classList.remove("hidden"); res.textContent = err; } return; }
     var payload = { action: "ad_create", price: price, amount: amount, min: min, max: max, side: adType, pair: marketPair };
@@ -4632,8 +4693,9 @@ var REG_STRINGS = {
         box.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 8, scalable: true });
         box.classList.remove("hidden");
         /* v32 (L5): the seed must not sit in plaintext on screen once
-           the QR renders — mask it and clear the pasted key. */
-        if (show) show.textContent = clean.slice(0, 4) + " •••• •••• •••• ••••";
+           the QR renders — mask it fully (v39: even the first 4 chars
+           are gone) and clear the pasted key. */
+        if (show) show.textContent = "•••• •••• •••• ••••";
         var tki = $("secTotpKey");
         if (tki) tki.value = "";
       } catch (e) { box.classList.add("hidden"); }
@@ -4724,7 +4786,7 @@ var REG_STRINGS = {
      Missing v12 fields fall back to the honest empty state (chip "—"
      is never shown as a value; the section shows the no-snapshot
      prompt instead). Chips use ONLY the spec §5.2 vocabulary. */
-  function acctLocale() { return lang === "ar" ? "ar-EG" : (lang === "fr" ? "fr-FR" : "en-GB"); }
+  function acctLocale() { return lang === "ar" ? "ar-u-nu-latn" : (lang === "fr" ? "fr-FR" : "en-GB"); }
   function fmtShortDate(iso) {
     if (!iso) return "";
     var d = new Date(iso + (typeof iso === "string" && iso.length === 10 ? "T00:00:00Z" : ""));
@@ -5232,7 +5294,7 @@ var REG_STRINGS = {
       if (completed.length) {
         var o = completed[0];
         var amount = (o.pair === "USDT") ? (fmt(o.amount, 2) + " USDT") : ("¥" + fmt(o.amount, 2));
-        proofEl.textContent = maskOrderId(o.id) + " · " + amount + " · " + t("v13_whatsnew_proof_label");
+        proofEl.textContent = maskOrderId(o.id) + " · " + amount; /* v39: label already sits in a separate <b> next to this line (same dedup as the v38 rate label). */
       } else {
         proofEl.textContent = t("v13_whatsnew_proof_empty");
       }
@@ -5509,25 +5571,12 @@ var REG_STRINGS = {
     });
   }
 
-  /* ---------- motion (guarded: reduced motion / low-end) ----------
-     v13: the moving rates strip is gone with the strip removal. */
-  function initHeroTilt() {
-    if (prefersReducedMotion || isLowEnd) return;
-    var hero = document.querySelector(".hero");
-    if (!hero) return;
-    hero.addEventListener("pointermove", function (e) {
-      var r = hero.getBoundingClientRect();
-      var dx = (e.clientX - r.left) / r.width - 0.5;
-      var dy = (e.clientY - r.top) / r.height - 0.5;
-      hero.querySelectorAll(".coin").forEach(function (c) {
-        var depth = parseFloat(c.getAttribute("data-depth") || "20");
-        c.style.transform = "translate(" + (dx * depth) + "px," + (dy * depth) + "px)";
-      });
-    });
-    hero.addEventListener("pointerleave", function () {
-      hero.querySelectorAll(".coin").forEach(function (c) { c.style.transform = ""; });
-    });
-  }
+  /* v39 (L3): initHeroTilt() removed — it set inline transform on
+     .coin per pointermove, but the infinite coinFloatA/B/C keyframe
+     animations animate transform too and override inline styles, so
+     the tilt was silently discarded everywhere (and under
+     prefers-reduced-motion it returned early as well). The float
+     animation stays; the dead tilt code is gone. */
   function bindMoreSheetSwipe() {
     var sh = $("moreSheet");
     if (!sh) return;
@@ -5561,7 +5610,7 @@ var REG_STRINGS = {
       if (done) done.classList.remove("hidden");
     }
     maybeShowWelcome();
-    initHeroTilt(); checkHomeScreenStatus();
+    checkHomeScreenStatus();
     requestAnimationFrame(updateNavPill);
     window.addEventListener("resize", updateNavPill);
   }

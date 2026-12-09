@@ -35,7 +35,7 @@
 <meta name="twitter:description" content="اشترِ وبِع اليوان الصيني (CNY) في الجزائر مع حماية الضمان. اشحن Alipay وWeChat Pay والحسابات البنكية الصينية بالدينار عبر BaridiMob/CCP بأسعار السوق المباشرة — بلا زيادة. Buy &amp; sell CNY P2P in Algeria with escrow protection.">
 
 <!-- Structured data -->
-<script type="application/ld+json">
+<script type="application/ld+json" id="ldJson">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -172,7 +172,7 @@
       <div class="hero-label"><span class="live-dot" aria-hidden="true"></span><svg class="ic ic-sm"><use href="#i-trend"/></svg><span data-i18n="hero_label">سعر الشركة اليوم — ¥1 =</span></div>
       <div class="hero-value">40.50 <small data-i18n="hero_cur">دج</small></div>
       <div class="hero-lines"><span class="hero-line" data-i18n="v13_hero_company">سعر الشركة: 40.50 دج / ¥1</span></div>
-      <div class="hero-sub"><svg class="ic"><use href="#i-lock"/></svg><span data-i18n="hero_sub">الشركة · سعر مثبّت 30 دقيقة · إلغاء مجاني قبل الدفع</span></div>
+      <div class="hero-sub"><svg class="ic"><use href="#i-lock"/></svg><span data-i18n="hero_sub">الشركة · السعر يُثبَّت 30 دقيقة عند عرض السعر · إلغاء مجاني قبل الدفع</span></div>
       <div class="hero-cta">
         <button class="btn-buy" data-goto="topup"><svg class="ic ic-sm"><use href="#i-swap"/></svg><span data-i18n="cta_topup">اشحن يوان</span></button>
         <button class="btn-sell" data-goto="market"><svg class="ic ic-sm"><use href="#i-users"/></svg><span data-i18n="cta_market">سوق P2P</span></button>
@@ -202,9 +202,9 @@
           <line x1="40" y1="165" x2="500" y2="165"/>
         </g>
         <g font-family="IBM Plex Mono, monospace" font-size="12" fill="#6B7280" text-anchor="end">
-          <text x="34" y="45">40.80</text>
-          <text x="34" y="119">40.50</text>
-          <text x="34" y="169">40.30</text>
+          <text x="34" y="45" data-tier-val="small">40.80</text>
+          <text x="34" y="119" data-tier-val="mid">40.50</text>
+          <text x="34" y="169" data-tier-val="big">40.30</text>
         </g>
         <path d="M40,41 H193 V115 H347 V165 H500 V190 H40 Z" fill="rgba(240,185,11,0.12)"/>
         <path d="M40,41 H193 V115 H347 V165 H500" fill="none" stroke="#D9A400" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
@@ -212,7 +212,7 @@
         <circle cx="270" cy="115" r="5" fill="#F0B90B" stroke="#7A5C00" stroke-width="1.5"/>
         <circle cx="270" cy="115" r="10" fill="none" stroke="#D9A400" stroke-width="2"/>
         <circle cx="423" cy="165" r="5" fill="#F0B90B" stroke="#7A5C00" stroke-width="1.5"/>
-        <text x="270" y="100" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#7A5C00">40.50</text>
+        <text x="270" y="100" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#7A5C00" data-tier-val="mid">40.50</text>
         <g font-family="IBM Plex Mono, monospace" font-size="12" fill="#3A4149" text-anchor="middle">
           <text x="116" y="212">&lt;¥1,000</text>
           <text x="270" y="212">¥1,000 – ¥4,999</text>
@@ -220,11 +220,11 @@
         </g>
       </svg>
       <div class="chart-legend">
-        <div class="chart-row"><span data-i18n="tier_small">أقل من ¥1,000</span><b class="num">40.80</b></div>
-        <div class="chart-row"><span>¥1,000 – ¥4,999</span><b class="num">40.50</b><span class="chart-today-badge" data-i18n="chart_today">سعر اليوم: 40.50 — الشريحة الوسطى</span></div>
-        <div class="chart-row"><span>¥5,000</span><b class="num">40.30</b></div>
+        <div class="chart-row"><span data-i18n="tier_small">أقل من ¥1,000</span><b class="num" data-tier-val="small">40.80</b></div>
+        <div class="chart-row"><span>¥1,000 – ¥4,999</span><b class="num" data-tier-val="mid">40.50</b><span class="chart-today-badge" data-i18n="chart_today">سعر اليوم: 40.50 — الشريحة الوسطى</span></div>
+        <div class="chart-row"><span>¥5,000</span><b class="num" data-tier-val="big">40.30</b></div>
       </div>
-      <p class="hint chart-foot"><span data-i18n="conv_fee">رسوم 0 دج</span> · <span data-i18n="conv_lock">السعر مثبّت 30 دقيقة</span></p>
+      <p class="hint chart-foot"><span data-i18n="conv_fee">رسوم 0 دج</span> · <span data-i18n="conv_lock">السعر يُثبَّت 30 دقيقة عند عرض السعر</span></p>
       <p class="hint" data-i18n="chart_note">هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.</p>
       <button class="primary" data-goto="topup"><svg class="ic ic-sm"><use href="#i-swap"/></svg><span data-i18n="cta_topup">اشحن يوان</span></button>
     </div>
@@ -522,14 +522,14 @@
   <!-- ===== TOP-UP (direct DZD -> CNY, real) ===== -->
   <section id="tab-topup" class="tab">
     <h2 class="screen-title"><svg class="ic" style="vertical-align:-4px;color:var(--yellow)"><use href="#i-swap"/></svg> <span data-i18n="topup_title">شحن مباشر — ادفع بالدينار أو الدولار، واستلم يوان</span></h2>
-    <p class="screen-sub" data-i18n="topup_sub">ثلاث خطوات فقط — بلا تعقيد، وبالدينار من BaridiMob أو CCP.</p>
+    <p class="screen-sub" data-i18n="topup_sub">ثلاث خطوات فقط — بلا تعقيد، بالدينار (BaridiMob/CCP) أو بالدولار (USDT TRC20).</p>
 
     <!-- v9 (§6.6): invitation, NOT a gate. The Mini App never decides
          "registered" from a local flag (B-3/D-13) — the bot enforces the
          real gate server-side. This card is always visible; browsing
          and the form below are never blocked by it. -->
     <div class="card reg-gate-card" id="topupGate">
-      <p class="hint" data-i18n="reg_gate_text">الشحن يحتاج حساب YuanSwap — أنشئ حسابك في دقيقة. إن سجّلت من قبل في محادثة البوت مباشرة، فحسابك موجود — تحقّق منه في البوت: /profile.</p>
+      <p class="hint" data-i18n="reg_gate_text">الشحن أسهل بحساب YuanSwap — أنشئ حسابك في دقيقة، أو افتح التطبيق من تيليغرام فيُفعَّل حسابك تلقائياً.</p>
       <button class="primary" data-goto="register"><span data-i18n="reg_cta_btn">إنشاء حساب</span></button>
       <button type="button" id="topupGateCheck"><span data-i18n="gate_check">سجّلت من قبل في المحادثة؟ تحقّق من حسابك في البوت</span></button>
       <p class="hint" id="topupGateResult"></p>
@@ -581,7 +581,7 @@
 
       <div class="conv-rate-line">
         <span><span data-i18n="conv_rate">السعر:</span> <span class="num" id="convRateText">1 CNY = 40.50 DZD</span> · <span data-i18n="conv_fee">رسوم 0 دج</span></span>
-        <span class="lock"><svg class="ic"><use href="#i-lock"/></svg><span data-i18n="conv_lock">السعر مثبّت 30 دقيقة</span></span>
+        <span class="lock"><svg class="ic"><use href="#i-lock"/></svg><span data-i18n="conv_lock">السعر يُثبَّت 30 دقيقة عند عرض السعر</span></span>
       </div>
 
       <!-- Quick amounts — DZD first (Algerian-friendly) -->
@@ -611,9 +611,9 @@
 
     <!-- Tiers -->
     <div class="tier-table">
-      <div class="tier" data-tier="40.80" data-amount="500"><span data-i18n="tier_small">أقل من ¥1,000</span><b>40.80</b><span class="tier-tag" data-i18n="tier_tag_1">البداية</span></div>
-      <div class="tier active" data-tier="40.50" data-amount="1000"><span>¥1,000 – ¥4,999</span><b>40.50</b><span class="tier-tag" data-i18n="tier_tag_2">الأكثر شيوعاً</span></div>
-      <div class="tier" data-tier="40.30" data-amount="5000"><span>¥5,000</span><b>40.30</b><span class="tier-tag" data-i18n="tier_tag_3">أفضل سعر</span></div>
+      <div class="tier" data-tier="40.80" data-amount="500"><span data-i18n="tier_small">أقل من ¥1,000</span><b data-tier-val="small">40.80</b><span class="tier-tag" data-i18n="tier_tag_1">البداية</span></div>
+      <div class="tier active" data-tier="40.50" data-amount="1000"><span>¥1,000 – ¥4,999</span><b data-tier-val="mid">40.50</b><span class="tier-tag" data-i18n="tier_tag_2">الأكثر شيوعاً</span></div>
+      <div class="tier" data-tier="40.30" data-amount="5000"><span>¥5,000</span><b data-tier-val="big">40.30</b><span class="tier-tag" data-i18n="tier_tag_3">أفضل سعر</span></div>
     </div>
     <p class="hint" data-i18n="tier_hint">السعر يتغيّر تلقائياً حسب المبلغ. كل إحالة = أول طلب مجاني ¥1 (بقيمة 40.50 دج).</p>
 
@@ -885,7 +885,7 @@
     <h2 class="screen-title"><svg class="ic" style="vertical-align:-4px;color:var(--yellow)"><use href="#i-plus"/></svg> <span data-i18n="create_title">إنشاء إعلان P2P</span></h2>
     <!-- v9 (§6.6): invitation, NOT a gate — same rule as the Top-up card. -->
     <div class="card reg-gate-card" id="createGate">
-      <p class="hint" data-i18n="reg_gate_text_create">نشر الإعلانات يحتاج حساب YuanSwap — أنشئ حسابك في دقيقة. إن سجّلت من قبل في محادثة البوت مباشرة، فحسابك موجود — تحقّق منه في البوت: /profile.</p>
+      <p class="hint" data-i18n="reg_gate_text_create">النشر أسهل بحساب YuanSwap — أنشئ حسابك في دقيقة، أو افتح التطبيق من تيليغرام فيُفعَّل حسابك تلقائياً.</p>
       <button class="primary" data-goto="register"><span data-i18n="reg_cta_btn">إنشاء حساب</span></button>
       <button type="button" id="createGateCheck"><span data-i18n="gate_check">سجّلت من قبل في المحادثة؟ تحقّق من حسابك في البوت</span></button>
       <p class="hint" id="createGateResult"></p>
@@ -949,7 +949,7 @@
       <ul>
         <li data-i18n="invite_idea_1">شارك رابطك مع عائلتك وأصدقائك في تيليغرام وواتساب.</li>
         <li data-i18n="invite_idea_2">انشر بطاقة السعر اليومية من تبويب الخلاصة — السعر يجذب الانتباه.</li>
-        <li data-i18n="invite_idea_3">كل إحالة ناجحة تضاف إلى رصيد يوان محفظتك — تحقّق منه في البوت: /wallet.</li>
+        <li data-i18n="invite_idea_3">كل إحالة ناجحة تضاف إلى رصيد يوان محفظتك — يظهر في تبويب «محفظتي».</li>
       </ul>
     </div>
     <div class="card">
@@ -1241,7 +1241,7 @@
         <div><span class="counter-num" id="pfFreeOrders">—</span><span class="counter-label" data-i18n="profile_stat_free_orders">طلبات مجانية مستعملة</span></div>
         <div><span class="counter-num" id="pfP2p">—</span><span class="counter-label" data-i18n="profile_stat_p2p">صفقات P2P مكتملة</span></div>
       </div>
-      <p class="hint" data-i18n="profile_local_note">الأرقام من هذا الجهاز — حسابك الكامل (بما فيه التوثيق) في البوت: /profile</p>
+      <p class="hint" data-i18n="profile_local_note">الأرقام أعلاه من حسابك في البوت — لا شيء منها من هذا الجهاز.</p>
       <button type="button" id="pfProfileBtn"><svg class="ic ic-sm"><use href="#i-user"/></svg><span data-i18n="profile_view_in_bot">عرض حسابي الكامل في البوت</span></button>
     </div>
 
@@ -1382,7 +1382,7 @@
   <footer id="appFooter">
     <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot">@YuanSwapbot</a></p>
     <p data-i18n="footer_promo">شارك YuanSwap مع أصدقائك — كل إحالة = ¥1 في رصيد يوان محفظتك.</p>
-    <p data-i18n="footer_2">Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v38</p>
+    <p data-i18n="footer_2">Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v39</p>
   </footer>
 </div>
 
