@@ -3,7 +3,7 @@
    forbidden accent colour absent) carried over from the v8 patch
    unchanged: the v8 audit found no defect in the CSS. Only this header
    is new. The rebuild changed structure (index.html) and behaviour
-   (app.js), not the theme. Footer version string: v35. */
+   (app.js), not the theme. Footer version string: v36. */
 /* ============================================================================
    YuanSwap Mini App — v4 WHITE + GOLD premium (2026-12-06)
    STUDIED COLOR PLAN (beats v2's dark premium while staying WHITE):
@@ -562,6 +562,12 @@ button.ghost:active { background: var(--surface-3); }
 .price-card .pc-row .k { color: var(--muted); }
 .price-card .pc-row .v { font-family: var(--font-mono); font-weight: 600; text-align: end; }
 .price-card .pc-row .v.big { font-size: 18px; color: var(--gold-dark); }
+/* v36: renderPriceCardFromLast() builds .price-row rows (not .pc-row) —
+   they were unstyled, so the quote card read as plain stacked text. */
+.price-card .price-row { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--border-soft); font-size: 13px; }
+.price-card .price-row:last-of-type { border-bottom: none; }
+.price-card .price-row span { color: var(--muted); }
+.price-card .price-row b { font-family: var(--font-mono); font-weight: 600; text-align: end; }
 .price-card .pc-note { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.55; }
 
 /* ================= Pay methods (BaridiMob / CCP / QR) ================= */
@@ -642,6 +648,13 @@ button.ghost:active { background: var(--surface-3); }
 }
 .ad.company-ad { background: var(--yellow-tint); border-bottom: 1px solid rgba(240,185,11,0.35); border-inline-start: 3px solid var(--yellow); box-shadow: inset 0 1px 0 rgba(255,255,255,0.6); }
 .ad.company-ad::before { background: var(--yellow-tint-strong); }
+/* v36: companyAdHtml()/companyUsdtAdHtml() render .company-ad-head /
+   .company-badge / .company-price — none had rules, so the pinned
+   company offer looked like a plain card. Mirror .badge.company / .ad-price. */
+.company-ad-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.company-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; border-radius: 6px; padding: 3px 7px; background: var(--yellow); color: #0B0E11; }
+.company-price { font-family: var(--font-mono); font-size: 19px; font-weight: 700; color: var(--gold-dark); letter-spacing: -0.01em; white-space: nowrap; }
+.company-price small { font-size: 10px; color: var(--muted); font-family: var(--font-sans); font-weight: 500; }
 .ad.unavailable { opacity: 0.7; }
 .ad-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; position: relative; }
 .ad-seller { font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 7px; }
@@ -673,6 +686,12 @@ button.ghost:active { background: var(--surface-3); }
 .btn-accept-buy { background: var(--yellow); color: #0B0E11; }
 .btn-accept-buy:active { background: var(--yellow-pressed); }
 .btn-accept-sell { background: var(--red); color: #fff; }
+/* v36: adCard() renders .accept-row / .accept-amount / .accept-btn —
+   unstyled, the amount input + button stacked as two full-width blocks. */
+.accept-row { display: flex; gap: 8px; margin-top: 10px; position: relative; }
+.accept-row .accept-amount { flex: 1; min-width: 0; }
+.accept-row .accept-btn { flex: 0 0 auto; width: auto; }
+.accept-result { margin-top: 6px; }
 .btn-accept-sell:active { background: var(--red-pressed); }
 
 /* Skeleton (order book loading shimmer) */
@@ -700,6 +719,18 @@ button.ghost:active { background: var(--surface-3); }
 .order-status.dispute { color: var(--red); }
 .order-btns { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
 .order-btns button { flex: 1; padding: 11px 8px; border-radius: var(--r-md); border: none; font-weight: 700; font-size: 13px; cursor: pointer; min-width: 120px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+/* v36: renderOrders()/renderWalletRequests() render .order-head /
+   .order-actions with bare buttons — unstyled, ID/status stacked and
+   proof/confirm/dispute/cancel looked like browser-default buttons.
+   Mirror .order-btns button. */
+.order-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.order-head span { color: var(--muted); font-size: 12px; }
+.order-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.order-actions button { flex: 1; padding: 11px 8px; border-radius: var(--r-md); border: none; font-weight: 700; font-size: 13px; cursor: pointer; min-width: 120px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+/* v36: the Google sign-in card is disabled (aria-disabled) but looked
+   like a normal tappable card — mute it so it reads as unavailable. */
+.google-disabled { opacity: .6; }
+.google-disabled .google-g { display: inline-flex; width: 28px; height: 28px; border-radius: 50%; background: var(--surface-3); color: var(--muted); align-items: center; justify-content: center; font-weight: 700; margin-inline-end: 6px; }
 .btn-confirm { background: var(--yellow); color: #0B0E11; }
 .btn-confirm:active { background: var(--yellow-pressed); }
 .btn-dispute { background: var(--red); color: #fff; }

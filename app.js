@@ -1,4 +1,4 @@
-/* YuanSwap Mini App — v35 (2026-12-09): honest wording (lock only at view-price, optional verification, USD in top-up subtitle), footer v35 once, USD+referral SEO, apple-touch-icon + 500/600 font preloads, free-¥1 tag gated on real credits, poster escrow/cap/P2P-reference accuracy. (M15 USD tier nudge NOT applied: USD leg is flat 6.67, no tier saving exists.)
+/* YuanSwap Mini App — v36 (2026-12-09): CSS/JS drift fixes — stepper current step + price-row + company-ad + accept-row + order-head/actions now styled, P2P accept validates ad min/max, orders newest-first, Google card reads disabled, ❌/✓ emoji prefixes stripped (no-emoji rule), company ad price from TIER_MID, poster "no markup" claim softened to Fee 0. (M15/USD tier nudge still NOT applied: USD leg is flat 6.67, no tier saving exists.)
    v33 (2026-12-09): pay-currency mirror guard, QR-photo send notice, no-data cap skip, TIER_MID single source, USD-leg provisional marker.
    v32 (2026-12-09): rate labels, deposit label, taker fee, new-user cap, tier nudge, copy/share, QR honesty, phone normalize, TOTP mask.
    Scanned Alipay/WeChat QR links no longer stuff a URL into the
@@ -412,7 +412,7 @@ var STRINGS = {
     more_language: "اللغة",
     more_about: "عن YuanSwap",
     more_homescreen: "أضف إلى الشاشة الرئيسية",
-    homescreen_added: "تمت الإضافة إلى الشاشة الرئيسية ✓",
+    homescreen_added: "تمت الإضافة إلى الشاشة الرئيسية",
     homescreen_unsupported: "إضافة إلى الشاشة الرئيسية غير مدعومة في هذا التطبيق — افتح التطبيق من تيليغرام.",
     nav_feed: "الخلاصة",
     nav_create: "انشر إعلاناً",
@@ -657,7 +657,7 @@ var STRINGS = {
     feed_receipts: "سجلّ الإيصالات العام",
     feed_receipts_empty: "أرقام طلبات متسلسلة (YS-0001…) مع الحالة والمبلغ — بلا أسماء. لا طلبات بعد.",
     footer_1: "يديره admin — الجزائر",
-    footer_2: "Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v35",
+    footer_2: "Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v36",
     chart_title: "سعر الشركة حسب المبلغ",
     chart_sub: "منحنى الشرائح — سعر اليوم · الحد الأقصى ¥5,000 للطلب",
     chart_note: "هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.",
@@ -691,7 +691,7 @@ var STRINGS = {
     more_language: "Language",
     more_about: "About YuanSwap",
     more_homescreen: "Add to home screen",
-    homescreen_added: "Added to your home screen ✓",
+    homescreen_added: "Added to your home screen",
     homescreen_unsupported: "Add to home screen isn't supported in this app — open the app from Telegram.",
     nav_feed: "Feed",
     nav_create: "Post an ad",
@@ -936,7 +936,7 @@ var STRINGS = {
     feed_receipts: "Public receipt log",
     feed_receipts_empty: "Sequential order numbers (YS-0001…) with status and amount — no names. No orders yet.",
     footer_1: "Run by the admin — Algeria",
-    footer_2: "Real Mini App · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v35",
+    footer_2: "Real Mini App · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v36",
     chart_title: "Company rate by amount",
     chart_sub: "Tier curve — today's rate · max ¥5,000 per order",
     chart_note: "This curve shows the company tiers only — no price history, no forecasts.",
@@ -970,7 +970,7 @@ var STRINGS = {
     more_language: "Langue",
     more_about: "À propos de YuanSwap",
     more_homescreen: "Ajouter à l'écran d'accueil",
-    homescreen_added: "Ajouté à votre écran d'accueil ✓",
+    homescreen_added: "Ajouté à votre écran d'accueil",
     homescreen_unsupported: "L'ajout à l'écran d'accueil n'est pas pris en charge dans cette application — ouvrez l'application depuis Telegram.",
     nav_feed: "Fil",
     nav_create: "Publier une annonce",
@@ -1215,7 +1215,7 @@ var STRINGS = {
     feed_receipts: "Registre public des reçus",
     feed_receipts_empty: "Numéros de commande séquentiels (YS-0001…) avec statut et montant — sans noms. Aucune commande pour l'instant.",
     footer_1: "Géré par l'admin — Algérie",
-    footer_2: "Vraie Mini App · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v35",
+    footer_2: "Vraie Mini App · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v36",
     chart_title: "Taux de l'entreprise par montant",
     chart_sub: "Courbe des tranches — taux du jour · max ¥5 000 par commande",
     chart_note: "Cette courbe montre uniquement les tranches de l'entreprise — aucun historique des prix, aucune prévision.",
@@ -1553,9 +1553,9 @@ var REG_STRINGS = {
     reg_name_notice: "نعرض اسم تيليغرام الخاص بك في ملفك — ويمكنك حذفه في أي وقت من /profile.",
     reg_handoff_note: "الرمز وكلمة السر والشروط تتم في محادثة البوت — التطبيق لا يملك خادماً يتحقق من كلمة السر.",
     reg_send_btn: "أرسل لي الرمز في تيليغرام",
-    reg_error_email: "❌ البريد غير صحيح — اكتب بريداً مثل name@example.com.",
-    reg_error_phone: "❌ الرقم غير صحيح — اكتبه بصيغة دولية: + ثم رمز البلد ثم الرقم (مثال: +213555123456).",
-    reg_error_referral: "❌ كود الإحالة غير صحيح — يبدأ بـ YS ويليه أحرف وأرقام.",
+    reg_error_email: "البريد غير صحيح — اكتب بريداً مثل name@example.com.",
+    reg_error_phone: "الرقم غير صحيح — اكتبه بصيغة دولية: + ثم رمز البلد ثم الرقم (مثال: +213555123456).",
+    reg_error_referral: "كود الإحالة غير صحيح — يبدأ بـ YS ويليه أحرف وأرقام.",
     reg_open_tg: "افتح التطبيق من داخل تيليغرام لإنشاء حسابك.",
     reg_sent_title: "أكمل في المحادثة — تحقّق من رسائل البوت",
     reg_sent_text: "إن قُبلت بياناتك، فوصل رمز التحقق إلى محادثة تيليغرام — اكتبه هناك، ثم اختر كلمة سر، ثم وافق على الشروط، وبعدها حسابك جاهز.",
@@ -1584,9 +1584,9 @@ var REG_STRINGS = {
     reg_name_notice: "We show your Telegram display name on your profile — you can delete it any time from /profile.",
     reg_handoff_note: "The code, password and Terms happen in the bot chat — the app has no server to check a password against.",
     reg_send_btn: "Send me the code in Telegram",
-    reg_error_email: "❌ That email does not look right — type an email like name@example.com.",
-    reg_error_phone: "❌ That number does not look right — type it in international format: + then country code then number (e.g. +213555123456).",
-    reg_error_referral: "❌ That referral code does not look right — it starts with YS followed by letters and digits.",
+    reg_error_email: "That email does not look right — type an email like name@example.com.",
+    reg_error_phone: "That number does not look right — type it in international format: + then country code then number (e.g. +213555123456).",
+    reg_error_referral: "That referral code does not look right — it starts with YS followed by letters and digits.",
     reg_open_tg: "Open the app from inside Telegram to create your account.",
     reg_sent_title: "Finish in the chat — check the bot's messages",
     reg_sent_text: "If your details were accepted, the verification code reached your Telegram chat. Type it there, then choose a password, then agree to the Terms — and your account opens.",
@@ -1615,9 +1615,9 @@ var REG_STRINGS = {
     reg_name_notice: "Nous affichons ton nom Telegram sur ton profil — tu peux le supprimer à tout moment depuis /profile.",
     reg_handoff_note: "Le code, le mot de passe et les conditions se font dans la conversation du bot — l'application n'a pas de serveur pour vérifier un mot de passe.",
     reg_send_btn: "Envoie-moi le code sur Telegram",
-    reg_error_email: "❌ Cet e-mail ne semble pas valide — écris un e-mail comme name@example.com.",
-    reg_error_phone: "❌ Ce numéro ne semble pas valide — écris-le au format international : + puis l'indicatif du pays puis le numéro (ex. : +213555123456).",
-    reg_error_referral: "❌ Ce code de parrainage ne semble pas valide — il commence par YS suivi de lettres et de chiffres.",
+    reg_error_email: "Cet e-mail ne semble pas valide — écris un e-mail comme name@example.com.",
+    reg_error_phone: "Ce numéro ne semble pas valide — écris-le au format international : + puis l'indicatif du pays puis le numéro (ex. : +213555123456).",
+    reg_error_referral: "Ce code de parrainage ne semble pas valide — il commence par YS suivi de lettres et de chiffres.",
     reg_open_tg: "Ouvre l'application depuis Telegram pour créer ton compte.",
     reg_sent_title: "Termine dans la conversation — vérifie les messages du bot",
     reg_sent_text: "Si tes informations ont été acceptées, le code de vérification est arrivé dans ta conversation Telegram. Écris-le là-bas, puis choisis un mot de passe, puis accepte les conditions — et ton compte s'ouvrira.",
@@ -1663,15 +1663,15 @@ var REG_STRINGS = {
       reg_already_have_note: "التحقق اختياري — /verify يمنحك شارة «موثّق» وثقة أكبر.",
       reg_done_status_note: "حالة التوثيق تظهر في البوت فقط: /profile",
       senddata_stalled: "إن لم يصلك رد في المحادثة، فالرسالة لم تصل إلى البوت — افتح التطبيق من زر «فتح YuanSwap» في محادثة البوت وحاول مجدداً.",
-      ad_error_price: "❌ السعر خارج النطاق — بين 30 و50 دج لكل ¥1.",
-      ad_error_amount: "❌ الكمية غير صحيحة — اكتب كمية أكبر من صفر.",
-      ad_error_amount_max_cny: "❌ الكمية كبيرة جداً — الحد الأقصى لإعلان اليوان ¥50,000.",
-      ad_error_amount_max_usdt: "❌ الكمية كبيرة جداً — الحد الأقصى لإعلان USDT ‏10,000.",
-      ad_error_min: "❌ الحد الأدنى غير صحيح — يجب أن يكون أكبر من صفر وأقل من الكمية أو مساوياً لها.",
-      ad_error_max: "❌ الحد الأقصى غير صحيح — يجب أن يكون بين الحد الأدنى و¥5,000.",
-      ad_error_price_usdt: "❌ السعر خارج النطاق — بين 100 و1,000 دج لكل USDT.",
-      ad_error_max_usdt: "❌ الحد الأقصى غير صحيح — يجب أن يكون بين الحد الأدنى والكمية.",
-      bad_amount: "❌ اكتب مبلغاً أكبر من صفر.",
+      ad_error_price: "السعر خارج النطاق — بين 30 و50 دج لكل ¥1.",
+      ad_error_amount: "الكمية غير صحيحة — اكتب كمية أكبر من صفر.",
+      ad_error_amount_max_cny: "الكمية كبيرة جداً — الحد الأقصى لإعلان اليوان ¥50,000.",
+      ad_error_amount_max_usdt: "الكمية كبيرة جداً — الحد الأقصى لإعلان USDT ‏10,000.",
+      ad_error_min: "الحد الأدنى غير صحيح — يجب أن يكون أكبر من صفر وأقل من الكمية أو مساوياً لها.",
+      ad_error_max: "الحد الأقصى غير صحيح — يجب أن يكون بين الحد الأدنى و¥5,000.",
+      ad_error_price_usdt: "السعر خارج النطاق — بين 100 و1,000 دج لكل USDT.",
+      ad_error_max_usdt: "الحد الأقصى غير صحيح — يجب أن يكون بين الحد الأدنى والكمية.",
+      bad_amount: "اكتب مبلغاً أكبر من صفر.",
       company_ad_label: "إعلان الشركة",
       copy_ok: "تم النسخ — شاركه أين شئت.",
       copy_fail: "تعذّر النسخ — انسخ الرابط يدوياً.",
@@ -1683,11 +1683,11 @@ var REG_STRINGS = {
       price_margin: "الهامش",
       price_rail: "قناة الاستلام",
       receipt_title: "إيصال الطلب",
-      topup_error_amount: "❌ اكتب مبلغاً أكبر من صفر.",
-      topup_error_max: "❌ الحد الأقصى ¥5,000 للطلب الواحد.",
-      topup_error_new_user_max: "❌ الطلبات الأولى: الحد الأقصى ¥2,000 حتى تكمل 3 طلبات.",
-      topup_error_daily: "❌ الحد اليومي 205,000 دج.",
-      topup_error_rail: "❌ أكمل بيانات قناة الاستلام (الحساب + الاسم).",
+      topup_error_amount: "اكتب مبلغاً أكبر من صفر.",
+      topup_error_max: "الحد الأقصى ¥5,000 للطلب الواحد.",
+      topup_error_new_user_max: "الطلبات الأولى: الحد الأقصى ¥2,000 حتى تكمل 3 طلبات.",
+      topup_error_daily: "الحد اليومي 205,000 دج.",
+      topup_error_rail: "أكمل بيانات قناة الاستلام (الحساب + الاسم).",
     },
     en: {
       reg_link_title: "Link your Telegram account — one tap",
@@ -1806,9 +1806,9 @@ var REG_STRINGS = {
       profile_residence_label: "مكان الإقامة",
       profile_save_btn: "احفظ بياناتي",
       profile_saved: "تم حفظ بياناتك — ستظهر في حسابك.",
-      profile_error_email: "❌ البريد غير صحيح — اكتب بريداً مثل name@example.com.",
-      profile_error_field: "❌ كل حقل تملؤه يجب أن يكون بين حرفين و100 حرف.",
-      profile_error_empty: "❌ املأ حقلاً واحداً على الأقل قبل الحفظ.",
+      profile_error_email: "البريد غير صحيح — اكتب بريداً مثل name@example.com.",
+      profile_error_field: "كل حقل تملؤه يجب أن يكون بين حرفين و100 حرف.",
+      profile_error_empty: "املأ حقلاً واحداً على الأقل قبل الحفظ.",
       profile_security_title: "الأمان",
       profile_sec_password: "كلمة السر",
       profile_sec_email: "البريد موثّق",
@@ -1823,7 +1823,7 @@ var REG_STRINGS = {
       wallet_deposit_usdt: "USDT (TRC20)",
       wallet_deposit_submit: "أرسل طلب الإيداع",
       wallet_deposit_sent: "أُرسل طلب الإيداع — ادفع المبلغ إلى حساب admin (BaridiMob: XXXX / CCP RIP: XXXX، أو USDT TRC20: XXXX)، وسيؤكد admin الإيداع من كشفه الخاص قبل أن يُضاف الرصيد.",
-      wallet_deposit_error_amount: "❌ اكتب مبلغ إيداع أكبر من صفر.",
+      wallet_deposit_error_amount: "اكتب مبلغ إيداع أكبر من صفر.",
       wallet_withdraw_currency: "عملة السحب",
       wallet_withdraw_amount: "المبلغ",
       wallet_withdraw_dest_dzd: "رقم BaridiMob أو CCP لاستلام الدينار",
@@ -1831,9 +1831,9 @@ var REG_STRINGS = {
       wallet_withdraw_dest_usdt: "عنوان USDT (TRC20) المستلم",
       wallet_withdraw_submit: "أرسل طلب السحب",
       wallet_withdraw_sent: "أُرسل طلب السحب — سيراجعه admin ويؤكد لك في المحادثة.",
-      wallet_withdraw_error_amount: "❌ اكتب مبلغ سحب أكبر من صفر.",
-      wallet_withdraw_error_dest: "❌ اكتب بيانات الاستلام (2–100 حرف).",
-      wallet_withdraw_error_balance: "❌ المبلغ أكبر من رصيدك المتاح.",
+      wallet_withdraw_error_amount: "اكتب مبلغ سحب أكبر من صفر.",
+      wallet_withdraw_error_dest: "اكتب بيانات الاستلام (2–100 حرف).",
+      wallet_withdraw_error_balance: "المبلغ أكبر من رصيدك المتاح.",
       wallet_net_dzd: "الصافي بعد خصم رسوم 100 دج: ",
       wallet_net_fx: "الرسوم 100 دج بالمعادل بالأسعار المباشرة — الصافي يُحسب عند التأكيد.",
       /* v11 Wave 2 — Security Center */
@@ -1849,8 +1849,8 @@ var REG_STRINGS = {
       sec_email_code_label: "رمز الربط (6 أرقام، يصلك في المحادثة)",
       sec_email_verify_btn: "تأكيد البريد",
       sec_email_sent: "أُرسل الطلب — ابحث عن الرمز في المحادثة ثم اكتبه هنا.",
-      sec_email_error: "❌ اكتب بريداً صحيحاً أولاً.",
-      sec_email_code_error: "❌ اكتب الرمز المكوّن من 6 أرقام.",
+      sec_email_error: "اكتب بريداً صحيحاً أولاً.",
+      sec_email_code_error: "اكتب الرمز المكوّن من 6 أرقام.",
       sec_totp_title: "Google Authenticator",
       sec_totp_note: "فعّل Authenticator لحماية السحب: يصلك المفتاح في المحادثة، الصقه هنا لعرض رمز QR، ثم أدخل الرمز المكوّن من 6 أرقام.",
       sec_totp_setup_btn: "إعداد Authenticator",
@@ -1861,12 +1861,12 @@ var REG_STRINGS = {
       sec_totp_disable_btn: "إيقاف Authenticator",
       sec_totp_recovery_note: "رموز الاسترداد تصلك في المحادثة ولن تظهر مجدداً — احفظها فوراً؛ هي البديل الوحيد إن فقدت هاتفك.",
       sec_totp_setup_sent: "أُرسل الطلب — انسخ المفتاح من المحادثة والصقه هنا لعرض رمز QR.",
-      sec_totp_key_error: "❌ الصق المفتاح أولاً (32 حرفاً من المحادثة).",
-      sec_totp_code_error: "❌ اكتب الرمز المكوّن من 6 أرقام.",
-      sec_totp_disable_error: "❌ أدخل رمزاً أو كلمة السر.",
+      sec_totp_key_error: "الصق المفتاح أولاً (32 حرفاً من المحادثة).",
+      sec_totp_code_error: "اكتب الرمز المكوّن من 6 أرقام.",
+      sec_totp_disable_error: "أدخل رمزاً أو كلمة السر.",
       sec_totp_enabled_note: "مفعّل — كل سحب يحتاج رمز Authenticator (أو رمز استرداد).",
       wallet_withdraw_totp_label: "رمز Authenticator (مطلوب — حماية السحب مفعّلة)",
-      wallet_withdraw_totp_error: "❌ أدخل رمز Authenticator (6 أرقام) أو رمز استرداد."
+      wallet_withdraw_totp_error: "أدخل رمز Authenticator (6 أرقام) أو رمز استرداد."
     },
     en: {
       wallet_refresh: "Refresh balances",
@@ -1886,9 +1886,9 @@ var REG_STRINGS = {
       profile_residence_label: "Residence",
       profile_save_btn: "Save my details",
       profile_saved: "Your details are saved — they will show in your account.",
-      profile_error_email: "❌ That email does not look right — type an email like name@example.com.",
-      profile_error_field: "❌ Each field you fill must be 2–100 characters.",
-      profile_error_empty: "❌ Fill in at least one field before saving.",
+      profile_error_email: "That email does not look right — type an email like name@example.com.",
+      profile_error_field: "Each field you fill must be 2–100 characters.",
+      profile_error_empty: "Fill in at least one field before saving.",
       profile_security_title: "Security",
       profile_sec_password: "Password",
       profile_sec_email: "Email verified",
@@ -1903,7 +1903,7 @@ var REG_STRINGS = {
       wallet_deposit_usdt: "USDT (TRC20)",
       wallet_deposit_submit: "Send deposit request",
       wallet_deposit_sent: "Deposit request sent — pay the amount to the admin's account (BaridiMob: XXXX / CCP RIP: XXXX, or USDT TRC20: XXXX), and the admin will confirm the deposit from his own statement before the balance is credited.",
-      wallet_deposit_error_amount: "❌ Enter a deposit amount greater than zero.",
+      wallet_deposit_error_amount: "Enter a deposit amount greater than zero.",
       wallet_withdraw_currency: "Withdrawal currency",
       wallet_withdraw_amount: "Amount",
       wallet_withdraw_dest_dzd: "BaridiMob or CCP number to receive the DZD",
@@ -1911,9 +1911,9 @@ var REG_STRINGS = {
       wallet_withdraw_dest_usdt: "Recipient USDT (TRC20) address",
       wallet_withdraw_submit: "Send withdrawal request",
       wallet_withdraw_sent: "Withdrawal request sent — the admin will review it and confirm in the chat.",
-      wallet_withdraw_error_amount: "❌ Enter a withdrawal amount greater than zero.",
-      wallet_withdraw_error_dest: "❌ Enter the payout details (2–100 characters).",
-      wallet_withdraw_error_balance: "❌ The amount is more than your available balance.",
+      wallet_withdraw_error_amount: "Enter a withdrawal amount greater than zero.",
+      wallet_withdraw_error_dest: "Enter the payout details (2–100 characters).",
+      wallet_withdraw_error_balance: "The amount is more than your available balance.",
       wallet_net_dzd: "Net after the 100 DZD fee: ",
       wallet_net_fx: "The 100 DZD fee applies at its live-rate equivalent — the net is calculated on confirmation.",
       /* v11 Wave 2 — Security Center */
@@ -1929,8 +1929,8 @@ var REG_STRINGS = {
       sec_email_code_label: "Link code (6 digits, sent to your chat)",
       sec_email_verify_btn: "Confirm email",
       sec_email_sent: "Request sent — find the code in the chat, then type it here.",
-      sec_email_error: "❌ Type a valid email first.",
-      sec_email_code_error: "❌ Type the 6-digit code.",
+      sec_email_error: "Type a valid email first.",
+      sec_email_code_error: "Type the 6-digit code.",
       sec_totp_title: "Google Authenticator",
       sec_totp_note: "Turn on Authenticator to protect withdrawals: the key reaches you in the chat — paste it here to show the QR code, then enter the 6-digit code.",
       sec_totp_setup_btn: "Set up Authenticator",
@@ -1941,12 +1941,12 @@ var REG_STRINGS = {
       sec_totp_disable_btn: "Turn off Authenticator",
       sec_totp_recovery_note: "Recovery codes reach you in the chat only once — save them right away; they are your only backup if you lose your phone.",
       sec_totp_setup_sent: "Request sent — copy the key from the chat and paste it here to show the QR code.",
-      sec_totp_key_error: "❌ Paste the key first (32 characters, from the chat).",
-      sec_totp_code_error: "❌ Type the 6-digit code.",
-      sec_totp_disable_error: "❌ Enter a code or the password.",
+      sec_totp_key_error: "Paste the key first (32 characters, from the chat).",
+      sec_totp_code_error: "Type the 6-digit code.",
+      sec_totp_disable_error: "Enter a code or the password.",
       sec_totp_enabled_note: "On — every withdrawal needs an Authenticator code (or a recovery code).",
       wallet_withdraw_totp_label: "Authenticator code (required — withdrawal protection is on)",
-      wallet_withdraw_totp_error: "❌ Enter the Authenticator code (6 digits) or a recovery code."
+      wallet_withdraw_totp_error: "Enter the Authenticator code (6 digits) or a recovery code."
     },
     fr: {
       wallet_refresh: "Actualiser les soldes",
@@ -1966,9 +1966,9 @@ var REG_STRINGS = {
       profile_residence_label: "Lieu de résidence",
       profile_save_btn: "Enregistrer mes informations",
       profile_saved: "Tes informations sont enregistrées — elles apparaîtront dans ton compte.",
-      profile_error_email: "❌ Cet e-mail ne semble pas valide — écris un e-mail comme name@example.com.",
-      profile_error_field: "❌ Chaque champ rempli doit faire entre 2 et 100 caractères.",
-      profile_error_empty: "❌ Remplis au moins un champ avant d'enregistrer.",
+      profile_error_email: "Cet e-mail ne semble pas valide — écris un e-mail comme name@example.com.",
+      profile_error_field: "Chaque champ rempli doit faire entre 2 et 100 caractères.",
+      profile_error_empty: "Remplis au moins un champ avant d'enregistrer.",
       profile_security_title: "Sécurité",
       profile_sec_password: "Mot de passe",
       profile_sec_email: "E-mail vérifié",
@@ -1983,7 +1983,7 @@ var REG_STRINGS = {
       wallet_deposit_usdt: "USDT (TRC20)",
       wallet_deposit_submit: "Envoyer la demande de dépôt",
       wallet_deposit_sent: "Demande de dépôt envoyée — paie le montant sur le compte de l'admin (BaridiMob : XXXX / CCP RIP : XXXX, ou USDT TRC20 : XXXX), et l'admin confirmera le dépôt depuis son propre relevé avant que le solde soit crédité.",
-      wallet_deposit_error_amount: "❌ Entre un montant de dépôt supérieur à zéro.",
+      wallet_deposit_error_amount: "Entre un montant de dépôt supérieur à zéro.",
       wallet_withdraw_currency: "Devise du retrait",
       wallet_withdraw_amount: "Montant",
       wallet_withdraw_dest_dzd: "Numéro BaridiMob ou CCP pour recevoir les DZD",
@@ -1991,9 +1991,9 @@ var REG_STRINGS = {
       wallet_withdraw_dest_usdt: "Adresse USDT (TRC20) destinataire",
       wallet_withdraw_submit: "Envoyer la demande de retrait",
       wallet_withdraw_sent: "Demande de retrait envoyée — l'admin l'examinera et confirmera dans la conversation.",
-      wallet_withdraw_error_amount: "❌ Entre un montant de retrait supérieur à zéro.",
-      wallet_withdraw_error_dest: "❌ Entre les coordonnées de réception (2 à 100 caractères).",
-      wallet_withdraw_error_balance: "❌ Le montant dépasse ton solde disponible.",
+      wallet_withdraw_error_amount: "Entre un montant de retrait supérieur à zéro.",
+      wallet_withdraw_error_dest: "Entre les coordonnées de réception (2 à 100 caractères).",
+      wallet_withdraw_error_balance: "Le montant dépasse ton solde disponible.",
       wallet_net_dzd: "Net après les frais de 100 DZD : ",
       wallet_net_fx: "Les frais de 100 DZD s'appliquent à leur équivalent au taux en direct — le net est calculé à la confirmation.",
       /* v11 Wave 2 — Security Center */
@@ -2009,8 +2009,8 @@ var REG_STRINGS = {
       sec_email_code_label: "Code de liaison (6 chiffres, envoyé dans ta conversation)",
       sec_email_verify_btn: "Confirmer l'e-mail",
       sec_email_sent: "Demande envoyée — trouve le code dans la conversation, puis saisis-le ici.",
-      sec_email_error: "❌ Écris d'abord un e-mail valide.",
-      sec_email_code_error: "❌ Saisis le code à 6 chiffres.",
+      sec_email_error: "Écris d'abord un e-mail valide.",
+      sec_email_code_error: "Saisis le code à 6 chiffres.",
       sec_totp_title: "Google Authenticator",
       sec_totp_note: "Active Authenticator pour protéger les retraits : la clé parvient dans la conversation — colle-la ici pour afficher le QR, puis saisis le code à 6 chiffres.",
       sec_totp_setup_btn: "Configurer Authenticator",
@@ -2021,12 +2021,12 @@ var REG_STRINGS = {
       sec_totp_disable_btn: "Désactiver Authenticator",
       sec_totp_recovery_note: "Les codes de récupération parviennent dans la conversation une seule fois — enregistre-les tout de suite ; c'est ta seule solution si tu perds ton téléphone.",
       sec_totp_setup_sent: "Demande envoyée — copie la clé depuis la conversation et colle-la ici pour afficher le QR.",
-      sec_totp_key_error: "❌ Colle d'abord la clé (32 caractères, depuis la conversation).",
-      sec_totp_code_error: "❌ Saisis le code à 6 chiffres.",
-      sec_totp_disable_error: "❌ Saisis un code ou le mot de passe.",
+      sec_totp_key_error: "Colle d'abord la clé (32 caractères, depuis la conversation).",
+      sec_totp_code_error: "Saisis le code à 6 chiffres.",
+      sec_totp_disable_error: "Saisis un code ou le mot de passe.",
       sec_totp_enabled_note: "Activé — chaque retrait exige un code Authenticator (ou un code de récupération).",
       wallet_withdraw_totp_label: "Code Authenticator (requis — la protection des retraits est active)",
-      wallet_withdraw_totp_error: "❌ Saisis le code Authenticator (6 chiffres) ou un code de récupération."
+      wallet_withdraw_totp_error: "Saisis le code Authenticator (6 chiffres) ou un code de récupération."
     }
   };
 
@@ -2038,7 +2038,7 @@ var REG_STRINGS = {
       acct_title: "حسابي",
       acct_overview_title: "نظرة عامة",
       acct_copy_id: "نسخ",
-      acct_copied: "تم النسخ ✓",
+      acct_copied: "تم النسخ",
       acct_email_not_added: "غير مضاف",
       acct_member_since: "عضو منذ",
       acct_security_level: "مستوى الأمان",
@@ -2105,7 +2105,7 @@ var REG_STRINGS = {
       acct_antiphish_show_btn: "اعرض رمزي في المحادثة",
       acct_antiphish_remove_btn: "إزالة الرمز",
       acct_antiphish_set_note: "الرمز مفعّل — يظهر كـ •••••••• هنا، وقيمته الحقيقية تظهر في المحادثة فقط.",
-      acct_antiphish_error: "❌ الرمز 4–20 حرفاً (أحرف وأرقام و_ فقط)، ويجب أن يختلف عن كلمة السر.",
+      acct_antiphish_error: "الرمز 4–20 حرفاً (أحرف وأرقام و_ فقط)، ويجب أن يختلف عن كلمة السر.",
       acct_antiphish_remove_code_label: "رمز Authenticator أو كلمة السر (لإزالة الرمز)",
       acct_totp_mode_code: "رمز 6 أرقام",
       acct_totp_mode_password: "كلمة السر",
@@ -2126,7 +2126,7 @@ var REG_STRINGS = {
       acct_frozen_banner: "حسابك مجمّد — السحب والطلبات الجديدة متوقفة.",
       acct_saving: "جارٍ الحفظ…",
       acct_sent_check_chat: "أُرسل — تحقق من المحادثة للتأكيد.",
-      acct_saved_toast: "تم الحفظ ✓",
+      acct_saved_toast: "تم الحفظ",
       acct_still_saving: "ما زال قيد الحفظ — اضغط تحديث.",
       acct_refresh_btn: "تحديث",
       acct_no_snapshot: "افتح التطبيق من رابط البوت لعرض حسابك.",
@@ -2136,14 +2136,14 @@ var REG_STRINGS = {
       acct_unlocks_l1: "شارة موثّق في السوق + ثقة أكبر.",
       acct_open_chat: "افتح المحادثة",
       market_no_snapshot: "السوق المباشر يظهر هنا عندما تفتح التطبيق من رابط البوت — أو اعرضه في البوت: /market.",
-      wallet_deposit_error_min_dzd: "❌ الحد الأدنى للإيداع 500 دج.",
-      wallet_deposit_error_min_usdt: "❌ الحد الأدنى للإيداع 10 USDT.",
+      wallet_deposit_error_min_dzd: "الحد الأدنى للإيداع 500 دج.",
+      wallet_deposit_error_min_usdt: "الحد الأدنى للإيداع 10 USDT.",
       wallet_deposit_min_hint_usdt: "الحد الأدنى للإيداع: 500 دج أو 10 USDT.",
-      wallet_withdraw_error_min_dzd: "❌ الحد الأدنى للسحب 2,000 دج.",
-      wallet_withdraw_error_min_cny: "❌ الحد الأدنى للسحب ¥50.",
-      wallet_withdraw_error_min_usdt: "❌ الحد الأدنى للسحب 10 USDT.",
-      wallet_withdraw_error_frozen: "❌ حسابك مجمّد — السحب متوقف حتى تلغي التجميد.",
-      wallet_withdraw_error_verify: "❌ السحب يحتاج توثيقاً معتمداً — وثّق حسابك أولاً.",
+      wallet_withdraw_error_min_dzd: "الحد الأدنى للسحب 2,000 دج.",
+      wallet_withdraw_error_min_cny: "الحد الأدنى للسحب ¥50.",
+      wallet_withdraw_error_min_usdt: "الحد الأدنى للسحب 10 USDT.",
+      wallet_withdraw_error_frozen: "حسابك مجمّد — السحب متوقف حتى تلغي التجميد.",
+      wallet_withdraw_error_verify: "السحب يحتاج توثيقاً معتمداً — وثّق حسابك أولاً.",
       wallet_withdraw_min_dzd: "الحد الأدنى للسحب: 2,000 دج.",
       wallet_withdraw_min_cny: "الحد الأدنى للسحب: ¥50.",
       wallet_withdraw_min_usdt: "الحد الأدنى للسحب: 10 USDT.",
@@ -2180,7 +2180,7 @@ var REG_STRINGS = {
       acct_title: "My account",
       acct_overview_title: "Overview",
       acct_copy_id: "Copy",
-      acct_copied: "Copied ✓",
+      acct_copied: "Copied",
       acct_email_not_added: "Not added",
       acct_member_since: "Member since",
       acct_security_level: "Security level",
@@ -2247,7 +2247,7 @@ var REG_STRINGS = {
       acct_antiphish_show_btn: "Show my code in the chat",
       acct_antiphish_remove_btn: "Remove code",
       acct_antiphish_set_note: "Code is set — shown as •••••••• here; the real value appears in the chat only.",
-      acct_antiphish_error: "❌ The code is 4–20 characters (letters, digits, _ only) and must differ from your password.",
+      acct_antiphish_error: "The code is 4–20 characters (letters, digits, _ only) and must differ from your password.",
       acct_antiphish_remove_code_label: "Authenticator code or password (to remove the code)",
       acct_totp_mode_code: "6-digit code",
       acct_totp_mode_password: "Password",
@@ -2268,7 +2268,7 @@ var REG_STRINGS = {
       acct_frozen_banner: "Your account is frozen — withdrawals and new orders are paused.",
       acct_saving: "Saving…",
       acct_sent_check_chat: "Sent — check the chat for confirmation.",
-      acct_saved_toast: "Saved ✓",
+      acct_saved_toast: "Saved",
       acct_still_saving: "Still saving — tap Refresh.",
       acct_refresh_btn: "Refresh",
       acct_no_snapshot: "Open the app from the bot's link to see your account.",
@@ -2278,14 +2278,14 @@ var REG_STRINGS = {
       acct_unlocks_l1: "Verified badge in the market + more trust.",
       acct_open_chat: "Open the chat",
       market_no_snapshot: "The live book shows here when you open the app from the bot's link — or see it in the bot: /market.",
-      wallet_deposit_error_min_dzd: "❌ Minimum deposit is 500 DZD.",
-      wallet_deposit_error_min_usdt: "❌ Minimum deposit is 10 USDT.",
+      wallet_deposit_error_min_dzd: "Minimum deposit is 500 DZD.",
+      wallet_deposit_error_min_usdt: "Minimum deposit is 10 USDT.",
       wallet_deposit_min_hint_usdt: "Minimum deposit: 500 DZD or 10 USDT.",
-      wallet_withdraw_error_min_dzd: "❌ Minimum withdrawal is 2,000 DZD.",
-      wallet_withdraw_error_min_cny: "❌ Minimum withdrawal is ¥50.",
-      wallet_withdraw_error_min_usdt: "❌ Minimum withdrawal is 10 USDT.",
-      wallet_withdraw_error_frozen: "❌ Your account is frozen — withdrawals are paused until you unfreeze.",
-      wallet_withdraw_error_verify: "❌ Withdrawals need an approved verification — verify your account first.",
+      wallet_withdraw_error_min_dzd: "Minimum withdrawal is 2,000 DZD.",
+      wallet_withdraw_error_min_cny: "Minimum withdrawal is ¥50.",
+      wallet_withdraw_error_min_usdt: "Minimum withdrawal is 10 USDT.",
+      wallet_withdraw_error_frozen: "Your account is frozen — withdrawals are paused until you unfreeze.",
+      wallet_withdraw_error_verify: "Withdrawals need an approved verification — verify your account first.",
       wallet_withdraw_min_dzd: "Minimum withdrawal: 2,000 DZD.",
       wallet_withdraw_min_cny: "Minimum withdrawal: ¥50.",
       wallet_withdraw_min_usdt: "Minimum withdrawal: 10 USDT.",
@@ -2322,7 +2322,7 @@ var REG_STRINGS = {
       acct_title: "Mon compte",
       acct_overview_title: "Aperçu",
       acct_copy_id: "Copier",
-      acct_copied: "Copié ✓",
+      acct_copied: "Copié",
       acct_email_not_added: "Non ajouté",
       acct_member_since: "Membre depuis",
       acct_security_level: "Niveau de sécurité",
@@ -2389,7 +2389,7 @@ var REG_STRINGS = {
       acct_antiphish_show_btn: "Afficher mon code dans la discussion",
       acct_antiphish_remove_btn: "Supprimer le code",
       acct_antiphish_set_note: "Le code est défini — affiché •••••••• ici ; sa vraie valeur n'apparaît que dans la discussion.",
-      acct_antiphish_error: "❌ Le code fait 4 à 20 caractères (lettres, chiffres, _ uniquement) et doit différer de votre mot de passe.",
+      acct_antiphish_error: "Le code fait 4 à 20 caractères (lettres, chiffres, _ uniquement) et doit différer de votre mot de passe.",
       acct_antiphish_remove_code_label: "Code Authenticator ou mot de passe (pour supprimer le code)",
       acct_totp_mode_code: "Code à 6 chiffres",
       acct_totp_mode_password: "Mot de passe",
@@ -2410,7 +2410,7 @@ var REG_STRINGS = {
       acct_frozen_banner: "Votre compte est gelé — retraits et nouvelles commandes en pause.",
       acct_saving: "Enregistrement…",
       acct_sent_check_chat: "Envoyé — vérifiez la discussion pour confirmation.",
-      acct_saved_toast: "Enregistré ✓",
+      acct_saved_toast: "Enregistré",
       acct_still_saving: "Toujours en cours — appuyez sur Actualiser.",
       acct_refresh_btn: "Actualiser",
       acct_no_snapshot: "Ouvrez l'application depuis le lien du bot pour voir votre compte.",
@@ -2420,14 +2420,14 @@ var REG_STRINGS = {
       acct_unlocks_l1: "Badge vérifié sur le marché + plus de confiance.",
       acct_open_chat: "Ouvrir la discussion",
       market_no_snapshot: "Le carnet en direct s'affiche ici quand vous ouvrez l'application depuis le lien du bot — ou voyez-le dans le bot : /market.",
-      wallet_deposit_error_min_dzd: "❌ Le dépôt minimum est de 500 DZD.",
-      wallet_deposit_error_min_usdt: "❌ Le dépôt minimum est de 10 USDT.",
+      wallet_deposit_error_min_dzd: "Le dépôt minimum est de 500 DZD.",
+      wallet_deposit_error_min_usdt: "Le dépôt minimum est de 10 USDT.",
       wallet_deposit_min_hint_usdt: "Dépôt minimum : 500 DZD ou 10 USDT.",
-      wallet_withdraw_error_min_dzd: "❌ Le retrait minimum est de 2 000 DZD.",
-      wallet_withdraw_error_min_cny: "❌ Le retrait minimum est de ¥50.",
-      wallet_withdraw_error_min_usdt: "❌ Le retrait minimum est de 10 USDT.",
-      wallet_withdraw_error_frozen: "❌ Votre compte est gelé — les retraits sont en pause jusqu'au dégel.",
-      wallet_withdraw_error_verify: "❌ Les retraits nécessitent une vérification approuvée — vérifiez d'abord votre compte.",
+      wallet_withdraw_error_min_dzd: "Le retrait minimum est de 2 000 DZD.",
+      wallet_withdraw_error_min_cny: "Le retrait minimum est de ¥50.",
+      wallet_withdraw_error_min_usdt: "Le retrait minimum est de 10 USDT.",
+      wallet_withdraw_error_frozen: "Votre compte est gelé — les retraits sont en pause jusqu'au dégel.",
+      wallet_withdraw_error_verify: "Les retraits nécessitent une vérification approuvée — vérifiez d'abord votre compte.",
       wallet_withdraw_min_dzd: "Retrait minimum : 2 000 DZD.",
       wallet_withdraw_min_cny: "Retrait minimum : ¥50.",
       wallet_withdraw_min_usdt: "Retrait minimum : 10 USDT.",
@@ -3103,7 +3103,7 @@ var REG_STRINGS = {
     if (svcList) svcList.innerHTML = svcs.map(serviceRequestRow).join("");
     var list = $("walletAllRequests");
     var empty = $("walletAllRequestsEmpty");
-    var orders = (snapshotOrders() || []).slice().reverse();
+    var orders = snapshotOrders() || []; /* v36: the bot sends newest-first — no reverse (the old .reverse() put the oldest order on top). */
     if (empty) empty.classList.toggle("hidden", orders.length > 0);
     if (!list) return;
     list.innerHTML = orders.map(function (o) {
@@ -3942,8 +3942,8 @@ var REG_STRINGS = {
     ];
     var cur = order.status === "completed" ? stages.length : (order.status === "pending-accept" ? 0 : 1);
     list.innerHTML = stages.map(function (s, i) {
-      var cls = i < cur ? "done" : (i === cur ? "active" : "");
-      return '<li class="' + cls + '"><span class="stage-dot">' + (i + 1) + '</span><span>' + esc(s) + '</span></li>';
+      var cls = i < cur ? "done" : (i === cur ? "current" : "");
+      return '<li class="' + cls + '"><span class="stage-num">' + (i + 1) + '</span><span>' + esc(s) + '</span></li>';
     }).join("");
   }
   /* v11: the pay amount on an order renders from the stored NUMBERS
@@ -4054,7 +4054,7 @@ var REG_STRINGS = {
   function companyAdHtml() {
     return '<div class="card company-ad">' +
       '<div class="company-ad-head"><span class="company-badge">' + esc(t("company_ad_label")) + '</span>' +
-      '<span class="company-price">40.50 <small>' + dzdLabel() + '/¥</small></span></div>' +
+      '<span class="company-price">' + fmt(TIER_MID) + ' <small>' + dzdLabel() + '/¥</small></span></div>' +
       '<p class="hint">' + esc(L("المخزون يؤكده admin عند قبول الطلب", "Stock is confirmed by admin when the order is accepted", "Le stock est confirmé par l'admin à l'acceptation de la commande")) + '</p>' +
       '<button class="primary" data-company-topup>' + esc(t("company_topup_btn")) + '</button>' +
       '</div>';
@@ -4157,6 +4157,20 @@ var REG_STRINGS = {
         var res = card ? card.querySelector(".accept-result") : null;
         var cny = amtEl ? parseFloat(amtEl.value) : NaN;
         if (!(cny > 0)) { if (res) res.textContent = t("bad_amount"); return; }
+        /* v36: validate against the ad's own min/max before sending —
+           the card shows the limits right above the input, so a bad
+           amount must fail here, not as a bot rejection in the chat. */
+        var ad = null;
+        ads.forEach(function (a) { if (String(a.bot_id) === b.getAttribute("data-ad")) ad = a; });
+        var unit = pair === "USDT" ? "USDT " : "¥";
+        if (ad && ad.min > 0 && cny < ad.min) {
+          if (res) res.textContent = L("المبلغ أقل من الحد الأدنى: " + unit + fmt(ad.min, 0), "Amount is below the minimum: " + unit + fmt(ad.min, 0), "Le montant est inférieur au minimum : " + unit + fmt(ad.min, 0));
+          return;
+        }
+        if (ad && ad.max > 0 && cny > ad.max) {
+          if (res) res.textContent = L("المبلغ أكبر من الحد الأقصى: " + unit + fmt(ad.max, 0), "Amount is above the maximum: " + unit + fmt(ad.max, 0), "Le montant est supérieur au maximum : " + unit + fmt(ad.max, 0));
+          return;
+        }
         var sent = sendToBot({ action: "ad_accept", ad_id: b.getAttribute("data-ad"), cny: cny }, res);
         if (sent) haptic("medium");
       });
@@ -4490,7 +4504,7 @@ var REG_STRINGS = {
   function renderOrders() {
     var list = $("ordersList");
     var empty = $("ordersEmpty");
-    var orders = (snapshotOrders() || []).slice().reverse();
+    var orders = snapshotOrders() || []; /* v36: the bot sends newest-first — no reverse (the old .reverse() put the oldest order on top). */
     if (orderFilter === "active") orders = orders.filter(function (o) { return o.status !== "completed" && o.status !== "cancelled" && o.status !== "declined"; });
     if (orderFilter === "completed") orders = orders.filter(function (o) { return o.status === "completed"; });
     if (empty) empty.classList.toggle("hidden", orders.length > 0);
@@ -5042,7 +5056,7 @@ var REG_STRINGS = {
      a live reply. So every mutating action stores a pending marker
      {action, rev_sent} in sessionStorage (no sensitive value, just
      the snapshot rev at send time). On reopen with a fresh snapshot,
-     rev > rev_sent proves the save landed (one-time "Saved ✓" toast);
+     rev > rev_sent proves the save landed (one-time "Saved" toast);
      rev == rev_sent means it is still in flight ("Still saving — tap
      Refresh"). A 3 s watchdog fires only when the app is still open
      after sending — a loud "check the chat" line, never a dead button. */
