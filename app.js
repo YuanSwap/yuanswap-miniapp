@@ -1,4 +1,5 @@
-/* YuanSwap Mini App — v32 (2026-12-09): rate labels, deposit label, taker fee, new-user cap, tier nudge, copy/share, QR honesty, phone normalize, TOTP mask.
+/* YuanSwap Mini App — v33 (2026-12-09): pay-currency mirror guard, QR-photo send notice, no-data cap skip, TIER_MID single source, USD-leg provisional marker.
+   v32 (2026-12-09): rate labels, deposit label, taker fee, new-user cap, tier nudge, copy/share, QR honesty, phone normalize, TOTP mask.
    Scanned Alipay/WeChat QR links no longer stuff a URL into the
    "ID or phone" field (the link travels as qr_text and counts as the
    account identifier); the Feed tab now renders its promised public
@@ -564,6 +565,8 @@ var STRINGS = {
     qr_upload: "ارفع صورة الرمز",
     qr_upload_only_hint: "ارفع صورة رمز حسابك — سيطلب منك البوت إرسالها في المحادثة بعد إنشاء الطلب.",
     qr_attached: "اختيرت صورة الرمز — ستُرسل في محادثة البوت بعد إنشاء الطلب",
+    qr_send_photo_now: "أرسل صورة رمز QR الآن في محادثة البوت — admin يحتاجها ليعرف حساب الاستلام الخاص بك.",
+    qr_send_open_bot: "افتح محادثة البوت وأرسل الصورة",
     pay_method_label: "طريقة الدفع بالدينار — اختر كيف تدفع",
     pay_method_baridimob_hint: "حوّل من تطبيق BaridiMob",
     pay_method_ccp_hint: "حوّل من تطبيق CCP",
@@ -650,7 +653,7 @@ var STRINGS = {
     feed_receipts: "سجلّ الإيصالات العام",
     feed_receipts_empty: "أرقام طلبات متسلسلة (YS-0001…) مع الحالة والمبلغ — بلا أسماء. لا طلبات بعد.",
     footer_1: "يديره admin — الجزائر",
-    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v32",
+    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v33",
     chart_title: "سعر الشركة حسب المبلغ",
     chart_sub: "منحنى الشرائح — سعر اليوم · الحد الأقصى ¥5,000 للطلب",
     chart_note: "هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.",
@@ -838,6 +841,8 @@ var STRINGS = {
     qr_upload: "Upload QR photo",
     qr_upload_only_hint: "Upload a photo of your account QR code — the bot will ask you to send it in chat after creating the order.",
     qr_attached: "QR photo chosen — it will be sent in the bot chat after the order is created",
+    qr_send_photo_now: "Send the QR photo now in the bot chat — the admin needs it to know your payout account.",
+    qr_send_open_bot: "Open the bot chat and send the photo",
     pay_method_label: "How to pay in DZD — pick your way",
     pay_method_baridimob_hint: "Send from the BaridiMob app",
     pay_method_ccp_hint: "Send from the CCP app",
@@ -924,7 +929,7 @@ var STRINGS = {
     feed_receipts: "Public receipt log",
     feed_receipts_empty: "Sequential order numbers (YS-0001…) with status and amount — no names. No orders yet.",
     footer_1: "Run by the admin — Algeria",
-    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v32",
+    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v33",
     chart_title: "Company rate by amount",
     chart_sub: "Tier curve — today's rate · max ¥5,000 per order",
     chart_note: "This curve shows the company tiers only — no price history, no forecasts.",
@@ -1112,6 +1117,8 @@ var STRINGS = {
     qr_upload: "Téléverser la photo du QR",
     qr_upload_only_hint: "Envoyez une photo du QR de votre compte — le bot vous demandera de l'envoyer dans le chat après la création de la commande.",
     qr_attached: "Photo QR choisie — elle sera envoyée dans la conversation du bot après la création de la commande",
+    qr_send_photo_now: "Envoyez la photo du QR maintenant dans la conversation du bot — l'admin en a besoin pour connaître votre compte de réception.",
+    qr_send_open_bot: "Ouvrez la conversation du bot et envoyez la photo",
     pay_method_label: "Comment payer en DZD — choisissez votre moyen",
     pay_method_baridimob_hint: "Envoyez depuis l'app BaridiMob",
     pay_method_ccp_hint: "Envoyez depuis l'app CCP",
@@ -1198,7 +1205,7 @@ var STRINGS = {
     feed_receipts: "Registre public des reçus",
     feed_receipts_empty: "Numéros de commande séquentiels (YS-0001…) avec statut et montant — sans noms. Aucune commande pour l'instant.",
     footer_1: "Géré par l'admin — Algérie",
-    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v32",
+    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v33",
     chart_title: "Taux de l'entreprise par montant",
     chart_sub: "Courbe des tranches — taux du jour · max ¥5 000 par commande",
     chart_note: "Cette courbe montre uniquement les tranches de l'entreprise — aucun historique des prix, aucune prévision.",
@@ -2764,6 +2771,11 @@ var REG_STRINGS = {
     });
     var toast = $("acctToast");
     if (toast) toast.classList.add("hidden");
+    /* v33 (M2): the QR-photo instruction is a persistent notice, not
+       a one-shot line — keep it visible across a language switch,
+       re-worded in the new language. */
+    var qn2 = $("topupQrSendNote");
+    if (qn2 && !qn2.classList.contains("hidden")) qn2.textContent = t("qr_send_photo_now");
   }
   function setLang(l) {
     lang = l;
@@ -3404,7 +3416,13 @@ var REG_STRINGS = {
     var c = computeTopup();
     var recv = $("receiveAmount");
     var rateTxt = $("convRateText");
-    if (rateTxt) rateTxt.textContent = "1 CNY = " + fmt(c.rate) + " " + dzdLabel(); /* POLISH: rate unit follows the UI language (was hardcoded "DZD" in AR too) */
+    /* v33 (L3): in USD direction the CNY comes from the provisional
+       USD leg (1 USD = 6.67 CNY, admin to confirm) — show that leg
+       with its provisional marker instead of the firm DZD tier rate.
+       The tier rate still shows on the price card. */
+    if (rateTxt) rateTxt.textContent = dir === "USD"
+      ? L("1 USD ≈ " + fmt(USD_CNY_RATE) + " CNY (مرجعي)", "1 USD ≈ " + fmt(USD_CNY_RATE) + " CNY (reference)", "1 USD ≈ " + fmt(USD_CNY_RATE) + " CNY (référence)")
+      : "1 CNY = " + fmt(c.rate) + " " + dzdLabel(); /* POLISH: rate unit follows the UI language (was hardcoded "DZD" in AR too) */
     if (recv) {
       /* v30: the big amount is the NUMBER only — the <small> unit
          next to it carries the currency. v29 (and earlier) wrote the
@@ -3464,6 +3482,17 @@ var REG_STRINGS = {
       var el0 = $("topupCny");
       if (el0) el0.value = Math.round(c0.dzd);
       setDir("PAY");
+    }
+    /* v33 (M1): the mirror case — switching to USD while typing in
+       DZD is equally contradictory (the typed amount is dinars).
+       Convert the deal to USD typing first, same as the DZD guard
+       above; without this the seg said USD while the tiles still
+       read DZD and the order went out as USD on a DZD-typed amount. */
+    if (cur === "USD" && dir === "PAY") {
+      var c1 = computeTopup();
+      var el1 = $("topupCny");
+      if (el1) el1.value = Math.round(c1.usd * 100) / 100;
+      setDir("USD");
     }
     payCurrency = cur;
     document.querySelectorAll("#payCurrencySeg .pay-cur").forEach(function (b) {
@@ -3743,13 +3772,16 @@ var REG_STRINGS = {
     if (c.cny > MAX_ORDER_CNY) { if (err) err.textContent = t("topup_error_max"); return; }
     /* v32 (M5): new users are capped at ¥2,000/order until 3 completed
        trades (bot rule). Count from the snapshot when present, else
-       this device's completed orders; no data at all = treat as new. */
-    var completedTopups = (function () {
-      var so = snapshotOrders();
-      if (so) return so.filter(function (o) { return o.status === "completed"; }).length;
-      return completedCount();
-    })();
-    if (completedTopups < 3 && c.cny > NEW_USER_MAX_CNY) { if (err) err.textContent = t("topup_error_new_user_max"); return; }
+       this device's completed orders.
+       v33 (M3): the app-side cap only applies when there IS data
+       (snapshot or device orders). With no data at all the user may
+       be a returning trader on a fresh device — the bot enforces the
+       cap server-side anyway, so skip the pre-check instead of
+       false-blocking at ¥2,000. */
+    var so = snapshotOrders();
+    var hasTopupData = !!so || getOrders().length > 0;
+    var completedTopups = so ? so.filter(function (o) { return o.status === "completed"; }).length : completedCount();
+    if (hasTopupData && completedTopups < 3 && c.cny > NEW_USER_MAX_CNY) { if (err) err.textContent = t("topup_error_new_user_max"); return; }
     if (c.dzd > DAILY_LIMIT_DZD) { if (err) err.textContent = t("topup_error_daily"); return; }
     if (!railRecipientComplete()) { if (err) err.textContent = t("topup_error_rail"); return; }
     lastTopup = {
@@ -3810,9 +3842,26 @@ var REG_STRINGS = {
     renderReceipt(order);
     renderOrders();
     /* v32 (L1): the scanned QR link belongs to this order only. */
+    /* v33 (M2): an uploaded QR photo cannot travel in sendData — the
+       bot asks for it in the chat (wa_qr_ask), but when the app stays
+       open after submit the user saw nothing and the preview vanished.
+       Keep the preview visible and say so loudly, with a button into
+       the bot chat. (A native scan needs none of this: qr_text
+       already travelled with the order.) */
+    var qrWasPhoto = typeof lastQr[rail] === "string" && lastQr[rail].indexOf("data:") === 0;
     lastQrText[rail] = null; lastQr[rail] = null;
     var qpv = $(rail === "wechat" ? "wechatQrPreview" : "alipayQrPreview");
-    if (qpv) qpv.classList.add("hidden");
+    if (qpv && !qrWasPhoto) qpv.classList.add("hidden");
+    if (qrWasPhoto) {
+      var qn = $("topupQrSendNote");
+      if (qn) {
+        qn.classList.remove("hidden");
+        qn.textContent = t("qr_send_photo_now");
+        try { qn.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+      }
+      var qb = $("topupQrOpenBotBtn");
+      if (qb) qb.classList.remove("hidden");
+    }
     if (err) err.textContent = t("topup_sent_note");
   }
   function renderTopupStages(order) {
@@ -3878,6 +3927,10 @@ var REG_STRINGS = {
     if (calc) calc.addEventListener("click", previewTopup);
     var start = $("startTopupBtn");
     if (start) start.addEventListener("click", submitTopup);
+    /* v33 (M2): the QR-photo notice button opens the bot chat (in-app
+       link inside Telegram, new tab outside). */
+    var qob = $("topupQrOpenBotBtn");
+    if (qob) qob.addEventListener("click", function () { openBotChat($("topupQrSendNote")); });
     var share = $("shareReceiptBtn");
     if (share) share.addEventListener("click", function () {
       var orders = getOrders();
@@ -3904,8 +3957,17 @@ var REG_STRINGS = {
     var dc = $("dailyCard");
     if (dc) {
       var d = new Date();
-      dc.textContent = "¥1 = 40.50 " + dzdLabel() + " (" + t("ticker_company") + ") | " + d.toLocaleDateString(lang === "ar" ? "ar-EG" : (lang === "fr" ? "fr-FR" : "en-GB"), { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      dc.textContent = "¥1 = " + fmt(TIER_MID) + " " + dzdLabel() + " (" + t("ticker_company") + ") | " + d.toLocaleDateString(lang === "ar" ? "ar-EG" : (lang === "fr" ? "fr-FR" : "en-GB"), { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     }
+    /* v33 (L1): the hero number and line render from TIER_MID too —
+       one source of truth for the ¥1,000–¥4,999 tier price. (The
+       static HTML and the v13_hero_company strings stay as the
+       pre-JS fallback; refreshApp runs after applyLang's i18n loop,
+       so this override sticks on every language switch.) */
+    var hv = document.querySelector(".hero-value");
+    if (hv && hv.firstChild && hv.firstChild.nodeType === 3) hv.firstChild.textContent = fmt(TIER_MID) + " ";
+    var hl = document.querySelector('[data-i18n="v13_hero_company"]');
+    if (hl) hl.textContent = L("سعر الشركة: " + fmt(TIER_MID) + " " + dzdLabel() + " / ¥1", "Company price: " + fmt(TIER_MID) + " DZD / ¥1", "Prix de l'entreprise : " + fmt(TIER_MID) + " DZD / ¥1");
     renderWallet();
     updateConverter();
   }
@@ -5223,7 +5285,7 @@ var REG_STRINGS = {
   }
   function renderWhatsNew() {
     var rateEl = $("whatsNewRate");
-    if (rateEl) rateEl.textContent = "¥1 = 40.50 " + dzdLabel() + " · " + t("v13_whatsnew_rate_label");
+    if (rateEl) rateEl.textContent = "¥1 = " + fmt(TIER_MID) + " " + dzdLabel() + " · " + t("v13_whatsnew_rate_label");
     var proofEl = $("whatsNewProof");
     if (proofEl) {
       var completed = (snapshotOrders() || []).filter(function (o) { return o.status === "completed"; });
@@ -5268,7 +5330,7 @@ var REG_STRINGS = {
     set("counterOrders", String(completed.length));
     set("counterVolume", "¥" + fmt(volume, 0));
     set("counterMembers", "—");
-    set("counterBest", "40.50");
+    set("counterBest", fmt(TIER_MID));
   }
   function renderAccountHubs() {
     var bal = snapBalances();

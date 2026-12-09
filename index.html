@@ -712,6 +712,11 @@
     <div id="topupTrack" class="hidden">
       <h3 class="section-title" style="display:flex;align-items:center;gap:7px"><svg class="ic" style="color:var(--yellow)"><use href="#i-box"/></svg><span data-i18n="track_title">تتبّع الطلب</span></h3>
       <p id="topupOrderId" class="num" style="font-size:13px"></p>
+      <!-- v33 (M2): shown only when the order carried an uploaded QR
+           photo — the photo cannot travel in sendData, so the user
+           must send it in the bot chat. -->
+      <p id="topupQrSendNote" class="hint hidden" style="color:var(--red);font-weight:700"></p>
+      <button id="topupQrOpenBotBtn" class="ghost hidden" type="button"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="qr_send_open_bot">افتح محادثة البوت وأرسل صورة الرمز</span></button>
       <p id="topupTrackError" class="hint hidden"></p>
       <ol id="topupStages" class="stages"></ol>
       <p class="hint" data-i18n="track_note">يؤكد admin الطلب في محادثة البوت (@YuanSwapbot) بعد التحقق من مخزون اليوان — لا تدفع أي دينار قبل ظهور بيانات الدفع هناك.</p>
@@ -1363,9 +1368,9 @@
   </section>
 
   <footer id="appFooter">
-    <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot">@YuanSwapbot</a> · <span class="foot-version">v32</span></p>
+    <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot">@YuanSwapbot</a> · <span class="foot-version">v33</span></p>
     <p data-i18n="footer_promo">شارك YuanSwap مع أصدقائك — كل إحالة = ¥1 في رصيد يوان محفظتك.</p>
-    <p data-i18n="footer_2">Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v32</p>
+    <p data-i18n="footer_2">Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v33</p>
   </footer>
 </div>
 
