@@ -1,4 +1,4 @@
-/* YuanSwap Mini App — v34 (2026-12-09): pay-method section follows the pay currency (preview card + tracked-order methods/USDT panel).
+/* YuanSwap Mini App — v35 (2026-12-09): honest wording (lock only at view-price, optional verification, USD in top-up subtitle), footer v35 once, USD+referral SEO, apple-touch-icon + 500/600 font preloads, free-¥1 tag gated on real credits, poster escrow/cap/P2P-reference accuracy. (M15 USD tier nudge NOT applied: USD leg is flat 6.67, no tier saving exists.)
    v33 (2026-12-09): pay-currency mirror guard, QR-photo send notice, no-data cap skip, TIER_MID single source, USD-leg provisional marker.
    v32 (2026-12-09): rate labels, deposit label, taker fee, new-user cap, tier nudge, copy/share, QR honesty, phone normalize, TOTP mask.
    Scanned Alipay/WeChat QR links no longer stuff a URL into the
@@ -422,7 +422,7 @@ var STRINGS = {
     ticker_company: "الشركة",
     hero_label: "سعر الشركة اليوم — ¥1 =",
     hero_cur: "دج",
-    hero_sub: "الشركة · سعر مثبّت 30 دقيقة · إلغاء مجاني قبل الدفع",
+    hero_sub: "الشركة · السعر يُثبَّت 30 دقيقة عند عرض السعر · إلغاء مجاني قبل الدفع",
     cta_topup: "اشحن يوان",
     cta_market: "سوق P2P",
     promo_title: "أول طلب مجاني ¥1 — كل إحالة = ¥1",
@@ -509,7 +509,7 @@ var STRINGS = {
     scam_4: "لا توجد «رسوم تحرير» ولا «دفعة ثانية» — أي طلب كهذا احتيال.",
     scam_5: "شككت في شيء؟ تواصل مع admin في البوت.",
     topup_title: "شحن مباشر — ادفع بالدينار أو الدولار، واستلم يوان",
-    topup_sub: "ثلاث خطوات فقط — بلا تعقيد، وبالدينار من BaridiMob أو CCP.",
+    topup_sub: "ثلاث خطوات فقط — بلا تعقيد، بالدينار (BaridiMob/CCP) أو بالدولار (USDT TRC20).",
     step_1: "المبلغ",
     step_2: "قناة الاستلام",
     step_3: "الدفع",
@@ -529,7 +529,7 @@ var STRINGS = {
     conv_receive_on: "على",
     conv_rate: "السعر:",
     conv_fee: "رسوم 0 دج",
-    conv_lock: "السعر مثبّت 30 دقيقة",
+    conv_lock: "السعر يُثبَّت 30 دقيقة عند عرض السعر",
     conv_free_tag: "أول طلب مجاني ¥1",
     quick_dzd: "مبالغ سريعة بالدينار",
     quick_cny: "مبالغ سريعة باليوان",
@@ -657,7 +657,7 @@ var STRINGS = {
     feed_receipts: "سجلّ الإيصالات العام",
     feed_receipts_empty: "أرقام طلبات متسلسلة (YS-0001…) مع الحالة والمبلغ — بلا أسماء. لا طلبات بعد.",
     footer_1: "يديره admin — الجزائر",
-    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v34",
+    footer_2: "Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v35",
     chart_title: "سعر الشركة حسب المبلغ",
     chart_sub: "منحنى الشرائح — سعر اليوم · الحد الأقصى ¥5,000 للطلب",
     chart_note: "هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.",
@@ -701,7 +701,7 @@ var STRINGS = {
     ticker_company: "Company",
     hero_label: "Company rate today — ¥1 =",
     hero_cur: "DZD",
-    hero_sub: "Company · price locked 30 min · free cancel before payment",
+    hero_sub: "Company · rate locks for 30 min when you view the price · free cancel before payment",
     cta_topup: "Top up CNY",
     cta_market: "P2P Market",
     promo_title: "Free ¥1 first order — every referral earns ¥1",
@@ -788,7 +788,7 @@ var STRINGS = {
     scam_4: "There is no «release fee» and no «second payment» — any such request is a scam.",
     scam_5: "Something looks off? Contact the admin in the bot.",
     topup_title: "Direct top-up — pay in DZD or USD, receive CNY",
-    topup_sub: "Just three steps — no hassle, pay in DZD via BaridiMob or CCP.",
+    topup_sub: "Just three steps — no hassle, pay in DZD via BaridiMob/CCP or in USD via USDT (TRC20).",
     step_1: "Amount",
     step_2: "Payout rail",
     step_3: "Payment",
@@ -808,7 +808,7 @@ var STRINGS = {
     conv_receive_on: "on",
     conv_rate: "Rate:",
     conv_fee: "0 DZD fee",
-    conv_lock: "Rate locked 30 min",
+    conv_lock: "Rate locks for 30 min when you view the price",
     conv_free_tag: "Free ¥1 first order",
     quick_dzd: "Quick amounts in DZD",
     quick_cny: "Quick amounts in CNY",
@@ -936,7 +936,7 @@ var STRINGS = {
     feed_receipts: "Public receipt log",
     feed_receipts_empty: "Sequential order numbers (YS-0001…) with status and amount — no names. No orders yet.",
     footer_1: "Run by the admin — Algeria",
-    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v34",
+    footer_2: "Real Mini App · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v35",
     chart_title: "Company rate by amount",
     chart_sub: "Tier curve — today's rate · max ¥5,000 per order",
     chart_note: "This curve shows the company tiers only — no price history, no forecasts.",
@@ -980,7 +980,7 @@ var STRINGS = {
     ticker_company: "Société",
     hero_label: "Taux de l'entreprise aujourd'hui — ¥1 =",
     hero_cur: "DZD",
-    hero_sub: "Société · prix bloqué 30 min · annulation gratuite avant paiement",
+    hero_sub: "Société · taux bloqué 30 min à l'affichage du prix · annulation gratuite avant paiement",
     cta_topup: "Recharger en CNY",
     cta_market: "Marché P2P",
     promo_title: "Première commande gratuite ¥1 — chaque parrainage = ¥1",
@@ -1067,7 +1067,7 @@ var STRINGS = {
     scam_4: "Il n'y a ni « frais de déblocage » ni « second paiement » — toute demande de ce type est une arnaque.",
     scam_5: "Quelque chose vous semble suspect ? Contactez l'admin dans le bot.",
     topup_title: "Recharge directe — payez en DZD ou en USD, recevez des CNY",
-    topup_sub: "Trois étapes seulement — sans complication, payez en DZD via BaridiMob ou CCP.",
+    topup_sub: "Trois étapes seulement — sans complication, payez en DZD via BaridiMob/CCP ou en USD via USDT (TRC20).",
     step_1: "Montant",
     step_2: "Moyen de réception",
     step_3: "Paiement",
@@ -1087,7 +1087,7 @@ var STRINGS = {
     conv_receive_on: "sur",
     conv_rate: "Taux :",
     conv_fee: "0 DZD de frais",
-    conv_lock: "Taux bloqué 30 min",
+    conv_lock: "Taux bloqué 30 min à l'affichage du prix",
     conv_free_tag: "Première commande gratuite ¥1",
     quick_dzd: "Montants rapides en DZD",
     quick_cny: "Montants rapides en CNY",
@@ -1215,7 +1215,7 @@ var STRINGS = {
     feed_receipts: "Registre public des reçus",
     feed_receipts_empty: "Numéros de commande séquentiels (YS-0001…) avec statut et montant — sans noms. Aucune commande pour l'instant.",
     footer_1: "Géré par l'admin — Algérie",
-    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v34",
+    footer_2: "Vraie Mini App · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v35",
     chart_title: "Taux de l'entreprise par montant",
     chart_sub: "Courbe des tranches — taux du jour · max ¥5 000 par commande",
     chart_note: "Cette courbe montre uniquement les tranches de l'entreprise — aucun historique des prix, aucune prévision.",
@@ -2472,7 +2472,7 @@ var REG_STRINGS = {
       v13_hero_company: "سعر الشركة: 40.50 دج / ¥1",
       v13_steps_title: "جديد هنا؟ ابدأ في 5 خطوات",
       v13_step_1: "أنشئ حسابك — تلقائياً عبر تيليغرام",
-      v13_step_2: "وثّق حسابك (المستوى 1)",
+      v13_step_2: "وثّق حسابك (اختياري — يفتح السحب)",
       v13_step_3: "اشحن يوان",
       v13_step_4: "اشترِ أو بِع في سوق P2P",
       v13_step_5: "ادعُ صديقاً، واربح ¥1",
@@ -2556,7 +2556,7 @@ var REG_STRINGS = {
       v13_hero_company: "Company price: 40.50 DZD / ¥1",
       v13_steps_title: "New here? Start in 5 steps",
       v13_step_1: "Create your account — automatic with Telegram",
-      v13_step_2: "Verify your account (Level 1)",
+      v13_step_2: "Verify your account (optional — unlocks withdrawals)",
       v13_step_3: "Top up CNY",
       v13_step_4: "Buy or sell P2P",
       v13_step_5: "Invite a friend, earn ¥1",
@@ -2640,7 +2640,7 @@ var REG_STRINGS = {
       v13_hero_company: "Prix de l'entreprise : 40.50 DZD / ¥1",
       v13_steps_title: "Nouveau ici ? Commencez en 5 étapes",
       v13_step_1: "Créez votre compte — automatique avec Telegram",
-      v13_step_2: "Vérifiez votre compte (Niveau 1)",
+      v13_step_2: "Vérifiez votre compte (facultatif — débloque les retraits)",
       v13_step_3: "Rechargez des yuans",
       v13_step_4: "Achetez ou vendez en P2P",
       v13_step_5: "Invitez un ami, gagnez ¥1",
@@ -3487,8 +3487,15 @@ var REG_STRINGS = {
     }
     var railName = $("receiveRailName");
     if (railName) railName.textContent = payoutRail === "bank" ? t("rail_bank") : RAILS[payoutRail].name;
+    /* v35 (M14): the free-¥1 tag must reflect real credits — hide it
+       when the snapshot says the user has no free CNY left. Unknown
+       balance (no snapshot) keeps the promo visible as before. */
     var freeTag = $("receiveFreeTag");
-    if (freeTag) freeTag.classList.toggle("hidden", !(c.cny > 0 && c.cny <= FREE_ORDER_MAX_CNY));
+    if (freeTag) {
+      var _bal = snapBalances();
+      var _noCredits = _bal && _bal.freeCny != null && _bal.freeCny < 1;
+      freeTag.classList.toggle("hidden", _noCredits || !(c.cny > 0 && c.cny <= FREE_ORDER_MAX_CNY));
+    }
     document.querySelectorAll(".tier").forEach(function (el) {
       el.classList.toggle("active", parseFloat(el.getAttribute("data-tier")) === c.rate);
     });
