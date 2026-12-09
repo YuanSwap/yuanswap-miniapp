@@ -1,4 +1,10 @@
-/* YuanSwap Mini App — v29 (2026-12-09): converter, third direction.
+/* YuanSwap Mini App — v30 (2026-12-09): converter unit fix.
+   The big receive amount is now the number only — the <small> unit
+   beside it carries the currency. v29 wrote the unit into the amount
+   too, so the live line read "40,500 دج دج", and the Arabic unit
+   inside the mono font rendered as tofu boxes on desktop browsers.
+   Footer v30 everywhere.
+   v29 (2026-12-09): converter, third direction.
    Type in USD (dir USD, 1 USD = 6.67 CNY provisional — the same
    reference the price card already used), a swap button between the
    tiles (the .conv-swap styles existed but the button was missing),
@@ -633,7 +639,7 @@ var STRINGS = {
     feed_receipts: "سجلّ الإيصالات العام",
     feed_receipts_empty: "أرقام طلبات متسلسلة (YS-0001…) مع الحالة والمبلغ — بلا أسماء. لا طلبات بعد.",
     footer_1: "يديره admin — الجزائر",
-    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v29",
+    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v30",
     chart_title: "سعر الشركة حسب المبلغ",
     chart_sub: "منحنى الشرائح — سعر اليوم · الحد الأقصى ¥5,000 للطلب",
     chart_note: "هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.",
@@ -905,7 +911,7 @@ var STRINGS = {
     feed_receipts: "Public receipt log",
     feed_receipts_empty: "Sequential order numbers (YS-0001…) with status and amount — no names. No orders yet.",
     footer_1: "Run by the admin — Algeria",
-    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v29",
+    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v30",
     chart_title: "Company rate by amount",
     chart_sub: "Tier curve — today's rate · max ¥5,000 per order",
     chart_note: "This curve shows the company tiers only — no price history, no forecasts.",
@@ -1177,7 +1183,7 @@ var STRINGS = {
     feed_receipts: "Registre public des reçus",
     feed_receipts_empty: "Numéros de commande séquentiels (YS-0001…) avec statut et montant — sans noms. Aucune commande pour l'instant.",
     footer_1: "Géré par l'admin — Algérie",
-    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v29",
+    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v30",
     chart_title: "Taux de l'entreprise par montant",
     chart_sub: "Courbe des tranches — taux du jour · max ¥5 000 par commande",
     chart_note: "Cette courbe montre uniquement les tranches de l'entreprise — aucun historique des prix, aucune prévision.",
@@ -3352,11 +3358,13 @@ var REG_STRINGS = {
     var rateTxt = $("convRateText");
     if (rateTxt) rateTxt.textContent = "1 CNY = " + fmt(c.rate) + " " + dzdLabel(); /* POLISH: rate unit follows the UI language (was hardcoded "DZD" in AR too) */
     if (recv) {
-      /* v29: the pay amount renders in the chosen pay currency —
-         a USD payer sees $ here, not DZD. In USD/PAY direction the
-         receive side is always ¥. */
-      if (dir === "CNY") recv.textContent = payCurrency === "USD" ? "$" + fmt(c.usd, 2) : fmt(c.dzd, 0) + " " + dzdLabel();
-      else recv.textContent = "¥" + fmt(c.cny, 2);
+      /* v30: the big amount is the NUMBER only — the <small> unit
+         next to it carries the currency. v29 (and earlier) wrote the
+         unit into the amount too, so the live line read "40,500 دج دج",
+         and the Arabic unit inside the mono font rendered as tofu
+         boxes on desktop browsers. */
+      if (dir === "CNY") recv.textContent = payCurrency === "USD" ? fmt(c.usd, 2) : fmt(c.dzd, 0);
+      else recv.textContent = fmt(c.cny, 2);
     }
     var prev = $("payPreviewLine");
     if (prev) {
