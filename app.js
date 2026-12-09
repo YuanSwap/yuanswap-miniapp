@@ -1,4 +1,13 @@
-/* YuanSwap Mini App — v28 (2026-12-08): SEO head, third pass.
+/* YuanSwap Mini App — v29 (2026-12-09): converter, third direction.
+   Type in USD (dir USD, 1 USD = 6.67 CNY provisional — the same
+   reference the price card already used), a swap button between the
+   tiles (the .conv-swap styles existed but the button was missing),
+   the pay amount now renders in the chosen pay currency (USD payers
+   see $ instead of DZD), pinch-zoom re-enabled (viewport
+   maximum-scale 5.0), meta description shortened to ~155 chars, and
+   the converter default is ¥1,000 so the static fallback rate (40.50)
+   matches its tier. Footer v29 everywhere.
+   v28 (2026-12-08): SEO head, third pass.
    JSON-LD sameAs drops the dead YouTube URL (@YuanSwap was terminated
    2026-12-08 — the link 404s; re-add it the moment a live channel
    exists, appeal or new), og:image gains its image/png type and the
@@ -510,6 +519,7 @@ var STRINGS = {
     dir_cny: "أكتب باليوان CNY",
     dir_pay: "أكتب بالدينار DZD",
     dir_pay_usd: "أكتب بالدولار USD",
+    conv_swap: "بدّل اتجاه التحويل",
     rail_label: "قناة الاستلام — أين يصلك اليوان؟",
     rail_alipay: "Alipay",
     rail_wechat: "WeChat Pay",
@@ -623,7 +633,7 @@ var STRINGS = {
     feed_receipts: "سجلّ الإيصالات العام",
     feed_receipts_empty: "أرقام طلبات متسلسلة (YS-0001…) مع الحالة والمبلغ — بلا أسماء. لا طلبات بعد.",
     footer_1: "يديره admin — الجزائر",
-    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v28",
+    footer_2: "Mini App حقيقية — النسخة الجديدة · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v29",
     chart_title: "سعر الشركة حسب المبلغ",
     chart_sub: "منحنى الشرائح — سعر اليوم · الحد الأقصى ¥5,000 للطلب",
     chart_note: "هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.",
@@ -781,6 +791,7 @@ var STRINGS = {
     dir_cny: "Enter in CNY",
     dir_pay: "Enter in DZD",
     dir_pay_usd: "Enter in USD",
+    conv_swap: "Swap direction",
     rail_label: "Payout rail — where does the CNY go?",
     rail_alipay: "Alipay",
     rail_wechat: "WeChat Pay",
@@ -894,7 +905,7 @@ var STRINGS = {
     feed_receipts: "Public receipt log",
     feed_receipts_empty: "Sequential order numbers (YS-0001…) with status and amount — no names. No orders yet.",
     footer_1: "Run by the admin — Algeria",
-    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v28",
+    footer_2: "Real Mini App — new version · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v29",
     chart_title: "Company rate by amount",
     chart_sub: "Tier curve — today's rate · max ¥5,000 per order",
     chart_note: "This curve shows the company tiers only — no price history, no forecasts.",
@@ -1052,6 +1063,7 @@ var STRINGS = {
     dir_cny: "Saisir en CNY",
     dir_pay: "Saisir en DZD",
     dir_pay_usd: "Saisir en USD",
+    conv_swap: "Inverser le sens",
     rail_label: "Moyen de réception — où arrivent les CNY ?",
     rail_alipay: "Alipay",
     rail_wechat: "WeChat Pay",
@@ -1165,7 +1177,7 @@ var STRINGS = {
     feed_receipts: "Registre public des reçus",
     feed_receipts_empty: "Numéros de commande séquentiels (YS-0001…) avec statut et montant — sans noms. Aucune commande pour l'instant.",
     footer_1: "Géré par l'admin — Algérie",
-    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v28",
+    footer_2: "Vraie Mini App — nouvelle version · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v29",
     chart_title: "Taux de l'entreprise par montant",
     chart_sub: "Courbe des tranches — taux du jour · max ¥5 000 par commande",
     chart_note: "Cette courbe montre uniquement les tranches de l'entreprise — aucun historique des prix, aucune prévision.",
@@ -3236,7 +3248,7 @@ var REG_STRINGS = {
   /* ---------- converter ---------- */
   var payoutRail = "alipay";
   var payCurrency = "DZD";
-  var dir = "CNY"; // CNY = type in CNY, PAY = type in DZD
+  var dir = "CNY"; // CNY = type in CNY, PAY = type in DZD, USD = type in USD (v29)
   var lastTopup = null;
   var lockExpiry = 0;
   var lockTimer = null;
@@ -3266,6 +3278,14 @@ var REG_STRINGS = {
       cny = input;
       rate = tierForCny(cny);
       dzd = cny * rate;
+    } else if (dir === "USD") {
+      /* v29: type in USD — USD -> CNY at the provisional reference
+         (USD_CNY_RATE, admin to confirm), tier from the derived CNY,
+         DZD shown as the secondary equivalent. usd below then equals
+         the typed amount exactly (cny / USD_CNY_RATE). */
+      cny = input * USD_CNY_RATE;
+      rate = tierForCny(cny);
+      dzd = cny * rate;
     } else {
       dzd = input;
       var est = dzd / TIER_MID;
@@ -3293,9 +3313,23 @@ var REG_STRINGS = {
          The receive chip had the same class of bug: a ¥ dot next to a
          DZD code. Both chips are rebuilt from their wrapper id. */
       if (payChip) payChip.innerHTML = '<span class="cur-dot cny">¥</span><span id="payCurName">CNY</span>';
-      if (recvWrapChip) recvWrapChip.innerHTML = '<span class="cur-dot dzd">' + dzdLabel() + '</span>';
-      if (recvCur) recvCur.textContent = dzdLabel();
+      /* v29: the receive (pay) chip follows the chosen pay currency —
+         a USD payer sees $ USD here, a DZD payer the DZD dot. */
+      if (recvWrapChip) recvWrapChip.innerHTML = payCurrency === "USD"
+        ? '<span class="cur-dot usd">$</span><span id="receiveCurChip">USD</span>'
+        : '<span class="cur-dot dzd">' + dzdLabel() + '</span>';
+      if (recvCur) recvCur.textContent = payCurrency === "USD" ? "$" : dzdLabel();
       if (recvWrap) recvWrap.classList.add("hidden");
+      $("receiveAmountRow").classList.remove("hidden");
+    } else if (dir === "USD") {
+      /* v29: type in USD — the input moves to the receive tile like
+         PAY, the pay chip is $ USD and the receive chip is ¥ CNY. */
+      if (recvWrap && inp.parentNode !== recvWrap) { recvWrap.classList.remove("hidden"); recvWrap.appendChild(inp); }
+      if (fromLbl) fromLbl.textContent = t("conv_from");
+      if (toLbl) toLbl.textContent = t("conv_to");
+      if (payChip) payChip.innerHTML = '<span class="cur-dot usd">$</span><span id="payCurName">USD</span>';
+      if (recvWrapChip) recvWrapChip.innerHTML = '<span class="cur-dot cny">¥</span><span id="receiveCurChip">CNY</span>';
+      if (recvCur) recvCur.textContent = "¥";
       $("receiveAmountRow").classList.remove("hidden");
     } else {
       if (recvWrap && inp.parentNode !== recvWrap) { recvWrap.classList.remove("hidden"); recvWrap.appendChild(inp); }
@@ -3306,6 +3340,10 @@ var REG_STRINGS = {
       if (recvCur) recvCur.textContent = "¥";
       $("receiveAmountRow").classList.remove("hidden");
     }
+    /* v29: the swap button's aria-label follows the UI language
+       (applyLang re-runs placeInput on every language switch). */
+    var swapBtn = $("convSwapBtn");
+    if (swapBtn) swapBtn.setAttribute("aria-label", t("conv_swap"));
     updateConverter();
   }
   function updateConverter() {
@@ -3314,13 +3352,16 @@ var REG_STRINGS = {
     var rateTxt = $("convRateText");
     if (rateTxt) rateTxt.textContent = "1 CNY = " + fmt(c.rate) + " " + dzdLabel(); /* POLISH: rate unit follows the UI language (was hardcoded "DZD" in AR too) */
     if (recv) {
-      if (dir === "CNY") recv.textContent = fmt(c.dzd, 0) + " " + dzdLabel();
+      /* v29: the pay amount renders in the chosen pay currency —
+         a USD payer sees $ here, not DZD. In USD/PAY direction the
+         receive side is always ¥. */
+      if (dir === "CNY") recv.textContent = payCurrency === "USD" ? "$" + fmt(c.usd, 2) : fmt(c.dzd, 0) + " " + dzdLabel();
       else recv.textContent = "¥" + fmt(c.cny, 2);
     }
     var prev = $("payPreviewLine");
     if (prev) {
       prev.textContent = dir === "CNY"
-        ? L("تدفع ", "You pay ", "Tu paies ") + fmt(c.dzd, 0) + " " + dzdLabel()
+        ? L("تدفع ", "You pay ", "Tu paies ") + (payCurrency === "USD" ? "$" + fmt(c.usd, 2) : fmt(c.dzd, 0) + " " + dzdLabel())
         : L("تستلم ", "You receive ", "Tu reçois ") + "¥" + fmt(c.cny, 2);
     }
     var railName = $("receiveRailName");
@@ -3333,12 +3374,25 @@ var REG_STRINGS = {
   }
   function setDir(d) {
     dir = d;
-    var b1 = $("dirCnyBtn"), b2 = $("dirPayBtn");
+    var b1 = $("dirCnyBtn"), b2 = $("dirPayBtn"), b3 = $("dirUsdBtn");
     if (b1) b1.classList.toggle("active", d === "CNY");
     if (b2) b2.classList.toggle("active", d === "PAY");
+    if (b3) b3.classList.toggle("active", d === "USD");
+    /* v29: typing in USD means paying in USD — the order payload
+       takes payCurrency from the seg, so force it here. */
+    if (d === "USD" && payCurrency !== "USD") setPayCurrency("USD");
     placeInput();
   }
   function setPayCurrency(cur) {
+    /* v29: switching back to DZD while typing in USD is contradictory
+       (the typed amount is dollars) — convert the deal to DZD typing
+       first so the amount the user sees stays the same deal. */
+    if (cur === "DZD" && dir === "USD") {
+      var c0 = computeTopup();
+      var el0 = $("topupCny");
+      if (el0) el0.value = Math.round(c0.dzd);
+      setDir("PAY");
+    }
     payCurrency = cur;
     document.querySelectorAll("#payCurrencySeg .pay-cur").forEach(function (b) {
       b.classList.toggle("active", b.getAttribute("data-pay") === cur);
@@ -3376,9 +3430,22 @@ var REG_STRINGS = {
         if (lockTimer) { clearInterval(lockTimer); lockTimer = null; }
       }
     });
-    var b1 = $("dirCnyBtn"), b2 = $("dirPayBtn");
+    var b1 = $("dirCnyBtn"), b2 = $("dirPayBtn"), b3 = $("dirUsdBtn");
     if (b1) b1.addEventListener("click", function () { setDir("CNY"); });
     if (b2) b2.addEventListener("click", function () { setDir("PAY"); });
+    if (b3) b3.addEventListener("click", function () { setDir("USD"); });
+    /* v29: swap button — flip the converter direction, keeping the
+       typed value converted so the same deal stays on screen
+       (CNY→PAY shows the DZD amount, PAY/USD→CNY shows the CNY). */
+    var swap = $("convSwapBtn");
+    if (swap) swap.addEventListener("click", function () {
+      var c = computeTopup();
+      var next = dir === "CNY" ? "PAY" : "CNY";
+      var el = $("topupCny");
+      if (el) el.value = next === "PAY" ? Math.round(c.dzd) : (Math.round(c.cny * 100) / 100);
+      setDir(next);
+      swap.classList.toggle("flip");
+    });
     document.querySelectorAll("#payCurrencySeg .pay-cur").forEach(function (b) {
       b.addEventListener("click", function () { setPayCurrency(b.getAttribute("data-pay")); });
     });
