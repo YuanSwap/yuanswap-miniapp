@@ -193,10 +193,6 @@ button { font-family: var(--font-sans); -webkit-tap-highlight-color: transparent
 button:active { transform: scale(0.98); transition: transform var(--t-fast) var(--ease); }
 .hidden { display: none !important; }
 .hint { font-size: 12px; color: var(--muted); line-height: 1.55; font-weight: 400; }
-.eyebrow {
-  font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--muted); margin: 0 0 6px;
-}
 .section-title { font-size: 16px; font-weight: 600; margin: 0 0 8px; letter-spacing: -0.01em; }
 h2.screen-title { font-size: 20px; font-weight: 700; margin: 4px 0 4px; letter-spacing: -0.02em; }
 .screen-sub { font-size: 13px; color: var(--muted); margin: 0 0 14px; line-height: 1.55; }
@@ -204,12 +200,6 @@ h2.screen-title { font-size: 20px; font-weight: 700; margin: 4px 0 4px; letter-s
 /* ================= Header / brand ================= */
 .brand-row { display: flex; justify-content: space-between; align-items: center; padding: 2px 0 8px; }
 .brand-lockup { display: flex; align-items: center; gap: 10px; }
-.brand-mark {
-  width: 36px; height: 36px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--yellow-2) 0%, var(--yellow) 55%, var(--yellow-deep) 100%);
-  color: #0B0E11; display: flex; align-items: center; justify-content: center;
-  font-family: var(--font-mono); font-weight: 700; font-size: 17px; flex: none;
-}
 .brand-lockup h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
 .brand-lockup .brand-sub { font-size: 11px; color: var(--muted); font-weight: 500; }
 /* v12 logo (logo-09 Orbit+Flag lockup): object-fit:cover crops the lockup's
@@ -251,7 +241,6 @@ h2.screen-title { font-size: 20px; font-weight: 700; margin: 4px 0 4px; letter-s
 .card ul { padding-inline-start: 18px; margin: 6px 0; }
 .card li { margin: 5px 0; }
 .card p { margin: 6px 0; }
-.card-flat { background: transparent; border: none; padding: 0; }
 
 /* Hero — gold gradient balance card (BitMart pattern, YuanSwap yellow) */
 .hero {
@@ -410,7 +399,7 @@ input.num-input { font-family: var(--font-mono); font-variant-numeric: tabular-n
 .seg button.active .ic { color: #0B0E11; }
 .seg .buy-side.active { background: var(--yellow); color: #0B0E11; border-color: var(--yellow); }
 .seg .sell-side.active { background: var(--red); color: #fff; border-color: var(--red); box-shadow: 0 4px 14px rgba(217,45,32,0.30), inset 0 1px 0 rgba(255,255,255,0.25); }
-.seg .buy-side.active .ic, .seg .sell-side.active .ic { color: #fff; }
+.seg .sell-side.active .ic { color: #fff; } /* v38: white icons are for the red sell button only — on the yellow buy button they were ~1.6:1. */
 .filters button { font-size: 12px; padding: 9px 4px; }
 
 /* ================= Convert widget (centrepiece) ================= */
@@ -640,70 +629,32 @@ button.ghost:active { background: var(--surface-3); }
 
 /* ================= Order book / ads ================= */
 .order-book { display: flex; flex-direction: column; gap: 0; margin: 10px 0; border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; background: var(--surface-1); }
-.ad { padding: 14px; border-bottom: 1px solid var(--border-soft); position: relative; overflow: hidden; }
-.ad:last-child { border-bottom: none; }
-.ad::before { /* depth bar (Binance-style) */
+.ad-card { padding: 14px; border-bottom: 1px solid var(--border-soft); position: relative; overflow: hidden; }
+.ad-card:last-child { border-bottom: none; }
+.ad-card::before { /* depth bar (Binance-style) */
   content: ""; position: absolute; inset-inline-end: 0; top: 0; bottom: 0;
   width: var(--depth, 0%); background: var(--yellow-tint); pointer-events: none;
 }
-.ad.company-ad { background: var(--yellow-tint); border-bottom: 1px solid rgba(240,185,11,0.35); border-inline-start: 3px solid var(--yellow); box-shadow: inset 0 1px 0 rgba(255,255,255,0.6); }
-.ad.company-ad::before { background: var(--yellow-tint-strong); }
+.company-ad { background: var(--yellow-tint); border-bottom: 1px solid rgba(240,185,11,0.35); border-inline-start: 3px solid var(--yellow); box-shadow: inset 0 1px 0 rgba(255,255,255,0.6); }
 /* v36: companyAdHtml()/companyUsdtAdHtml() render .company-ad-head /
    .company-badge / .company-price — none had rules, so the pinned
-   company offer looked like a plain card. Mirror .badge.company / .ad-price. */
+   company offer looked like a plain card.
+   v38: .ad.company-ad never matched either (the HTML has no .ad class)
+   — the gold rules now target .company-ad directly. */
 .company-ad-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .company-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; border-radius: 6px; padding: 3px 7px; background: var(--yellow); color: #0B0E11; }
 .company-price { font-family: var(--font-mono); font-size: 19px; font-weight: 700; color: var(--gold-dark); letter-spacing: -0.01em; white-space: nowrap; }
 .company-price small { font-size: 10px; color: var(--muted); font-family: var(--font-sans); font-weight: 500; }
-.ad.unavailable { opacity: 0.7; }
 .ad-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; position: relative; }
-.ad-seller { font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 7px; }
-.ad-seller .avatar {
-  width: 30px; height: 30px; border-radius: 50%; background: var(--surface-3);
-  display: inline-flex; align-items: center; justify-content: center;
-  font-size: 12px; font-weight: 700; color: var(--text); flex: none;
-}
-.ad-seller .avatar.company { background: var(--yellow); color: #0B0E11; }
-.ad-price { font-family: var(--font-mono); font-size: 19px; font-weight: 700; color: var(--gold-dark); letter-spacing: -0.01em; white-space: nowrap; }
-.ad-price small { font-size: 10px; color: var(--muted); font-family: var(--font-sans); font-weight: 500; }
-.ad-badges { display: flex; gap: 4px; flex-wrap: wrap; margin: 8px 0 4px; position: relative; }
-.badge {
-  font-size: 11px; font-weight: 700; border-radius: 6px; padding: 3px 7px;
-  background: var(--surface-3); color: var(--text);
-  display: inline-flex; align-items: center; gap: 4px;
-}
-.badge .ic { width: 12px; height: 12px; }
-.badge.company { background: var(--yellow); color: #0B0E11; }
-.badge.verified { background: var(--yellow-tint); color: var(--gold-dark); }
-.badge.unavailable { background: var(--red-tint); color: var(--red); }
 .ad-meta { font-size: 12px; color: var(--muted); margin: 6px 0; line-height: 1.65; position: relative; }
 .ad-meta .num { color: var(--text-2); font-weight: 600; }
-.ad-actions { display: flex; gap: 8px; margin-top: 10px; position: relative; }
-.ad-actions button {
-  flex: 1; padding: 11px; border: none; border-radius: var(--r-md); font-weight: 700; font-size: 14px; cursor: pointer;
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-}
-.btn-accept-buy { background: var(--yellow); color: #0B0E11; }
-.btn-accept-buy:active { background: var(--yellow-pressed); }
-.btn-accept-sell { background: var(--red); color: #fff; }
 /* v36: adCard() renders .accept-row / .accept-amount / .accept-btn —
    unstyled, the amount input + button stacked as two full-width blocks. */
 .accept-row { display: flex; gap: 8px; margin-top: 10px; position: relative; }
 .accept-row .accept-amount { flex: 1; min-width: 0; }
 .accept-row .accept-btn { flex: 0 0 auto; width: auto; }
 .accept-result { margin-top: 6px; }
-.btn-accept-sell:active { background: var(--red-pressed); }
 
-/* Skeleton (order book loading shimmer) */
-@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-.skeleton-row { padding: 14px; border-bottom: 1px solid var(--border-soft); }
-.skeleton-line {
-  height: 13px; border-radius: 6px; margin: 7px 0;
-  background: linear-gradient(90deg, var(--surface-3) 25%, var(--surface-3-hover) 50%, var(--surface-3) 75%);
-  background-size: 200% 100%; animation: shimmer 1.4s linear infinite;
-}
-.skeleton-line.short { width: 55%; }
-.skeleton-line.mid { width: 80%; }
 
 /* ================= Orders list ================= */
 .orders { list-style: none; padding: 0; }
@@ -739,9 +690,6 @@ button.ghost:active { background: var(--surface-3); }
 .btn-step { background: var(--yellow); color: #0B0E11; }
 .btn-step:active { background: var(--yellow-pressed); }
 
-.feed { list-style: none; padding: 0; }
-.feed li { padding: 9px 0; border-bottom: 1px solid var(--border-soft); font-size: 13px; }
-.feed li:last-child { border-bottom: none; }
 
 .big { font-family: var(--font-mono); font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
 .daily-card {
@@ -772,15 +720,6 @@ footer .foot-link { color: var(--gold-dark); font-weight: 600; text-decoration: 
 #bottomNav button.active { color: var(--gold-dark); }
 #bottomNav button.active span { font-weight: 700; }
 #bottomNav button.active .ic { color: var(--gold-dark); }
-#bottomNav button.nav-cta { color: var(--gold-dark); flex: 0 0 64px; }
-#bottomNav button.nav-cta .cta-disc {
-  width: 52px; height: 52px; margin-top: -26px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--yellow-2), var(--yellow) 55%, var(--yellow-deep));
-  color: #0B0E11; display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 8px 22px rgba(240,185,11,0.50), 0 2px 6px rgba(16,24,40,0.18), inset 0 1px 0 rgba(255,255,255,0.6); border: 3px solid var(--bg);
-}
-#bottomNav button.nav-cta .cta-disc .ic { width: 24px; height: 24px; }
-#bottomNav button.nav-cta span { font-weight: 700; color: var(--gold-dark); }
 
 /* ================= More sheet (bottom sheet) ================= */
 .sheet-scrim {
@@ -921,16 +860,6 @@ footer .foot-link { color: var(--gold-dark); font-weight: 600; text-decoration: 
 /* ---- More sheet: swipe-down dismiss (JS drives transform while dragging) ---- */
 #moreSheet.dragging { transition: none; }
 
-/* ---- CTA disc pulse ring (transform + opacity only) ---- */
-#bottomNav button.nav-cta .cta-disc { position: relative; }
-#bottomNav button.nav-cta .cta-disc::after {
-  content: ""; position: absolute; inset: -3px; border-radius: 50%;
-  border: 2px solid var(--yellow); animation: ctaRing 2.6s ease-out infinite; pointer-events: none;
-}
-@keyframes ctaRing {
-  0% { transform: scale(0.85); opacity: 0.7; }
-  70%, 100% { transform: scale(1.25); opacity: 0; }
-}
 
 /* ---- Order-stage current dot pulse + success checkmark draw ---- */
 .stages li.current::before { animation: stagePulse 1.6s ease-out infinite; }
@@ -958,8 +887,7 @@ footer .foot-link { color: var(--gold-dark); font-weight: 600; text-decoration: 
 
 /* ---- Low-end degrade: kill 3D/sheen, keep the app fast ---- */
 body.low-end .coin, body.low-end .hero::before,
-body.low-end .live-dot, body.low-end #bottomNav button.nav-cta .cta-disc::after,
-body.low-end .stages li.current::before { animation: none !important; }
+body.low-end .live-dot, body.low-end .stages li.current::before { animation: none !important; }
 body.low-end .hero { transform: none !important; }
 body.low-end #bottomNav { backdrop-filter: none; }
 body.low-end .hero { transition: none !important; }
@@ -1114,7 +1042,6 @@ body.hero-off .hero::before, body.hero-off .coin, body.hero-off .live-dot { anim
 }
 #bottomNav button.active .ic { animation: navPop 180ms var(--ease); }
 @keyframes navPop { 0% { transform: scale(0.85); } 55% { transform: scale(1.14); } 100% { transform: scale(1); } }
-#bottomNav button.nav-cta { flex: 0 0 58px; } /* 6 tabs: CTA disc slightly narrower */
 
 /* ---- v5 directional tab transitions (JS adds .enter-fwd / .enter-back) ---- */
 .tab.enter-fwd { animation: tabInFwd 180ms var(--ease); }
@@ -1178,8 +1105,6 @@ body.hero-off .hero-glow { animation-play-state: paused; }
 }
 
 /* v8: how-it-works steps, QR placeholder, USDT dot */
-.how-steps{margin:0 0 12px;padding-inline-start:18px;}
-.how-steps li{margin:4px 0;}
 .qr-placeholder{border:1px dashed var(--border);border-radius:var(--r-lg);padding:18px;text-align:center;color:var(--muted);background:var(--surface-2);}
 .cur-dot.usdt{background:#E9E6DC;color:#3A4149;}
 

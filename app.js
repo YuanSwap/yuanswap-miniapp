@@ -120,6 +120,12 @@
   /* P2P USDT ad price band (DZD per USDT) — mirror config.USDT_AD_PRICE_MIN_DZD / MAX_DZD. */
   var USDT_AD_PRICE_MIN = 100;
   var USDT_AD_PRICE_MAX = 1000;
+  /* v38: CNY ad price band derived from the tiers instead of a magic
+     literal — floor(TIER_BIG)-10 .. ceil(TIER_SMALL)+9 = 30-50 today,
+     so it moves with the tiers; it still mirrors
+     calculator.validate_ad (30-50 DZD per CNY). */
+  var CNY_AD_PRICE_MIN = Math.floor(TIER_BIG) - 10;
+  var CNY_AD_PRICE_MAX = Math.ceil(TIER_SMALL) + 9;
   var COMPANY_STOCK_CNY = null; // unset until the admin confirms real stock — never invent
   var STORE_KEY = "yuanswap_real_v1";
   var REG_TERMS_VERSION = "v5.1"; // Terms version agreed by the Telegram-link tap
@@ -470,7 +476,7 @@ var STRINGS = {
     wallet_req_services_note: "طلبات فتح حساب Alipay وبطاقة فيزا تظهر هنا بحالتها الحقيقية.",
     svc_alipay: "فتح حساب Alipay",
     svc_visa: "فتح بطاقة فيزا",
-    counters_title: "السوق الآن",
+    counters_title: "حسابك بالأرقام",
     counter_orders: "طلبات مكتملة",
     counter_volume: "يوان منقول",
     escrow_title: "الضمان — يُقال نصاً",
@@ -625,13 +631,9 @@ var STRINGS = {
     agents_apply_text: "وكلاء التسويق (أفراد وشركات) يجلبون المستخدمين مقابل عمولة. admin يوافق على كل وكيل فردياً.",
     agents_apply_btn: "قدّم طلب وكيل",
     agents_rules: "قواعد الوكيل: ممنوع الوعود الكاذبة («اربح»، «مضمون 100%»)، ممنوع الرسائل الجماعية العشوائية، ممنوع انتحال صفة الشركة. مخالفة واحدة مثبتة = إيقاف العمولة + إلغاء الوكالة.",
-    feed_title: "الخلاصة — الطلبات العامة",
+    feed_title: "بطاقة السعر اليومية",
     feed_card: "بطاقة السعر اليومية — قابلة للمشاركة",
     feed_share: "شارك بطاقة اليوم",
-    feed_list: "خلاصة الطلبات العامة",
-    feed_empty: "لا طلبات عامة بعد — تُنشر هنا الطلبات بموافقة صريحة من أصحابها فقط (الاسم الأول + أول حرف فقط). كن الأول.",
-    feed_receipts: "سجلّ الإيصالات العام",
-    feed_receipts_empty: "أرقام طلبات متسلسلة (YS-0001…) مع الحالة والمبلغ — بلا أسماء. لا طلبات بعد.",
     footer_1: "يديره admin — الجزائر",
     footer_2: "Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v37",
     chart_title: "سعر الشركة حسب المبلغ",
@@ -725,7 +727,7 @@ var STRINGS = {
     wallet_req_services_note: "Alipay account and Visa card requests show here with their real status.",
     svc_alipay: "Alipay account opening",
     svc_visa: "Visa card opening",
-    counters_title: "Market now",
+    counters_title: "Your account in numbers",
     counter_orders: "Completed orders",
     counter_volume: "CNY moved",
     escrow_title: "Escrow — stated in full",
@@ -880,13 +882,9 @@ var STRINGS = {
     agents_apply_text: "Marketing agents (people & companies) bring users for commission. The admin approves each agent individually.",
     agents_apply_btn: "Apply as an agent",
     agents_rules: "Agent rules: no false promises («earn», «100% guaranteed»), no random mass messages, no impersonating the company. One proven violation = commission stopped + agency cancelled.",
-    feed_title: "Feed — public orders",
+    feed_title: "Daily price card",
     feed_card: "Daily price card — shareable",
     feed_share: "Share today's card",
-    feed_list: "Public orders feed",
-    feed_empty: "No public orders yet — orders appear here only with their owner's explicit consent (first name + first initial only). Be the first.",
-    feed_receipts: "Public receipt log",
-    feed_receipts_empty: "Sequential order numbers (YS-0001…) with status and amount — no names. No orders yet.",
     footer_1: "Run by the admin — Algeria",
     footer_2: "Real Mini App · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v37",
     chart_title: "Company rate by amount",
@@ -980,7 +978,7 @@ var STRINGS = {
     wallet_req_services_note: "Les demandes d'ouverture de compte Alipay et de carte Visa s'affichent ici avec leur vrai statut.",
     svc_alipay: "Ouverture de compte Alipay",
     svc_visa: "Ouverture de carte Visa",
-    counters_title: "Le marché en ce moment",
+    counters_title: "Votre compte en chiffres",
     counter_orders: "Commandes terminées",
     counter_volume: "CNY transférés",
     escrow_title: "Séquestre — dit en entier",
@@ -1135,13 +1133,9 @@ var STRINGS = {
     agents_apply_text: "Les agents marketing (personnes et entreprises) amènent des utilisateurs contre commission. L'admin approuve chaque agent individuellement.",
     agents_apply_btn: "Postuler comme agent",
     agents_rules: "Règles des agents : pas de fausses promesses (« gagnez », « 100 % garanti »), pas de messages de masse aléatoires, pas d'usurpation de la société. Une violation prouvée = commission arrêtée + agence annulée.",
-    feed_title: "Fil — commandes publiques",
+    feed_title: "Carte du prix du jour",
     feed_card: "Carte de prix du jour — partageable",
     feed_share: "Partager la carte du jour",
-    feed_list: "Fil des commandes publiques",
-    feed_empty: "Aucune commande publique pour l'instant — les commandes n'apparaissent ici qu'avec le consentement explicite de leur propriétaire (prénom + première initiale uniquement). Soyez le premier.",
-    feed_receipts: "Registre public des reçus",
-    feed_receipts_empty: "Numéros de commande séquentiels (YS-0001…) avec statut et montant — sans noms. Aucune commande pour l'instant.",
     footer_1: "Géré par l'admin — Algérie",
     footer_2: "Vraie Mini App · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v37",
     chart_title: "Taux de l'entreprise par montant",
@@ -2336,9 +2330,9 @@ var REG_STRINGS = {
       v13_whatsnew_proof_empty: "لا طلبات مكتملة بعد — كن الأول.",
       v13_whatsnew_news_label: "أفضل عرض في السوق",
       v13_whatsnew_news_empty: "لا إعلانات جديدة — الإعلانات تظهر في القناة.",
-      v13_numbers_source: "الأرقام من لقطة حسابك — الإجماليات العامة للسوق في البوت.",
+      v13_numbers_source: "طلباتك المكتملة واليوان المنقول — من لقطة حسابك؛ وسعر الشركة اليوم.",
       v13_num_members: "أعضاء",
-      v13_num_best: "أفضل سعر اليوم",
+      v13_num_best: "سعر الشركة اليوم",
       v13_rails_title: "اشحن — اختر قناتك",
       v13_rails_sub: "كل قناة تفتح شاشة الشحن الخاصة بها.",
       v13_links_title: "تجدنا في كل مكان",
@@ -2420,9 +2414,9 @@ var REG_STRINGS = {
       v13_whatsnew_proof_empty: "No completed orders yet — be the first.",
       v13_whatsnew_news_label: "Best market offer",
       v13_whatsnew_news_empty: "No new announcements — announcements appear in the channel.",
-      v13_numbers_source: "Counts from your account snapshot — market-wide totals live in the bot.",
+      v13_numbers_source: "Your completed orders and CNY moved — from your account snapshot; plus today's company rate.",
       v13_num_members: "Members",
-      v13_num_best: "Best rate today",
+      v13_num_best: "Company rate today",
       v13_rails_title: "Top up — choose your rail",
       v13_rails_sub: "Each rail opens the top-up flow for that rail.",
       v13_links_title: "Find us everywhere",
@@ -2504,9 +2498,9 @@ var REG_STRINGS = {
       v13_whatsnew_proof_empty: "Aucune commande terminée — soyez le premier.",
       v13_whatsnew_news_label: "Meilleure offre du marché",
       v13_whatsnew_news_empty: "Aucune annonce — les annonces paraissent sur la chaîne.",
-      v13_numbers_source: "Chiffres tirés de l'instantané de votre compte — les totaux du marché sont dans le bot.",
+      v13_numbers_source: "Vos commandes terminées et les CNY transférés — tirés de l'instantané de votre compte ; plus le taux de la société aujourd'hui.",
       v13_num_members: "Membres",
-      v13_num_best: "Meilleur taux du jour",
+      v13_num_best: "Taux de la société",
       v13_rails_title: "Recharger — choisissez votre canal",
       v13_rails_sub: "Chaque canal ouvre l'écran de recharge correspondant.",
       v13_links_title: "Retrouvez-nous partout",
@@ -3575,15 +3569,27 @@ var REG_STRINGS = {
          a Wi-Fi code or any unrelated URL used to count as the account
          ID and create an order the admin cannot pay. Plain ID/phone,
          and Alipay/WeChat links (qr.alipay.com, wxp://, weixin://) pass. */
+      /* v38: URLs must be on an Alipay/WeChat host — a query string
+         mentioning "wechat" no longer passes (evil.example/?wechat=x).
+         Plain IDs/phones are validated after stripping spaces,
+         dashes and parens, so "0550 12 34 56" counts as a phone. */
+      var cleaned = text.replace(/[\s\-()]/g, "");
+      var isUrl = /^https?:\/\//i.test(text);
+      var host = "";
+      var hm = text.match(/^https?:\/\/([^\/:?#]+)/i);
+      if (hm) host = hm[1].toLowerCase();
       var qrOk = /^(wxp|weixin):\/\//i.test(text) ||
-        (/^https?:\/\//i.test(text) ? /(alipay|wechat|weixin)/i.test(text) : /^[A-Za-z0-9_.+\-@]{4,64}$/.test(text));
+        (isUrl ? (host === "qr.alipay.com" || /\.alipay\.(com|cn)$/.test(host) ||
+          /\.weixin\.qq\.com$/.test(host) || host === "weixin.qq.com" ||
+          /\.wechat\.com$/.test(host))
+        : /^[A-Za-z0-9_.+\-@]{4,64}$/.test(cleaned));
       if (!qrOk) {
         var n0 = $(noteId);
         if (n0) n0.textContent = t("qr_invalid");
         return;
       }
-      lastQrText[slot] = text;
-      lastQr[slot] = "text:" + text;
+      lastQrText[slot] = isUrl ? text : cleaned; /* v38: store the cleaned ID/phone so the bot gets "0550123456", not "0550 12 34 56". */
+      lastQr[slot] = "text:" + lastQrText[slot];
       var n = $(noteId);
       if (/^https?:\/\//i.test(text)) {
         if (n) n.textContent = t("qr_link_saved");
@@ -3591,7 +3597,7 @@ var REG_STRINGS = {
         var idInput = $(slot === "alipay" ? "alipayId" : "wechatId");
         if (idInput) {
           qrFilling = true;
-          idInput.value = text;
+          idInput.value = cleaned;
           idInput.dispatchEvent(new Event("input", { bubbles: true }));
           qrFilling = false;
         }
@@ -4180,6 +4186,7 @@ var REG_STRINGS = {
   /* Create-ad labels follow the P2P pair (CNY vs USDT). Called from
      showTab("create"), applyLang and the pair toggle — the labels are
      data-i18n nodes, so applyLang resets them to the CNY text first. */
+  var lastCreatePair = null; /* v38: pair the create form was last labelled for */
   function renderCreateLabels() {
     var usdt = marketPair === "USDT";
     var set = function (key, usdtKey) {
@@ -4193,6 +4200,15 @@ var REG_STRINGS = {
     set("create_min", "create_min_usdt");
     set("create_max", "create_max_usdt");
     set("create_ref", "create_ref_usdt");
+    /* v38: the price input keeps a valid default per pair — the CNY
+       default (TIER_MID) is rejected in USDT mode (band 100-1,000),
+       so a USDT payer used to hit "invalid price" on first publish.
+       Only reset when the pair changed, so a typed price survives. */
+    if (lastCreatePair !== marketPair) {
+      lastCreatePair = marketPair;
+      var priceInput = $("adPrice");
+      if (priceInput) priceInput.value = usdt ? "270" : fmt(TIER_MID);
+    }
   }
   function publishAd() {
     var res = $("adResult");
@@ -4211,7 +4227,7 @@ var REG_STRINGS = {
       else if (!(min > 0) || min > amount) err = t("ad_error_min");
       else if (!(max > 0) || max > amount || max < min) err = t("ad_error_max_usdt");
     } else {
-      if (!(price >= 30 && price <= 50)) err = t("ad_error_price");
+      if (!(price >= CNY_AD_PRICE_MIN && price <= CNY_AD_PRICE_MAX)) err = t("ad_error_price");
       else if (!(amount > 0)) err = t("ad_error_amount");
       else if (amount > MAX_AD_CNY) err = t("ad_error_amount_max_cny");
       else if (!(min > 0) || min > amount) err = t("ad_error_min");
@@ -5209,7 +5225,7 @@ var REG_STRINGS = {
   }
   function renderWhatsNew() {
     var rateEl = $("whatsNewRate");
-    if (rateEl) rateEl.textContent = "¥1 = " + fmt(TIER_MID) + " " + dzdLabel() + " · " + t("v13_whatsnew_rate_label");
+    if (rateEl) rateEl.textContent = "¥1 = " + fmt(TIER_MID) + " " + dzdLabel(); /* v38: the <b> label next to it already says the rate label — the appended copy duplicated it. */
     var proofEl = $("whatsNewProof");
     if (proofEl) {
       var completed = (snapshotOrders() || []).filter(function (o) { return o.status === "completed"; });
@@ -5249,11 +5265,12 @@ var REG_STRINGS = {
       return sum + ((o.pair === "CNY" && typeof o.amount === "number") ? o.amount : 0);
     }, 0);
     var set = function (id, text) { var el = $(id); if (el) el.textContent = text; };
-    /* Members have no snapshot field — the cell honestly shows "—"
-       (never an invented count) until the bot sends a member total. */
+    /* v38: no snapshot field for members — hide the cell instead of
+       a permanent "—" (it comes back when the bot sends a total). */
     set("counterOrders", String(completed.length));
     set("counterVolume", "¥" + fmt(volume, 0));
-    set("counterMembers", "—");
+    var memCell = $("counterMembers");
+    if (memCell && memCell.parentNode) memCell.parentNode.style.display = "none";
     set("counterBest", fmt(TIER_MID));
   }
   function renderAccountHubs() {
