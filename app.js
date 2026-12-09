@@ -1,4 +1,4 @@
-/* YuanSwap Mini App — v37 (2026-12-09): duplicate payPreviewLine id fixed (USD preview card showed BaridiMob/CCP), DZD quick chips force payCurrency DZD, 57 dead i18n keys deleted, rate literals in prose now interpolate from tier constants ({LOW}/{MID}/{BIG}/{USD}), QR scan rejects non-payment codes, nav pill slides on left + dead navPop removed, dead reveal system removed, fee-calc input 16px (iOS zoom), company ad hides the meaningless taker-fee line, daily card keeps its mono rate span. (M15/USD tier nudge still NOT applied: USD leg is flat 6.67, no tier saving exists.)
+/* YuanSwap Mini App — v38 (2026-12-09): v38 fixes — create-ad price defaults per pair (270 USDT / TIER_MID CNY); company gold styling now applies (.company-ad); counters retitled to your own numbers + members cell hidden; What's New label deduped; QR host allowlist + phone spacing; CNY band tier-derived (30-50); dead CSS purge; dead feed cards removed. v37: duplicate payPreviewLine id fixed (USD preview card showed BaridiMob/CCP), DZD quick chips force payCurrency DZD, 57 dead i18n keys deleted, rate literals in prose now interpolate from tier constants ({LOW}/{MID}/{BIG}/{USD}), QR scan rejects non-payment codes, nav pill slides on left + dead navPop removed, dead reveal system removed, fee-calc input 16px (iOS zoom), company ad hides the meaningless taker-fee line, daily card keeps its mono rate span. (M15/USD tier nudge still NOT applied: USD leg is flat 6.67, no tier saving exists.)
    v33 (2026-12-09): pay-currency mirror guard, QR-photo send notice, no-data cap skip, TIER_MID single source, USD-leg provisional marker.
    v32 (2026-12-09): rate labels, deposit label, taker fee, new-user cap, tier nudge, copy/share, QR honesty, phone normalize, TOTP mask.
    Scanned Alipay/WeChat QR links no longer stuff a URL into the
@@ -635,7 +635,7 @@ var STRINGS = {
     feed_card: "بطاقة السعر اليومية — قابلة للمشاركة",
     feed_share: "شارك بطاقة اليوم",
     footer_1: "يديره admin — الجزائر",
-    footer_2: "Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v37",
+    footer_2: "Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v38",
     chart_title: "سعر الشركة حسب المبلغ",
     chart_sub: "منحنى الشرائح — سعر اليوم · الحد الأقصى ¥5,000 للطلب",
     chart_note: "هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.",
@@ -886,7 +886,7 @@ var STRINGS = {
     feed_card: "Daily price card — shareable",
     feed_share: "Share today's card",
     footer_1: "Run by the admin — Algeria",
-    footer_2: "Real Mini App · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v37",
+    footer_2: "Real Mini App · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v38",
     chart_title: "Company rate by amount",
     chart_sub: "Tier curve — today's rate · max ¥5,000 per order",
     chart_note: "This curve shows the company tiers only — no price history, no forecasts.",
@@ -1137,7 +1137,7 @@ var STRINGS = {
     feed_card: "Carte de prix du jour — partageable",
     feed_share: "Partager la carte du jour",
     footer_1: "Géré par l'admin — Algérie",
-    footer_2: "Vraie Mini App · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v37",
+    footer_2: "Vraie Mini App · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v38",
     chart_title: "Taux de l'entreprise par montant",
     chart_sub: "Courbe des tranches — taux du jour · max ¥5 000 par commande",
     chart_note: "Cette courbe montre uniquement les tranches de l'entreprise — aucun historique des prix, aucune prévision.",
