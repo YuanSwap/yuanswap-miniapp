@@ -63,6 +63,10 @@
      account. No password, code or account data is ever written to
      localStorage. Password and code fields exist in the security
      center — they are sent to the bot via web_app_data and never stored locally.
+     v40 (M2): stored top-up orders carry amount/rail/status ONLY — the
+     payout recipient (Alipay ID / bank account) is never persisted;
+     the bot holds it with the real order. Local orders older than 30
+     days are purged on every add (addOrder).
    - ONE loud-fail handoff (sendToBot / openBotNotice): outside Telegram
      the user gets an inline notice + a real link + window.open — never a
      silent no-op, never a false success line.
@@ -635,7 +639,7 @@ var STRINGS = {
     feed_card: "بطاقة السعر اليومية — قابلة للمشاركة",
     feed_share: "شارك بطاقة اليوم",
     footer_1: "يديره admin — الجزائر",
-    footer_2: "Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v39",
+    footer_2: "Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v40",
     chart_title: "سعر الشركة حسب المبلغ",
     chart_sub: "منحنى الشرائح — سعر اليوم · الحد الأقصى ¥5,000 للطلب",
     chart_note: "هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.",
@@ -886,7 +890,7 @@ var STRINGS = {
     feed_card: "Daily price card — shareable",
     feed_share: "Share today's card",
     footer_1: "Run by the admin — Algeria",
-    footer_2: "Real Mini App · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v39",
+    footer_2: "Real Mini App · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v40",
     chart_title: "Company rate by amount",
     chart_sub: "Tier curve — today's rate · max ¥5,000 per order",
     chart_note: "This curve shows the company tiers only — no price history, no forecasts.",
@@ -1137,7 +1141,7 @@ var STRINGS = {
     feed_card: "Carte de prix du jour — partageable",
     feed_share: "Partager la carte du jour",
     footer_1: "Géré par l'admin — Algérie",
-    footer_2: "Vraie Mini App · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v39",
+    footer_2: "Vraie Mini App · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v40",
     chart_title: "Taux de l'entreprise par montant",
     chart_sub: "Courbe des tranches — taux du jour · max ¥5 000 par commande",
     chart_note: "Cette courbe montre uniquement les tranches de l'entreprise — aucun historique des prix, aucune prévision.",
@@ -1543,6 +1547,8 @@ var REG_STRINGS = {
       price_rail: "قناة الاستلام",
       receipt_title: "إيصال الطلب",
       topup_error_amount: "اكتب مبلغاً أكبر من صفر.",
+      topup_error_changed: "تغيّرت بيانات الطلب بعد تثبيت السعر — اضغط «اعرض السعر» من جديد.",
+      topup_track_live_note: "الحالة المباشرة لطلبك في محادثة البوت — افتح @YuanSwapbot لمتابعة طلبك.",
       topup_error_max: "الحد الأقصى ¥5,000 للطلب الواحد.",
       topup_error_new_user_max: "الطلبات الأولى: الحد الأقصى ¥2,000 حتى تكمل 3 طلبات.",
       topup_error_daily: "الحد اليومي 205,000 دج.",
@@ -1590,6 +1596,8 @@ var REG_STRINGS = {
       price_rail: "Payout rail",
       receipt_title: "Order receipt",
       topup_error_amount: "Enter an amount greater than zero.",
+      topup_error_changed: "The order changed after the price was locked — tap “Show price” again.",
+      topup_track_live_note: "Live status for your order is in the bot chat — open @YuanSwapbot to follow it.",
       topup_error_max: "Maximum ¥5,000 per order.",
       topup_error_new_user_max: "First orders: max ¥2,000 until you complete 3 orders.",
       topup_error_daily: "Daily limit 205,000 DZD.",
@@ -1637,6 +1645,8 @@ var REG_STRINGS = {
       price_rail: "Canal de réception",
       receipt_title: "Reçu de commande",
       topup_error_amount: "Entre un montant supérieur à zéro.",
+      topup_error_changed: "La commande a changé après le verrouillage du prix — touchez « Afficher le prix » à nouveau.",
+      topup_track_live_note: "Le statut en direct de votre commande est dans le chat du bot — ouvrez @YuanSwapbot pour la suivre.",
       topup_error_max: "Maximum ¥5,000 par commande.",
       topup_error_new_user_max: "Premières commandes : max ¥2 000 jusqu'à 3 commandes terminées.",
       topup_error_daily: "Limite quotidienne : 205 000 DZD.",
@@ -2641,7 +2651,21 @@ var REG_STRINGS = {
   function saveStore(s) { try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch (e) {} }
   function getOrders() { return loadStore().orders || []; }
   function getMyAds() { return loadStore().myAds || []; }
-  function addOrder(o) { var s = loadStore(); s.orders = (s.orders || []).concat([o]); saveStore(s); }
+  /* v40 (M2): the stored order NEVER carries the payout recipient
+     (Alipay ID / bank account) — localStorage is UI state, never
+     account data; the bot already holds the recipient with the real
+     order. The in-memory order keeps it for the immediate receipt.
+     Local orders older than 30 days are purged on every add. */
+  var LOCAL_ORDER_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+  function addOrder(o) {
+    var s = loadStore();
+    var now = Date.now();
+    s.orders = (s.orders || []).filter(function (x) { return !(x && x.createdAt && (now - x.createdAt > LOCAL_ORDER_TTL_MS)); });
+    var stored = {};
+    for (var k in o) if (k !== "recipient") stored[k] = o[k];
+    s.orders = s.orders.concat([stored]);
+    saveStore(s);
+  }
   function addMyAd(a) { var s = loadStore(); s.myAds = (s.myAds || []).concat([a]); saveStore(s); }
   function updateOrder(id, patch) {
     var s = loadStore(); s.orders = (s.orders || []).map(function (o) {
@@ -2702,6 +2726,7 @@ var REG_STRINGS = {
     currentTab = name;
     closeMore();
     if (name === "home") { renderJourney(); renderWhatsNew(); renderNumbers(); }
+    if (name === "topup") syncTopupTracker(); /* v40 (M1): re-render the tracker from the real snapshot status. */
     if (name === "market") renderMarket();
     if (name === "create") renderCreateLabels();
     if (name === "order") renderOrders();
@@ -3136,6 +3161,10 @@ var REG_STRINGS = {
          to the chat flow while the app said "sent". */
       var minDep = depositMethod === "usdt" ? DEPOSIT_MIN_USDT : DEPOSIT_MIN_DZD;
       if (amt < minDep) { if (res) res.textContent = t(depositMethod === "usdt" ? "wallet_deposit_error_min_usdt" : "wallet_deposit_error_min_dzd"); return; }
+      /* v40 (L4): the field is named amount_dzd for history, but it
+         carries the amount in the DEPOSIT currency (DZD or USDT) —
+         bot.py reads it by method. Renaming needs a bot-side change
+         too, so the name stays, with this note. */
       var sent = sendToBot({ action: "wallet_add", method: depositMethod, amount_dzd: Math.round(amt * 100) / 100 }, res);
       if (!sent) return;
       haptic("medium");
@@ -3347,7 +3376,10 @@ var REG_STRINGS = {
          unit into the amount too, so the live line read "40,500 دج دج",
          and the Arabic unit inside the mono font rendered as tofu
          boxes on desktop browsers. */
-      if (dir === "CNY") recv.textContent = payCurrency === "USD" ? fmt(c.usd, 2) : fmt(c.dzd, 0);
+      /* v40 (L5): an empty amount showed "0.00" in the big tile —
+         show the static "—" fallback instead. */
+      if (!(c.cny > 0)) recv.textContent = "—";
+      else if (dir === "CNY") recv.textContent = payCurrency === "USD" ? fmt(c.usd, 2) : fmt(c.dzd, 0);
       else recv.textContent = fmt(c.cny, 2);
     }
     var prev = $("convPayHint");
@@ -3490,6 +3522,7 @@ var REG_STRINGS = {
     });
     document.querySelectorAll("#dzdChips .chip").forEach(function (b) {
       b.addEventListener("click", function () {
+        clearTopupPreview(); /* v40 (H1): chip taps change the amount even when the setters below do not run (currency/dir already match) — a stale locked card must fall. */
         /* v37: a dinar chip means a dinar payment — a USD payer tapping
            a DZD chip used to keep payCurrency USD and order in dollars. */
         if (payCurrency !== "DZD") setPayCurrency("DZD");
@@ -3500,6 +3533,7 @@ var REG_STRINGS = {
     });
     document.querySelectorAll("#cnyChips .chip").forEach(function (b) {
       b.addEventListener("click", function () {
+        clearTopupPreview(); /* v40 (H1): same hole as the DZD chips. */
         if (dir !== "CNY") setDir("CNY");
         var el = $("topupCny");
         if (el) { el.value = b.getAttribute("data-cny"); updateConverter(); }
@@ -3507,6 +3541,7 @@ var REG_STRINGS = {
     });
     document.querySelectorAll(".tier").forEach(function (el) {
       el.addEventListener("click", function () {
+        clearTopupPreview(); /* v40 (H1): tier pills change the amount even when already typing in CNY — the locked card must fall. */
         var amt = parseFloat(el.getAttribute("data-amount") || "1000");
         if (dir !== "CNY") setDir("CNY");
         var inp2 = $("topupCny");
@@ -3561,7 +3596,10 @@ var REG_STRINGS = {
     });
     ["alipayId", "alipayName", "wechatId", "wechatName", "bankName", "bankAccount", "bankBankName", "bankSwift", "bankCnaps"].forEach(function (id) {
       var el = $(id);
-      if (el) el.addEventListener("input", updateConverter);
+      /* v40 (H1): a corrected recipient id is a new deal — the old
+         preview would send CNY to the previous id while the form
+         showed the new one. */
+      if (el) el.addEventListener("input", function () { updateConverter(); clearTopupPreview(); });
     });
     /* v32 (L1): a manually typed ID replaces any scanned QR link — a
        stale qr_text must not ride into the next order. */
@@ -3602,6 +3640,7 @@ var REG_STRINGS = {
       var reader = new FileReader();
       reader.onload = function () {
         lastQr[slot] = reader.result;
+        clearTopupPreview(); /* v40 (H1): a new QR photo is a new deal. */
         var pv = $(previewId), im = $(imgId);
         if (pv) pv.classList.remove("hidden");
         if (im) im.src = reader.result;
@@ -3644,6 +3683,7 @@ var REG_STRINGS = {
       }
       lastQrText[slot] = isUrl ? text : cleaned; /* v38: store the cleaned ID/phone so the bot gets "0550123456", not "0550 12 34 56". */
       lastQr[slot] = "text:" + lastQrText[slot];
+      clearTopupPreview(); /* v40 (H1): a scanned QR changes the recipient — the locked card must fall (both the link branch, which fires no input event, and the plain-ID branch). */
       var n = $(noteId);
       if (/^https?:\/\//i.test(text)) {
         if (n) n.textContent = t("qr_link_saved");
@@ -3752,7 +3792,8 @@ var REG_STRINGS = {
     lastTopup = {
       cny: Math.round(c.cny * 100) / 100, dzd: Math.round(c.dzd), usd: Math.round(c.usd * 100) / 100,
       rate: c.rate, rail: payoutRail, recipient: railRecipient(), payCurrency: payCurrency,
-      usdRate: USD_CNY_RATE, usdRateConfirmed: USD_RATE_CONFIRMED
+      usdRate: USD_CNY_RATE, usdRateConfirmed: USD_RATE_CONFIRMED,
+      qrText: lastQrText[payoutRail] || "" /* v40 (H1): submit re-validates the live QR link against this snapshot. */
     };
     renderPriceCardFromLast();
     var btn = $("startTopupBtn");
@@ -3763,6 +3804,22 @@ var REG_STRINGS = {
     var err = $("topupError");
     if (!lastTopup) { if (err) err.textContent = t("topup_error_amount"); return; }
     if (lockLeftMs() <= 0) { if (err) err.textContent = t("lock_expired"); return; }
+    /* v40 (H1): defence in depth — re-validate the live form against
+       the locked preview. Any edit that slipped past the clear calls
+       (recipient, QR, amount, rail, currency) refuses here instead of
+       sending the old deal; the user taps "show price" again. */
+    var live = computeTopup();
+    var liveRec = railRecipient();
+    var changed = payoutRail !== lastTopup.rail || payCurrency !== lastTopup.payCurrency ||
+      Math.round(live.cny * 100) / 100 !== lastTopup.cny || Math.round(live.dzd) !== lastTopup.dzd ||
+      Math.round(live.usd * 100) / 100 !== lastTopup.usd ||
+      JSON.stringify(liveRec) !== JSON.stringify(lastTopup.recipient) ||
+      (lastQrText[payoutRail] || "") !== (lastTopup.qrText || "");
+    if (changed) {
+      clearTopupPreview();
+      if (err) err.textContent = t("topup_error_changed");
+      return;
+    }
     var r = lastTopup.recipient;
     var rail = lastTopup.rail;
     var payload = {
@@ -3830,6 +3887,54 @@ var REG_STRINGS = {
     }
     if (err) err.textContent = t("topup_sent_note");
   }
+  /* v40 (M1): the tracker was frozen — updateOrder() had zero callers,
+     so a local order sat at "pending-accept" forever even after the
+     admin accepted and the order completed. On opening the Top-up tab,
+     match the newest local top-up to the bot snapshot (same CNY amount,
+     created within 30 min) and re-render from the REAL status. No
+     match (or no snapshot) → an honest note instead of frozen stages. */
+  function syncTopupTracker() {
+    var track = $("topupTrack");
+    if (!track) return;
+    var locals = getOrders().filter(function (o) { return o.type === "topup"; });
+    if (!locals.length) return;
+    var local = locals[locals.length - 1];
+    var terminal = local.status === "completed" || local.status === "cancelled" || local.status === "declined";
+    var recent = local.createdAt && (Date.now() - local.createdAt <= 24 * 60 * 60 * 1000);
+    if (terminal || !recent) return; /* nothing live to track */
+    track.classList.remove("hidden");
+    var stagesEl = $("topupStages");
+    var errEl = $("topupTrackError");
+    var oid = $("topupOrderId");
+    var snap = snapshotOrders();
+    var match = null;
+    if (snap) {
+      for (var i = 0; i < snap.length; i++) {
+        var s = snap[i];
+        if (s.type !== "topup" || Math.abs(s.cny - local.cny) > 0.01) continue;
+        var ts = Date.parse(s.createdAt || "");
+        if (isFinite(ts)) { if (Math.abs(ts - local.createdAt) <= 30 * 60 * 1000) { match = s; break; } }
+        else if (!match) match = s; /* unparseable date: newest same-amount top-up */
+      }
+    }
+    if (!match) {
+      if (stagesEl) stagesEl.innerHTML = "";
+      if (errEl) { errEl.textContent = t("topup_track_live_note"); errEl.classList.remove("hidden"); }
+      return;
+    }
+    if (errEl) errEl.classList.add("hidden");
+    updateOrder(local.id, { status: match.status, bot_id: match.id });
+    local.status = match.status;
+    local.bot_id = match.id;
+    if (oid) oid.textContent = t("orders_sent") + " — " + (match.id || local.id) + " · " + statusText(match.status);
+    if (match.status === "cancelled" || match.status === "declined" || match.status === "disputed") {
+      if (stagesEl) stagesEl.innerHTML = "";
+      if (errEl) { errEl.textContent = statusText(match.status); errEl.classList.remove("hidden"); }
+      return;
+    }
+    renderTopupStages(local);
+    renderTrackPayMethods(local);
+  }
   function renderTopupStages(order) {
     var list = $("topupStages");
     if (!list) return;
@@ -3850,7 +3955,13 @@ var REG_STRINGS = {
           : L("دفع اليوان إلى Alipay", "CNY sent to Alipay", "Yuans envoyés sur Alipay")),
       L("مكتمل — الإيصال", "Completed — receipt", "Terminé — reçu")
     ];
-    var cur = order.status === "completed" ? stages.length : (order.status === "pending-accept" ? 0 : 1);
+    var cur = { "pending-accept": 0, accepted: 1, proof_sent: 2, paid: 3, completed: stages.length }[order.status];
+    /* v40 (M1): the old mapping collapsed accepted/proof_sent/paid
+       all to stage 1 — the tracker showed "waiting for admin" long
+       after the admin had accepted. Map each real status to its stage;
+       unknown/terminal states fall back to stage 0 (the caller hides
+       the stages for cancelled/declined/disputed). */
+    if (cur == null) cur = 0;
     list.innerHTML = stages.map(function (s, i) {
       var cls = i < cur ? "done" : (i === cur ? "current" : "");
       return '<li class="' + cls + '"><span class="stage-num">' + (i + 1) + '</span><span>' + esc(s) + '</span></li>';
@@ -5038,7 +5149,10 @@ var REG_STRINGS = {
       toast.innerHTML = esc(t("acct_still_saving")) + ' <button type="button" id="acctToastRefresh">' + esc(t("acct_refresh_btn")) + '</button>';
       toast.classList.remove("hidden");
       var rb = $("acctToastRefresh");
-      if (rb) rb.addEventListener("click", function () { sendToBot({ action: "get_state" }, toast); });
+      /* v40 (L14): the refresh used to fire get_state and never look
+         again — re-run the rev check a few seconds later so a fresh
+         snapshot is picked up when the bot replies with one. */
+      if (rb) rb.addEventListener("click", function () { sendToBot({ action: "get_state" }, toast); setTimeout(checkPendingSave, 8000); });
     }
   }
   function copyDisplayId(btn) {
@@ -5306,8 +5420,14 @@ var REG_STRINGS = {
     var offerEl = $("whatsNewOffer");
     if (offerEl) {
       var ads = snapshotMarketAds() || [];
-      if (ads.length) {
-        var a = ads[0];
+      /* v40 (L1): ads[0] is the pinned COMPANY ad — the line is
+         labelled "best offer in the market", so skip company ads and
+         take the best real market offer (falls back to the company ad
+         when it is the only one). */
+      var a = null;
+      for (var ai = 0; ai < ads.length; ai++) { if (!ads[ai].company) { a = ads[ai]; break; } }
+      if (!a && ads.length) a = ads[0];
+      if (a) {
         var unit = (a.pair === "USDT") ? "USDT" : "¥";
         var priceUnit = (a.pair === "USDT") ? "DZD/USDT" : dzdLabel() + "/¥";
         var sideKey = a.side === "sell"
@@ -5589,6 +5709,10 @@ var REG_STRINGS = {
 
   /* ---------- init ---------- */
   function init() {
+    /* v40 (M3): the low-end degrade never fired — isLowEnd was
+       computed but never read. Reduced-motion or ≤2-core / ≤2 GB
+       devices get the still, fast variant from the start. */
+    if (prefersReducedMotion || isLowEnd) document.body.classList.add("low-end");
     bindWallet(); bindConverter(); bindRails(); bindTopup();
     bindAlipayService();
     bindVisaService();
