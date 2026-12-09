@@ -3,7 +3,11 @@
    forbidden accent colour absent) carried over from the v8 patch
    unchanged: the v8 audit found no defect in the CSS. Only this header
    is new. The rebuild changed structure (index.html) and behaviour
-   (app.js), not the theme. Footer version string: v39. */
+   (app.js), not the theme. Footer version string: v41. */
+/* v41 (M3): index.html carries an inline <style> copy of ~100 rules
+   from this file as critical CSS (first paint before this preloaded
+   stylesheet arrives). Keep both in sync — edits to .hero/.card/.tab/
+   converter/nav styles must land in BOTH places. */
 /* ============================================================================
    YuanSwap Mini App — v4 WHITE + GOLD premium (2026-12-06)
    STUDIED COLOR PLAN (beats v2's dark premium while staying WHITE):
@@ -308,7 +312,7 @@ h2.screen-title { font-size: 20px; font-weight: 700; margin: 4px 0 4px; letter-s
 .wallet-foot b { color: var(--text); font-family: var(--font-mono); font-weight: 600; }
 
 /* Counters — 4-tile market snapshot */
-.counter-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; } /* v39 (L1): 3 cells now — the members cell is hidden (no snapshot field), a 4-col grid left a blank slot */
+.counter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; text-align: center; } /* v41 (L5): auto-fit — 3 cells today, 4 equal columns the day the members cell revives; v39 (L1): 3 cells now — the members cell is hidden (no snapshot field), a 4-col grid left a blank slot */
 .counter-grid > div { background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: var(--r-md); padding: 11px 4px; box-shadow: 0 1px 2px rgba(16,24,40,0.04), inset 0 1px 0 rgba(255,255,255,0.8); }
 .counter-num { display: block; font-family: var(--font-mono); font-size: 16px; font-weight: 700; color: var(--gold-dark); letter-spacing: -0.01em; }
 .counter-num.neutral { color: var(--text); }

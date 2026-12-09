@@ -1,4 +1,4 @@
-/* YuanSwap Mini App — v39 (2026-12-09): v39 fixes — stale price card now clears on rail/pay-currency/direction/chip change (H1 money-flow trap); What's New proof label deduped; profile stats note tells snapshot truth; tier chart/tier rows/JSON-LD priceRange now render from TIER_* constants; counter grid 3 cols (members cell hidden); order-book depth bar live from amount; hero tilt removed (float animation overrode it); CNY ad max > amount rejected; ar-EG dates → Western digits; applyLang clears all one-shot lines; TOTP seed fully masked; REFERRAL_REWARD_DZD = TIER_MID; $0.00 order-pay edge guarded. v38: create-ad price defaults per pair (270 USDT / TIER_MID CNY); company gold styling now applies (.company-ad); counters retitled to your own numbers + members cell hidden; What's New label deduped; QR host allowlist + phone spacing; CNY band tier-derived (30-50); dead CSS purge; dead feed cards removed. v37: duplicate payPreviewLine id fixed (USD preview card showed BaridiMob/CCP), DZD quick chips force payCurrency DZD, 57 dead i18n keys deleted, rate literals in prose now interpolate from tier constants ({LOW}/{MID}/{BIG}/{USD}), QR scan rejects non-payment codes, nav pill slides on left + dead navPop removed, dead reveal system removed, fee-calc input 16px (iOS zoom), company ad hides the meaningless taker-fee line, daily card keeps its mono rate span. (M15/USD tier nudge still NOT applied: USD leg is flat 6.67, no tier saving exists — verified in computeTopup, v39.)
+/* YuanSwap Mini App — v41 (2026-12-09): v41 fixes — top-up tracker stage map corrected (proof_sent→stage 4, paid→stage 5; the v40 map showed the already-done step as current); members counter cell now class-driven and revives when the bot sends a members total; meta keywords +3 Algerian phrases; inline critical-CSS block documented (M3). v39 (2026-12-09): v39 fixes — stale price card now clears on rail/pay-currency/direction/chip change (H1 money-flow trap); What's New proof label deduped; profile stats note tells snapshot truth; tier chart/tier rows/JSON-LD priceRange now render from TIER_* constants; counter grid 3 cols (members cell hidden); order-book depth bar live from amount; hero tilt removed (float animation overrode it); CNY ad max > amount rejected; ar-EG dates → Western digits; applyLang clears all one-shot lines; TOTP seed fully masked; REFERRAL_REWARD_DZD = TIER_MID; $0.00 order-pay edge guarded. v38: create-ad price defaults per pair (270 USDT / TIER_MID CNY); company gold styling now applies (.company-ad); counters retitled to your own numbers + members cell hidden; What's New label deduped; QR host allowlist + phone spacing; CNY band tier-derived (30-50); dead CSS purge; dead feed cards removed. v37: duplicate payPreviewLine id fixed (USD preview card showed BaridiMob/CCP), DZD quick chips force payCurrency DZD, 57 dead i18n keys deleted, rate literals in prose now interpolate from tier constants ({LOW}/{MID}/{BIG}/{USD}), QR scan rejects non-payment codes, nav pill slides on left + dead navPop removed, dead reveal system removed, fee-calc input 16px (iOS zoom), company ad hides the meaningless taker-fee line, daily card keeps its mono rate span. (M15/USD tier nudge still NOT applied: USD leg is flat 6.67, no tier saving exists — verified in computeTopup, v39.)
    v33 (2026-12-09): pay-currency mirror guard, QR-photo send notice, no-data cap skip, TIER_MID single source, USD-leg provisional marker.
    v32 (2026-12-09): rate labels, deposit label, taker fee, new-user cap, tier nudge, copy/share, QR honesty, phone normalize, TOTP mask.
    Scanned Alipay/WeChat QR links no longer stuff a URL into the
@@ -639,7 +639,7 @@ var STRINGS = {
     feed_card: "بطاقة السعر اليومية — قابلة للمشاركة",
     feed_share: "شارك بطاقة اليوم",
     footer_1: "يديره admin — الجزائر",
-    footer_2: "Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v40",
+    footer_2: "Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v41",
     chart_title: "سعر الشركة حسب المبلغ",
     chart_sub: "منحنى الشرائح — سعر اليوم · الحد الأقصى ¥5,000 للطلب",
     chart_note: "هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.",
@@ -890,7 +890,7 @@ var STRINGS = {
     feed_card: "Daily price card — shareable",
     feed_share: "Share today's card",
     footer_1: "Run by the admin — Algeria",
-    footer_2: "Real Mini App · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v40",
+    footer_2: "Real Mini App · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v41",
     chart_title: "Company rate by amount",
     chart_sub: "Tier curve — today's rate · max ¥5,000 per order",
     chart_note: "This curve shows the company tiers only — no price history, no forecasts.",
@@ -1141,7 +1141,7 @@ var STRINGS = {
     feed_card: "Carte de prix du jour — partageable",
     feed_share: "Partager la carte du jour",
     footer_1: "Géré par l'admin — Algérie",
-    footer_2: "Vraie Mini App · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v40",
+    footer_2: "Vraie Mini App · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v41",
     chart_title: "Taux de l'entreprise par montant",
     chart_sub: "Courbe des tranches — taux du jour · max ¥5 000 par commande",
     chart_note: "Cette courbe montre uniquement les tranches de l'entreprise — aucun historique des prix, aucune prévision.",
@@ -3955,11 +3955,15 @@ var REG_STRINGS = {
           : L("دفع اليوان إلى Alipay", "CNY sent to Alipay", "Yuans envoyés sur Alipay")),
       L("مكتمل — الإيصال", "Completed — receipt", "Terminé — reçu")
     ];
-    var cur = { "pending-accept": 0, accepted: 1, proof_sent: 2, paid: 3, completed: stages.length }[order.status];
-    /* v40 (M1): the old mapping collapsed accepted/proof_sent/paid
-       all to stage 1 — the tracker showed "waiting for admin" long
-       after the admin had accepted. Map each real status to its stage;
-       unknown/terminal states fall back to stage 0 (the caller hides
+    var cur = { "pending-accept": 0, accepted: 1, proof_sent: 3, paid: 4, completed: stages.length }[order.status];
+    /* v41 (M1): v40 mapped proof_sent→2 / paid→3, which showed the
+       already-done step as current (a user who sent proof was told to
+       upload proof again; a paid user was told admin still had to
+       confirm). Bot semantics (orders.py): proof_sent = proof sent,
+       waiting for admin to confirm → stages 0–2 done, current is 3
+       (admin confirms the DZD); paid = payment confirmed, admin now
+       sends the CNY → stages 0–3 done, current is 4 (CNY sent).
+       Unknown/terminal states fall back to stage 0 (the caller hides
        the stages for cancelled/declined/disputed). */
     if (cur == null) cur = 0;
     list.innerHTML = stages.map(function (s, i) {
@@ -5447,12 +5451,24 @@ var REG_STRINGS = {
       return sum + ((o.pair === "CNY" && typeof o.amount === "number") ? o.amount : 0);
     }, 0);
     var set = function (id, text) { var el = $(id); if (el) el.textContent = text; };
-    /* v38: no snapshot field for members — hide the cell instead of
-       a permanent "—" (it comes back when the bot sends a total). */
     set("counterOrders", String(completed.length));
     set("counterVolume", "¥" + fmt(volume, 0));
+    /* v41 (L5): the members cell is driven by the snapshot stats,
+       like every other stat cell (setStatCell pattern) — hidden via
+       the .hidden class while the bot sends no members total, and it
+       revives automatically the day the bot adds `members` to stats.
+       The old code hid it with an inline style on every render, so
+       it could never come back even if the bot started sending it. */
+    var st = snapshotStats();
     var memCell = $("counterMembers");
-    if (memCell && memCell.parentNode) memCell.parentNode.style.display = "none";
+    if (memCell && memCell.parentNode) {
+      if (st && typeof st.members === "number" && isFinite(st.members)) {
+        memCell.textContent = String(st.members);
+        memCell.parentNode.classList.remove("hidden");
+      } else {
+        memCell.parentNode.classList.add("hidden");
+      }
+    }
     set("counterBest", fmt(TIER_MID));
   }
   function renderAccountHubs() {
