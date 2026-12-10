@@ -10,6 +10,7 @@
 <meta name="theme-color" content="#F0B90B">
 <link rel="icon" type="image/png" href="yuanswap-icon-192.png">
 <link rel="apple-touch-icon" href="yuanswap-icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://yuanswap.github.io/yuanswap-miniapp/">
 
 <!-- Open Graph -->
@@ -24,13 +25,13 @@
 <meta property="og:image" content="https://yuanswap.github.io/yuanswap-miniapp/yuanswap-logo.png">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1280">
-<meta property="og:image:alt" content="YuanSwap — Yuan P2P Market">
+<meta property="og:image:alt" content="YuanSwap — buy &amp; sell CNY for DZD in Algeria, top up Alipay &amp; WeChat Pay">
 <meta property="og:image:type" content="image/png">
 
 <!-- Twitter card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://yuanswap.github.io/yuanswap-miniapp/yuanswap-logo.png">
-<meta name="twitter:image:alt" content="YuanSwap — Yuan P2P Market">
+<meta name="twitter:image:alt" content="YuanSwap — buy &amp; sell CNY for DZD in Algeria, top up Alipay &amp; WeChat Pay">
 <meta name="twitter:title" content="YuanSwap — Yuan P2P Market | Buy &amp; Sell CNY">
 <meta name="twitter:description" content="اشترِ وبِع اليوان الصيني (CNY) في الجزائر بضمان. اشحن Alipay وWeChat Pay والحسابات البنكية الصينية بالدينار عبر BaridiMob/CCP بأسعار السوق — بلا زيادة. Buy &amp; sell CNY P2P in Algeria with escrow.">
 
@@ -43,7 +44,7 @@
       "@type": "WebSite",
       "name": "YuanSwap",
       "url": "https://yuanswap.github.io/yuanswap-miniapp/",
-      "inLanguage": ["en", "ar", "fr"]
+      "inLanguage": ["ar", "en", "fr"]
     },
     {
       "@type": "FinancialService",
@@ -370,7 +371,7 @@
           <input id="alipaySvcWechat" type="text" data-i18n-ph="alipay_svc_wechat_ph" placeholder="معرّف WeChat إن وجد" autocomplete="off">
         </label>
         <label><span data-i18n="alipay_svc_note_label">ملاحظة (اختياري)</span>
-          <textarea id="alipaySvcNote" rows="3" data-i18n-ph="alipay_svc_note_ph" placeholder="مثال: أريد حساب Alipay باسمي لاستلام اليوان"></textarea>
+          <textarea id="alipaySvcNote" rows="3" maxlength="500" data-i18n-ph="alipay_svc_note_ph" placeholder="مثال: أريد حساب Alipay باسمي لاستلام اليوان"></textarea>
         </label>
         <button class="primary" id="alipaySvcSendBtn" type="button"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="alipay_svc_send">أرسل الطلب إلى admin</span></button>
         <p class="hint" id="alipaySvcResult"></p>
@@ -398,7 +399,7 @@
           <input id="visaSvcWechat" type="text" data-i18n-ph="visa_svc_wechat_ph" placeholder="معرّف WeChat إن وجد" autocomplete="off">
         </label>
         <label><span data-i18n="visa_svc_note_label">ملاحظة (اختياري)</span>
-          <textarea id="visaSvcNote" rows="3" data-i18n-ph="visa_svc_note_ph" placeholder="مثال: أريد بطاقة فيزا باسمي للدفع عبر الإنترنت"></textarea>
+          <textarea id="visaSvcNote" rows="3" maxlength="500" data-i18n-ph="visa_svc_note_ph" placeholder="مثال: أريد بطاقة فيزا باسمي للدفع عبر الإنترنت"></textarea>
         </label>
         <button class="primary" id="visaSvcSendBtn" type="button"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="visa_svc_send">أرسل الطلب إلى admin</span></button>
         <p class="hint" id="visaSvcResult"></p>
@@ -1385,7 +1386,7 @@
   <footer id="appFooter">
     <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot">@YuanSwapbot</a></p>
     <p data-i18n="footer_promo">شارك YuanSwap مع أصدقائك — كل إحالة = ¥1 في رصيد يوان محفظتك.</p>
-    <p data-i18n="footer_2">Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v42</p>
+    <p data-i18n="footer_2">Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v43</p>
   </footer>
 </div>
 

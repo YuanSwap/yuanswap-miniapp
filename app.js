@@ -1,4 +1,4 @@
-/* YuanSwap Mini App — v42 (2026-12-10): v42 fixes — FAQ faq_a5 now states the referral ¥1 vesting (24h + second interaction from the invitee) in all 3 languages + static fallback (M2); members counter cell hidden in the static HTML too (L1); dead "completed first order" referral cell deleted — the bot sends no active_referrals, grid now 2 columns (L2). v41 (2026-12-09): v41 fixes — top-up tracker stage map corrected (proof_sent→stage 4, paid→stage 5; the v40 map showed the already-done step as current); members counter cell now class-driven and revives when the bot sends a members total; meta keywords +3 Algerian phrases; inline critical-CSS block documented (M3). v39 (2026-12-09): v39 fixes — stale price card now clears on rail/pay-currency/direction/chip change (H1 money-flow trap); What's New proof label deduped; profile stats note tells snapshot truth; tier chart/tier rows/JSON-LD priceRange now render from TIER_* constants; counter grid 3 cols (members cell hidden); order-book depth bar live from amount; hero tilt removed (float animation overrode it); CNY ad max > amount rejected; ar-EG dates → Western digits; applyLang clears all one-shot lines; TOTP seed fully masked; REFERRAL_REWARD_DZD = TIER_MID; $0.00 order-pay edge guarded. v38: create-ad price defaults per pair (270 USDT / TIER_MID CNY); company gold styling now applies (.company-ad); counters retitled to your own numbers + members cell hidden; What's New label deduped; QR host allowlist + phone spacing; CNY band tier-derived (30-50); dead CSS purge; dead feed cards removed. v37: duplicate payPreviewLine id fixed (USD preview card showed BaridiMob/CCP), DZD quick chips force payCurrency DZD, 57 dead i18n keys deleted, rate literals in prose now interpolate from tier constants ({LOW}/{MID}/{BIG}/{USD}), QR scan rejects non-payment codes, nav pill slides on left + dead navPop removed, dead reveal system removed, fee-calc input 16px (iOS zoom), company ad hides the meaningless taker-fee line, daily card keeps its mono rate span. (M15/USD tier nudge still NOT applied: USD leg is flat 6.67, no tier saving exists — verified in computeTopup, v39.)
+/* YuanSwap Mini App — v43 (2026-12-10): v43 fixes — sendData 4096-byte guard truncates the service-request note (M1-new); wallet-funded orders render the right tracker step (bot now sends pay_currency; WALLET accepted→CNY payout, pay methods hidden) (M1 atomic); Web App manifest + 512 icon (L2); og/twitter image alt carries keywords (L6); JSON-LD inLanguage AR first (L5); header buttons get localised aria-labels (L1); sitemap lastmod 2026-12-10 (M2). v42 (2026-12-10): v42 fixes — FAQ faq_a5 now states the referral ¥1 vesting (24h + second interaction from the invitee) in all 3 languages + static fallback (M2); members counter cell hidden in the static HTML too (L1); dead "completed first order" referral cell deleted — the bot sends no active_referrals, grid now 2 columns (L2). v41 (2026-12-09): v41 fixes — top-up tracker stage map corrected (proof_sent→stage 4, paid→stage 5; the v40 map showed the already-done step as current); members counter cell now class-driven and revives when the bot sends a members total; meta keywords +3 Algerian phrases; inline critical-CSS block documented (M3). v39 (2026-12-09): v39 fixes — stale price card now clears on rail/pay-currency/direction/chip change (H1 money-flow trap); What's New proof label deduped; profile stats note tells snapshot truth; tier chart/tier rows/JSON-LD priceRange now render from TIER_* constants; counter grid 3 cols (members cell hidden); order-book depth bar live from amount; hero tilt removed (float animation overrode it); CNY ad max > amount rejected; ar-EG dates → Western digits; applyLang clears all one-shot lines; TOTP seed fully masked; REFERRAL_REWARD_DZD = TIER_MID; $0.00 order-pay edge guarded. v38: create-ad price defaults per pair (270 USDT / TIER_MID CNY); company gold styling now applies (.company-ad); counters retitled to your own numbers + members cell hidden; What's New label deduped; QR host allowlist + phone spacing; CNY band tier-derived (30-50); dead CSS purge; dead feed cards removed. v37: duplicate payPreviewLine id fixed (USD preview card showed BaridiMob/CCP), DZD quick chips force payCurrency DZD, 57 dead i18n keys deleted, rate literals in prose now interpolate from tier constants ({LOW}/{MID}/{BIG}/{USD}), QR scan rejects non-payment codes, nav pill slides on left + dead navPop removed, dead reveal system removed, fee-calc input 16px (iOS zoom), company ad hides the meaningless taker-fee line, daily card keeps its mono rate span. (M15/USD tier nudge still NOT applied: USD leg is flat 6.67, no tier saving exists — verified in computeTopup, v39.)
    v33 (2026-12-09): pay-currency mirror guard, QR-photo send notice, no-data cap skip, TIER_MID single source, USD-leg provisional marker.
    v32 (2026-12-09): rate labels, deposit label, taker fee, new-user cap, tier nudge, copy/share, QR honesty, phone normalize, TOTP mask.
    Scanned Alipay/WeChat QR links no longer stuff a URL into the
@@ -221,9 +221,28 @@
     }, 3000);
   }
   function sendToBot(payload, outEl) {
+    /* v43 (M1): Telegram WebApp sendData caps the payload at 4096
+       bytes — a long Arabic note in a service request could exceed
+       it, and the order would silently never reach the bot. Truncate
+       the free-text note (code-point safe, re-measured in bytes) to
+       fit; if the payload is STILL too long, say so on the result
+       line and do NOT send — never silently drop the order. */
+    var data = JSON.stringify(payload);
+    if (byteLen(data) > 4000 && typeof payload.note === "string" && payload.note) {
+      var chars = Array.from(payload.note);
+      while (chars.length > 0 && byteLen(JSON.stringify(payload)) > 4000) {
+        chars = chars.slice(0, Math.max(0, Math.floor(chars.length * 0.75)));
+        payload.note = chars.join("");
+      }
+      data = JSON.stringify(payload);
+    }
+    if (byteLen(data) > 4000) {
+      if (outEl) { outEl.textContent = t("senddata_too_long"); outEl.classList.remove("hidden"); }
+      return false;
+    }
     if (isInTelegram()) {
       try {
-        tg.sendData(JSON.stringify(payload));
+        tg.sendData(data);
         armSendWatchdog(outEl);
         return true;
       } catch (e) { /* fall through to the loud degrade below */ }
@@ -253,6 +272,16 @@
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
+  }
+  /* v43 (M1): UTF-8 byte length — Telegram's sendData limit is in
+     bytes, while String.length counts UTF-16 units (Arabic ≈ 2
+     bytes/char, emoji 4). TextEncoder when available, else the
+     encodeURIComponent fallback. */
+  function byteLen(s) {
+    if (typeof TextEncoder !== "undefined") {
+      try { return new TextEncoder().encode(s).length; } catch (e) { /* fall through */ }
+    }
+    return encodeURIComponent(s).replace(/%[0-9A-F]{2}/g, "x").length;
   }
   function haptic(kind) {
     try {
@@ -533,6 +562,8 @@ var STRINGS = {
     dir_pay: "أكتب بالدينار DZD",
     dir_pay_usd: "أكتب بالدولار USD",
     conv_swap: "بدّل اتجاه التحويل",
+    more_btn_label: "المزيد",
+    lang_toggle_label: "تغيير اللغة",
     rail_label: "قناة الاستلام — أين يصلك اليوان؟",
     rail_alipay: "Alipay",
     rail_wechat: "WeChat Pay",
@@ -638,7 +669,7 @@ var STRINGS = {
     feed_card: "بطاقة السعر اليومية — قابلة للمشاركة",
     feed_share: "شارك بطاقة اليوم",
     footer_1: "يديره admin — الجزائر",
-    footer_2: "Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v42",
+    footer_2: "Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v43",
     chart_title: "سعر الشركة حسب المبلغ",
     chart_sub: "منحنى الشرائح — سعر اليوم · الحد الأقصى ¥5,000 للطلب",
     chart_note: "هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.",
@@ -783,6 +814,8 @@ var STRINGS = {
     dir_pay: "Enter in DZD",
     dir_pay_usd: "Enter in USD",
     conv_swap: "Swap direction",
+    more_btn_label: "More",
+    lang_toggle_label: "Change language",
     rail_label: "Payout rail — where does the CNY go?",
     rail_alipay: "Alipay",
     rail_wechat: "WeChat Pay",
@@ -888,7 +921,7 @@ var STRINGS = {
     feed_card: "Daily price card — shareable",
     feed_share: "Share today's card",
     footer_1: "Run by the admin — Algeria",
-    footer_2: "Real Mini App · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v42",
+    footer_2: "Real Mini App · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v43",
     chart_title: "Company rate by amount",
     chart_sub: "Tier curve — today's rate · max ¥5,000 per order",
     chart_note: "This curve shows the company tiers only — no price history, no forecasts.",
@@ -1033,6 +1066,8 @@ var STRINGS = {
     dir_pay: "Saisir en DZD",
     dir_pay_usd: "Saisir en USD",
     conv_swap: "Inverser le sens",
+    more_btn_label: "Plus",
+    lang_toggle_label: "Changer de langue",
     rail_label: "Moyen de réception — où arrivent les CNY ?",
     rail_alipay: "Alipay",
     rail_wechat: "WeChat Pay",
@@ -1138,7 +1173,7 @@ var STRINGS = {
     feed_card: "Carte de prix du jour — partageable",
     feed_share: "Partager la carte du jour",
     footer_1: "Géré par l'admin — Algérie",
-    footer_2: "Vraie Mini App · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v42",
+    footer_2: "Vraie Mini App · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v43",
     chart_title: "Taux de l'entreprise par montant",
     chart_sub: "Courbe des tranches — taux du jour · max ¥5 000 par commande",
     chart_note: "Cette courbe montre uniquement les tranches de l'entreprise — aucun historique des prix, aucune prévision.",
@@ -1523,6 +1558,7 @@ var REG_STRINGS = {
       reg_already_have_note: "التحقق اختياري — /verify يمنحك شارة «موثّق» وثقة أكبر.",
       reg_done_status_note: "حالة التوثيق تظهر في البوت فقط: /profile",
       senddata_stalled: "إن لم يصلك رد في المحادثة، فالرسالة لم تصل إلى البوت — افتح التطبيق من زر «فتح YuanSwap» في محادثة البوت وحاول مجدداً.",
+      senddata_too_long: "الرسالة طويلة جداً — قصّر الملاحظة وحاول مجدداً.",
       ad_error_price: "السعر خارج النطاق — بين 30 و50 دج لكل ¥1.",
       ad_error_amount: "الكمية غير صحيحة — اكتب كمية أكبر من صفر.",
       ad_error_amount_max_cny: "الكمية كبيرة جداً — الحد الأقصى لإعلان اليوان ¥50,000.",
@@ -1572,6 +1608,7 @@ var REG_STRINGS = {
       reg_already_have_note: "Verification is optional — /verify gives you a «verified» badge and more trust.",
       reg_done_status_note: "Your verification status shows in the bot only: /profile",
       senddata_stalled: "If no reply arrives in the chat, the message didn't reach the bot — open the app from the «Open YuanSwap» button in the bot chat and try again.",
+      senddata_too_long: "Message too long — shorten the note and try again.",
       ad_error_price: "Price out of range — between 30 and 50 DZD per ¥1.",
       ad_error_amount: "Invalid amount — enter an amount greater than zero.",
       ad_error_amount_max_cny: "Amount too large — the maximum for a CNY ad is ¥50,000.",
@@ -1621,6 +1658,7 @@ var REG_STRINGS = {
       reg_already_have_note: "La vérification est facultative — /verify te donne un badge « vérifié » et plus de confiance.",
       reg_done_status_note: "Ton statut de vérification s'affiche uniquement dans le bot : /profile",
       senddata_stalled: "Si aucune réponse n'arrive dans la conversation, le message n'a pas atteint le bot — ouvre l'appli depuis le bouton « Ouvrir YuanSwap » dans la conversation du bot et recommence.",
+      senddata_too_long: "Message trop long — raccourcis la note et recommence.",
       ad_error_price: "Prix hors limites — entre 30 et 50 DZD par ¥1.",
       ad_error_amount: "Quantité invalide — entre une quantité supérieure à zéro.",
       ad_error_amount_max_cny: "Quantité trop grande — le maximum pour une annonce CNY est ¥50,000.",
@@ -3117,6 +3155,17 @@ var REG_STRINGS = {
      QR method stays hidden either way (v31: no real payment QR yet). */
   function renderTrackPayMethods(order) {
     trackedPayCurrency = (order && order.payCurrency) || "DZD";
+    /* v43 (M1 atomic): a wallet-funded order has no pay leg — hide the
+       pay-method buttons and panels instead of showing BaridiMob as
+       if the user still had to pay. The tracker label says so plainly.
+       (The next submitTopup re-renders for the new order's currency.) */
+    if (trackedPayCurrency === "WALLET") {
+      document.querySelectorAll("#payMethods .pay-method").forEach(function (b) { b.classList.add("hidden"); b.classList.remove("active"); });
+      ["baridimob", "ccp", "qr", "usdt"].forEach(function (k) { var p = $("payPanel-" + k); if (p) p.classList.add("hidden"); });
+      var tlw = $("payTrackLabel");
+      if (tlw) tlw.textContent = L("مدفوع من رصيد المحفظة", "Paid from wallet balance", "Payé depuis le solde du portefeuille");
+      return;
+    }
     var usd = trackedPayCurrency === "USD";
     document.querySelectorAll("#payMethods .pay-method").forEach(function (b) {
       var m = b.getAttribute("data-method");
@@ -3321,6 +3370,12 @@ var REG_STRINGS = {
        (applyLang re-runs placeInput on every language switch). */
     var swapBtn = $("convSwapBtn");
     if (swapBtn) swapBtn.setAttribute("aria-label", t("conv_swap"));
+    /* v43 (L1): the header buttons' aria-labels follow the UI language
+       too — #moreBtn was hardcoded English, #langToggle had none. */
+    var moreBtn = $("moreBtn");
+    if (moreBtn) moreBtn.setAttribute("aria-label", t("more_btn_label"));
+    var langToggle = $("langToggle");
+    if (langToggle) langToggle.setAttribute("aria-label", t("lang_toggle_label"));
     updateConverter();
   }
   /* v39 (M3): tier literals now render from the constants — the SVG
@@ -3922,6 +3977,10 @@ var REG_STRINGS = {
     updateOrder(local.id, { status: match.status, bot_id: match.id });
     local.status = match.status;
     local.bot_id = match.id;
+    /* v43 (M1 atomic): the snapshot now carries pay_currency — copy it
+       onto the local order so the tracker renders the wallet pay leg
+       (or lack of it) instead of the DZD default. */
+    if (match.payCurrency) local.payCurrency = match.payCurrency;
     if (oid) oid.textContent = t("orders_sent") + " — " + (match.id || local.id) + " · " + statusText(match.status);
     if (match.status === "cancelled" || match.status === "declined" || match.status === "disputed") {
       if (stagesEl) stagesEl.innerHTML = "";
@@ -3939,9 +3998,11 @@ var REG_STRINGS = {
        Arabic-only, so the tracking list stayed Arabic in EN/FR. */
     var stages = [
       L("بانتظار قبول admin — تأكيد مخزون اليوان", "Waiting for admin to accept — CNY stock confirmation", "En attente de l'admin — confirmation du stock de yuans"),
-      order.payCurrency === "USD"
-        ? L("ادفع بالدولار (USDT TRC20)", "Pay in USD (USDT TRC20)", "Payez en USD (USDT TRC20)")
-        : L("ادفع الدينار (BaridiMob/CCP)", "Pay the DZD (BaridiMob/CCP)", "Payez les DZD (BaridiMob/CCP)"),
+      order.payCurrency === "WALLET"
+        ? L("مدفوع من رصيد المحفظة", "Paid from wallet balance", "Payé depuis le solde du portefeuille")
+        : (order.payCurrency === "USD"
+          ? L("ادفع بالدولار (USDT TRC20)", "Pay in USD (USDT TRC20)", "Payez en USD (USDT TRC20)")
+          : L("ادفع الدينار (BaridiMob/CCP)", "Pay the DZD (BaridiMob/CCP)", "Payez les DZD (BaridiMob/CCP)")),
       L("ارفع إثبات الدفع (لقطة / رقم العملية)", "Upload payment proof (screenshot / transaction no.)", "Envoyez la preuve de paiement (capture / n° de transaction)"),
       L("admin يؤكد وصول الدينار", "Admin confirms the DZD arrived", "L'admin confirme la réception des DZD"),
       order.rail === "wechat"
@@ -3952,6 +4013,12 @@ var REG_STRINGS = {
       L("مكتمل — الإيصال", "Completed — receipt", "Terminé — reçu")
     ];
     var cur = { "pending-accept": 0, accepted: 1, proof_sent: 3, paid: 4, completed: stages.length }[order.status];
+    /* v43 (M1 atomic): wallet-funded orders (pay_currency WALLET from
+       the bot snapshot) skip the pay/proof/confirm legs entirely —
+       pending → accepted → completed. An accepted wallet order is
+       already paid, so the current step is the CNY payout (4), not
+       "pay DZD". */
+    if (order.payCurrency === "WALLET" && order.status === "accepted") cur = 4;
     /* v41 (M1): v40 mapped proof_sent→2 / paid→3, which showed the
        already-done step as current (a user who sent proof was told to
        upload proof again; a paid user was told admin still had to
