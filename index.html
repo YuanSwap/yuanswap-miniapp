@@ -270,6 +270,10 @@
          (snapshot orders), company rate today (40.50). The members cell
          has no snapshot field and is hidden by renderNumbers() (v38)
          instead of a permanent "—".
+         v42: the members cell is ALSO hidden in the static HTML
+         (class="hidden" on its wrapper) — before v42 the static fallback
+         painted a dead "— أعضاء" before JS ran / if JS failed;
+         renderNumbers() removes .hidden the day the bot sends members.
          v26: the static fallbacks now match what renderNumbers() writes
          (0 orders, ¥0 moved, 40.50 best) instead of four bare "—" —
          crawlers and no-snapshot loads used to see a dead-looking strip. -->
@@ -278,7 +282,7 @@
       <div class="counter-grid">
         <div><span class="counter-num" id="counterOrders">0</span><span class="counter-label" data-i18n="counter_orders">طلبات مكتملة</span></div>
         <div><span class="counter-num" id="counterVolume">¥0</span><span class="counter-label" data-i18n="counter_volume">يوان منقول</span></div>
-        <div><span class="counter-num" id="counterMembers">—</span><span class="counter-label" data-i18n="v13_num_members">أعضاء</span></div>
+        <div class="hidden"><span class="counter-num" id="counterMembers">—</span><span class="counter-label" data-i18n="v13_num_members">أعضاء</span></div>
         <div><span class="counter-num" id="counterBest">40.50</span><span class="counter-label" data-i18n="v13_num_best">سعر الشركة اليوم</span></div>
       </div>
       <p class="hint" data-i18n="v13_numbers_source">طلباتك المكتملة واليوان المنقول — من لقطة حسابك؛ وسعر الشركة اليوم.</p>
@@ -311,7 +315,7 @@
       <details><summary><span data-i18n="faq_q2">من يدير YuanSwap هنا؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a2">يديره admin من الجزائر — شحن مباشر وسوق P2P. للدعم: راسل admin عبر البوت.</p></details>
       <details><summary><span data-i18n="faq_q3">هل المال هنا حقيقي؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a3">نعم — هذه نسخة حقيقية: الطلبات تصل إلى admin، والدفع دينار حقيقي (أو دولار USDT TRC20)، واليوان يصل إلى حساب الاستلام الذي اخترته فعلاً. لا ترسل مالاً إلا بعد قبول admin للطلب وظهور بيانات الدفع في البوت.</p></details>
       <details><summary><span data-i18n="faq_q4">ما هي حدود الطلب؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a4">بلا حد أدنى — اطلب بأي مبلغ. الحد الأقصى ¥5,000 للطلب (≈ 201,500 دج بسعر 40.30)، والحد اليومي 205,000 دج. المستخدم الجديد: ¥2,000 للطلب حتى 3 صفقات مكتملة.</p></details>
-      <details><summary><span data-i18n="faq_q5">ما هو أول طلب مجاني ¥1؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a5">مع كل إحالة ناجحة يُضاف ¥1 إلى رصيد يوان محفظتك (بقيمة 40.50 دج) — بلا حد وبلا شروط دفع. شارك رابط الإحالة الخاص بك؛ عندما ينضم شخص عبر رابطك يُضاف ¥1 إلى رصيد يوان محفظتك. إن كان طلبك أكبر من ¥1، تدفع الفرق فقط بالسعر العادي. admin يتحمّل التكلفة كعرض تعريفي.</p></details>
+      <details><summary><span data-i18n="faq_q5">ما هو أول طلب مجاني ¥1؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a5">مع كل إحالة ناجحة يُضاف ¥1 إلى رصيد يوان محفظتك (بقيمة 40.50 دج) — بلا حد وبلا شروط دفع. شارك رابط الإحالة الخاص بك؛ عندما ينضم شخص عبر رابطك يُضاف ¥1 إلى رصيد يوان محفظتك. إن كان طلبك أكبر من ¥1، تدفع الفرق فقط بالسعر العادي. admin يتحمّل التكلفة كعرض تعريفي. يستحق الـ ¥1 بعد 24 ساعة من انضمام المدعو، وبعد تفاعل ثانٍ منه.</p></details>
       <details><summary><span data-i18n="faq_q6">ما هي رسوم الخدمة؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a6">التوثيق مجاني. رسوم الإيداع في المحفظة 100 دج (تُخصم من المبلغ المودع؛ ما يعادلها باليوان/USDT يظهر في البوت بالأسعار المباشرة)، ورسوم السحب 100 دج. فتح حساب Alipay: 1,500 دج. فتح بطاقة فيزا: 500 دج. الشحن المباشر بلا رسوم (0 دج) — وكل الأسعار سعر السوق، بلا أي زيادة.</p></details>
       <h4 id="scamBlock"><svg class="ic"><use href="#i-shield"/></svg><span data-i18n="scam_title">مركز مكافحة الاحتيال</span></h4>
       <ul>
@@ -954,9 +958,8 @@
     </div>
     <div class="card">
       <h3><svg class="ic"><use href="#i-chart"/></svg><span data-i18n="agents_stats">إحالاتي (أرقام حقيقية فقط)</span></h3>
-      <div class="counter-grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="counter-grid" style="grid-template-columns:repeat(2,1fr)"><!-- v42 (L2): the middle "completed first order" cell is deleted — the bot sends no active_referrals, so it was permanently hidden; grid is 2 columns now. -->
         <div><span class="counter-num" id="refInvited">—</span><span class="counter-label" data-i18n="agents_invited">مدعوون</span></div>
-        <div><span class="counter-num" id="refActive">—</span><span class="counter-label" data-i18n="agents_active">أكملوا أول طلب</span></div>
         <div><span class="counter-num" id="refEarned">—</span><span class="counter-label" data-i18n="agents_earned">مكافأة مستحقة</span></div>
       </div>
       <p class="hint" data-i18n="agents_levels">كل إحالة ناجحة = ¥1 في رصيد يوان محفظتك. مستويات الوكلاء والعمولات تُعلن لاحقاً من admin في البوت — لا أرقام هنا بعد.</p>
@@ -1382,7 +1385,7 @@
   <footer id="appFooter">
     <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot">@YuanSwapbot</a></p>
     <p data-i18n="footer_promo">شارك YuanSwap مع أصدقائك — كل إحالة = ¥1 في رصيد يوان محفظتك.</p>
-    <p data-i18n="footer_2">Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v41</p>
+    <p data-i18n="footer_2">Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v42</p>
   </footer>
 </div>
 

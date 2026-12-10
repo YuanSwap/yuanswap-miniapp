@@ -1,4 +1,4 @@
-/* YuanSwap Mini App — v41 (2026-12-09): v41 fixes — top-up tracker stage map corrected (proof_sent→stage 4, paid→stage 5; the v40 map showed the already-done step as current); members counter cell now class-driven and revives when the bot sends a members total; meta keywords +3 Algerian phrases; inline critical-CSS block documented (M3). v39 (2026-12-09): v39 fixes — stale price card now clears on rail/pay-currency/direction/chip change (H1 money-flow trap); What's New proof label deduped; profile stats note tells snapshot truth; tier chart/tier rows/JSON-LD priceRange now render from TIER_* constants; counter grid 3 cols (members cell hidden); order-book depth bar live from amount; hero tilt removed (float animation overrode it); CNY ad max > amount rejected; ar-EG dates → Western digits; applyLang clears all one-shot lines; TOTP seed fully masked; REFERRAL_REWARD_DZD = TIER_MID; $0.00 order-pay edge guarded. v38: create-ad price defaults per pair (270 USDT / TIER_MID CNY); company gold styling now applies (.company-ad); counters retitled to your own numbers + members cell hidden; What's New label deduped; QR host allowlist + phone spacing; CNY band tier-derived (30-50); dead CSS purge; dead feed cards removed. v37: duplicate payPreviewLine id fixed (USD preview card showed BaridiMob/CCP), DZD quick chips force payCurrency DZD, 57 dead i18n keys deleted, rate literals in prose now interpolate from tier constants ({LOW}/{MID}/{BIG}/{USD}), QR scan rejects non-payment codes, nav pill slides on left + dead navPop removed, dead reveal system removed, fee-calc input 16px (iOS zoom), company ad hides the meaningless taker-fee line, daily card keeps its mono rate span. (M15/USD tier nudge still NOT applied: USD leg is flat 6.67, no tier saving exists — verified in computeTopup, v39.)
+/* YuanSwap Mini App — v42 (2026-12-10): v42 fixes — FAQ faq_a5 now states the referral ¥1 vesting (24h + second interaction from the invitee) in all 3 languages + static fallback (M2); members counter cell hidden in the static HTML too (L1); dead "completed first order" referral cell deleted — the bot sends no active_referrals, grid now 2 columns (L2). v41 (2026-12-09): v41 fixes — top-up tracker stage map corrected (proof_sent→stage 4, paid→stage 5; the v40 map showed the already-done step as current); members counter cell now class-driven and revives when the bot sends a members total; meta keywords +3 Algerian phrases; inline critical-CSS block documented (M3). v39 (2026-12-09): v39 fixes — stale price card now clears on rail/pay-currency/direction/chip change (H1 money-flow trap); What's New proof label deduped; profile stats note tells snapshot truth; tier chart/tier rows/JSON-LD priceRange now render from TIER_* constants; counter grid 3 cols (members cell hidden); order-book depth bar live from amount; hero tilt removed (float animation overrode it); CNY ad max > amount rejected; ar-EG dates → Western digits; applyLang clears all one-shot lines; TOTP seed fully masked; REFERRAL_REWARD_DZD = TIER_MID; $0.00 order-pay edge guarded. v38: create-ad price defaults per pair (270 USDT / TIER_MID CNY); company gold styling now applies (.company-ad); counters retitled to your own numbers + members cell hidden; What's New label deduped; QR host allowlist + phone spacing; CNY band tier-derived (30-50); dead CSS purge; dead feed cards removed. v37: duplicate payPreviewLine id fixed (USD preview card showed BaridiMob/CCP), DZD quick chips force payCurrency DZD, 57 dead i18n keys deleted, rate literals in prose now interpolate from tier constants ({LOW}/{MID}/{BIG}/{USD}), QR scan rejects non-payment codes, nav pill slides on left + dead navPop removed, dead reveal system removed, fee-calc input 16px (iOS zoom), company ad hides the meaningless taker-fee line, daily card keeps its mono rate span. (M15/USD tier nudge still NOT applied: USD leg is flat 6.67, no tier saving exists — verified in computeTopup, v39.)
    v33 (2026-12-09): pay-currency mirror guard, QR-photo send notice, no-data cap skip, TIER_MID single source, USD-leg provisional marker.
    v32 (2026-12-09): rate labels, deposit label, taker fee, new-user cap, tier nudge, copy/share, QR honesty, phone normalize, TOTP mask.
    Scanned Alipay/WeChat QR links no longer stuff a URL into the
@@ -495,7 +495,7 @@ var STRINGS = {
     faq_q4: "ما هي حدود الطلب؟",
     faq_a4: "بلا حد أدنى — اطلب بأي مبلغ. الحد الأقصى ¥5,000 للطلب (≈ {BIG_TOTAL} دج بسعر {BIG})، والحد اليومي 205,000 دج. المستخدم الجديد: ¥2,000 للطلب حتى 3 صفقات مكتملة.",
     faq_q5: "ما هو أول طلب مجاني ¥1؟",
-    faq_a5: "مع كل إحالة ناجحة يُضاف ¥1 إلى رصيد يوان محفظتك (بقيمة {MID} دج) — بلا حد وبلا شروط دفع. شارك رابط الإحالة الخاص بك؛ عندما ينضم شخص عبر رابطك يُضاف ¥1 إلى رصيد يوان محفظتك. إن كان طلبك أكبر من ¥1، تدفع الفرق فقط بالسعر العادي. admin يتحمّل التكلفة كعرض تعريفي.",
+    faq_a5: "مع كل إحالة ناجحة يُضاف ¥1 إلى رصيد يوان محفظتك (بقيمة {MID} دج) — بلا حد وبلا شروط دفع. شارك رابط الإحالة الخاص بك؛ عندما ينضم شخص عبر رابطك يُضاف ¥1 إلى رصيد يوان محفظتك. إن كان طلبك أكبر من ¥1، تدفع الفرق فقط بالسعر العادي. admin يتحمّل التكلفة كعرض تعريفي. يستحق الـ ¥1 بعد 24 ساعة من انضمام المدعو، وبعد تفاعل ثانٍ منه.",
     faq_q6: "ما هي رسوم الخدمة؟",
     faq_a6: "التوثيق مجاني. رسوم الإيداع في المحفظة 100 دج (تُخصم من المبلغ المودع؛ ما يعادلها باليوان/USDT يُحسب بالأسعار المباشرة وقت الإيداع)، ورسوم السحب 100 دج. فتح حساب Alipay: 1,500 دج. فتح بطاقة فيزا: 500 دج. الشحن المباشر بلا رسوم (0 دج) — وكل الأسعار سعر السوق، بلا أي زيادة.",
     scam_title: "مركز مكافحة الاحتيال",
@@ -626,7 +626,6 @@ var STRINGS = {
     agents_code_hint: "افتح التطبيق من داخل تيليغرام لعرض كود الإحالة الخاص بك.",
     agents_stats: "إحالاتي (أرقام حقيقية فقط)",
     agents_invited: "مدعوون",
-    agents_active: "أكملوا أول طلب",
     agents_earned: "مكافأة مستحقة",
     agents_levels: "كل إحالة ناجحة = ¥1 في رصيد يوان محفظتك. مستويات الوكلاء والعمولات تُعلن لاحقاً من admin في البوت — لا أرقام هنا بعد.",
     agents_board: "لوحة المتصدرين (أسبوعية)",
@@ -639,7 +638,7 @@ var STRINGS = {
     feed_card: "بطاقة السعر اليومية — قابلة للمشاركة",
     feed_share: "شارك بطاقة اليوم",
     footer_1: "يديره admin — الجزائر",
-    footer_2: "Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v41",
+    footer_2: "Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v42",
     chart_title: "سعر الشركة حسب المبلغ",
     chart_sub: "منحنى الشرائح — سعر اليوم · الحد الأقصى ¥5,000 للطلب",
     chart_note: "هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.",
@@ -746,7 +745,7 @@ var STRINGS = {
     faq_q4: "What are the order limits?",
     faq_a4: "No minimum — order any amount. Max ¥5,000 per order (≈ {BIG_TOTAL} DZD at the {BIG} tier), and 205,000 DZD per day. New users: ¥2,000 per order until 3 completed trades.",
     faq_q5: "What is the free ¥1 first order?",
-    faq_a5: "With every successful referral, ¥1 is added to your CNY wallet balance (worth {MID} DZD) — no limit and no payment conditions. Share your referral link; when someone joins through it, ¥1 is added to your CNY wallet balance. If your order is larger than ¥1, you pay only the difference at the normal price. The admin covers the cost as an introductory offer.",
+    faq_a5: "With every successful referral, ¥1 is added to your CNY wallet balance (worth {MID} DZD) — no limit and no payment conditions. Share your referral link; when someone joins through it, ¥1 is added to your CNY wallet balance. If your order is larger than ¥1, you pay only the difference at the normal price. The admin covers the cost as an introductory offer. The ¥1 vests 24 hours after the invitee joins, plus a second interaction from them.",
     faq_q6: "What are the service fees?",
     faq_a6: "Verification is free. The wallet deposit fee is 100 DZD (deducted from the deposited amount; its CNY/USDT equivalent is calculated at live rates when you deposit), and the withdrawal fee is 100 DZD. Alipay account opening: 1,500 DZD. Visa card opening: 500 DZD. Direct top-up has no fee (0 DZD) — and all prices are the market price, with no markup.",
     scam_title: "Anti-scam centre",
@@ -877,7 +876,6 @@ var STRINGS = {
     agents_code_hint: "Open the app from inside Telegram to see your referral code.",
     agents_stats: "My referrals (real numbers only)",
     agents_invited: "Invited",
-    agents_active: "Completed first order",
     agents_earned: "Reward due",
     agents_levels: "Every successful referral = ¥1 in your CNY wallet balance. Agent levels and commissions will be announced later by the admin in the bot — no numbers here yet.",
     agents_board: "Leaderboard (weekly)",
@@ -890,7 +888,7 @@ var STRINGS = {
     feed_card: "Daily price card — shareable",
     feed_share: "Share today's card",
     footer_1: "Run by the admin — Algeria",
-    footer_2: "Real Mini App · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v41",
+    footer_2: "Real Mini App · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v42",
     chart_title: "Company rate by amount",
     chart_sub: "Tier curve — today's rate · max ¥5,000 per order",
     chart_note: "This curve shows the company tiers only — no price history, no forecasts.",
@@ -997,7 +995,7 @@ var STRINGS = {
     faq_q4: "Quelles sont les limites de commande ?",
     faq_a4: "Aucun minimum — commandez n'importe quel montant. Max ¥5 000 par commande (≈ {BIG_TOTAL} DZD au tarif {BIG}), et 205 000 DZD par jour. Nouveaux utilisateurs : ¥2 000 par commande jusqu'à 3 échanges terminés.",
     faq_q5: "Qu'est-ce que la première commande gratuite ¥1 ?",
-    faq_a5: "Avec chaque parrainage réussi, ¥1 est ajouté à votre solde en yuans (valeur {MID} DZD) — sans limite et sans condition de paiement. Partagez votre lien de parrainage ; quand quelqu'un s'inscrit via ce lien, ¥1 est ajouté à votre solde en yuans. Si votre commande dépasse ¥1, vous ne payez que la différence au prix normal. L'admin prend en charge le coût à titre d'offre de lancement.",
+    faq_a5: "Avec chaque parrainage réussi, ¥1 est ajouté à votre solde en yuans (valeur {MID} DZD) — sans limite et sans condition de paiement. Partagez votre lien de parrainage ; quand quelqu'un s'inscrit via ce lien, ¥1 est ajouté à votre solde en yuans. Si votre commande dépasse ¥1, vous ne payez que la différence au prix normal. L'admin prend en charge le coût à titre d'offre de lancement. Le ¥1 est acquis 24 heures après l'inscription du filleul, plus une seconde interaction de sa part.",
     faq_q6: "Quels sont les frais de service ?",
     faq_a6: "La vérification est gratuite. Les frais de dépôt sont de 100 DZD (déduits du montant déposé ; l'équivalent en CNY/USDT est calculé aux taux en direct au moment du dépôt), et les frais de retrait sont de 100 DZD. Ouverture de compte Alipay : 1 500 DZD. Ouverture de carte Visa : 500 DZD. La recharge directe est sans frais (0 DZD) — et tous les prix sont au prix du marché, sans aucune majoration.",
     scam_title: "Centre anti-arnaque",
@@ -1128,7 +1126,6 @@ var STRINGS = {
     agents_code_hint: "Ouvrez l'application depuis Telegram pour voir votre code de parrainage.",
     agents_stats: "Mes parrainages (chiffres réels uniquement)",
     agents_invited: "Invités",
-    agents_active: "Première commande terminée",
     agents_earned: "Récompense due",
     agents_levels: "Chaque parrainage réussi = ¥1 dans votre solde CNY. Les niveaux d'agent et les commissions seront annoncés plus tard par l'admin dans le bot — aucun chiffre ici pour l'instant.",
     agents_board: "Classement (hebdomadaire)",
@@ -1141,7 +1138,7 @@ var STRINGS = {
     feed_card: "Carte de prix du jour — partageable",
     feed_share: "Partager la carte du jour",
     footer_1: "Géré par l'admin — Algérie",
-    footer_2: "Vraie Mini App · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v41",
+    footer_2: "Vraie Mini App · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v42",
     chart_title: "Taux de l'entreprise par montant",
     chart_sub: "Courbe des tranches — taux du jour · max ¥5 000 par commande",
     chart_note: "Cette courbe montre uniquement les tranches de l'entreprise — aucun historique des prix, aucune prévision.",
@@ -2824,7 +2821,6 @@ var REG_STRINGS = {
     setStatCell("pfFreeOrders", st ? st.free_orders_used : null);
     setStatCell("pfP2p", st ? st.p2p_trades : null);
     setStatCell("refInvited", st ? st.invited : null);
-    setStatCell("refActive", st ? st.active_referrals : null);
     setStatCell("refEarned", st ? st.earned_cny : null, function (v) { return "¥" + fmt(v, 2); });
     var pf = $("pfName");
     if (pf) {
