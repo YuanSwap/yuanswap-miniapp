@@ -629,6 +629,13 @@ button.ghost:active { background: var(--surface-3); }
 .stages li .stage-num { font-family: var(--font-mono); font-size: 11px; color: var(--muted-3); font-weight: 600; }
 .stages li.current .stage-num { color: var(--gold-dark); }
 .stages li.done .stage-num { color: var(--gold-dark); }
+/* v51: escrow progress bar on the top-up tracker — same gold as the
+   stage dots; the fill width is data-driven (inline style, % of
+   stages done). The Dispute button reuses .btn-dispute colours with
+   .btn-secondary geometry (it sits outside .order-actions). */
+.track-progress { height: 8px; background: var(--surface-3); border-radius: 999px; overflow: hidden; margin: 12px 0 2px; }
+.track-progress-fill { height: 100%; width: 0; background: var(--gold-grad); border-radius: 999px; transition: width 300ms var(--ease); }
+#topupDisputeBtn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 14px; border-radius: var(--r-md); border: 1px solid var(--red); margin-top: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
 
 /* ================= Order book / ads ================= */
 .order-book { display: flex; flex-direction: column; gap: 0; margin: 10px 0; border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; background: var(--surface-1); }

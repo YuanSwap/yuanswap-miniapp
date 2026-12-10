@@ -240,7 +240,7 @@
       <h3><svg class="ic"><use href="#i-swap"/></svg><span data-i18n="qq_title">احسب سعرك فوراً</span></h3>
       <p class="hint" data-i18n="qq_hint">اكتب مبلغ اليوان — يظهر ما تدفعه بالدينار فوراً، بسعر الشريحة المناسبة. الحد الأقصى ¥5,000 للطلب الواحد.</p>
       <div class="qq-row">
-        <input id="qqAmount" type="text" inputmode="decimal" min="1" max="5000" step="any" data-i18n-ph="qq_ph" placeholder="مثال: 500" aria-label="مبلغ اليوان">
+        <input id="qqAmount" type="text" inputmode="decimal" data-i18n-ph="qq_ph" placeholder="مثال: 500" aria-label="مبلغ اليوان">
         <span class="qq-cur" aria-hidden="true">¥</span>
       </div>
       <div class="chips" id="qqChips">
@@ -256,6 +256,8 @@
       <span class="trust-chip"><svg class="ic ic-xs"><use href="#i-shield"/></svg><span data-i18n="trust_1">الدينار عند admin حتى وصول اليوان</span></span>
       <span class="trust-chip"><svg class="ic ic-xs"><use href="#i-check"/></svg><span data-i18n="trust_2">طلباتك حقيقية — توصل مباشرة إلى admin</span></span>
       <span class="trust-chip"><svg class="ic ic-xs"><use href="#i-clock"/></svg><span data-i18n="trust_3">إلغاء مجاني قبل الدفع</span></span>
+      <span class="trust-chip"><svg class="ic ic-xs"><use href="#i-card"/></svg><span data-i18n="trust_4">الدفع عبر BaridiMob و CCP و USDT</span></span>
+      <span class="trust-chip"><svg class="ic ic-xs"><use href="#i-clock"/></svg><span data-i18n="trust_5">الإفراج تلقائي بعد ساعتين بلا نزاع</span></span>
     </div>
     <div class="card hidden" id="socialProofSlot" data-v5-slot="social-proof" aria-hidden="true"></div>
 
@@ -338,7 +340,7 @@
       <details><summary><span data-i18n="faq_q2">من يدير YuanSwap هنا؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a2">يديره admin من الجزائر — شحن مباشر وسوق P2P. للدعم: راسل admin عبر البوت.</p></details>
       <details><summary><span data-i18n="faq_q3">هل المال هنا حقيقي؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a3">نعم — هذه نسخة حقيقية: الطلبات تصل إلى admin، والدفع دينار حقيقي (أو دولار USDT TRC20)، واليوان يصل إلى حساب الاستلام الذي اخترته فعلاً. لا ترسل مالاً إلا بعد قبول admin للطلب وظهور بيانات الدفع في البوت.</p></details>
       <details><summary><span data-i18n="faq_q4">ما هي حدود الطلب؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a4">بلا حد أدنى — اطلب بأي مبلغ. الحد الأقصى ¥5,000 للطلب (≈ 201,500 دج بسعر 40.30)، والحد اليومي 205,000 دج. المستخدم الجديد: ¥2,000 للطلب حتى 3 صفقات مكتملة.</p></details>
-      <details><summary><span data-i18n="faq_q5">ما هو أول طلب مجاني ¥1؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a5">مع كل إحالة ناجحة يُضاف ¥1 إلى رصيد يوان محفظتك (بقيمة 40.50 دج) — بلا حد وبلا شروط دفع. شارك رابط الإحالة الخاص بك؛ عندما ينضم شخص عبر رابطك يُضاف ¥1 إلى رصيد يوان محفظتك. إن كان طلبك أكبر من ¥1، تدفع الفرق فقط بالسعر العادي. admin يتحمّل التكلفة كعرض تعريفي. يستحق الـ ¥1 بعد 24 ساعة من انضمام المدعو، وبعد تفاعل ثانٍ منه.</p></details>
+      <details><summary><span data-i18n="faq_q5">ما هو أول طلب مجاني ¥1؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a5">مع كل إحالة ناجحة يُضاف ¥1 إلى رصيد يوان محفظتك (بقيمة الشريحة الوسطى) — بلا حد وبلا شروط دفع. شارك رابط الإحالة الخاص بك؛ عندما ينضم شخص عبر رابطك يُضاف ¥1 إلى رصيد يوان محفظتك. إن كان طلبك أكبر من ¥1، تدفع الفرق فقط بالسعر العادي. admin يتحمّل التكلفة كعرض تعريفي. يستحق الـ ¥1 بعد 24 ساعة من انضمام المدعو، وبعد تفاعل ثانٍ منه.</p></details>
       <details><summary><span data-i18n="faq_q6">ما هي رسوم الخدمة؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a6">التوثيق مجاني. رسوم الإيداع في المحفظة 100 دج (تُخصم من المبلغ المودع؛ ما يعادلها باليوان/USDT يظهر في البوت بالأسعار المباشرة)، ورسوم السحب 100 دج. فتح حساب Alipay: 1,500 دج. فتح بطاقة فيزا: 500 دج. الشحن المباشر بلا رسوم (0 دج) — وكل الأسعار سعر السوق، بلا أي زيادة.</p></details>
       <h4 id="scamBlock"><svg class="ic"><use href="#i-shield"/></svg><span data-i18n="scam_title">مركز مكافحة الاحتيال</span></h4>
       <ul>
@@ -460,7 +462,7 @@
     <h3><svg class="ic"><use href="#i-plus"/></svg><span data-i18n="wallet_tab_add_title">شحن المحفظة</span></h3>
     <p class="hint" data-i18n="wallet_tab_add_text">ادفع من BaridiMob / CCP أو حوّل USDT (TRC20) — admin يؤكد الإيداع من كشفه الخاص قبل أن يُضاف الرصيد.</p>
     <label><span data-i18n="wallet_deposit_amount" id="walletDepositAmountLabel">مبلغ الإيداع (دج)</span>
-      <input id="walletDepositAmount" type="number" min="0" step="any" inputmode="decimal" class="num-input" autocomplete="off"></label>
+      <input id="walletDepositAmount" type="text" inputmode="decimal" class="num-input" autocomplete="off"></label>
     <p class="hint" data-i18n="wallet_deposit_min_hint_usdt">الحد الأدنى للإيداع: 500 دج أو 10 USDT.</p>
     <p class="field-label"><span data-i18n="wallet_deposit_method">طريقة الدفع</span></p>
     <div class="seg" id="walletDepositMethodSeg">
@@ -498,7 +500,7 @@
       <button type="button" data-wd-cur="USDT" class="filter">USDT</button>
     </div>
     <label><span data-i18n="wallet_withdraw_amount">المبلغ</span>
-      <input id="walletWithdrawAmount" type="number" min="0" step="any" inputmode="decimal" class="num-input" autocomplete="off"></label>
+      <input id="walletWithdrawAmount" type="text" inputmode="decimal" class="num-input" autocomplete="off"></label>
     <p class="hint" id="walletWithdrawMinLine" data-i18n="wallet_withdraw_min_dzd">الحد الأدنى للسحب: 2,000 دج.</p>
     <p class="hint hidden" id="walletWithdrawAvailLine"></p>
     <label><span id="walletWithdrawDestLabel" data-i18n="wallet_withdraw_dest_dzd">رقم BaridiMob أو CCP لاستلام الدينار</span>
@@ -750,7 +752,13 @@
       <p id="topupQrSendNote" class="hint hidden" style="color:var(--red);font-weight:700"></p>
       <button id="topupQrOpenBotBtn" class="ghost hidden" type="button"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="qr_send_open_bot">افتح محادثة البوت وأرسل صورة الرمز</span></button>
       <p id="topupTrackError" class="hint hidden"></p>
+      <!-- v51: escrow progress bar (fill = done/current stages) + 2h
+           auto-release note + Dispute shortcut, shown by
+           renderTopupStages once a live order is tracked. -->
+      <div id="topupProgress" class="track-progress hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="topupProgressFill" class="track-progress-fill"></div></div>
       <ol id="topupStages" class="stages"></ol>
+      <p id="topupEscrowNote" class="hint hidden" data-i18n="track_escrow_note">الضمان: يُفرج عن الدينار بعد تأكيد وصول اليوان، أو تلقائياً بعد ساعتين بلا نزاع.</p>
+      <button id="topupDisputeBtn" class="btn-dispute hidden" type="button"><span data-i18n="order_action_dispute">نزاع</span></button>
       <p class="hint" data-i18n="track_note">يؤكد admin الطلب في محادثة البوت (@YuanSwapbot) بعد التحقق من مخزون اليوان — لا تدفع أي دينار قبل ظهور بيانات الدفع هناك.</p>
 
       <!-- Payment methods: BaridiMob / CCP / QR -->
@@ -888,7 +896,7 @@
         <div class="v13-tool">
           <b data-i18n="v13_tool_fee">حاسبة الرسوم</b>
           <span class="hint" data-i18n="v13_tool_fee_sub">رسوم الوسيط 0.5% — الحد الأدنى 50 دج، الأقصى 500 دج.</span>
-          <label class="fee-calc"><span data-i18n="v13_tool_fee_label">المبلغ بالدينار</span><input id="feeCalcInput" type="number" inputmode="decimal" min="0" placeholder="10000"></label>
+          <label class="fee-calc"><span data-i18n="v13_tool_fee_label">المبلغ بالدينار</span><input id="feeCalcInput" type="text" inputmode="decimal" placeholder="10000"></label>
           <p class="hint" id="feeCalcResult"></p>
         </div>
         <div class="v13-tool">
@@ -922,16 +930,16 @@
       <button data-adtype="buy" class="adtype" data-i18n="create_buy">أشتري يواناً</button>
     </div>
     <label><span data-i18n="create_price">السعر (دج / ¥1)</span>
-      <input id="adPrice" type="number" min="0" step="0.01" value="40.50" inputmode="decimal" class="num-input">
+      <input id="adPrice" type="text" value="40.50" inputmode="decimal" class="num-input">
     </label>
     <label><span data-i18n="create_amount">الكمية المتاحة (¥)</span>
-      <input id="adAmount" type="number" min="0" step="any" value="1000" inputmode="decimal" class="num-input">
+      <input id="adAmount" type="text" value="1000" inputmode="decimal" class="num-input">
     </label>
     <label><span data-i18n="create_min">الحد الأدنى للصفقة (¥)</span>
-      <input id="adMin" type="number" min="0" step="any" value="100" inputmode="decimal" class="num-input">
+      <input id="adMin" type="text" value="100" inputmode="decimal" class="num-input">
     </label>
     <label><span data-i18n="create_max">الحد الأقصى للصفقة (¥)</span>
-      <input id="adMax" type="number" min="0" step="any" value="5000" inputmode="decimal" class="num-input">
+      <input id="adMax" type="text" value="5000" inputmode="decimal" class="num-input">
     </label>
     <p class="hint" data-i18n="create_ref">أسعار الشركة: 40.80 / 40.50 / 40.30 حسب المبلغ · رسم المنفّذ 0.5% (50–500 دج)، الصانع 0%.</p>
     <button id="publishAdBtn" class="primary"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="create_publish">انشر إعلاني</span></button>
@@ -1408,7 +1416,7 @@
   <footer id="appFooter">
     <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot">@YuanSwapbot</a></p>
     <p data-i18n="footer_promo">شارك YuanSwap مع أصدقائك — كل إحالة = ¥1 في رصيد يوان محفظتك.</p>
-    <p data-i18n="footer_2">Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v50</p>
+    <p data-i18n="footer_2">Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v51</p>
   </footer>
 </div>
 

@@ -1,4 +1,4 @@
-/* YuanSwap Mini App — v50 (2026-12-10): v50 fixes — quick-quote validates AFTER rounding, so 0.4 shows the empty state instead of "¥0 = 0 دج" (L1); amount inputs accept the Algerian decimal comma (500,5) via parseAmount, on the quick-quote and the top-up converter (L2); inputs switch type="number" → type="text" + inputmode="decimal" so the comma reaches JS instead of being stripped by the browser. v49 (2026-12-10): v49 fixes — quick-quote rounds to whole yuan so the shown CNY and DZD can never disagree (M2); quote hint states the ¥5,000 order cap (L1); amount input aria-label localised (L2); quote renders once at init for restored values (L3); result line names the tier (L4); quick-amount chips ¥500/¥1,000/¥5,000 (L5). v48 (2026-12-10): v48 fixes — Home quick-quote card under the tier chart (instant DZD price for a CNY amount at the right tier + CTA prefills the top-up form); style.css drops the dead-exchange design-reference comments. v47 (2026-12-10): v47 fixes — maxlength sweep finished on the 17 remaining text fields (registration contact/referral, withdrawal destination, TOTP seed, emails, anti-phishing, whitelist, freeze codes, profile address); meta description gains the Chinese-bank keyword to match the og/twitter descriptions. v46 (2026-12-10): v46 fixes — ORDER-FLOW BUG (owner report 2026-12-10): Mini App orders never reached the bot — sendData only delivers from a keyboard-button launch (Telegram docs), but isInTelegram() required initDataUnsafe.user, which is EMPTY on keyboard launches, so sendToBot never called sendData there; on inline/menu/direct launches sendData was called but Telegram silently dropped it. Fix: SEND_DATA_OK gate (WebApp present + initData empty = keyboard launch); non-keyboard launches get a loud banner + sendToBot refuses (no phantom local order); the bot keyboard button now carries the fresh snapshot URL. v45 (2026-12-10): v45 fixes — 7 more bare buttons get styling incl. a danger treatment for delete-verification-data (M1); trust strip wraps at every width (L1); top-up recipient ids get maxlengths + the too-long error names the right field (L2); dead hero 3D system purged (L3); .btn-share/.btn-step + inline --blue purged (L4); 6-digit code inputs get maxlength="6" (L5); Market button stack goes full-width (L6); security-score bar is keyboard-operable with a localised label (L9). v44 (2026-12-10): v44 fixes — order action buttons get their gold/red meaning (M1); 16 secondary buttons get real styling instead of browser-default grey (M2); live dot goes dark so it shows on the gold hero (L1); sendData note truncation is marked with "…" + name/phone/wechat maxlengths (L2); dead CSS purge (L3); trust strip wraps + counter grid stays 3 cols at ≤380px (L5/L9); EN/FR latin fonts preloaded (L6); static aria-label fallback in Arabic (L4); ticker_company escaped (L10). v43 (2026-12-10): v43 fixes — sendData 4096-byte guard truncates the service-request note (M1-new); wallet-funded orders render the right tracker step (bot now sends pay_currency; WALLET accepted→CNY payout, pay methods hidden) (M1 atomic); Web App manifest + 512 icon (L2); og/twitter image alt carries keywords (L6); JSON-LD inLanguage AR first (L5); header buttons get localised aria-labels (L1); sitemap lastmod 2026-12-10 (M2). v42 (2026-12-10): v42 fixes — FAQ faq_a5 now states the referral ¥1 vesting (24h + second interaction from the invitee) in all 3 languages + static fallback (M2); members counter cell hidden in the static HTML too (L1); dead "completed first order" referral cell deleted — the bot sends no active_referrals, grid now 2 columns (L2). v41 (2026-12-09): v41 fixes — top-up tracker stage map corrected (proof_sent→stage 4, paid→stage 5; the v40 map showed the already-done step as current); members counter cell now class-driven and revives when the bot sends a members total; meta keywords +3 Algerian phrases; inline critical-CSS block documented (M3). v39 (2026-12-09): v39 fixes — stale price card now clears on rail/pay-currency/direction/chip change (H1 money-flow trap); What's New proof label deduped; profile stats note tells snapshot truth; tier chart/tier rows/JSON-LD priceRange now render from TIER_* constants; counter grid 3 cols (members cell hidden); order-book depth bar live from amount; hero tilt removed (float animation overrode it); CNY ad max > amount rejected; ar-EG dates → Western digits; applyLang clears all one-shot lines; TOTP seed fully masked; REFERRAL_REWARD_DZD = TIER_MID; $0.00 order-pay edge guarded. v38: create-ad price defaults per pair (270 USDT / TIER_MID CNY); company gold styling now applies (.company-ad); counters retitled to your own numbers + members cell hidden; What's New label deduped; QR host allowlist + phone spacing; CNY band tier-derived (30-50); dead CSS purge; dead feed cards removed. v37: duplicate payPreviewLine id fixed (USD preview card showed BaridiMob/CCP), DZD quick chips force payCurrency DZD, 57 dead i18n keys deleted, rate literals in prose now interpolate from tier constants ({LOW}/{MID}/{BIG}/{USD}), QR scan rejects non-payment codes, nav pill slides on left + dead navPop removed, dead reveal system removed, fee-calc input 16px (iOS zoom), company ad hides the meaningless taker-fee line, daily card keeps its mono rate span. (M15/USD tier nudge still NOT applied: USD leg is flat 6.67, no tier saving exists — verified in computeTopup, v39.)
+/* YuanSwap Mini App — v51 (2026-12-10): v51 fixes — parseAmount treats a comma + exactly 3 digits at end as a thousands separator ("1,000" = 1,000, not 1.00) and handles both-separator inputs ("1,000.5" / "1.000,5" = 1000.5); the 7 remaining money inputs (wallet deposit/withdraw, fee calc, create-ad price/amount/min/max) get the v50 parseAmount + type="text" treatment; trust strip gains two chips (payment rails + 2h auto-release promise); top-up tracker gains a visual escrow progress bar, the 2h auto-release note and a visible Dispute button (bot-supported order_action, shown only once the order has a bot id); FAQ a5 static fallback drops the hardcoded 40.50; qqAmount drops its inert min/max/step. v50 (2026-12-10): v50 fixes — quick-quote validates AFTER rounding, so 0.4 shows the empty state instead of "¥0 = 0 دج" (L1); amount inputs accept the Algerian decimal comma (500,5) via parseAmount, on the quick-quote and the top-up converter (L2); inputs switch type="number" → type="text" + inputmode="decimal" so the comma reaches JS instead of being stripped by the browser. v49 (2026-12-10): v49 fixes — quick-quote rounds to whole yuan so the shown CNY and DZD can never disagree (M2); quote hint states the ¥5,000 order cap (L1); amount input aria-label localised (L2); quote renders once at init for restored values (L3); result line names the tier (L4); quick-amount chips ¥500/¥1,000/¥5,000 (L5). v48 (2026-12-10): v48 fixes — Home quick-quote card under the tier chart (instant DZD price for a CNY amount at the right tier + CTA prefills the top-up form); style.css drops the dead-exchange design-reference comments. v47 (2026-12-10): v47 fixes — maxlength sweep finished on the 17 remaining text fields (registration contact/referral, withdrawal destination, TOTP seed, emails, anti-phishing, whitelist, freeze codes, profile address); meta description gains the Chinese-bank keyword to match the og/twitter descriptions. v46 (2026-12-10): v46 fixes — ORDER-FLOW BUG (owner report 2026-12-10): Mini App orders never reached the bot — sendData only delivers from a keyboard-button launch (Telegram docs), but isInTelegram() required initDataUnsafe.user, which is EMPTY on keyboard launches, so sendToBot never called sendData there; on inline/menu/direct launches sendData was called but Telegram silently dropped it. Fix: SEND_DATA_OK gate (WebApp present + initData empty = keyboard launch); non-keyboard launches get a loud banner + sendToBot refuses (no phantom local order); the bot keyboard button now carries the fresh snapshot URL. v45 (2026-12-10): v45 fixes — 7 more bare buttons get styling incl. a danger treatment for delete-verification-data (M1); trust strip wraps at every width (L1); top-up recipient ids get maxlengths + the too-long error names the right field (L2); dead hero 3D system purged (L3); .btn-share/.btn-step + inline --blue purged (L4); 6-digit code inputs get maxlength="6" (L5); Market button stack goes full-width (L6); security-score bar is keyboard-operable with a localised label (L9). v44 (2026-12-10): v44 fixes — order action buttons get their gold/red meaning (M1); 16 secondary buttons get real styling instead of browser-default grey (M2); live dot goes dark so it shows on the gold hero (L1); sendData note truncation is marked with "…" + name/phone/wechat maxlengths (L2); dead CSS purge (L3); trust strip wraps + counter grid stays 3 cols at ≤380px (L5/L9); EN/FR latin fonts preloaded (L6); static aria-label fallback in Arabic (L4); ticker_company escaped (L10). v43 (2026-12-10): v43 fixes — sendData 4096-byte guard truncates the service-request note (M1-new); wallet-funded orders render the right tracker step (bot now sends pay_currency; WALLET accepted→CNY payout, pay methods hidden) (M1 atomic); Web App manifest + 512 icon (L2); og/twitter image alt carries keywords (L6); JSON-LD inLanguage AR first (L5); header buttons get localised aria-labels (L1); sitemap lastmod 2026-12-10 (M2). v42 (2026-12-10): v42 fixes — FAQ faq_a5 now states the referral ¥1 vesting (24h + second interaction from the invitee) in all 3 languages + static fallback (M2); members counter cell hidden in the static HTML too (L1); dead "completed first order" referral cell deleted — the bot sends no active_referrals, grid now 2 columns (L2). v41 (2026-12-09): v41 fixes — top-up tracker stage map corrected (proof_sent→stage 4, paid→stage 5; the v40 map showed the already-done step as current); members counter cell now class-driven and revives when the bot sends a members total; meta keywords +3 Algerian phrases; inline critical-CSS block documented (M3). v39 (2026-12-09): v39 fixes — stale price card now clears on rail/pay-currency/direction/chip change (H1 money-flow trap); What's New proof label deduped; profile stats note tells snapshot truth; tier chart/tier rows/JSON-LD priceRange now render from TIER_* constants; counter grid 3 cols (members cell hidden); order-book depth bar live from amount; hero tilt removed (float animation overrode it); CNY ad max > amount rejected; ar-EG dates → Western digits; applyLang clears all one-shot lines; TOTP seed fully masked; REFERRAL_REWARD_DZD = TIER_MID; $0.00 order-pay edge guarded. v38: create-ad price defaults per pair (270 USDT / TIER_MID CNY); company gold styling now applies (.company-ad); counters retitled to your own numbers + members cell hidden; What's New label deduped; QR host allowlist + phone spacing; CNY band tier-derived (30-50); dead CSS purge; dead feed cards removed. v37: duplicate payPreviewLine id fixed (USD preview card showed BaridiMob/CCP), DZD quick chips force payCurrency DZD, 57 dead i18n keys deleted, rate literals in prose now interpolate from tier constants ({LOW}/{MID}/{BIG}/{USD}), QR scan rejects non-payment codes, nav pill slides on left + dead navPop removed, dead reveal system removed, fee-calc input 16px (iOS zoom), company ad hides the meaningless taker-fee line, daily card keeps its mono rate span. (M15/USD tier nudge still NOT applied: USD leg is flat 6.67, no tier saving exists — verified in computeTopup, v39.)
    v33 (2026-12-09): pay-currency mirror guard, QR-photo send notice, no-data cap skip, TIER_MID single source, USD-leg provisional marker.
    v32 (2026-12-09): rate labels, deposit label, taker fee, new-user cap, tier nudge, copy/share, QR honesty, phone normalize, TOTP mask.
    Scanned Alipay/WeChat QR links no longer stuff a URL into the
@@ -505,6 +505,8 @@ var STRINGS = {
     trust_1: "الدينار عند admin حتى وصول اليوان",
     trust_2: "طلباتك حقيقية — توصل مباشرة إلى admin",
     trust_3: "إلغاء مجاني قبل الدفع",
+    trust_4: "الدفع عبر BaridiMob و CCP و USDT",
+    trust_5: "الإفراج تلقائي بعد ساعتين بلا نزاع",
     more_faq: "الأسئلة الشائعة",
     more_antiscam: "مكافحة الاحتيال",
     more_language: "اللغة",
@@ -678,6 +680,7 @@ var STRINGS = {
     pay_ccp_line: "CCP RIP:",
     track_title: "تتبّع الطلب",
     track_note: "يؤكد admin الطلب في محادثة البوت (@YuanSwapbot) بعد التحقق من مخزون اليوان — لا تدفع أي دينار قبل ظهور بيانات الدفع هناك.",
+    track_escrow_note: "الضمان: يُفرج عن الدينار بعد تأكيد وصول اليوان، أو تلقائياً بعد ساعتين بلا نزاع.",
     pay_details_title: "بيانات الدفع — تُستبدل بالقيم الحقيقية عندما يجهّزها admin",
     pay_details_hint: "لا ترسل أي مبلغ قبل أن يؤكد admin الطلب وتظهر بيانات الدفع الحقيقية في البوت.",
     receipt_share: "شارك الإيصال",
@@ -738,7 +741,7 @@ var STRINGS = {
     feed_card: "بطاقة السعر اليومية — قابلة للمشاركة",
     feed_share: "شارك بطاقة اليوم",
     footer_1: "يديره admin — الجزائر",
-    footer_2: "Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v50",
+    footer_2: "Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v51",
     chart_title: "سعر الشركة حسب المبلغ",
     chart_sub: "منحنى الشرائح — سعر اليوم · الحد الأقصى ¥5,000 للطلب",
     chart_note: "هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.",
@@ -764,6 +767,8 @@ var STRINGS = {
     trust_1: "Your DZD stays with the admin until the CNY arrives",
     trust_2: "Real orders — they go straight to the admin",
     trust_3: "Free cancel before payment",
+    trust_4: "Pay via BaridiMob, CCP or USDT",
+    trust_5: "Auto-release after 2 hours with no dispute",
     more_faq: "FAQ",
     more_antiscam: "Anti-scam centre",
     more_language: "Language",
@@ -937,6 +942,7 @@ var STRINGS = {
     pay_ccp_line: "CCP RIP:",
     track_title: "Track order",
     track_note: "The admin confirms the order in the bot chat (@YuanSwapbot) after checking CNY stock — do not pay any DZD before payment details appear there.",
+    track_escrow_note: "Escrow: the DZD is released once the CNY arrival is confirmed, or automatically after 2 hours with no dispute.",
     pay_details_title: "Payment details — replaced with the real values when the admin has them ready",
     pay_details_hint: "Do not send any amount before the admin confirms the order and the real payment details appear in the bot.",
     receipt_share: "Share receipt",
@@ -997,7 +1003,7 @@ var STRINGS = {
     feed_card: "Daily price card — shareable",
     feed_share: "Share today's card",
     footer_1: "Run by the admin — Algeria",
-    footer_2: "Real Mini App · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v50",
+    footer_2: "Real Mini App · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v51",
     chart_title: "Company rate by amount",
     chart_sub: "Tier curve — today's rate · max ¥5,000 per order",
     chart_note: "This curve shows the company tiers only — no price history, no forecasts.",
@@ -1023,6 +1029,8 @@ var STRINGS = {
     trust_1: "Vos DZD restent chez l'admin jusqu'à l'arrivée des CNY",
     trust_2: "Commandes réelles — elles arrivent directement à l'admin",
     trust_3: "Annulation gratuite avant paiement",
+    trust_4: "Payez via BaridiMob, CCP ou USDT",
+    trust_5: "Libération automatique après 2 h sans litige",
     more_faq: "FAQ",
     more_antiscam: "Centre anti-arnaque",
     more_language: "Langue",
@@ -1196,6 +1204,7 @@ var STRINGS = {
     pay_ccp_line: "CCP RIP :",
     track_title: "Suivi de commande",
     track_note: "L'admin confirme la commande dans le bot (@YuanSwapbot) après avoir vérifié le stock de CNY — ne payez aucun DZD avant que les coordonnées de paiement y apparaissent.",
+    track_escrow_note: "Garantie : les DZD sont libérés une fois l'arrivée des CNY confirmée, ou automatiquement après 2 h sans litige.",
     pay_details_title: "Coordonnées de paiement — remplacées par les vraies valeurs quand l'admin les aura prêtes",
     pay_details_hint: "N'envoyez aucun montant avant que l'admin confirme la commande et que les vraies coordonnées de paiement apparaissent dans le bot.",
     receipt_share: "Partager le reçu",
@@ -1256,7 +1265,7 @@ var STRINGS = {
     feed_card: "Carte de prix du jour — partageable",
     feed_share: "Partager la carte du jour",
     footer_1: "Géré par l'admin — Algérie",
-    footer_2: "Vraie Mini App · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v50",
+    footer_2: "Vraie Mini App · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v51",
     chart_title: "Taux de l'entreprise par montant",
     chart_sub: "Courbe des tranches — taux du jour · max ¥5 000 par commande",
     chart_note: "Cette courbe montre uniquement les tranches de l'entreprise — aucun historique des prix, aucune prévision.",
@@ -3128,7 +3137,7 @@ var REG_STRINGS = {
   function updateDepositFeeLine() {
     var line = $("walletDepositFeeLine");
     if (!line) return;
-    var amt = $("walletDepositAmount") ? parseFloat($("walletDepositAmount").value) : NaN;
+    var amt = $("walletDepositAmount") ? parseAmount($("walletDepositAmount").value) : NaN;
     if (!(amt > 0)) { line.textContent = ""; return; }
     if (depositMethod === "dzd") {
       line.textContent = amt > DEPOSIT_FEE_DZD
@@ -3141,7 +3150,7 @@ var REG_STRINGS = {
   function updateWithdrawFeeLine() {
     var line = $("walletWithdrawFeeLine");
     if (!line) return;
-    var amt = $("walletWithdrawAmount") ? parseFloat($("walletWithdrawAmount").value) : NaN;
+    var amt = $("walletWithdrawAmount") ? parseAmount($("walletWithdrawAmount").value) : NaN;
     if (!(amt > 0)) { line.textContent = ""; return; }
     if (withdrawCurrency === "DZD") {
       line.textContent = amt > WITHDRAWAL_FEE_DZD
@@ -3293,7 +3302,7 @@ var REG_STRINGS = {
     var depBtn = $("walletDepositBtn");
     if (depBtn) depBtn.addEventListener("click", function () {
       var res = $("walletDepositResult");
-      var amt = depAmt ? parseFloat(depAmt.value) : NaN;
+      var amt = depAmt ? parseAmount(depAmt.value) : NaN;
       if (!(amt > 0)) { if (res) res.textContent = t("wallet_deposit_error_amount"); return; }
       /* v12 (D13): precise minimum — below-minimum used to fall back
          to the chat flow while the app said "sent". */
@@ -3323,7 +3332,7 @@ var REG_STRINGS = {
     var wdBtn = $("walletWithdrawBtn");
     if (wdBtn) wdBtn.addEventListener("click", function () {
       var res = $("walletWithdrawResult");
-      var amt = wdAmt ? parseFloat(wdAmt.value) : NaN;
+      var amt = wdAmt ? parseAmount(wdAmt.value) : NaN;
       var dest = $("walletWithdrawDest") ? $("walletWithdrawDest").value.trim() : "";
       if (!(amt > 0)) { if (res) res.textContent = t("wallet_withdraw_error_amount"); return; }
       if (dest.length < 2 || dest.length > 100) { if (res) res.textContent = t("wallet_withdraw_error_dest"); return; }
@@ -3388,10 +3397,28 @@ var REG_STRINGS = {
   /* v50 (L2): Algerian users type a decimal comma (500,5) — parseFloat
      stops at the comma and would read 500. Normalise the comma to a
      dot (and strip spaces) before parsing, so the quote and the
-     converter match what the user typed. */
+     converter match what the user typed.
+     v51 (L2): a comma is NOT always a decimal point — "1,000" (one
+     thousand, English-style) used to read as 1.00. A comma followed by
+     exactly 3 digits at end-of-string, or proper thousands grouping,
+     is a thousands separator and is stripped; with both separators
+     present ("1,000.5" / "1.000,5") the LAST one is the decimal point
+     and the other is stripped. Anything else with a comma stays the
+     Algerian decimal comma ("500,5" = 500.5). */
   function parseAmount(s) {
     if (typeof s !== "string") return NaN;
-    var t = s.replace(/[\s\u00A0]/g, "").replace(",", ".");
+    var t = s.replace(/[\s\u00A0]/g, "");
+    if (!t) return NaN;
+    var hasComma = t.indexOf(",") !== -1;
+    var hasDot = t.indexOf(".") !== -1;
+    if (hasComma && hasDot) {
+      if (t.lastIndexOf(",") > t.lastIndexOf(".")) t = t.replace(/\./g, "").replace(",", ".");
+      else t = t.replace(/,/g, "");
+    } else if (hasComma) {
+      var singleComma = t.indexOf(",") === t.lastIndexOf(",");
+      if (/^\d{1,3}(,\d{3})+$/.test(t) || (singleComma && /^[^,]*,\d{3}$/.test(t))) t = t.replace(/,/g, "");
+      else t = t.replace(",", ".");
+    }
     return parseFloat(t);
   }
   function inputAmount() {
@@ -4197,6 +4224,37 @@ var REG_STRINGS = {
       var cls = i < cur ? "done" : (i === cur ? "current" : "");
       return '<li class="' + cls + '"><span class="stage-num">' + (i + 1) + '</span><span>' + esc(s) + '</span></li>';
     }).join("");
+    /* v51: escrow progress bar + 2h auto-release note + Dispute shortcut.
+       The bar is the same done/current math as the list (cur of N
+       stages); the note repeats the market_escrow promise (release on
+       CNY confirmation, or automatically after 2h with no dispute) —
+       no countdown is shown because the bot does not send a paid-at
+       timestamp, so no invented clock. Dispute is bot-supported for
+       direct orders (handle_webapp_order_action kind="dispute") —
+       shown only once the order has a bot id, never for a local-only
+       record the bot has not seen yet. */
+    var prog = $("topupProgress");
+    if (prog) {
+      prog.classList.remove("hidden");
+      var pct = Math.round((cur / stages.length) * 100);
+      var fill = $("topupProgressFill");
+      if (fill) fill.style.width = pct + "%";
+      prog.setAttribute("aria-valuenow", String(pct));
+      prog.setAttribute("aria-valuetext", cur + "/" + stages.length);
+    }
+    var escNote = $("topupEscrowNote");
+    if (escNote) escNote.classList.remove("hidden");
+    var dsp = $("topupDisputeBtn");
+    if (dsp) {
+      if (order.bot_id) {
+        dsp.classList.remove("hidden");
+        dsp.onclick = function () {
+          var res = $("topupTrackError");
+          var sent = sendToBot({ action: "order_action", order_id: order.bot_id, kind: "dispute" }, res);
+          if (sent) haptic("medium");
+        };
+      } else { dsp.classList.add("hidden"); dsp.onclick = null; }
+    }
   }
   /* v11: the pay amount on an order renders from the stored NUMBERS
      with the CURRENT language label — the old code froze the label
@@ -4616,10 +4674,10 @@ var REG_STRINGS = {
   function publishAd() {
     var res = $("adResult");
     if (res) { res.classList.add("hidden"); res.textContent = ""; }
-    var price = parseFloat($("adPrice").value);
-    var amount = parseFloat($("adAmount").value);
-    var min = parseFloat($("adMin").value);
-    var max = parseFloat($("adMax").value);
+    var price = parseAmount($("adPrice").value);
+    var amount = parseAmount($("adAmount").value);
+    var min = parseAmount($("adMin").value);
+    var max = parseAmount($("adMax").value);
     var err = null;
     if (marketPair === "USDT") {
       /* USDT band mirrors calculator.validate_ad (pair-aware):
@@ -5761,7 +5819,7 @@ var REG_STRINGS = {
     if (fi) fi.addEventListener("input", function () {
       var res = $("feeCalcResult");
       if (!res) return;
-      var dzd = parseFloat(fi.value);
+      var dzd = parseAmount(fi.value);
       if (!(dzd > 0)) { res.textContent = ""; return; }
       res.textContent = t("v13_tool_fee_result") + ": " + fmt(takerFee(dzd), 0) + " " + dzdLabel();
     });
