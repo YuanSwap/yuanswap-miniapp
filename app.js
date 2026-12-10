@@ -1,4 +1,4 @@
-/* YuanSwap Mini App — v43 (2026-12-10): v43 fixes — sendData 4096-byte guard truncates the service-request note (M1-new); wallet-funded orders render the right tracker step (bot now sends pay_currency; WALLET accepted→CNY payout, pay methods hidden) (M1 atomic); Web App manifest + 512 icon (L2); og/twitter image alt carries keywords (L6); JSON-LD inLanguage AR first (L5); header buttons get localised aria-labels (L1); sitemap lastmod 2026-12-10 (M2). v42 (2026-12-10): v42 fixes — FAQ faq_a5 now states the referral ¥1 vesting (24h + second interaction from the invitee) in all 3 languages + static fallback (M2); members counter cell hidden in the static HTML too (L1); dead "completed first order" referral cell deleted — the bot sends no active_referrals, grid now 2 columns (L2). v41 (2026-12-09): v41 fixes — top-up tracker stage map corrected (proof_sent→stage 4, paid→stage 5; the v40 map showed the already-done step as current); members counter cell now class-driven and revives when the bot sends a members total; meta keywords +3 Algerian phrases; inline critical-CSS block documented (M3). v39 (2026-12-09): v39 fixes — stale price card now clears on rail/pay-currency/direction/chip change (H1 money-flow trap); What's New proof label deduped; profile stats note tells snapshot truth; tier chart/tier rows/JSON-LD priceRange now render from TIER_* constants; counter grid 3 cols (members cell hidden); order-book depth bar live from amount; hero tilt removed (float animation overrode it); CNY ad max > amount rejected; ar-EG dates → Western digits; applyLang clears all one-shot lines; TOTP seed fully masked; REFERRAL_REWARD_DZD = TIER_MID; $0.00 order-pay edge guarded. v38: create-ad price defaults per pair (270 USDT / TIER_MID CNY); company gold styling now applies (.company-ad); counters retitled to your own numbers + members cell hidden; What's New label deduped; QR host allowlist + phone spacing; CNY band tier-derived (30-50); dead CSS purge; dead feed cards removed. v37: duplicate payPreviewLine id fixed (USD preview card showed BaridiMob/CCP), DZD quick chips force payCurrency DZD, 57 dead i18n keys deleted, rate literals in prose now interpolate from tier constants ({LOW}/{MID}/{BIG}/{USD}), QR scan rejects non-payment codes, nav pill slides on left + dead navPop removed, dead reveal system removed, fee-calc input 16px (iOS zoom), company ad hides the meaningless taker-fee line, daily card keeps its mono rate span. (M15/USD tier nudge still NOT applied: USD leg is flat 6.67, no tier saving exists — verified in computeTopup, v39.)
+/* YuanSwap Mini App — v44 (2026-12-10): v44 fixes — order action buttons get their gold/red meaning (M1); 16 secondary buttons get real styling instead of browser-default grey (M2); live dot goes dark so it shows on the gold hero (L1); sendData note truncation is marked with "…" + name/phone/wechat maxlengths (L2); dead CSS purge (L3); trust strip wraps + counter grid stays 3 cols at ≤380px (L5/L9); EN/FR latin fonts preloaded (L6); static aria-label fallback in Arabic (L4); ticker_company escaped (L10). v43 (2026-12-10): v43 fixes — sendData 4096-byte guard truncates the service-request note (M1-new); wallet-funded orders render the right tracker step (bot now sends pay_currency; WALLET accepted→CNY payout, pay methods hidden) (M1 atomic); Web App manifest + 512 icon (L2); og/twitter image alt carries keywords (L6); JSON-LD inLanguage AR first (L5); header buttons get localised aria-labels (L1); sitemap lastmod 2026-12-10 (M2). v42 (2026-12-10): v42 fixes — FAQ faq_a5 now states the referral ¥1 vesting (24h + second interaction from the invitee) in all 3 languages + static fallback (M2); members counter cell hidden in the static HTML too (L1); dead "completed first order" referral cell deleted — the bot sends no active_referrals, grid now 2 columns (L2). v41 (2026-12-09): v41 fixes — top-up tracker stage map corrected (proof_sent→stage 4, paid→stage 5; the v40 map showed the already-done step as current); members counter cell now class-driven and revives when the bot sends a members total; meta keywords +3 Algerian phrases; inline critical-CSS block documented (M3). v39 (2026-12-09): v39 fixes — stale price card now clears on rail/pay-currency/direction/chip change (H1 money-flow trap); What's New proof label deduped; profile stats note tells snapshot truth; tier chart/tier rows/JSON-LD priceRange now render from TIER_* constants; counter grid 3 cols (members cell hidden); order-book depth bar live from amount; hero tilt removed (float animation overrode it); CNY ad max > amount rejected; ar-EG dates → Western digits; applyLang clears all one-shot lines; TOTP seed fully masked; REFERRAL_REWARD_DZD = TIER_MID; $0.00 order-pay edge guarded. v38: create-ad price defaults per pair (270 USDT / TIER_MID CNY); company gold styling now applies (.company-ad); counters retitled to your own numbers + members cell hidden; What's New label deduped; QR host allowlist + phone spacing; CNY band tier-derived (30-50); dead CSS purge; dead feed cards removed. v37: duplicate payPreviewLine id fixed (USD preview card showed BaridiMob/CCP), DZD quick chips force payCurrency DZD, 57 dead i18n keys deleted, rate literals in prose now interpolate from tier constants ({LOW}/{MID}/{BIG}/{USD}), QR scan rejects non-payment codes, nav pill slides on left + dead navPop removed, dead reveal system removed, fee-calc input 16px (iOS zoom), company ad hides the meaningless taker-fee line, daily card keeps its mono rate span. (M15/USD tier nudge still NOT applied: USD leg is flat 6.67, no tier saving exists — verified in computeTopup, v39.)
    v33 (2026-12-09): pay-currency mirror guard, QR-photo send notice, no-data cap skip, TIER_MID single source, USD-leg provisional marker.
    v32 (2026-12-09): rate labels, deposit label, taker fee, new-user cap, tier nudge, copy/share, QR honesty, phone normalize, TOTP mask.
    Scanned Alipay/WeChat QR links no longer stuff a URL into the
@@ -229,11 +229,15 @@
        line and do NOT send — never silently drop the order. */
     var data = JSON.stringify(payload);
     if (byteLen(data) > 4000 && typeof payload.note === "string" && payload.note) {
+      /* v44 (L2): mark the cut — the old code truncated silently and the admin read a mid-sentence note as complete. Truncate to 3997 bytes, then append "…" (3 bytes) so the payload still fits. */
+      var truncated = false;
       var chars = Array.from(payload.note);
-      while (chars.length > 0 && byteLen(JSON.stringify(payload)) > 4000) {
+      while (chars.length > 0 && byteLen(JSON.stringify(payload)) > 3997) {
         chars = chars.slice(0, Math.max(0, Math.floor(chars.length * 0.75)));
         payload.note = chars.join("");
+        truncated = true;
       }
+      if (truncated) payload.note += "…";
       data = JSON.stringify(payload);
     }
     if (byteLen(data) > 4000) {
@@ -669,7 +673,7 @@ var STRINGS = {
     feed_card: "بطاقة السعر اليومية — قابلة للمشاركة",
     feed_share: "شارك بطاقة اليوم",
     footer_1: "يديره admin — الجزائر",
-    footer_2: "Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v43",
+    footer_2: "Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v44",
     chart_title: "سعر الشركة حسب المبلغ",
     chart_sub: "منحنى الشرائح — سعر اليوم · الحد الأقصى ¥5,000 للطلب",
     chart_note: "هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.",
@@ -921,7 +925,7 @@ var STRINGS = {
     feed_card: "Daily price card — shareable",
     feed_share: "Share today's card",
     footer_1: "Run by the admin — Algeria",
-    footer_2: "Real Mini App · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v43",
+    footer_2: "Real Mini App · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v44",
     chart_title: "Company rate by amount",
     chart_sub: "Tier curve — today's rate · max ¥5,000 per order",
     chart_note: "This curve shows the company tiers only — no price history, no forecasts.",
@@ -1173,7 +1177,7 @@ var STRINGS = {
     feed_card: "Carte de prix du jour — partageable",
     feed_share: "Partager la carte du jour",
     footer_1: "Géré par l'admin — Algérie",
-    footer_2: "Vraie Mini App · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v43",
+    footer_2: "Vraie Mini App · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v44",
     chart_title: "Taux de l'entreprise par montant",
     chart_sub: "Courbe des tranches — taux du jour · max ¥5 000 par commande",
     chart_note: "Cette courbe montre uniquement les tranches de l'entreprise — aucun historique des prix, aucune prévision.",
@@ -4105,7 +4109,7 @@ var REG_STRINGS = {
       var d = new Date();
       /* v37: keep the mono <span class="num"> around the rate — the old
          textContent wipe deleted it, so the rate fell back to sans. */
-      dc.innerHTML = "¥1 = <span class=\"num\">" + fmt(TIER_MID) + "</span> " + dzdLabel() + " (" + t("ticker_company") + ") | " + d.toLocaleDateString(lang === "ar" ? "ar-u-nu-latn" : (lang === "fr" ? "fr-FR" : "en-GB"), { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      dc.innerHTML = "¥1 = <span class=\"num\">" + fmt(TIER_MID) + "</span> " + dzdLabel() + " (" + esc(t("ticker_company")) + ") | " + d.toLocaleDateString(lang === "ar" ? "ar-u-nu-latn" : (lang === "fr" ? "fr-FR" : "en-GB"), { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     }
     /* v33 (L1): the hero number and line render from TIER_MID too —
        one source of truth for the ¥1,000–¥4,999 tier price. (The
@@ -4499,8 +4503,11 @@ var REG_STRINGS = {
     var kinds = order.type === "escrow"
       ? [["paid", "order_action_paid"], ["sent", "order_action_sent"], ["confirm", "order_action_confirm"]]
       : [["proof", "order_action_proof"], ["confirm", "order_action_confirm"], ["dispute", "order_action_dispute"], ["cancel", "order_action_cancel"]];
+    /* v44 (M1): Confirm releases money (gold), Dispute is destructive (red) — the classes existed but were never applied, so all four actions looked like the same grey pill. */
+    var kindClass = { confirm: "btn-confirm", paid: "btn-confirm", proof: "btn-confirm", dispute: "btn-dispute" };
     return '<div class="order-actions">' + kinds.map(function (k) {
-      return '<button type="button" data-kind="' + k[0] + '" data-order="' + esc(order.bot_id) + '">' + esc(t(k[1])) + '</button>';
+      var cls = kindClass[k[0]] ? ' class="' + kindClass[k[0]] + '"' : "";
+      return '<button type="button"' + cls + ' data-kind="' + k[0] + '" data-order="' + esc(order.bot_id) + '">' + esc(t(k[1])) + '</button>';
     }).join("") + '</div>';
   }
   /* v12 (D3): the REAL orders from the snapshot. snap.orders is the

@@ -3,7 +3,7 @@
    forbidden accent colour absent) carried over from the v8 patch
    unchanged: the v8 audit found no defect in the CSS. Only this header
    is new. The rebuild changed structure (index.html) and behaviour
-   (app.js), not the theme. Footer version string: v43. */
+   (app.js), not the theme. Footer version string: v44. */
 /* v41 (M3): index.html carries an inline <style> copy of ~100 rules
    from this file as critical CSS (first paint before this preloaded
    stylesheet arrives). Keep both in sync — edits to .hero/.card/.tab/
@@ -148,7 +148,6 @@
   --red: #D92D20;
   --red-pressed: #B42318;
   --red-tint: rgba(217, 45, 32, 0.10);
-  --blue: #3B82F6;
   /* Lines */
   --border: #E3E6EA;
   --border-soft: rgba(227, 230, 234, 0.7);
@@ -192,7 +191,6 @@ body {
 .ic { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .ic-sm { width: 18px; height: 18px; }
 .ic-xs { width: 14px; height: 14px; }
-[dir="rtl"] .ic-flip { transform: scaleX(-1); }
 button { font-family: var(--font-sans); -webkit-tap-highlight-color: transparent; }
 button:active { transform: scale(0.98); transition: transform var(--t-fast) var(--ease); }
 .hidden { display: none !important; }
@@ -595,7 +593,6 @@ button.ghost:active { background: var(--surface-3); }
   text-align: center; position: relative; overflow: hidden;
   box-shadow: var(--shadow-1);
 }
-.qr-card svg.qr-art { width: 190px; height: 190px; max-width: 62vw; display: block; margin: 0 auto; border-radius: 4px; }
 .qr-badge {
   display: inline-flex; align-items: center; gap: 5px; margin-top: 10px;
   background: var(--yellow); color: #0B0E11; font-size: 12px; font-weight: 700;
@@ -672,16 +669,16 @@ button.ghost:active { background: var(--surface-3); }
 .order-status.active { color: var(--gold-dark); }
 .order-status.completed { color: var(--gold-dark); }
 .order-status.dispute { color: var(--red); }
-.order-btns { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-.order-btns button { flex: 1; padding: 11px 8px; border-radius: var(--r-md); border: none; font-weight: 700; font-size: 13px; cursor: pointer; min-width: 120px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 /* v36: renderOrders()/renderWalletRequests() render .order-head /
    .order-actions with bare buttons — unstyled, ID/status stacked and
-   proof/confirm/dispute/cancel looked like browser-default buttons.
-   Mirror .order-btns button. */
+   proof/confirm/dispute/cancel looked like browser-default buttons. */
 .order-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .order-head span { color: var(--muted); font-size: 12px; }
 .order-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 .order-actions button { flex: 1; padding: 11px 8px; border-radius: var(--r-md); border: none; font-weight: 700; font-size: 13px; cursor: pointer; min-width: 120px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+/* v44 (M1): Confirm releases money, Dispute is destructive — they must not look like the same grey pill. The bare .btn-confirm/.btn-dispute rules below are too weak to beat .order-actions button, so these overrides carry the weight. */
+.order-actions button.btn-confirm { background: var(--yellow); color: #0B0E11; border-color: var(--yellow); }
+.order-actions button.btn-dispute { background: var(--red); color: #fff; border-color: var(--red); }
 /* v36: the Google sign-in card is disabled (aria-disabled) but looked
    like a normal tappable card — mute it so it reads as unavailable. */
 .google-disabled { opacity: .6; }
@@ -765,7 +762,12 @@ footer .foot-link { color: var(--gold-dark); font-weight: 600; text-decoration: 
 
 @media (max-width: 380px) {
   .hero-value { font-size: 44px; }
-  .counter-grid { grid-template-columns: repeat(2, 1fr); }
+  /* v44 (L9): 2 columns left the 3rd counter cell alone on its own row, full-width — 3 short-number cells fit at 320px. */
+  .counter-grid { grid-template-columns: repeat(3, 1fr); }
+  .counter-grid > div { padding: 8px 2px; }
+  /* v44 (L5): the trust strip scrolled and hid the 3rd chip at 320px — let it wrap instead. */
+  .trust-strip { flex-wrap: wrap; overflow-x: visible; }
+  .trust-chip { flex: 1 1 auto; }
   .conv-amount-row input, .conv-amount-big { font-size: 26px; }
   #app { padding-inline: 12px; }
 }
@@ -789,7 +791,6 @@ footer .foot-link { color: var(--gold-dark); font-weight: 600; text-decoration: 
   perspective: 1000px;
   /* v40 (L2): the rotateX/rotateY tilt was dead — initHeroTilt was removed in v39, nothing sets --rx/--ry. */
   transform-style: preserve-3d;
-  transition: transform 200ms var(--ease);
 }
 .hero > *:not(.hero-coins) { position: relative; z-index: 1; }
 /* v4: hero content on separate depth planes — the rate floats highest */
@@ -838,7 +839,13 @@ footer .foot-link { color: var(--gold-dark); font-weight: 600; text-decoration: 
   0%, 100% { transform: translateZ(26px) translateY(0) rotateY(0deg); }
   50% { transform: translateZ(26px) translateY(-7px) rotateY(30deg); }
 }
-.live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); flex: none; animation: livePulse 1.8s ease-out infinite; }
+/* v44 (L1): the gold dot on the gold hero was ~1.1:1 — invisible. Dark dot + dark pulse (livePulse stays for the order-status dots on light surfaces). */
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: #0B0E11; flex: none; animation: livePulseDark 1.8s ease-out infinite; }
+@keyframes livePulseDark {
+  0% { box-shadow: 0 0 0 0 rgba(11,14,17,0.45); }
+  70% { box-shadow: 0 0 0 7px rgba(11,14,17,0); }
+  100% { box-shadow: 0 0 0 0 rgba(11,14,17,0); }
+}
 @keyframes livePulse {
   0% { box-shadow: 0 0 0 0 rgba(240,185,11,0.55); }
   70% { box-shadow: 0 0 0 7px rgba(240,185,11,0); }
@@ -886,13 +893,18 @@ footer .foot-link { color: var(--gold-dark); font-weight: 600; text-decoration: 
 .promo-share-row button:active { background: var(--surface-3); transform: scale(0.98); }
 .promo-share-row button.primary-qr { background: var(--gold-grad); border-color: var(--yellow); color: #0B0E11; box-shadow: var(--shadow-gold-soft), inset 0 1px 0 rgba(255,255,255,0.5); }
 .promo-share-row button.primary-qr:active { background: var(--yellow-pressed); }
+/* v44 (M2): standalone gold rule — #marketAlertBtn carries .primary-qr but sits outside .qr-dest-actions/.promo-share-row, so the scoped rules never reached it and it painted as a grey system button. */
+button.primary-qr { background: var(--gold-grad); border: 1px solid var(--yellow); color: #0B0E11; box-shadow: var(--shadow-gold-soft), inset 0 1px 0 rgba(255,255,255,0.5); padding: 11px 14px; border-radius: var(--r-md); cursor: pointer; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+button.primary-qr:active { background: var(--yellow-pressed); }
+/* v44 (M2): shared secondary treatment for the bare buttons that painted as browser-default controls (Wallet / Orders / Account security sections). */
+.btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 14px; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer; }
+.btn-secondary:active { background: var(--surface-3); }
 
 /* ---- Low-end degrade: kill 3D/sheen, keep the app fast ---- */
 body.low-end .coin, body.low-end .hero::before,
 body.low-end .live-dot, body.low-end .stages li.current::before { animation: none !important; }
 body.low-end .hero { transform: none !important; }
 body.low-end #bottomNav { backdrop-filter: none; }
-body.low-end .hero { transition: none !important; }
 body.low-end .hero-coins { display: none; }
 
 /* v40 (L2): body.hero-off rules deleted — the class was never added (no IntersectionObserver), so the pause rules could never fire. */
@@ -1034,7 +1046,6 @@ body.low-end .hero-coins { display: none; }
 .more-btn-head .ic { width: 19px; height: 19px; }
 
 /* ---- v5 nav: 6 tabs, sliding gold pill + icon pop on the active tab ---- */
-#bottomNav { position: fixed; } /* already fixed; keeps #navPill anchored */
 #navPill {
   position: absolute; bottom: calc(6px + env(safe-area-inset-bottom)); left: 0; /* v40 (L3): 6px matches the old inline rule — style.css said 4px and silently won. */
   height: 3px; width: 36px; border-radius: 2px; background: var(--gold-grad);
