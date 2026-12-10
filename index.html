@@ -232,6 +232,21 @@
       <button class="primary" data-goto="topup"><svg class="ic ic-sm"><use href="#i-swap"/></svg><span data-i18n="cta_topup">اشحن يوان</span></button>
     </div>
 
+    <!-- v48 (M1): Home quick-quote — instant DZD price for a CNY amount,
+         right under the tier chart, so a first-time user sees "¥500 = ?"
+         without opening the converter or the top-up form. Same tier
+         constants (tierForCny); the CTA prefills the top-up form. -->
+    <div class="card" id="quickQuoteCard">
+      <h3><svg class="ic"><use href="#i-swap"/></svg><span data-i18n="qq_title">احسب سعرك فوراً</span></h3>
+      <p class="hint" data-i18n="qq_hint">اكتب مبلغ اليوان — يظهر ما تدفعه بالدينار فوراً، بسعر الشريحة المناسبة.</p>
+      <div class="qq-row">
+        <input id="qqAmount" type="number" inputmode="decimal" min="1" max="5000" step="any" data-i18n-ph="qq_ph" placeholder="مثال: 500" aria-label="مبلغ اليوان">
+        <span class="qq-cur" aria-hidden="true">¥</span>
+      </div>
+      <p class="qq-result" id="qqResult" data-i18n="qq_empty">اكتب مبلغاً لترى السعر.</p>
+      <button class="primary" id="qqGoBtn" type="button"><svg class="ic ic-sm"><use href="#i-swap"/></svg><span data-i18n="qq_cta">اشحن بهذا المبلغ</span></button>
+    </div>
+
     <div class="trust-strip" id="trustStrip" data-v5-slot="trust-strip">
       <span class="trust-chip"><svg class="ic ic-xs"><use href="#i-shield"/></svg><span data-i18n="trust_1">الدينار عند admin حتى وصول اليوان</span></span>
       <span class="trust-chip"><svg class="ic ic-xs"><use href="#i-check"/></svg><span data-i18n="trust_2">طلباتك حقيقية — توصل مباشرة إلى admin</span></span>
@@ -1388,7 +1403,7 @@
   <footer id="appFooter">
     <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot">@YuanSwapbot</a></p>
     <p data-i18n="footer_promo">شارك YuanSwap مع أصدقائك — كل إحالة = ¥1 في رصيد يوان محفظتك.</p>
-    <p data-i18n="footer_2">Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v47</p>
+    <p data-i18n="footer_2">Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v48</p>
   </footer>
 </div>
 

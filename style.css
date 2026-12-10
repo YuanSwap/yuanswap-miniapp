@@ -28,7 +28,8 @@
      circular swap button, flat surfaces, 1px hairlines, 8px radii.
    - Bitget: 60-30-10, auto-quote with visible expiry, confirm sheet, P2P
      row = price -> limits -> trades + % -> payment chips.
-   - BitMart: gold-gradient hero card, centre nav action, review-before-money.
+   - Gold-gradient hero card, centre nav action, review-before-money
+     (exchange-app pattern).
    REAL model — no fake balances, no fake sellers, no invented numbers.
    RTL Arabic first, EN toggle. Fonts: IBM Plex Sans Arabic (words) +
    IBM Plex Mono (numbers), system fallbacks.
@@ -245,7 +246,7 @@ h2.screen-title { font-size: 20px; font-weight: 700; margin: 4px 0 4px; letter-s
 .card li { margin: 5px 0; }
 .card p { margin: 6px 0; }
 
-/* Hero — gold gradient balance card (BitMart pattern, YuanSwap yellow) */
+/* Hero — gold gradient balance card (YuanSwap yellow) */
 .hero {
   background: linear-gradient(135deg, var(--yellow-2) 0%, var(--yellow) 52%, var(--yellow-deep) 100%);
   color: #0B0E11; border: none; border-radius: 20px; padding: 20px; margin: 0 0 12px;
@@ -1122,6 +1123,11 @@ body.low-end #navPill { transition: none !important; }
 .chart-row b { margin-inline-start: auto; font-size: 15px; }
 .chart-today-badge { background: var(--yellow-tint-strong); color: var(--gold-dark); font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
 .chart-foot { margin: 8px 0 4px; }
+/* v48 (M1): Home quick-quote — amount row + live result line. */
+.qq-row { display: flex; align-items: center; gap: 8px; margin: 10px 0 4px; }
+.qq-row input { flex: 1; min-width: 0; }
+.qq-cur { font-weight: 800; font-size: 18px; color: var(--gold-dark); }
+.qq-result { font-weight: 700; font-size: 17px; margin: 8px 0 12px; }
 /* POLISH: the DZD dot carries the label alone ("دج" / "DZD") — 9px keeps
    the 3-letter code inside the 24px chip dot. */
 .conv-cur-chip .cur-dot.dzd { font-size: 9px; }

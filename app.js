@@ -1,4 +1,4 @@
-/* YuanSwap Mini App — v47 (2026-12-10): v47 fixes — maxlength sweep finished on the 17 remaining text fields (registration contact/referral, withdrawal destination, TOTP seed, emails, anti-phishing, whitelist, freeze codes, profile address); meta description gains the Chinese-bank keyword to match the og/twitter descriptions. v46 (2026-12-10): v46 fixes — ORDER-FLOW BUG (owner report 2026-12-10): Mini App orders never reached the bot — sendData only delivers from a keyboard-button launch (Telegram docs), but isInTelegram() required initDataUnsafe.user, which is EMPTY on keyboard launches, so sendToBot never called sendData there; on inline/menu/direct launches sendData was called but Telegram silently dropped it. Fix: SEND_DATA_OK gate (WebApp present + initData empty = keyboard launch); non-keyboard launches get a loud banner + sendToBot refuses (no phantom local order); the bot keyboard button now carries the fresh snapshot URL. v45 (2026-12-10): v45 fixes — 7 more bare buttons get styling incl. a danger treatment for delete-verification-data (M1); trust strip wraps at every width (L1); top-up recipient ids get maxlengths + the too-long error names the right field (L2); dead hero 3D system purged (L3); .btn-share/.btn-step + inline --blue purged (L4); 6-digit code inputs get maxlength="6" (L5); Market button stack goes full-width (L6); security-score bar is keyboard-operable with a localised label (L9). v44 (2026-12-10): v44 fixes — order action buttons get their gold/red meaning (M1); 16 secondary buttons get real styling instead of browser-default grey (M2); live dot goes dark so it shows on the gold hero (L1); sendData note truncation is marked with "…" + name/phone/wechat maxlengths (L2); dead CSS purge (L3); trust strip wraps + counter grid stays 3 cols at ≤380px (L5/L9); EN/FR latin fonts preloaded (L6); static aria-label fallback in Arabic (L4); ticker_company escaped (L10). v43 (2026-12-10): v43 fixes — sendData 4096-byte guard truncates the service-request note (M1-new); wallet-funded orders render the right tracker step (bot now sends pay_currency; WALLET accepted→CNY payout, pay methods hidden) (M1 atomic); Web App manifest + 512 icon (L2); og/twitter image alt carries keywords (L6); JSON-LD inLanguage AR first (L5); header buttons get localised aria-labels (L1); sitemap lastmod 2026-12-10 (M2). v42 (2026-12-10): v42 fixes — FAQ faq_a5 now states the referral ¥1 vesting (24h + second interaction from the invitee) in all 3 languages + static fallback (M2); members counter cell hidden in the static HTML too (L1); dead "completed first order" referral cell deleted — the bot sends no active_referrals, grid now 2 columns (L2). v41 (2026-12-09): v41 fixes — top-up tracker stage map corrected (proof_sent→stage 4, paid→stage 5; the v40 map showed the already-done step as current); members counter cell now class-driven and revives when the bot sends a members total; meta keywords +3 Algerian phrases; inline critical-CSS block documented (M3). v39 (2026-12-09): v39 fixes — stale price card now clears on rail/pay-currency/direction/chip change (H1 money-flow trap); What's New proof label deduped; profile stats note tells snapshot truth; tier chart/tier rows/JSON-LD priceRange now render from TIER_* constants; counter grid 3 cols (members cell hidden); order-book depth bar live from amount; hero tilt removed (float animation overrode it); CNY ad max > amount rejected; ar-EG dates → Western digits; applyLang clears all one-shot lines; TOTP seed fully masked; REFERRAL_REWARD_DZD = TIER_MID; $0.00 order-pay edge guarded. v38: create-ad price defaults per pair (270 USDT / TIER_MID CNY); company gold styling now applies (.company-ad); counters retitled to your own numbers + members cell hidden; What's New label deduped; QR host allowlist + phone spacing; CNY band tier-derived (30-50); dead CSS purge; dead feed cards removed. v37: duplicate payPreviewLine id fixed (USD preview card showed BaridiMob/CCP), DZD quick chips force payCurrency DZD, 57 dead i18n keys deleted, rate literals in prose now interpolate from tier constants ({LOW}/{MID}/{BIG}/{USD}), QR scan rejects non-payment codes, nav pill slides on left + dead navPop removed, dead reveal system removed, fee-calc input 16px (iOS zoom), company ad hides the meaningless taker-fee line, daily card keeps its mono rate span. (M15/USD tier nudge still NOT applied: USD leg is flat 6.67, no tier saving exists — verified in computeTopup, v39.)
+/* YuanSwap Mini App — v48 (2026-12-10): v48 fixes — Home quick-quote card under the tier chart (instant DZD price for a CNY amount at the right tier + CTA prefills the top-up form); style.css drops the dead-exchange design-reference comments. v47 (2026-12-10): v47 fixes — maxlength sweep finished on the 17 remaining text fields (registration contact/referral, withdrawal destination, TOTP seed, emails, anti-phishing, whitelist, freeze codes, profile address); meta description gains the Chinese-bank keyword to match the og/twitter descriptions. v46 (2026-12-10): v46 fixes — ORDER-FLOW BUG (owner report 2026-12-10): Mini App orders never reached the bot — sendData only delivers from a keyboard-button launch (Telegram docs), but isInTelegram() required initDataUnsafe.user, which is EMPTY on keyboard launches, so sendToBot never called sendData there; on inline/menu/direct launches sendData was called but Telegram silently dropped it. Fix: SEND_DATA_OK gate (WebApp present + initData empty = keyboard launch); non-keyboard launches get a loud banner + sendToBot refuses (no phantom local order); the bot keyboard button now carries the fresh snapshot URL. v45 (2026-12-10): v45 fixes — 7 more bare buttons get styling incl. a danger treatment for delete-verification-data (M1); trust strip wraps at every width (L1); top-up recipient ids get maxlengths + the too-long error names the right field (L2); dead hero 3D system purged (L3); .btn-share/.btn-step + inline --blue purged (L4); 6-digit code inputs get maxlength="6" (L5); Market button stack goes full-width (L6); security-score bar is keyboard-operable with a localised label (L9). v44 (2026-12-10): v44 fixes — order action buttons get their gold/red meaning (M1); 16 secondary buttons get real styling instead of browser-default grey (M2); live dot goes dark so it shows on the gold hero (L1); sendData note truncation is marked with "…" + name/phone/wechat maxlengths (L2); dead CSS purge (L3); trust strip wraps + counter grid stays 3 cols at ≤380px (L5/L9); EN/FR latin fonts preloaded (L6); static aria-label fallback in Arabic (L4); ticker_company escaped (L10). v43 (2026-12-10): v43 fixes — sendData 4096-byte guard truncates the service-request note (M1-new); wallet-funded orders render the right tracker step (bot now sends pay_currency; WALLET accepted→CNY payout, pay methods hidden) (M1 atomic); Web App manifest + 512 icon (L2); og/twitter image alt carries keywords (L6); JSON-LD inLanguage AR first (L5); header buttons get localised aria-labels (L1); sitemap lastmod 2026-12-10 (M2). v42 (2026-12-10): v42 fixes — FAQ faq_a5 now states the referral ¥1 vesting (24h + second interaction from the invitee) in all 3 languages + static fallback (M2); members counter cell hidden in the static HTML too (L1); dead "completed first order" referral cell deleted — the bot sends no active_referrals, grid now 2 columns (L2). v41 (2026-12-09): v41 fixes — top-up tracker stage map corrected (proof_sent→stage 4, paid→stage 5; the v40 map showed the already-done step as current); members counter cell now class-driven and revives when the bot sends a members total; meta keywords +3 Algerian phrases; inline critical-CSS block documented (M3). v39 (2026-12-09): v39 fixes — stale price card now clears on rail/pay-currency/direction/chip change (H1 money-flow trap); What's New proof label deduped; profile stats note tells snapshot truth; tier chart/tier rows/JSON-LD priceRange now render from TIER_* constants; counter grid 3 cols (members cell hidden); order-book depth bar live from amount; hero tilt removed (float animation overrode it); CNY ad max > amount rejected; ar-EG dates → Western digits; applyLang clears all one-shot lines; TOTP seed fully masked; REFERRAL_REWARD_DZD = TIER_MID; $0.00 order-pay edge guarded. v38: create-ad price defaults per pair (270 USDT / TIER_MID CNY); company gold styling now applies (.company-ad); counters retitled to your own numbers + members cell hidden; What's New label deduped; QR host allowlist + phone spacing; CNY band tier-derived (30-50); dead CSS purge; dead feed cards removed. v37: duplicate payPreviewLine id fixed (USD preview card showed BaridiMob/CCP), DZD quick chips force payCurrency DZD, 57 dead i18n keys deleted, rate literals in prose now interpolate from tier constants ({LOW}/{MID}/{BIG}/{USD}), QR scan rejects non-payment codes, nav pill slides on left + dead navPop removed, dead reveal system removed, fee-calc input 16px (iOS zoom), company ad hides the meaningless taker-fee line, daily card keeps its mono rate span. (M15/USD tier nudge still NOT applied: USD leg is flat 6.67, no tier saving exists — verified in computeTopup, v39.)
    v33 (2026-12-09): pay-currency mirror guard, QR-photo send notice, no-data cap skip, TIER_MID single source, USD-leg provisional marker.
    v32 (2026-12-09): rate labels, deposit label, taker fee, new-user cap, tier nudge, copy/share, QR honesty, phone normalize, TOTP mask.
    Scanned Alipay/WeChat QR links no longer stuff a URL into the
@@ -624,6 +624,11 @@ var STRINGS = {
     dir_pay: "أكتب بالدينار DZD",
     dir_pay_usd: "أكتب بالدولار USD",
     conv_swap: "بدّل اتجاه التحويل",
+    qq_title: "احسب سعرك فوراً",
+    qq_hint: "اكتب مبلغ اليوان — يظهر ما تدفعه بالدينار فوراً، بسعر الشريحة المناسبة.",
+    qq_ph: "مثال: 500",
+    qq_cta: "اشحن بهذا المبلغ",
+    qq_empty: "اكتب مبلغاً لترى السعر.",
     more_btn_label: "المزيد",
     lang_toggle_label: "تغيير اللغة",
     acct_score_bar_label: "شريط مستوى الأمان — اعرض التفاصيل",
@@ -732,7 +737,7 @@ var STRINGS = {
     feed_card: "بطاقة السعر اليومية — قابلة للمشاركة",
     feed_share: "شارك بطاقة اليوم",
     footer_1: "يديره admin — الجزائر",
-    footer_2: "Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v47",
+    footer_2: "Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v48",
     chart_title: "سعر الشركة حسب المبلغ",
     chart_sub: "منحنى الشرائح — سعر اليوم · الحد الأقصى ¥5,000 للطلب",
     chart_note: "هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.",
@@ -877,6 +882,11 @@ var STRINGS = {
     dir_pay: "Enter in DZD",
     dir_pay_usd: "Enter in USD",
     conv_swap: "Swap direction",
+    qq_title: "Get your price instantly",
+    qq_hint: "Type the yuan amount — see what you pay in dinars at once, at the right tier rate.",
+    qq_ph: "Example: 500",
+    qq_cta: "Top up this amount",
+    qq_empty: "Type an amount to see the price.",
     more_btn_label: "More",
     lang_toggle_label: "Change language",
     acct_score_bar_label: "Security score bar — view details",
@@ -985,7 +995,7 @@ var STRINGS = {
     feed_card: "Daily price card — shareable",
     feed_share: "Share today's card",
     footer_1: "Run by the admin — Algeria",
-    footer_2: "Real Mini App · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v47",
+    footer_2: "Real Mini App · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v48",
     chart_title: "Company rate by amount",
     chart_sub: "Tier curve — today's rate · max ¥5,000 per order",
     chart_note: "This curve shows the company tiers only — no price history, no forecasts.",
@@ -1130,6 +1140,11 @@ var STRINGS = {
     dir_pay: "Saisir en DZD",
     dir_pay_usd: "Saisir en USD",
     conv_swap: "Inverser le sens",
+    qq_title: "Calculez votre prix",
+    qq_hint: "Saisissez le montant en yuans — voyez ce que vous payez en dinars, au taux de la tranche.",
+    qq_ph: "Exemple : 500",
+    qq_cta: "Recharger ce montant",
+    qq_empty: "Saisissez un montant pour voir le prix.",
     more_btn_label: "Plus",
     lang_toggle_label: "Changer de langue",
     acct_score_bar_label: "Barre du score de sécurité — voir les détails",
@@ -1238,7 +1253,7 @@ var STRINGS = {
     feed_card: "Carte de prix du jour — partageable",
     feed_share: "Partager la carte du jour",
     footer_1: "Géré par l'admin — Algérie",
-    footer_2: "Vraie Mini App · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v47",
+    footer_2: "Vraie Mini App · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v48",
     chart_title: "Taux de l'entreprise par montant",
     chart_sub: "Courbe des tranches — taux du jour · max ¥5 000 par commande",
     chart_note: "Cette courbe montre uniquement les tranches de l'entreprise — aucun historique des prix, aucune prévision.",
@@ -2707,6 +2722,7 @@ var REG_STRINGS = {
     renderTierLiterals(); /* v39 (M3): chart/tier/JSON-LD from constants */
     placeInput();
     renderQuickChips();
+    updateQuickQuote(); /* v48 (M1): re-render the Home quote in the new language */
     updateDepositAmountLabel();
     updatePayMethodLabel();
     refreshQrButtons();
@@ -3547,6 +3563,22 @@ var REG_STRINGS = {
       tip.textContent = tipTxt;
     }
   }
+  /* v48 (M1): Home quick-quote — instant DZD price for a CNY amount.
+     Same tier constants as the top-up form (tierForCny); clamps to the
+     ¥5,000 order max so the quote can never promise more than an order
+     can carry. No money flow here — the CTA prefills the top-up form. */
+  function updateQuickQuote() {
+    var res = $("qqResult");
+    if (!res) return;
+    var inp = $("qqAmount");
+    var v = inp ? parseFloat(inp.value) : NaN;
+    if (!(v > 0)) { res.textContent = t("qq_empty"); return; }
+    if (v > MAX_ORDER_CNY) { v = MAX_ORDER_CNY; if (inp) inp.value = v; }
+    var rate = tierForCny(v);
+    var dzd = v * rate;
+    res.textContent = "¥" + fmt(v, 0) + " = " + fmt(dzd, 0) + " " + dzdLabel() +
+      " · " + t("conv_rate") + " " + fmt(rate) + " " + dzdLabel() + "/¥";
+  }
   /* v39 (H1): changing rail / pay-currency / direction / quick-chip
      after "show price" invalidates the locked price card — the amount
      handler (v12/D16) already cleared it, but the setters never did,
@@ -3628,6 +3660,21 @@ var REG_STRINGS = {
          one. Clear the preview; the user taps "show price" again.
          v39: shared clearTopupPreview() (same for rail/currency/dir). */
       clearTopupPreview();
+    });
+    /* v48 (M1): Home quick-quote — live DZD price as the user types,
+       and the CTA prefills the top-up form with the quoted amount. */
+    var qq = $("qqAmount");
+    if (qq) qq.addEventListener("input", updateQuickQuote);
+    var qqGo = $("qqGoBtn");
+    if (qqGo) qqGo.addEventListener("click", function () {
+      var v = qq ? parseFloat(qq.value) : NaN;
+      if (!(v > 0)) { if (qq) qq.focus(); return; }
+      if (v > MAX_ORDER_CNY) v = MAX_ORDER_CNY;
+      clearTopupPreview(); /* v40 (H1): amount change invalidates the locked card */
+      if (dir !== "CNY") setDir("CNY");
+      var el = $("topupCny");
+      if (el) { el.value = v; updateConverter(); }
+      showTab("topup");
     });
     var b1 = $("dirCnyBtn"), b2 = $("dirPayBtn"), b3 = $("dirUsdBtn");
     if (b1) b1.addEventListener("click", function () { setDir("CNY"); });
