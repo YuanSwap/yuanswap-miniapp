@@ -18,10 +18,11 @@
      text-gold #7A5C00 (AA-readable on white). ONE yellow, rationed.
    - CNY red #DE2910 only for the ¥ currency dot; sell/down red #D92D20.
    - Up = gold, down = red — nothing else in the semantic palette.
-   DEPTH SYSTEM: layered shadows (ambient + gold-tinted key light), hero 3D
-   tilt + translateZ layers + floating coins on separate depth planes,
-   stacked convert tiles, gold-frame promo card, gradient primary buttons
-   with inset top highlight. Motion budget unchanged (transform + opacity).
+   DEPTH SYSTEM: layered shadows (ambient + gold-tinted key light), hero
+   floating coins (2D float + spin — the v4 3D tilt/translateZ system was
+   purged in v45 as a no-op under overflow: hidden), stacked convert
+   tiles, gold-frame promo card, gradient primary buttons with inset top
+   highlight. Motion budget unchanged (transform + opacity).
    Design language (inspiration only — no third-party logos, names or assets):
    - Binance: one rationed yellow, sans words / mono numbers, convert tiles +
      circular swap button, flat surfaces, 1px hairlines, 8px radii.
@@ -687,9 +688,6 @@ button.ghost:active { background: var(--surface-3); }
 .btn-confirm:active { background: var(--yellow-pressed); }
 .btn-dispute { background: var(--red); color: #fff; }
 .btn-dispute:active { background: var(--red-pressed); }
-.btn-share { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
-.btn-step { background: var(--yellow); color: #0B0E11; }
-.btn-step:active { background: var(--yellow-pressed); }
 
 
 .big { font-family: var(--font-mono); font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
@@ -765,9 +763,7 @@ footer .foot-link { color: var(--gold-dark); font-weight: 600; text-decoration: 
   /* v44 (L9): 2 columns left the 3rd counter cell alone on its own row, full-width — 3 short-number cells fit at 320px. */
   .counter-grid { grid-template-columns: repeat(3, 1fr); }
   .counter-grid > div { padding: 8px 2px; }
-  /* v44 (L5): the trust strip scrolled and hid the 3rd chip at 320px — let it wrap instead. */
-  .trust-strip { flex-wrap: wrap; overflow-x: visible; }
-  .trust-chip { flex: 1 1 auto; }
+  /* v45 (L1): trust-strip wrap moved to the base rule — at 390px chip 3 was still hidden until swipe. */
   .conv-amount-row input, .conv-amount-big { font-size: 26px; }
   #app { padding-inline: 12px; }
 }
@@ -779,25 +775,16 @@ footer .foot-link { color: var(--gold-dark); font-weight: 600; text-decoration: 
    digits never jitter. No WebGL, no heavy assets — safe on low-end phones
    inside the Telegram WebApp. All motion off under prefers-reduced-motion
    and on low-end devices (body.low-end, set by JS).
-   v4 depth: hero children sit on separate translateZ planes inside the
-   hero's perspective; each floating coin floats on its OWN depth plane
-   (translateZ baked into its keyframes); the coins layer also counter-
-   rotates a touch with the pointer tilt (JS sets --crx/--cry) and drifts
-   with scroll (JS sets --py) — all composed in one CSS transform.
+   v45 (L3): the v4 3D depth system is gone — translateZ planes were a
+   no-op (the hero's overflow: hidden forces flattening), the tilt JS
+   was removed in v39 so --crx/--cry/--py were never set, and data-depth
+   was never read. Coins now float in 2D (translateY + rotateY wobble).
    ========================================================================== */
 
-/* ---- Hero 3D: tilt (pointer devices only, JS) + floating coins + sheen ---- */
-.hero {
-  perspective: 1000px;
-  /* v40 (L2): the rotateX/rotateY tilt was dead — initHeroTilt was removed in v39, nothing sets --rx/--ry. */
-  transform-style: preserve-3d;
-}
+/* ---- Hero: floating coins + sheen (2D — the v4 3D system was purged in v45) ---- */
+/* v45 (L3): .hero perspective + preserve-3d deleted — no-op under overflow: hidden. */
 .hero > *:not(.hero-coins) { position: relative; z-index: 1; }
-/* v4: hero content on separate depth planes — the rate floats highest */
-.hero-label { transform: translateZ(14px); }
-.hero-value { transform: translateZ(32px); text-shadow: 0 2px 0 rgba(255,255,255,0.18); }
-.hero-sub { transform: translateZ(18px); }
-.hero-cta { transform: translateZ(24px); }
+.hero-value { text-shadow: 0 2px 0 rgba(255,255,255,0.18); }
 .hero::before { /* light sheen sweeping across the gold, transform-only */
   content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 90px; z-index: 0;
   background: linear-gradient(100deg, transparent, rgba(255,255,255,0.30), transparent);
@@ -811,9 +798,8 @@ footer .foot-link { color: var(--gold-dark); font-weight: 600; text-decoration: 
 }
 .hero-coins {
   position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  transform-style: preserve-3d;
-  /* JS drives --py (scroll drift) and --crx/--cry (tilt counter-rotation) */
-  transform: translate3d(0, var(--py, 0px), 0) rotateX(var(--crx, 0deg)) rotateY(var(--cry, 0deg));
+  /* v45 (L3): the transform that read --py/--crx/--cry is gone — those
+     variables were never set (tilt removed in v39), so it was identity. */
 }
 .coin {
   position: absolute; display: flex; align-items: center; justify-content: center;
@@ -826,18 +812,18 @@ footer .foot-link { color: var(--gold-dark); font-weight: 600; text-decoration: 
 .coin-a { top: -4px; inset-inline-end: 26px; width: 56px; height: 56px; font-size: 26px; opacity: 0.34; animation-name: coinFloatA; }
 .coin-b { bottom: 8px; inset-inline-start: 16px; width: 40px; height: 40px; font-size: 13px; opacity: 0.28; animation-name: coinFloatB; animation-duration: 6.5s; animation-delay: -2s; }
 .coin-c { top: 42%; inset-inline-end: 6px; width: 30px; height: 30px; font-size: 14px; opacity: 0.30; animation-name: coinFloatC; animation-duration: 4.2s; animation-delay: -1.2s; }
-/* v4: each coin floats on its own depth plane (translateZ baked in) */
+/* v45 (L3): translateZ purged from the float keyframes — no-op; the float + wobble stay. */
 @keyframes coinFloatA {
-  0%, 100% { transform: translateZ(36px) translateY(0) rotateY(-10deg); }
-  50% { transform: translateZ(36px) translateY(-10px) rotateY(26deg); }
+  0%, 100% { transform: translateY(0) rotateY(-10deg); }
+  50% { transform: translateY(-10px) rotateY(26deg); }
 }
 @keyframes coinFloatB {
-  0%, 100% { transform: translateZ(16px) translateY(0) rotateY(8deg); }
-  50% { transform: translateZ(16px) translateY(-8px) rotateY(-20deg); }
+  0%, 100% { transform: translateY(0) rotateY(8deg); }
+  50% { transform: translateY(-8px) rotateY(-20deg); }
 }
 @keyframes coinFloatC {
-  0%, 100% { transform: translateZ(26px) translateY(0) rotateY(0deg); }
-  50% { transform: translateZ(26px) translateY(-7px) rotateY(30deg); }
+  0%, 100% { transform: translateY(0) rotateY(0deg); }
+  50% { transform: translateY(-7px) rotateY(30deg); }
 }
 /* v44 (L1): the gold dot on the gold hero was ~1.1:1 — invisible. Dark dot + dark pulse (livePulse stays for the order-status dots on light surfaces). */
 .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #0B0E11; flex: none; animation: livePulseDark 1.8s ease-out infinite; }
@@ -899,6 +885,11 @@ button.primary-qr:active { background: var(--yellow-pressed); }
 /* v44 (M2): shared secondary treatment for the bare buttons that painted as browser-default controls (Wallet / Orders / Account security sections). */
 .btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 14px; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer; }
 .btn-secondary:active { background: var(--surface-3); }
+/* v45 (M1): destructive secondary — the delete-verification-data button must read as dangerous, not neutral. */
+.btn-secondary.btn-danger { background: var(--red-tint); border-color: rgba(217, 45, 32, 0.35); color: var(--red); }
+.btn-secondary.btn-danger:active { background: rgba(217, 45, 32, 0.18); }
+/* v45 (L6): Market tab — the buttons under the full-width primary were content-width and ragged; stack them full-width like the primary. */
+#marketAlertBtn, #myAlertsBtn, #marketViewBtn, #marketVerifyBtn { width: 100%; margin: 6px 0; }
 
 /* ---- Low-end degrade: kill 3D/sheen, keep the app fast ---- */
 body.low-end .coin, body.low-end .hero::before,
@@ -1070,23 +1061,23 @@ body.low-end .hero-coins { display: none; }
   animation: heroBreathe 6s ease-in-out infinite;
 }
 @keyframes heroBreathe { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
-/* v5: the big ¥ coin now slowly spins on its own depth plane (was a plain float) */
+/* v45 (L3): the big ¥ coin slowly spins (2D rotateY wobble — the translateZ "depth plane" was a no-op). */
 .coin-a { animation-name: coinFloatSpin; animation-duration: 8s; }
 @keyframes coinFloatSpin {
-  0% { transform: translateZ(36px) translateY(0) rotateY(-24deg); }
-  25% { transform: translateZ(36px) translateY(-8px) rotateY(66deg); }
-  50% { transform: translateZ(36px) translateY(-2px) rotateY(156deg); }
-  75% { transform: translateZ(36px) translateY(-9px) rotateY(246deg); }
-  100% { transform: translateZ(36px) translateY(0) rotateY(336deg); }
+  0% { transform: translateY(0) rotateY(-24deg); }
+  25% { transform: translateY(-8px) rotateY(66deg); }
+  50% { transform: translateY(-2px) rotateY(156deg); }
+  75% { transform: translateY(-9px) rotateY(246deg); }
+  100% { transform: translateY(0) rotateY(336deg); }
 }
 
 /* ---- v5 trust strip (persuasion hook — honest facts only) ---- */
 .trust-strip {
-  display: flex; gap: 6px; margin: 0 0 12px; overflow-x: auto; scrollbar-width: none;
+  display: flex; gap: 6px; margin: 0 0 12px; flex-wrap: wrap; overflow-x: visible; scrollbar-width: none;
 }
 .trust-strip::-webkit-scrollbar { display: none; }
 .trust-chip {
-  flex: 1 0 auto; display: inline-flex; align-items: center; gap: 5px;
+  flex: 1 1 auto; display: inline-flex; align-items: center; gap: 5px;
   background: var(--surface-1); border: 1px solid var(--border);
   border-radius: var(--r-pill); padding: 7px 11px;
   font-size: 11.5px; font-weight: 600; color: var(--text-2); white-space: nowrap;

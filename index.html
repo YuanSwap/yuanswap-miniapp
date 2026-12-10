@@ -76,7 +76,7 @@
 <link rel="preload" href="fonts/ibm-plex-mono-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-arabic-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-arabic-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<style>/* v41 (M3): CRITICAL CSS — this inline block intentionally duplicates ~100 rules also in style.css so the first paint is styled before the preloaded stylesheet arrives. Edits to .hero/.card/.tab/converter/nav styles must land in BOTH places, or one copy silently goes stale (that is how the v40 safe-area bug happened). */:root{--bg:#FBFAF7;--surface-1:#FFFFFF;--surface-2:#F6F4EE;--surface-3:#E9E6DC;--surface-3-hover:#DDD8C9;--text:#14181D;--text-2:#3A4149;--muted:#6B7280;--muted-3:#9AA1AB;--gold-dark:#7A5C00;--yellow:#F0B90B;--yellow-2:#F7C948;--yellow-deep:#D9A400;--yellow-pressed:#C99400;--yellow-tint:rgba(240,185,11,0.12);--yellow-tint-strong:rgba(240,185,11,0.18);--red:#D92D20;--red-pressed:#B42318;--red-tint:rgba(217,45,32,0.10);--blue:#3B82F6;--border:#E3E6EA;--border-soft:rgba(227,230,234,0.7);--shadow-1:0 1px 2px rgba(16,24,40,0.05),0 4px 14px rgba(16,24,40,0.06);--shadow-2:0 2px 6px rgba(16,24,40,0.06),0 14px 30px rgba(16,24,40,0.11);--shadow-gold:0 8px 22px rgba(240,185,11,0.35),0 2px 6px rgba(217,164,0,0.22);--shadow-gold-soft:0 4px 14px rgba(240,185,11,0.28),0 1px 3px rgba(217,164,0,0.18);--gold-grad:linear-gradient(135deg,#F7C948 0%,#F0B90B 55%,#D9A400 100%);--r-sm:6px;--r-md:8px;--r-lg:12px;--r-xl:16px;--r-pill:999px;--ease:cubic-bezier(0.22,0.61,0.36,1);--t-fast:120ms;--t-med:200ms;--t-sheet:300ms;--font-sans:"IBM Plex Sans Arabic","Segoe UI",system-ui,-apple-system,Tahoma,sans-serif;--font-mono:"IBM Plex Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;}*{box-sizing:border-box;}html{-webkit-text-size-adjust:100%;}body{margin:0;font-family:var(--font-sans);background:radial-gradient(130% 320px at 50% -70px,rgba(240,185,11,0.12),rgba(240,185,11,0) 62%),var(--bg);color:var(--text);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;}/* v40 (L3): #app lives in style.css only — the inline copy's safe-area top padding was silently overridden by the later stylesheet. */.num,.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums;letter-spacing:-0.01em;}.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none;}.ic-sm{width:18px;height:18px;}.ic-xs{width:14px;height:14px;}button{font-family:var(--font-sans);-webkit-tap-highlight-color:transparent;}.hidden{display:none !important;}.hint{font-size:12px;color:var(--muted);line-height:1.55;font-weight:400;}h2.screen-title{font-size:20px;font-weight:700;margin:4px 0 4px;letter-spacing:-0.02em;}.screen-sub{font-size:13px;color:var(--muted);margin:0 0 14px;line-height:1.55;}.section-title{font-size:16px;font-weight:600;margin:0 0 8px;letter-spacing:-0.01em;}.brand-row{display:flex;justify-content:space-between;align-items:center;padding:2px 0 8px;}.brand-lockup{display:flex;align-items:center;gap:10px;}.brand-lockup h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-0.02em;}.brand-lockup .brand-sub{font-size:11px;color:var(--muted);font-weight:500;}.hero{background:linear-gradient(135deg,var(--yellow-2) 0%,var(--yellow) 52%,var(--yellow-deep) 100%);color:#0B0E11;border:none;border-radius:20px;padding:20px;margin:0 0 12px;position:relative;overflow:hidden;box-shadow:0 12px 30px rgba(217,164,0,0.38),0 3px 10px rgba(16,24,40,0.14),inset 0 1px 0 rgba(255,255,255,0.55);}.hero-label{font-size:12px;font-weight:600;color:rgba(11,14,17,0.72);display:flex;align-items:center;gap:6px;}.hero-value{font-family:var(--font-mono);font-size:54px;font-weight:700;line-height:1.08;letter-spacing:-0.03em;margin:2px 0 0;}.hero-sub{font-size:12px;color:rgba(11,14,17,0.72);margin-top:4px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;}.hero-cta{display:flex;gap:8px;margin-top:16px;position:relative;z-index:1;}.card{background:var(--surface-1);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px;margin:12px 0;font-size:14px;line-height:1.55;box-shadow:var(--shadow-1);}.card h3{margin:0 0 8px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:7px;}.card h3 .ic{color:var(--gold-dark);}.tab{display:none;}.tab.active{display:block;animation:tabIn 180ms var(--ease);}@keyframes tabIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+<style>/* v41 (M3): CRITICAL CSS — this inline block intentionally duplicates ~100 rules also in style.css so the first paint is styled before the preloaded stylesheet arrives. Edits to .hero/.card/.tab/converter/nav styles must land in BOTH places, or one copy silently goes stale (that is how the v40 safe-area bug happened). */:root{--bg:#FBFAF7;--surface-1:#FFFFFF;--surface-2:#F6F4EE;--surface-3:#E9E6DC;--surface-3-hover:#DDD8C9;--text:#14181D;--text-2:#3A4149;--muted:#6B7280;--muted-3:#9AA1AB;--gold-dark:#7A5C00;--yellow:#F0B90B;--yellow-2:#F7C948;--yellow-deep:#D9A400;--yellow-pressed:#C99400;--yellow-tint:rgba(240,185,11,0.12);--yellow-tint-strong:rgba(240,185,11,0.18);--red:#D92D20;--red-pressed:#B42318;--red-tint:rgba(217,45,32,0.10);--border:#E3E6EA;--border-soft:rgba(227,230,234,0.7);--shadow-1:0 1px 2px rgba(16,24,40,0.05),0 4px 14px rgba(16,24,40,0.06);--shadow-2:0 2px 6px rgba(16,24,40,0.06),0 14px 30px rgba(16,24,40,0.11);--shadow-gold:0 8px 22px rgba(240,185,11,0.35),0 2px 6px rgba(217,164,0,0.22);--shadow-gold-soft:0 4px 14px rgba(240,185,11,0.28),0 1px 3px rgba(217,164,0,0.18);--gold-grad:linear-gradient(135deg,#F7C948 0%,#F0B90B 55%,#D9A400 100%);--r-sm:6px;--r-md:8px;--r-lg:12px;--r-xl:16px;--r-pill:999px;--ease:cubic-bezier(0.22,0.61,0.36,1);--t-fast:120ms;--t-med:200ms;--t-sheet:300ms;--font-sans:"IBM Plex Sans Arabic","Segoe UI",system-ui,-apple-system,Tahoma,sans-serif;--font-mono:"IBM Plex Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;}*{box-sizing:border-box;}html{-webkit-text-size-adjust:100%;}body{margin:0;font-family:var(--font-sans);background:radial-gradient(130% 320px at 50% -70px,rgba(240,185,11,0.12),rgba(240,185,11,0) 62%),var(--bg);color:var(--text);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;}/* v40 (L3): #app lives in style.css only — the inline copy's safe-area top padding was silently overridden by the later stylesheet. */.num,.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums;letter-spacing:-0.01em;}.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none;}.ic-sm{width:18px;height:18px;}.ic-xs{width:14px;height:14px;}button{font-family:var(--font-sans);-webkit-tap-highlight-color:transparent;}.hidden{display:none !important;}.hint{font-size:12px;color:var(--muted);line-height:1.55;font-weight:400;}h2.screen-title{font-size:20px;font-weight:700;margin:4px 0 4px;letter-spacing:-0.02em;}.screen-sub{font-size:13px;color:var(--muted);margin:0 0 14px;line-height:1.55;}.section-title{font-size:16px;font-weight:600;margin:0 0 8px;letter-spacing:-0.01em;}.brand-row{display:flex;justify-content:space-between;align-items:center;padding:2px 0 8px;}.brand-lockup{display:flex;align-items:center;gap:10px;}.brand-lockup h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-0.02em;}.brand-lockup .brand-sub{font-size:11px;color:var(--muted);font-weight:500;}.hero{background:linear-gradient(135deg,var(--yellow-2) 0%,var(--yellow) 52%,var(--yellow-deep) 100%);color:#0B0E11;border:none;border-radius:20px;padding:20px;margin:0 0 12px;position:relative;overflow:hidden;box-shadow:0 12px 30px rgba(217,164,0,0.38),0 3px 10px rgba(16,24,40,0.14),inset 0 1px 0 rgba(255,255,255,0.55);}.hero-label{font-size:12px;font-weight:600;color:rgba(11,14,17,0.72);display:flex;align-items:center;gap:6px;}.hero-value{font-family:var(--font-mono);font-size:54px;font-weight:700;line-height:1.08;letter-spacing:-0.03em;margin:2px 0 0;}.hero-sub{font-size:12px;color:rgba(11,14,17,0.72);margin-top:4px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;}.hero-cta{display:flex;gap:8px;margin-top:16px;position:relative;z-index:1;}.card{background:var(--surface-1);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px;margin:12px 0;font-size:14px;line-height:1.55;box-shadow:var(--shadow-1);}.card h3{margin:0 0 8px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:7px;}.card h3 .ic{color:var(--gold-dark);}.tab{display:none;}.tab.active{display:block;animation:tabIn 180ms var(--ease);}@keyframes tabIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
 /* v5: directional tab transitions (JS adds .enter-fwd/.enter-back; transform+opacity only, 180ms) */
 .tab.enter-fwd{animation:tabInFwd 180ms var(--ease);}.tab.enter-back{animation:tabInBack 180ms var(--ease);}
 @keyframes tabInFwd{from{opacity:0;transform:translateX(14px);}to{opacity:1;transform:translateX(0);}}
@@ -181,9 +181,9 @@
         <button class="btn-sell" data-goto="market"><svg class="ic ic-sm"><use href="#i-users"/></svg><span data-i18n="cta_market">سوق P2P</span></button>
       </div>
       <div class="hero-coins" aria-hidden="true">
-        <span class="coin coin-a" data-depth="22">¥</span>
-        <span class="coin coin-b" data-depth="34" data-i18n="hero_cur">دج</span>
-        <span class="coin coin-c" data-depth="14">¥</span>
+        <span class="coin coin-a">¥</span>
+        <span class="coin coin-b" data-i18n="hero_cur">دج</span>
+        <span class="coin coin-c">¥</span>
       </div>
       <div class="hero-glow" aria-hidden="true"></div>
     </div>
@@ -487,7 +487,7 @@
          Google Authenticator is enabled on the account (the bot
          refuses the withdrawal without it). -->
     <label id="walletWithdrawTotpWrap" class="hidden"><span data-i18n="wallet_withdraw_totp_label">رمز Authenticator (مطلوب — حماية السحب مفعّلة)</span>
-      <input id="walletWithdrawTotp" type="text" inputmode="numeric" class="num-input" autocomplete="one-time-code"></label>
+      <input id="walletWithdrawTotp" type="text" maxlength="6" inputmode="numeric" class="num-input" autocomplete="one-time-code"></label>
     <p class="hint" id="walletWithdrawFeeLine"></p>
     <button id="walletWithdrawBtn" class="primary"><svg class="ic ic-sm"><use href="#i-swap"/></svg><span data-i18n="wallet_withdraw_submit">أرسل طلب السحب</span></button>
     <p class="hint" id="walletWithdrawResult"></p>
@@ -635,7 +635,7 @@
     <!-- Alipay fields -->
     <div id="railFieldsAlipay" class="rail-fields">
       <label><span data-i18n="topup_alipay">حساب Alipay المستلم (ID أو رقم الهاتف)</span>
-        <input id="alipayId" type="text" data-i18n-ph="ph_alipay_id" placeholder="مثال: 138****1234 أو Alipay ID" autocomplete="off">
+        <input id="alipayId" type="text" maxlength="100" data-i18n-ph="ph_alipay_id" placeholder="مثال: 138****1234 أو Alipay ID" autocomplete="off">
       </label>
       <label><span data-i18n="topup_name">الاسم الحقيقي على حساب Alipay</span>
         <input id="alipayName" type="text" maxlength="100" data-i18n-ph="ph_alipay_name" placeholder="يجب أن يطابق اسم الحساب الموثّق" autocomplete="off">
@@ -660,7 +660,7 @@
     <!-- WeChat Pay fields -->
     <div id="railFieldsWechat" class="rail-fields hidden">
       <label><span data-i18n="topup_wechat">حساب WeChat Pay المستلم (WeChat ID أو رقم الهاتف)</span>
-        <input id="wechatId" type="text" data-i18n-ph="ph_wechat_id" placeholder="مثال: WeChat ID أو رقم الهاتف" autocomplete="off">
+        <input id="wechatId" type="text" maxlength="64" data-i18n-ph="ph_wechat_id" placeholder="مثال: WeChat ID أو رقم الهاتف" autocomplete="off">
       </label>
       <label><span data-i18n="topup_wechat_name">الاسم الحقيقي على حساب WeChat</span>
         <input id="wechatName" type="text" maxlength="100" data-i18n-ph="ph_alipay_name" placeholder="يجب أن يطابق اسم الحساب الموثّق" autocomplete="off">
@@ -688,16 +688,16 @@
         <input id="bankName" type="text" maxlength="100" data-i18n-ph="ph_bank_name" placeholder="الاسم الكامل كما في البنك" autocomplete="off">
       </label>
       <label><span data-i18n="topup_bank_account">رقم الحساب البنكي</span>
-        <input id="bankAccount" type="text" data-i18n-ph="ph_bank_account" placeholder="رقم الحساب" autocomplete="off" inputmode="numeric">
+        <input id="bankAccount" type="text" maxlength="32" data-i18n-ph="ph_bank_account" placeholder="رقم الحساب" autocomplete="off" inputmode="numeric">
       </label>
       <label><span data-i18n="topup_bank_bank">اسم البنك</span>
         <input id="bankBankName" type="text" maxlength="100" data-i18n-ph="ph_bank_bank" placeholder="مثال: Bank of China" autocomplete="off">
       </label>
       <label><span data-i18n="topup_bank_swift">SWIFT / BIC</span>
-        <input id="bankSwift" type="text" data-i18n-ph="ph_bank_swift" placeholder="مثال: BKCHCNBJ" autocomplete="off">
+        <input id="bankSwift" type="text" maxlength="11" data-i18n-ph="ph_bank_swift" placeholder="مثال: BKCHCNBJ" autocomplete="off">
       </label>
       <label><span data-i18n="topup_bank_cnaps">CNAPS (رمز المقاصة الصيني)</span>
-        <input id="bankCnaps" type="text" data-i18n-ph="ph_bank_cnaps" placeholder="رمز CNAPS للفرع" autocomplete="off" inputmode="numeric">
+        <input id="bankCnaps" type="text" maxlength="12" data-i18n-ph="ph_bank_cnaps" placeholder="رمز CNAPS للفرع" autocomplete="off" inputmode="numeric">
       </label>
     </div>
 
@@ -1011,7 +1011,7 @@
       <p class="hint acct-row"><span data-i18n="acct_overview_email">البريد الإلكتروني</span>: <b id="acctOverviewEmail">—</b> <button type="button" id="acctOverviewEmailAdd" class="hidden" data-i18n="acct_set_up">إعداد</button></p>
       <p class="hint acct-row"><span data-i18n="acct_verification_level">التوثيق</span>: <button type="button" id="acctOverviewVerifyChip" class="acct-chip-btn">—</button></p>
       <p class="hint acct-row"><span data-i18n="acct_security_level">مستوى الأمان</span>: <b id="acctSecurityLevel">—</b></p>
-      <div class="acct-score-bar" id="acctScoreBar" role="img" aria-label="security score"><div class="acct-score-fill" id="acctScoreFill"></div></div>
+      <div class="acct-score-bar" id="acctScoreBar" tabindex="0" role="button" aria-label="شريط مستوى الأمان"><div class="acct-score-fill" id="acctScoreFill"></div></div>
       <p class="hint"><span id="acctProtectionsOn">—</span></p>
       <p class="hint acct-row"><span data-i18n="acct_member_since">عضو منذ</span>: <b id="acctMemberSince">—</b></p>
       <p class="hint" id="acctUnlocks"></p>
@@ -1045,10 +1045,10 @@
       </ul>
       <div class="promo-share-row">
         <button id="pfVerifyBtn" class="primary"><svg class="ic ic-sm"><use href="#i-shield"/></svg><span data-i18n="profile_verify_btn">وثّق حسابي في البوت</span></button>
-        <button id="acctVerifyWaitingBtn" type="button" class="hidden" disabled><span data-i18n="acct_verify_waiting">بانتظار المراجعة</span></button>
-        <button id="pfVerifyStatusBtn" type="button" class="hidden"><svg class="ic ic-sm"><use href="#i-user"/></svg><span data-i18n="verify_status_btn">عرض حالتي في البوت</span></button>
+        <button id="acctVerifyWaitingBtn" type="button" class="btn-secondary hidden" disabled><span data-i18n="acct_verify_waiting">بانتظار المراجعة</span></button>
+        <button id="pfVerifyStatusBtn" type="button" class="btn-secondary hidden"><svg class="ic ic-sm"><use href="#i-user"/></svg><span data-i18n="verify_status_btn">عرض حالتي في البوت</span></button>
       </div>
-      <button id="pfVerifyDeleteBtn" type="button"><svg class="ic ic-sm"><use href="#i-close"/></svg><span data-i18n="verify_delete_btn">احذف بيانات التوثيق</span></button>
+      <button id="pfVerifyDeleteBtn" type="button" class="btn-secondary btn-danger"><svg class="ic ic-sm"><use href="#i-close"/></svg><span data-i18n="verify_delete_btn">احذف بيانات التوثيق</span></button>
       <p id="pfVerifyResult" class="hint"></p>
     </div>
 
@@ -1082,7 +1082,7 @@
           <input id="secEmailPw" type="password" class="num-input" autocomplete="current-password"></label>
         <button type="button" id="secEmailLinkBtn" class="primary"><span data-i18n="sec_email_link_btn">أرسل رمز الربط</span></button>
         <label><span data-i18n="sec_email_code_label">رمز الربط (6 أرقام، يصلك في المحادثة)</span>
-          <input id="secEmailCode" type="text" inputmode="numeric" class="num-input" autocomplete="one-time-code"></label>
+          <input id="secEmailCode" type="text" maxlength="6" inputmode="numeric" class="num-input" autocomplete="one-time-code"></label>
         <button type="button" id="secEmailVerifyBtn" class="btn-secondary"><span data-i18n="sec_email_verify_btn">تأكيد البريد</span></button>
         <p class="hint" id="secEmailResult"></p>
       </div>
@@ -1096,7 +1096,7 @@
         <div id="secTotpQr" class="hidden" style="text-align:center;max-width:220px;margin:8px auto"></div>
         <p class="hint mono hidden" id="secTotpKeyShow" style="text-align:center"></p>
         <label><span data-i18n="sec_totp_code_label">رمز Authenticator (6 أرقام)</span>
-          <input id="secTotpCode" type="text" inputmode="numeric" class="num-input" autocomplete="one-time-code"></label>
+          <input id="secTotpCode" type="text" maxlength="6" inputmode="numeric" class="num-input" autocomplete="one-time-code"></label>
         <button type="button" id="secTotpVerifyBtn" class="primary"><span data-i18n="sec_totp_verify_btn">تفعيل Authenticator</span></button>
         <p class="hint" id="secTotpResult"></p>
         <p class="hint" data-i18n="sec_totp_recovery_note">رموز الاسترداد تصلك في المحادثة ولن تظهر مجدداً — احفظها فوراً؛ هي البديل الوحيد إن فقدت هاتفك.</p>
@@ -1230,7 +1230,7 @@
       <h3><svg class="ic"><use href="#i-globe"/></svg><span data-i18n="acct_sessions_title">الجلسات المتصلة</span></h3>
       <p class="hint acct-row"><span data-i18n="acct_session_telegram">تيليجرام — هذا الحساب</span> <span class="acct-chip acct-chip-gold" data-i18n="acct_active">نشط</span></p>
       <p class="hint"><span data-i18n="acct_session_since">نشط منذ</span>: <b id="acctSessionSince">—</b></p>
-      <button type="button" id="acctSessionManageBtn"><span data-i18n="acct_session_manage_btn">إدارة الأجهزة في تيليجرام</span></button>
+      <button type="button" id="acctSessionManageBtn" class="btn-secondary"><span data-i18n="acct_session_manage_btn">إدارة الأجهزة في تيليجرام</span></button>
       <p class="hint hidden" id="acctSessionManageNote" data-i18n="acct_session_manage_note">تيليجرام يدير أجهزتك: في تيليجرام، اذهب إلى الإعدادات ← الأجهزة لرؤية كل هاتف وحاسوب متصل بحسابك، وإزالة ما لا تعرفه.</p>
     </div>
 
@@ -1248,7 +1248,7 @@
         <div><span class="counter-num" id="pfP2p">—</span><span class="counter-label" data-i18n="profile_stat_p2p">صفقات P2P مكتملة</span></div>
       </div>
       <p class="hint" data-i18n="profile_local_note">الأرقام أعلاه من حسابك في البوت — لا شيء منها من هذا الجهاز.</p>
-      <button type="button" id="pfProfileBtn"><svg class="ic ic-sm"><use href="#i-user"/></svg><span data-i18n="profile_view_in_bot">عرض حسابي الكامل في البوت</span></button>
+      <button type="button" id="pfProfileBtn" class="btn-secondary"><svg class="ic ic-sm"><use href="#i-user"/></svg><span data-i18n="profile_view_in_bot">عرض حسابي الكامل في البوت</span></button>
     </div>
 
     <div class="card v13-links-card">
@@ -1337,7 +1337,7 @@
         <p class="hint" data-i18n="reg_wait_check">إن قُبلت بياناتك، فالرمز في المحادثة — تحقّق من رسائل البوت.</p>
         <p class="hint" data-i18n="reg_sent_note">الرمز يثبت حساب تيليغرام فقط — بريدك/هاتفك يبقى «مُدَّعى، غير موثَّق» حتى يصلك رمز بالبريد/الرسائل.</p>
         <button class="primary" id="regOpenBotBtn"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="reg_open_bot">افتح محادثة البوت</span></button>
-        <button type="button" id="regResendBtn"><svg class="ic ic-sm"><use href="#i-refresh"/></svg><span data-i18n="reg_resend_btn">أرسل رمزاً جديداً</span></button>
+        <button type="button" id="regResendBtn" class="btn-secondary"><svg class="ic ic-sm"><use href="#i-refresh"/></svg><span data-i18n="reg_resend_btn">أرسل رمزاً جديداً</span></button>
         <p id="regResendResult" class="hint"></p>
       </div>
     </div>
@@ -1355,7 +1355,7 @@
     <div class="card" id="regAlreadyCard">
       <h3><svg class="ic"><use href="#i-user"/></svg><span data-i18n="reg_already_have_title">لديك حساب بالفعل؟</span></h3>
       <p class="hint" data-i18n="reg_already_have_note">التحقق اختياري — /verify يمنحك شارة «موثّق» وثقة أكبر.</p>
-      <button type="button" id="regAlreadyBtn"><svg class="ic ic-sm"><use href="#i-user"/></svg><span data-i18n="reg_already_have_btn">تحقّق من حسابي في البوت</span></button>
+      <button type="button" id="regAlreadyBtn" class="btn-secondary"><svg class="ic ic-sm"><use href="#i-user"/></svg><span data-i18n="reg_already_have_btn">تحقّق من حسابي في البوت</span></button>
       <p id="regAlreadyResult" class="hint"></p>
     </div>
 
@@ -1388,7 +1388,7 @@
   <footer id="appFooter">
     <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot">@YuanSwapbot</a></p>
     <p data-i18n="footer_promo">شارك YuanSwap مع أصدقائك — كل إحالة = ¥1 في رصيد يوان محفظتك.</p>
-    <p data-i18n="footer_2">Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v44</p>
+    <p data-i18n="footer_2">Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v45</p>
   </footer>
 </div>
 
