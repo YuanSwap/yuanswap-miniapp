@@ -238,10 +238,15 @@
          constants (tierForCny); the CTA prefills the top-up form. -->
     <div class="card" id="quickQuoteCard">
       <h3><svg class="ic"><use href="#i-swap"/></svg><span data-i18n="qq_title">احسب سعرك فوراً</span></h3>
-      <p class="hint" data-i18n="qq_hint">اكتب مبلغ اليوان — يظهر ما تدفعه بالدينار فوراً، بسعر الشريحة المناسبة.</p>
+      <p class="hint" data-i18n="qq_hint">اكتب مبلغ اليوان — يظهر ما تدفعه بالدينار فوراً، بسعر الشريحة المناسبة. الحد الأقصى ¥5,000 للطلب الواحد.</p>
       <div class="qq-row">
         <input id="qqAmount" type="number" inputmode="decimal" min="1" max="5000" step="any" data-i18n-ph="qq_ph" placeholder="مثال: 500" aria-label="مبلغ اليوان">
         <span class="qq-cur" aria-hidden="true">¥</span>
+      </div>
+      <div class="chips" id="qqChips">
+        <button class="chip" type="button" data-qq="500">¥500</button>
+        <button class="chip" type="button" data-qq="1000">¥1,000</button>
+        <button class="chip" type="button" data-qq="5000">¥5,000</button>
       </div>
       <p class="qq-result" id="qqResult" data-i18n="qq_empty">اكتب مبلغاً لترى السعر.</p>
       <button class="primary" id="qqGoBtn" type="button"><svg class="ic ic-sm"><use href="#i-swap"/></svg><span data-i18n="qq_cta">اشحن بهذا المبلغ</span></button>
@@ -1403,7 +1408,7 @@
   <footer id="appFooter">
     <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot">@YuanSwapbot</a></p>
     <p data-i18n="footer_promo">شارك YuanSwap مع أصدقائك — كل إحالة = ¥1 في رصيد يوان محفظتك.</p>
-    <p data-i18n="footer_2">Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v48</p>
+    <p data-i18n="footer_2">Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v49</p>
   </footer>
 </div>
 
