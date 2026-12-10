@@ -1,4 +1,4 @@
-/* YuanSwap Mini App — v45 (2026-12-10): v45 fixes — 7 more bare buttons get styling incl. a danger treatment for delete-verification-data (M1); trust strip wraps at every width (L1); top-up recipient ids get maxlengths + the too-long error names the right field (L2); dead hero 3D system purged (L3); .btn-share/.btn-step + inline --blue purged (L4); 6-digit code inputs get maxlength="6" (L5); Market button stack goes full-width (L6); security-score bar is keyboard-operable with a localised label (L9). v44 (2026-12-10): v44 fixes — order action buttons get their gold/red meaning (M1); 16 secondary buttons get real styling instead of browser-default grey (M2); live dot goes dark so it shows on the gold hero (L1); sendData note truncation is marked with "…" + name/phone/wechat maxlengths (L2); dead CSS purge (L3); trust strip wraps + counter grid stays 3 cols at ≤380px (L5/L9); EN/FR latin fonts preloaded (L6); static aria-label fallback in Arabic (L4); ticker_company escaped (L10). v43 (2026-12-10): v43 fixes — sendData 4096-byte guard truncates the service-request note (M1-new); wallet-funded orders render the right tracker step (bot now sends pay_currency; WALLET accepted→CNY payout, pay methods hidden) (M1 atomic); Web App manifest + 512 icon (L2); og/twitter image alt carries keywords (L6); JSON-LD inLanguage AR first (L5); header buttons get localised aria-labels (L1); sitemap lastmod 2026-12-10 (M2). v42 (2026-12-10): v42 fixes — FAQ faq_a5 now states the referral ¥1 vesting (24h + second interaction from the invitee) in all 3 languages + static fallback (M2); members counter cell hidden in the static HTML too (L1); dead "completed first order" referral cell deleted — the bot sends no active_referrals, grid now 2 columns (L2). v41 (2026-12-09): v41 fixes — top-up tracker stage map corrected (proof_sent→stage 4, paid→stage 5; the v40 map showed the already-done step as current); members counter cell now class-driven and revives when the bot sends a members total; meta keywords +3 Algerian phrases; inline critical-CSS block documented (M3). v39 (2026-12-09): v39 fixes — stale price card now clears on rail/pay-currency/direction/chip change (H1 money-flow trap); What's New proof label deduped; profile stats note tells snapshot truth; tier chart/tier rows/JSON-LD priceRange now render from TIER_* constants; counter grid 3 cols (members cell hidden); order-book depth bar live from amount; hero tilt removed (float animation overrode it); CNY ad max > amount rejected; ar-EG dates → Western digits; applyLang clears all one-shot lines; TOTP seed fully masked; REFERRAL_REWARD_DZD = TIER_MID; $0.00 order-pay edge guarded. v38: create-ad price defaults per pair (270 USDT / TIER_MID CNY); company gold styling now applies (.company-ad); counters retitled to your own numbers + members cell hidden; What's New label deduped; QR host allowlist + phone spacing; CNY band tier-derived (30-50); dead CSS purge; dead feed cards removed. v37: duplicate payPreviewLine id fixed (USD preview card showed BaridiMob/CCP), DZD quick chips force payCurrency DZD, 57 dead i18n keys deleted, rate literals in prose now interpolate from tier constants ({LOW}/{MID}/{BIG}/{USD}), QR scan rejects non-payment codes, nav pill slides on left + dead navPop removed, dead reveal system removed, fee-calc input 16px (iOS zoom), company ad hides the meaningless taker-fee line, daily card keeps its mono rate span. (M15/USD tier nudge still NOT applied: USD leg is flat 6.67, no tier saving exists — verified in computeTopup, v39.)
+/* YuanSwap Mini App — v46 (2026-12-10): v46 fixes — ORDER-FLOW BUG (owner report 2026-12-10): Mini App orders never reached the bot — sendData only delivers from a keyboard-button launch (Telegram docs), but isInTelegram() required initDataUnsafe.user, which is EMPTY on keyboard launches, so sendToBot never called sendData there; on inline/menu/direct launches sendData was called but Telegram silently dropped it. Fix: SEND_DATA_OK gate (WebApp present + initData empty = keyboard launch); non-keyboard launches get a loud banner + sendToBot refuses (no phantom local order); the bot keyboard button now carries the fresh snapshot URL. v45 (2026-12-10): v45 fixes — 7 more bare buttons get styling incl. a danger treatment for delete-verification-data (M1); trust strip wraps at every width (L1); top-up recipient ids get maxlengths + the too-long error names the right field (L2); dead hero 3D system purged (L3); .btn-share/.btn-step + inline --blue purged (L4); 6-digit code inputs get maxlength="6" (L5); Market button stack goes full-width (L6); security-score bar is keyboard-operable with a localised label (L9). v44 (2026-12-10): v44 fixes — order action buttons get their gold/red meaning (M1); 16 secondary buttons get real styling instead of browser-default grey (M2); live dot goes dark so it shows on the gold hero (L1); sendData note truncation is marked with "…" + name/phone/wechat maxlengths (L2); dead CSS purge (L3); trust strip wraps + counter grid stays 3 cols at ≤380px (L5/L9); EN/FR latin fonts preloaded (L6); static aria-label fallback in Arabic (L4); ticker_company escaped (L10). v43 (2026-12-10): v43 fixes — sendData 4096-byte guard truncates the service-request note (M1-new); wallet-funded orders render the right tracker step (bot now sends pay_currency; WALLET accepted→CNY payout, pay methods hidden) (M1 atomic); Web App manifest + 512 icon (L2); og/twitter image alt carries keywords (L6); JSON-LD inLanguage AR first (L5); header buttons get localised aria-labels (L1); sitemap lastmod 2026-12-10 (M2). v42 (2026-12-10): v42 fixes — FAQ faq_a5 now states the referral ¥1 vesting (24h + second interaction from the invitee) in all 3 languages + static fallback (M2); members counter cell hidden in the static HTML too (L1); dead "completed first order" referral cell deleted — the bot sends no active_referrals, grid now 2 columns (L2). v41 (2026-12-09): v41 fixes — top-up tracker stage map corrected (proof_sent→stage 4, paid→stage 5; the v40 map showed the already-done step as current); members counter cell now class-driven and revives when the bot sends a members total; meta keywords +3 Algerian phrases; inline critical-CSS block documented (M3). v39 (2026-12-09): v39 fixes — stale price card now clears on rail/pay-currency/direction/chip change (H1 money-flow trap); What's New proof label deduped; profile stats note tells snapshot truth; tier chart/tier rows/JSON-LD priceRange now render from TIER_* constants; counter grid 3 cols (members cell hidden); order-book depth bar live from amount; hero tilt removed (float animation overrode it); CNY ad max > amount rejected; ar-EG dates → Western digits; applyLang clears all one-shot lines; TOTP seed fully masked; REFERRAL_REWARD_DZD = TIER_MID; $0.00 order-pay edge guarded. v38: create-ad price defaults per pair (270 USDT / TIER_MID CNY); company gold styling now applies (.company-ad); counters retitled to your own numbers + members cell hidden; What's New label deduped; QR host allowlist + phone spacing; CNY band tier-derived (30-50); dead CSS purge; dead feed cards removed. v37: duplicate payPreviewLine id fixed (USD preview card showed BaridiMob/CCP), DZD quick chips force payCurrency DZD, 57 dead i18n keys deleted, rate literals in prose now interpolate from tier constants ({LOW}/{MID}/{BIG}/{USD}), QR scan rejects non-payment codes, nav pill slides on left + dead navPop removed, dead reveal system removed, fee-calc input 16px (iOS zoom), company ad hides the meaningless taker-fee line, daily card keeps its mono rate span. (M15/USD tier nudge still NOT applied: USD leg is flat 6.67, no tier saving exists — verified in computeTopup, v39.)
    v33 (2026-12-09): pay-currency mirror guard, QR-photo send notice, no-data cap skip, TIER_MID single source, USD-leg provisional marker.
    v32 (2026-12-09): rate labels, deposit label, taker fee, new-user cap, tier nudge, copy/share, QR honesty, phone normalize, TOTP mask.
    Scanned Alipay/WeChat QR links no longer stuff a URL into the
@@ -191,6 +191,52 @@
     return (tg.initDataUnsafe && tg.initDataUnsafe.user) || null;
   }
 
+  /* v46 (H1 — ORDER-FLOW BUG, owner report 2026-12-10): sendData only
+     delivers when the Mini App was launched from a KEYBOARD button
+     (Telegram docs, core.telegram.org/bots/webapps: "This method is
+     only available for Mini Apps launched via a Keyboard button").
+     Telegram passes NO initData on a keyboard launch (docs:
+     WebAppInitData "is empty if the Mini App was launched from a
+     keyboard button"), so an empty initData IS the keyboard-launch
+     signal — and the old isInTelegram() (initDataUnsafe.user.id)
+     was false exactly there, so sendToBot never called sendData on
+     the one launch path that works; on inline/menu/direct launches
+     sendData was called but Telegram silently dropped it. The bot
+     therefore never saw a single Mini App order (orders.jsonl held
+     only the owner's own YS-0001, created in chat). SEND_DATA_OK is true
+     only on a keyboard launch. (Inline-mode launches also have
+     empty initData — the app is never launched in inline mode.) */
+  var SEND_DATA_OK = (function () {
+    try {
+      return !!(window.Telegram && window.Telegram.WebApp &&
+        typeof window.Telegram.WebApp.sendData === "function" &&
+        !(window.Telegram.WebApp.initData || ""));
+    } catch (e) { return false; }
+  })();
+  function showSendBlockedBanner() {
+    /* Loud, persistent banner on non-keyboard launches: sending is
+       impossible here — route the user to the keyboard button in
+       the bot chat instead of letting them fill a form that can
+       never arrive. */
+    if (SEND_DATA_OK || !isInTelegram()) return;
+    var app = $("app");
+    if (!app || $("sendBlockedBanner")) return;
+    var bar = document.createElement("div");
+    bar.id = "sendBlockedBanner";
+    bar.setAttribute("role", "alert");
+    bar.style.cssText = "background:#F7C948;color:#3d2f00;border:2px solid #D9A400;border-radius:12px;padding:12px 14px;margin:10px 12px 0;font-weight:700;line-height:1.5;";
+    var txt = document.createElement("div");
+    txt.textContent = t("senddata_blocked");
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = t("senddata_blocked_open_bot");
+    btn.style.cssText = "margin-top:10px;background:#3d2f00;color:#F7C948;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer;";
+    btn.addEventListener("click", function () { openBotChat(null); });
+    bar.appendChild(txt);
+    bar.appendChild(btn);
+    app.insertBefore(bar, app.firstChild);
+  }
+
   /* ---------- ONE loud-fail handoff ---------- */
   function openBotNotice(outEl) {
     var opened = null;
@@ -246,12 +292,22 @@
       if (outEl) { outEl.textContent = t(typeof payload.note === "string" && payload.note ? "senddata_too_long" : "senddata_too_long_generic"); outEl.classList.remove("hidden"); }
       return false;
     }
-    if (isInTelegram()) {
+    /* v46 (H1): sendData delivers ONLY from a keyboard-button
+       launch (SEND_DATA_OK). On inline/menu/direct launches it is
+       called but Telegram silently drops it — say so on the result
+       line and do NOT send: never silently drop the order, and
+       never create a phantom local order (submitTopup aborts when
+       this returns false). */
+    if (SEND_DATA_OK) {
       try {
         tg.sendData(data);
         armSendWatchdog(outEl);
         return true;
       } catch (e) { /* fall through to the loud degrade below */ }
+    } else if (isInTelegram()) {
+      if (outEl) { outEl.textContent = t("senddata_blocked"); outEl.classList.remove("hidden"); }
+      showSendBlockedBanner();
+      return false;
     }
     openBotNotice(outEl);
     return false;
@@ -1567,6 +1623,8 @@ var REG_STRINGS = {
       reg_already_have_note: "التحقق اختياري — /verify يمنحك شارة «موثّق» وثقة أكبر.",
       reg_done_status_note: "حالة التوثيق تظهر في البوت فقط: /profile",
       senddata_stalled: "إن لم يصلك رد في المحادثة، فالرسالة لم تصل إلى البوت — افتح التطبيق من زر «فتح YuanSwap» في محادثة البوت وحاول مجدداً.",
+      senddata_blocked: "الطلبات لا تُرسل من هذه الفتحة — افتح التطبيق من زر «فتح YuanSwap» في لوحة المفاتيح أسفل محادثة البوت @YuanSwapbot، ثم أعد المحاولة.",
+      senddata_blocked_open_bot: "افتح محادثة البوت",
       senddata_too_long: "الرسالة طويلة جداً — قصّر الملاحظة وحاول مجدداً.",
       senddata_too_long_generic: "البيانات طويلة جداً — قصّر الحقول وحاول مجدداً.",
       ad_error_price: "السعر خارج النطاق — بين 30 و50 دج لكل ¥1.",
@@ -1618,6 +1676,8 @@ var REG_STRINGS = {
       reg_already_have_note: "Verification is optional — /verify gives you a «verified» badge and more trust.",
       reg_done_status_note: "Your verification status shows in the bot only: /profile",
       senddata_stalled: "If no reply arrives in the chat, the message didn't reach the bot — open the app from the «Open YuanSwap» button in the bot chat and try again.",
+      senddata_blocked: "Orders can't be sent from this opening — open the app from the «Open YuanSwap» button on the keyboard at the bottom of the @YuanSwapbot chat, then try again.",
+      senddata_blocked_open_bot: "Open the bot chat",
       senddata_too_long: "Message too long — shorten the note and try again.",
       senddata_too_long_generic: "Data too long — shorten the fields and try again.",
       ad_error_price: "Price out of range — between 30 and 50 DZD per ¥1.",
@@ -1669,6 +1729,8 @@ var REG_STRINGS = {
       reg_already_have_note: "La vérification est facultative — /verify te donne un badge « vérifié » et plus de confiance.",
       reg_done_status_note: "Ton statut de vérification s'affiche uniquement dans le bot : /profile",
       senddata_stalled: "Si aucune réponse n'arrive dans la conversation, le message n'a pas atteint le bot — ouvre l'appli depuis le bouton « Ouvrir YuanSwap » dans la conversation du bot et recommence.",
+      senddata_blocked: "Les commandes ne peuvent pas être envoyées depuis cette ouverture — ouvre l'appli depuis le bouton « Ouvrir YuanSwap » du clavier en bas de la conversation @YuanSwapbot, puis recommence.",
+      senddata_blocked_open_bot: "Ouvrir la conversation du bot",
       senddata_too_long: "Message trop long — raccourcis la note et recommence.",
       senddata_too_long_generic: "Données trop longues — raccourcis les champs et recommence.",
       ad_error_price: "Prix hors limites — entre 30 et 50 DZD par ¥1.",
@@ -5826,6 +5888,7 @@ var REG_STRINGS = {
     updateActivationUI();
     fillProfileForm();
     applyLang();
+    showSendBlockedBanner(); /* v46 (H1): non-keyboard launches cannot send — say so at once */
     checkPendingSave();
     var params = new URLSearchParams(location.search);
     var startParam = (tg.initDataUnsafe && tg.initDataUnsafe.start_param) || "";

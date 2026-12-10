@@ -586,6 +586,23 @@
     return (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || null;
   }
 
+  /* v46 (H1 — same ORDER-FLOW BUG as the user app): sendData only
+     delivers from a KEYBOARD-button launch, but the panel is opened
+     from an INLINE button — so panel actions never reached the bot
+     (they showed a false "sent", then the 3 s stall notice). Gate
+     on the keyboard launch the same way as app.js: refuse loudly
+     instead of pretending the command was sent. The panel stays
+     readable from any launch; actions need the keyboard path (or
+     the chat's admin buttons, which are plain callbacks and work).
+     Follow-up: give the panel a keyboard-launch button for the
+     owner so panel actions flow again. */
+  var SEND_DATA_OK = (function () {
+    try {
+      return !!(tg && typeof tg.sendData === "function" &&
+        !(tg.initData || ""));
+    } catch (e) { return false; }
+  })();
+
   /* ---------- ONE loud-fail handoff (same pattern as the user app) ---------- */
   function openBotNotice(outEl) {
     var opened = null;
@@ -610,13 +627,20 @@
     }, 3000);
   }
   function sendToBot(payload, outEl) {
-    if (isInTelegram()) {
+    /* v46 (H1): sendData delivers ONLY from a keyboard-button
+       launch — the panel opens from an inline button, so calling
+       it here would silently drop the command after a false
+       "sent". Refuse loudly instead. */
+    if (SEND_DATA_OK) {
       try {
         tg.sendData(JSON.stringify(payload));
         armSendWatchdog(outEl);
         if (outEl) outEl.textContent = t("sent");
         return true;
       } catch (e) { /* fall through to the loud degrade below */ }
+    } else if (isInTelegram()) {
+      if (outEl) outEl.textContent = t("senddata_stalled");
+      return false;
     }
     openBotNotice(outEl);
     return false;
