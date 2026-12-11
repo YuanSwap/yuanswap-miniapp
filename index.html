@@ -90,6 +90,63 @@
 <link rel="preload" href="style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="style.css"></noscript>
 <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "ar",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "كيف يعمل الشحن المباشر؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "تطلب المبلغ وتختار قناة الاستلام (Alipay أو WeChat Pay أو بنك صيني) وعملة الدفع (دينار أو دولار)، يقبل admin الطلب بعد تأكيد مخزون اليوان، تدفع (BaridiMob/CCP للدينار، USDT TRC20 للدولار) وترفع إثبات الدفع، فيصل اليوان إلى حساب الاستلام الذي اخترته (Alipay أو WeChat Pay أو بنك صيني). بلا حد أدنى، والحد الأقصى ¥5,000 للطلب الواحد."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "من يدير YuanSwap هنا؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "يديره admin من الجزائر — شحن مباشر وسوق P2P. للدعم: راسل admin عبر البوت."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "هل المال هنا حقيقي؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "نعم — هذه نسخة حقيقية: الطلبات تصل إلى admin، والدفع دينار حقيقي (أو دولار USDT TRC20)، واليوان يصل إلى حساب الاستلام الذي اخترته فعلاً. لا ترسل مالاً إلا بعد قبول admin للطلب وظهور بيانات الدفع في البوت."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ما هي حدود الطلب؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "بلا حد أدنى — اطلب بأي مبلغ. الحد الأقصى ¥5,000 للطلب (≈ 201,500 دج بسعر 40.30)، والحد اليومي 205,000 دج. المستخدم الجديد: ¥2,000 للطلب حتى 3 صفقات مكتملة."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ما هو أول طلب مجاني ¥1؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "مع كل إحالة ناجحة يُضاف ¥1 إلى رصيد يوان محفظتك (بقيمة الشريحة الوسطى) — بلا حد وبلا شروط دفع. شارك رابط الإحالة الخاص بك؛ عندما ينضم شخص عبر رابطك يُضاف ¥1 إلى رصيد يوان محفظتك. إن كان طلبك أكبر من ¥1، تدفع الفرق فقط بالسعر العادي. admin يتحمّل التكلفة كعرض تعريفي. يستحق الـ ¥1 بعد 24 ساعة من انضمام المدعو، وبعد تفاعل ثانٍ منه."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ما هي رسوم الخدمة؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "التوثيق مجاني. رسوم الإيداع في المحفظة 100 دج (تُخصم من المبلغ المودع؛ ما يعادلها باليوان/USDT يظهر في البوت بالأسعار المباشرة)، ورسوم السحب 100 دج. فتح حساب Alipay: 1,500 دج. فتح بطاقة فيزا: 500 دج. الشحن المباشر بلا رسوم (0 دج) — وكل الأسعار سعر السوق، بلا أي زيادة."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <!-- ===== SVG icon set v4 (2026-12-06) — RICH duotone/filled icons, 24px grid =====
@@ -153,7 +210,7 @@
         <div class="brand-sub" data-i18n="brand_sub">سوق اليوان P2P · الجزائر</div>
       </div>
       <div class="header-actions">
-        <button id="moreBtn" class="more-btn-head" type="button" aria-label="المزيد"><svg class="ic"><use href="#i-dots"/></svg></button>
+        <button id="moreBtn" class="more-btn-head" type="button" aria-label="المزيد" aria-haspopup="dialog" aria-expanded="false" aria-controls="moreSheet"><svg class="ic"><use href="#i-dots"/></svg></button>
         <button id="langToggle" class="lang-btn" type="button"><svg class="ic"><use href="#i-globe"/></svg><span id="langLabel">EN</span></button>
       </div>
     </div>
@@ -340,12 +397,12 @@
 
     <div class="card" id="faqCard">
       <h3><svg class="ic"><use href="#i-help"/></svg><span data-i18n="faq_title">الأسئلة الشائعة</span></h3>
-      <details><summary><span data-i18n="faq_q1">كيف يعمل الشحن المباشر؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a1">تطلب المبلغ وتختار قناة الاستلام (Alipay أو WeChat Pay أو بنك صيني) وعملة الدفع (دينار أو دولار)، يقبل admin الطلب بعد تأكيد مخزون اليوان، تدفع (BaridiMob/CCP للدينار، USDT TRC20 للدولار) وترفع إثبات الدفع، فيصل اليوان إلى حساب الاستلام الذي اخترته (Alipay أو WeChat Pay أو بنك صيني). بلا حد أدنى، والحد الأقصى ¥5,000 للطلب الواحد.</p></details>
-      <details><summary><span data-i18n="faq_q2">من يدير YuanSwap هنا؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a2">يديره admin من الجزائر — شحن مباشر وسوق P2P. للدعم: راسل admin عبر البوت.</p></details>
-      <details><summary><span data-i18n="faq_q3">هل المال هنا حقيقي؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a3">نعم — هذه نسخة حقيقية: الطلبات تصل إلى admin، والدفع دينار حقيقي (أو دولار USDT TRC20)، واليوان يصل إلى حساب الاستلام الذي اخترته فعلاً. لا ترسل مالاً إلا بعد قبول admin للطلب وظهور بيانات الدفع في البوت.</p></details>
-      <details><summary><span data-i18n="faq_q4">ما هي حدود الطلب؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a4">بلا حد أدنى — اطلب بأي مبلغ. الحد الأقصى ¥5,000 للطلب (≈ 201,500 دج بسعر 40.30)، والحد اليومي 205,000 دج. المستخدم الجديد: ¥2,000 للطلب حتى 3 صفقات مكتملة.</p></details>
-      <details><summary><span data-i18n="faq_q5">ما هو أول طلب مجاني ¥1؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a5">مع كل إحالة ناجحة يُضاف ¥1 إلى رصيد يوان محفظتك (بقيمة الشريحة الوسطى) — بلا حد وبلا شروط دفع. شارك رابط الإحالة الخاص بك؛ عندما ينضم شخص عبر رابطك يُضاف ¥1 إلى رصيد يوان محفظتك. إن كان طلبك أكبر من ¥1، تدفع الفرق فقط بالسعر العادي. admin يتحمّل التكلفة كعرض تعريفي. يستحق الـ ¥1 بعد 24 ساعة من انضمام المدعو، وبعد تفاعل ثانٍ منه.</p></details>
-      <details><summary><span data-i18n="faq_q6">ما هي رسوم الخدمة؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a6">التوثيق مجاني. رسوم الإيداع في المحفظة 100 دج (تُخصم من المبلغ المودع؛ ما يعادلها باليوان/USDT يظهر في البوت بالأسعار المباشرة)، ورسوم السحب 100 دج. فتح حساب Alipay: 1,500 دج. فتح بطاقة فيزا: 500 دج. الشحن المباشر بلا رسوم (0 دج) — وكل الأسعار سعر السوق، بلا أي زيادة.</p></details>
+      <details name="faq"><summary><span data-i18n="faq_q1">كيف يعمل الشحن المباشر؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a1">تطلب المبلغ وتختار قناة الاستلام (Alipay أو WeChat Pay أو بنك صيني) وعملة الدفع (دينار أو دولار)، يقبل admin الطلب بعد تأكيد مخزون اليوان، تدفع (BaridiMob/CCP للدينار، USDT TRC20 للدولار) وترفع إثبات الدفع، فيصل اليوان إلى حساب الاستلام الذي اخترته (Alipay أو WeChat Pay أو بنك صيني). بلا حد أدنى، والحد الأقصى ¥5,000 للطلب الواحد.</p></details>
+      <details name="faq"><summary><span data-i18n="faq_q2">من يدير YuanSwap هنا؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a2">يديره admin من الجزائر — شحن مباشر وسوق P2P. للدعم: راسل admin عبر البوت.</p></details>
+      <details name="faq"><summary><span data-i18n="faq_q3">هل المال هنا حقيقي؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a3">نعم — هذه نسخة حقيقية: الطلبات تصل إلى admin، والدفع دينار حقيقي (أو دولار USDT TRC20)، واليوان يصل إلى حساب الاستلام الذي اخترته فعلاً. لا ترسل مالاً إلا بعد قبول admin للطلب وظهور بيانات الدفع في البوت.</p></details>
+      <details name="faq"><summary><span data-i18n="faq_q4">ما هي حدود الطلب؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a4">بلا حد أدنى — اطلب بأي مبلغ. الحد الأقصى ¥5,000 للطلب (≈ 201,500 دج بسعر 40.30)، والحد اليومي 205,000 دج. المستخدم الجديد: ¥2,000 للطلب حتى 3 صفقات مكتملة.</p></details>
+      <details name="faq"><summary><span data-i18n="faq_q5">ما هو أول طلب مجاني ¥1؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a5">مع كل إحالة ناجحة يُضاف ¥1 إلى رصيد يوان محفظتك (بقيمة الشريحة الوسطى) — بلا حد وبلا شروط دفع. شارك رابط الإحالة الخاص بك؛ عندما ينضم شخص عبر رابطك يُضاف ¥1 إلى رصيد يوان محفظتك. إن كان طلبك أكبر من ¥1، تدفع الفرق فقط بالسعر العادي. admin يتحمّل التكلفة كعرض تعريفي. يستحق الـ ¥1 بعد 24 ساعة من انضمام المدعو، وبعد تفاعل ثانٍ منه.</p></details>
+      <details name="faq"><summary><span data-i18n="faq_q6">ما هي رسوم الخدمة؟</span><svg class="ic ic-sm"><use href="#i-chev"/></svg></summary><p data-i18n="faq_a6">التوثيق مجاني. رسوم الإيداع في المحفظة 100 دج (تُخصم من المبلغ المودع؛ ما يعادلها باليوان/USDT يظهر في البوت بالأسعار المباشرة)، ورسوم السحب 100 دج. فتح حساب Alipay: 1,500 دج. فتح بطاقة فيزا: 500 دج. الشحن المباشر بلا رسوم (0 دج) — وكل الأسعار سعر السوق، بلا أي زيادة.</p></details>
       <h4 id="scamBlock"><svg class="ic"><use href="#i-shield"/></svg><span data-i18n="scam_title">مركز مكافحة الاحتيال</span></h4>
       <ul>
         <li data-i18n="scam_1">لن نطلب منك أبداً كلمة سر Alipay أو رمز تحقق أو عبارة استرداد.</li>
@@ -1420,7 +1477,7 @@
   <footer id="appFooter">
     <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot" target="_blank" rel="noopener">@YuanSwapbot</a></p>
     <p data-i18n="footer_promo">شارك YuanSwap مع أصدقائك — كل إحالة = ¥1 في رصيد يوان محفظتك.</p>
-    <p data-i18n="footer_2">Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v65</p>
+    <p data-i18n="footer_2">Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v66</p>
   </footer>
 </div>
 
@@ -1439,7 +1496,7 @@
 
 <!-- More sheet — v5: Agents moved here from the nav; FAQ, anti-scam, language, about live here -->
 <div class="sheet-scrim" id="moreScrim"></div>
-<div id="moreSheet">
+<div id="moreSheet" role="dialog" aria-modal="true" aria-label="المزيد">
   <button type="button" data-tab="agents"><svg class="ic"><use href="#i-gift"/></svg><span data-i18n="nav_agents">الوكلاء</span></button>
   <button type="button" data-tab="feed"><svg class="ic"><use href="#i-feed"/></svg><span data-i18n="nav_feed">الخلاصة</span></button>
   <button type="button" id="moreFaqBtn" data-scroll="faqCard"><svg class="ic"><use href="#i-help"/></svg><span data-i18n="more_faq">الأسئلة الشائعة</span></button>

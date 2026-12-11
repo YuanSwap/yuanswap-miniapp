@@ -743,7 +743,7 @@ var STRINGS = {
     feed_share: "شارك بطاقة اليوم",
     footer_1: "يديره admin — الجزائر",
     skip_to_content: "تخطَّ إلى المحتوى",
-    footer_2: "Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v65",
+    footer_2: "Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v66",
     chart_title: "سعر الشركة حسب المبلغ",
     chart_sub: "منحنى الشرائح — سعر اليوم · الحد الأقصى ¥5,000 للطلب",
     chart_note: "هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.",
@@ -1007,7 +1007,7 @@ var STRINGS = {
     feed_share: "Share today's card",
     footer_1: "Run by the admin — Algeria",
     skip_to_content: "Skip to content",
-    footer_2: "Real Mini App · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v65",
+    footer_2: "Real Mini App · GitHub Pages hosting: YuanSwap.github.io/yuanswap-miniapp · v66",
     chart_title: "Company rate by amount",
     chart_sub: "Tier curve — today's rate · max ¥5,000 per order",
     chart_note: "This curve shows the company tiers only — no price history, no forecasts.",
@@ -1271,7 +1271,7 @@ var STRINGS = {
     feed_share: "Partager la carte du jour",
     footer_1: "Géré par l'admin — Algérie",
     skip_to_content: "Aller au contenu",
-    footer_2: "Vraie Mini App · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v65",
+    footer_2: "Vraie Mini App · Hébergement GitHub Pages : YuanSwap.github.io/yuanswap-miniapp · v66",
     chart_title: "Taux de l'entreprise par montant",
     chart_sub: "Courbe des tranches — taux du jour · max ¥5 000 par commande",
     chart_note: "Cette courbe montre uniquement les tranches de l'entreprise — aucun historique des prix, aucune prévision.",
@@ -2889,15 +2889,28 @@ var REG_STRINGS = {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   function closeMore() {
-    var sh = $("moreSheet"), sc = $("moreScrim");
+    var sh = $("moreSheet"), sc = $("moreScrim"), mb = $("moreBtn");
     if (sh) sh.classList.remove("show");
     if (sc) sc.classList.remove("show");
+    if (mb) mb.setAttribute("aria-expanded", "false");
   }
   function openMore() {
-    var sh = $("moreSheet"), sc = $("moreScrim");
+    var sh = $("moreSheet"), sc = $("moreScrim"), mb = $("moreBtn");
     if (sh) sh.classList.add("show");
     if (sc) sc.classList.add("show");
+    if (mb) mb.setAttribute("aria-expanded", "true");
+    var first = sh ? sh.querySelector("button") : null;
+    if (first) first.focus();
   }
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    var sh = $("moreSheet");
+    if (sh && sh.classList.contains("show")) {
+      closeMore();
+      var mb = $("moreBtn");
+      if (mb) mb.focus();
+    }
+  });
   document.querySelectorAll("[data-goto]").forEach(function (el) {
     el.addEventListener("click", function () { showTab(el.getAttribute("data-goto")); });
   });
@@ -3528,6 +3541,8 @@ var REG_STRINGS = {
        too — #moreBtn was hardcoded English, #langToggle had none. */
     var moreBtn = $("moreBtn");
     if (moreBtn) moreBtn.setAttribute("aria-label", t("more_btn_label"));
+    var moreSheetEl = $("moreSheet");
+    if (moreSheetEl) moreSheetEl.setAttribute("aria-label", t("more_btn_label"));
     var langToggle = $("langToggle");
     if (langToggle) langToggle.setAttribute("aria-label", t("lang_toggle_label"));
     /* v49 (L2): the quick-quote amount input's aria-label follows the UI
