@@ -76,7 +76,7 @@
 <link rel="preload" href="fonts/ibm-plex-mono-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-arabic-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-arabic-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<style>/* v41 (M3): CRITICAL CSS — this inline block intentionally duplicates ~100 rules also in style.css so the first paint is styled before the preloaded stylesheet arrives. Edits to .hero/.card/.tab/converter/nav styles must land in BOTH places, or one copy silently goes stale (that is how the v40 safe-area bug happened). */:root{--bg:#FBFAF7;--surface-1:#FFFFFF;--surface-2:#F6F4EE;--surface-3:#E9E6DC;--surface-3-hover:#DDD8C9;--text:#14181D;--text-2:#3A4149;--muted:#6B7280;--muted-3:#9AA1AB;--gold-dark:#7A5C00;--yellow:#F0B90B;--yellow-2:#F7C948;--yellow-deep:#D9A400;--yellow-pressed:#C99400;--yellow-tint:rgba(240,185,11,0.12);--yellow-tint-strong:rgba(240,185,11,0.18);--red:#D92D20;--red-pressed:#B42318;--red-tint:rgba(217,45,32,0.10);--border:#E3E6EA;--border-soft:rgba(227,230,234,0.7);--shadow-1:0 1px 2px rgba(16,24,40,0.05),0 4px 14px rgba(16,24,40,0.06);--shadow-2:0 2px 6px rgba(16,24,40,0.06),0 14px 30px rgba(16,24,40,0.11);--shadow-gold:0 8px 22px rgba(240,185,11,0.35),0 2px 6px rgba(217,164,0,0.22);--shadow-gold-soft:0 4px 14px rgba(240,185,11,0.28),0 1px 3px rgba(217,164,0,0.18);--gold-grad:linear-gradient(135deg,#F7C948 0%,#F0B90B 55%,#D9A400 100%);--r-sm:6px;--r-md:8px;--r-lg:12px;--r-xl:16px;--r-pill:999px;--ease:cubic-bezier(0.22,0.61,0.36,1);--t-fast:120ms;--t-med:200ms;--t-sheet:300ms;--font-sans:"IBM Plex Sans Arabic","Segoe UI",system-ui,-apple-system,Tahoma,sans-serif;--font-mono:"IBM Plex Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;}*{box-sizing:border-box;}html{-webkit-text-size-adjust:100%;}body{margin:0;font-family:var(--font-sans);background:radial-gradient(130% 320px at 50% -70px,rgba(240,185,11,0.12),rgba(240,185,11,0) 62%),var(--bg);color:var(--text);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;}/* v40 (L3): #app lives in style.css only — the inline copy's safe-area top padding was silently overridden by the later stylesheet. */.num,.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums;letter-spacing:-0.01em;}.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none;}.ic-sm{width:18px;height:18px;}.ic-xs{width:14px;height:14px;}button{font-family:var(--font-sans);-webkit-tap-highlight-color:transparent;}.hidden{display:none !important;}.hint{font-size:12px;color:var(--muted);line-height:1.55;font-weight:400;}h2.screen-title{font-size:20px;font-weight:700;margin:4px 0 4px;letter-spacing:-0.02em;}.screen-sub{font-size:13px;color:var(--muted);margin:0 0 14px;line-height:1.55;}.section-title{font-size:16px;font-weight:600;margin:0 0 8px;letter-spacing:-0.01em;}.brand-row{display:flex;justify-content:space-between;align-items:center;padding:2px 0 8px;}.brand-lockup{display:flex;align-items:center;gap:10px;}.brand-lockup h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-0.02em;}.brand-lockup .brand-sub{font-size:11px;color:var(--muted);font-weight:500;}.hero{background:linear-gradient(135deg,var(--yellow-2) 0%,var(--yellow) 52%,var(--yellow-deep) 100%);color:#0B0E11;border:none;border-radius:20px;padding:20px;margin:0 0 12px;position:relative;overflow:hidden;box-shadow:0 12px 30px rgba(217,164,0,0.38),0 3px 10px rgba(16,24,40,0.14),inset 0 1px 0 rgba(255,255,255,0.55);}.hero-label{font-size:12px;font-weight:600;color:rgba(11,14,17,0.72);display:flex;align-items:center;gap:6px;}.hero-value{font-family:var(--font-mono);font-size:54px;font-weight:700;line-height:1.08;letter-spacing:-0.03em;margin:2px 0 0;}.hero-sub{font-size:12px;color:rgba(11,14,17,0.72);margin-top:4px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;}.hero-cta{display:flex;gap:8px;margin-top:16px;position:relative;z-index:1;}.card{background:var(--surface-1);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px;margin:12px 0;font-size:14px;line-height:1.55;box-shadow:var(--shadow-1);}.card h3{margin:0 0 8px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:7px;}.card h3 .ic{color:var(--gold-dark);}.tab{display:none;}.tab.active{display:block;animation:tabIn 180ms var(--ease);}@keyframes tabIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+<style>/* v41 (M3): CRITICAL CSS — this inline block intentionally duplicates ~100 rules also in style.css so the first paint is styled before the preloaded stylesheet arrives. Edits to .hero/.card/.tab/converter/nav styles must land in BOTH places, or one copy silently goes stale (that is how the v40 safe-area bug happened). */.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}:root{--bg:#FBFAF7;--surface-1:#FFFFFF;--surface-2:#F6F4EE;--surface-3:#E9E6DC;--surface-3-hover:#DDD8C9;--text:#14181D;--text-2:#3A4149;--muted:#6B7280;--muted-3:#9AA1AB;--gold-dark:#7A5C00;--yellow:#F0B90B;--yellow-2:#F7C948;--yellow-deep:#D9A400;--yellow-pressed:#C99400;--yellow-tint:rgba(240,185,11,0.12);--yellow-tint-strong:rgba(240,185,11,0.18);--red:#D92D20;--red-pressed:#B42318;--red-tint:rgba(217,45,32,0.10);--border:#E3E6EA;--border-soft:rgba(227,230,234,0.7);--shadow-1:0 1px 2px rgba(16,24,40,0.05),0 4px 14px rgba(16,24,40,0.06);--shadow-2:0 2px 6px rgba(16,24,40,0.06),0 14px 30px rgba(16,24,40,0.11);--shadow-gold:0 8px 22px rgba(240,185,11,0.35),0 2px 6px rgba(217,164,0,0.22);--shadow-gold-soft:0 4px 14px rgba(240,185,11,0.28),0 1px 3px rgba(217,164,0,0.18);--gold-grad:linear-gradient(135deg,#F7C948 0%,#F0B90B 55%,#D9A400 100%);--r-sm:6px;--r-md:8px;--r-lg:12px;--r-xl:16px;--r-pill:999px;--ease:cubic-bezier(0.22,0.61,0.36,1);--t-fast:120ms;--t-med:200ms;--t-sheet:300ms;--font-sans:"IBM Plex Sans Arabic","Segoe UI",system-ui,-apple-system,Tahoma,sans-serif;--font-mono:"IBM Plex Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;}*{box-sizing:border-box;}html{-webkit-text-size-adjust:100%;}body{margin:0;font-family:var(--font-sans);background:radial-gradient(130% 320px at 50% -70px,rgba(240,185,11,0.12),rgba(240,185,11,0) 62%),var(--bg);color:var(--text);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;}/* v40 (L3): #app lives in style.css only — the inline copy's safe-area top padding was silently overridden by the later stylesheet. */.num,.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums;letter-spacing:-0.01em;}.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none;}.ic-sm{width:18px;height:18px;}.ic-xs{width:14px;height:14px;}button{font-family:var(--font-sans);-webkit-tap-highlight-color:transparent;}.hidden{display:none !important;}.hint{font-size:12px;color:var(--muted);line-height:1.55;font-weight:400;}h2.screen-title{font-size:20px;font-weight:700;margin:4px 0 4px;letter-spacing:-0.02em;}.screen-sub{font-size:13px;color:var(--muted);margin:0 0 14px;line-height:1.55;}.section-title{font-size:16px;font-weight:600;margin:0 0 8px;letter-spacing:-0.01em;}.brand-row{display:flex;justify-content:space-between;align-items:center;padding:2px 0 8px;}.brand-lockup{display:flex;align-items:center;gap:10px;}.brand-lockup h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-0.02em;}.brand-lockup .brand-sub{font-size:11px;color:var(--muted);font-weight:500;}.hero{background:linear-gradient(135deg,var(--yellow-2) 0%,var(--yellow) 52%,var(--yellow-deep) 100%);color:#0B0E11;border:none;border-radius:20px;padding:20px;margin:0 0 12px;position:relative;overflow:hidden;box-shadow:0 12px 30px rgba(217,164,0,0.38),0 3px 10px rgba(16,24,40,0.14),inset 0 1px 0 rgba(255,255,255,0.55);}.hero-label{font-size:12px;font-weight:600;color:rgba(11,14,17,0.72);display:flex;align-items:center;gap:6px;}.hero-value{font-family:var(--font-mono);font-size:54px;font-weight:700;line-height:1.08;letter-spacing:-0.03em;margin:2px 0 0;}.hero-sub{font-size:12px;color:rgba(11,14,17,0.72);margin-top:4px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;}.hero-cta{display:flex;gap:8px;margin-top:16px;position:relative;z-index:1;}.card{background:var(--surface-1);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px;margin:12px 0;font-size:14px;line-height:1.55;box-shadow:var(--shadow-1);}.card h3{margin:0 0 8px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:7px;}.card h3 .ic{color:var(--gold-dark);}.tab{display:none;}.tab.active{display:block;animation:tabIn 180ms var(--ease);}@keyframes tabIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
 /* v5: directional tab transitions (JS adds .enter-fwd/.enter-back; transform+opacity only, 180ms) */
 .tab.enter-fwd{animation:tabInFwd 180ms var(--ease);}.tab.enter-back{animation:tabInBack 180ms var(--ease);}
 @keyframes tabInFwd{from{opacity:0;transform:translateX(14px);}to{opacity:1;transform:translateX(0);}}
@@ -145,6 +145,7 @@
 <div id="app">
 
 <header>
+    <h1 class="sr-only">YuanSwap — شراء وبيع اليوان الصيني CNY في الجزائر بالدينار، شحن Alipay وWeChat Pay</h1>
     <div class="brand-row">
       <div class="brand-lockup">
         <img class="brand-logo" src="yuanswap-logo-sm.png" alt="YuanSwap" width="118">
@@ -167,7 +168,7 @@
     <div id="regWelcome" class="card reg-welcome hidden">
       <h3><svg class="ic"><use href="#i-user"/></svg><span>YuanSwap</span></h3>
       <p class="hint" data-i18n="reg_welcome_text">أهلاً بك — شحن يوان إلى الصين من الجزائر، وسوق P2P بضمان. أنشئ حسابك في دقيقة (بريد أو هاتف + رمز تحقق + كلمة سر)، أو تصفح أولاً.</p>
-      <button class="primary" id="regWelcomeCreate"><span data-i18n="reg_welcome_create">إنشاء حساب</span></button>
+      <button type="button" class="primary" id="regWelcomeCreate"><span data-i18n="reg_welcome_create">إنشاء حساب</span></button>
       <button type="button" id="regWelcomeBrowse"><span data-i18n="reg_welcome_browse">تصفح أولاً</span></button>
       <button type="button" id="regWelcomeClose" class="btn-secondary"><span data-i18n="nav_close">إغلاق</span></button>
     </div>
@@ -177,8 +178,8 @@
       <div class="hero-lines"><span class="hero-line" data-i18n="v13_hero_company">سعر الشركة: 40.50 دج / ¥1</span></div>
       <div class="hero-sub"><svg class="ic"><use href="#i-lock"/></svg><span data-i18n="hero_sub">الشركة · السعر يُثبَّت 30 دقيقة عند عرض السعر · إلغاء مجاني قبل الدفع</span></div>
       <div class="hero-cta">
-        <button class="btn-buy" data-goto="topup"><svg class="ic ic-sm"><use href="#i-swap"/></svg><span data-i18n="cta_topup">اشحن يوان</span></button>
-        <button class="btn-sell" data-goto="market"><svg class="ic ic-sm"><use href="#i-users"/></svg><span data-i18n="cta_market">سوق P2P</span></button>
+        <button type="button" class="btn-buy" data-goto="topup"><svg class="ic ic-sm"><use href="#i-swap"/></svg><span data-i18n="cta_topup">اشحن يوان</span></button>
+        <button type="button" class="btn-sell" data-goto="market"><svg class="ic ic-sm"><use href="#i-users"/></svg><span data-i18n="cta_market">سوق P2P</span></button>
       </div>
       <div class="hero-coins" aria-hidden="true">
         <span class="coin coin-a">¥</span>
@@ -229,7 +230,7 @@
       </div>
       <p class="hint chart-foot"><span data-i18n="conv_fee">رسوم 0 دج</span> · <span data-i18n="conv_lock">السعر يُثبَّت 30 دقيقة عند عرض السعر</span></p>
       <p class="hint" data-i18n="chart_note">هذا المنحنى يعرض شرائح سعر الشركة فقط — لا سجلّ أسعار ولا توقّعات.</p>
-      <button class="primary" data-goto="topup"><svg class="ic ic-sm"><use href="#i-swap"/></svg><span data-i18n="cta_topup">اشحن يوان</span></button>
+      <button type="button" class="primary" data-goto="topup"><svg class="ic ic-sm"><use href="#i-swap"/></svg><span data-i18n="cta_topup">اشحن يوان</span></button>
     </div>
 
     <!-- v48 (M1): Home quick-quote — instant DZD price for a CNY amount,
@@ -373,7 +374,7 @@
         <p class="hint" id="promoRefCount"></p>
         <p class="hint" id="promoShareResult"></p>
       </div>
-      <button class="primary" id="promoCtaBtn" data-goto="topup"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="promo_cta">ابدأ أول طلب مجاني</span></button>
+      <button type="button" class="primary" id="promoCtaBtn" data-goto="topup"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="promo_cta">ابدأ أول طلب مجاني</span></button>
     </div>
 
     <!-- NEW SERVICE (v8.1): open an Alipay account — contact the admin.
@@ -391,7 +392,7 @@
           <input id="alipaySvcName" type="text" maxlength="100" data-i18n-ph="alipay_svc_name_ph" placeholder="اكتب اسمك الكامل" autocomplete="off">
         </label>
         <label><span data-i18n="alipay_svc_phone_label">رقم الهاتف</span>
-          <input id="alipaySvcPhone" type="tel" maxlength="30" data-i18n-ph="alipay_svc_phone_ph" placeholder="مثال: 0550123456" autocomplete="off">
+          <input id="alipaySvcPhone" type="tel" inputmode="tel" maxlength="30" data-i18n-ph="alipay_svc_phone_ph" placeholder="مثال: 0550123456" autocomplete="off">
         </label>
         <label><span data-i18n="alipay_svc_wechat_label">WeChat (اختياري)</span>
           <input id="alipaySvcWechat" type="text" maxlength="30" data-i18n-ph="alipay_svc_wechat_ph" placeholder="معرّف WeChat إن وجد" autocomplete="off">
@@ -419,7 +420,7 @@
           <input id="visaSvcName" type="text" maxlength="100" data-i18n-ph="visa_svc_name_ph" placeholder="اكتب اسمك الكامل" autocomplete="off">
         </label>
         <label><span data-i18n="visa_svc_phone_label">رقم الهاتف</span>
-          <input id="visaSvcPhone" type="tel" maxlength="30" data-i18n-ph="visa_svc_phone_ph" placeholder="مثال: 0550123456" autocomplete="off">
+          <input id="visaSvcPhone" type="tel" inputmode="tel" maxlength="30" data-i18n-ph="visa_svc_phone_ph" placeholder="مثال: 0550123456" autocomplete="off">
         </label>
         <label><span data-i18n="visa_svc_wechat_label">WeChat (اختياري)</span>
           <input id="visaSvcWechat" type="text" maxlength="30" data-i18n-ph="visa_svc_wechat_ph" placeholder="معرّف WeChat إن وجد" autocomplete="off">
@@ -451,7 +452,7 @@
         <p class="hint hidden" id="walletReservedRow"><span data-i18n="wallet_reserved_label">محجوز في صفقات P2P:</span> <b id="walletReservedCny">—</b></p>
         <p class="hint hidden" id="walletTodayRow"><span id="walletTodayText"></span></p>
         <p class="hint" id="walletSnapInfo"></p>
-        <button id="walletRefreshBtn" class="primary"><svg class="ic ic-sm"><use href="#i-wallet"/></svg><span data-i18n="wallet_refresh">تحديث الأرصدة</span></button>
+        <button type="button" id="walletRefreshBtn" class="primary"><svg class="ic ic-sm"><use href="#i-wallet"/></svg><span data-i18n="wallet_refresh">تحديث الأرصدة</span></button>
         <p class="hint" id="walletRefreshResult"></p>
         <div class="wallet-foot" id="walletStatsFoot">
           <span><span data-i18n="wallet_received">يوان مستلم حتى الآن: </span><b id="walletReceived">—</b></span>
@@ -513,7 +514,7 @@
     <label id="walletWithdrawTotpWrap" class="hidden"><span data-i18n="wallet_withdraw_totp_label">رمز Authenticator (مطلوب — حماية السحب مفعّلة)</span>
       <input id="walletWithdrawTotp" type="text" maxlength="6" inputmode="numeric" class="num-input" autocomplete="one-time-code"></label>
     <p class="hint" id="walletWithdrawFeeLine"></p>
-    <button id="walletWithdrawBtn" class="primary"><svg class="ic ic-sm"><use href="#i-swap"/></svg><span data-i18n="wallet_withdraw_submit">أرسل طلب السحب</span></button>
+    <button type="button" id="walletWithdrawBtn" class="primary"><svg class="ic ic-sm"><use href="#i-swap"/></svg><span data-i18n="wallet_withdraw_submit">أرسل طلب السحب</span></button>
     <p class="hint" id="walletWithdrawResult"></p>
     <p class="hint" data-i18n="wallet_verify_note">السحب يحتاج توثيقاً معتمداً — وثّق حسابك أولاً، ثم اطلب السحب.</p>
     <button id="walletVerifyBtn" type="button" class="btn-secondary"><svg class="ic ic-sm"><use href="#i-shield"/></svg><span data-i18n="wallet_verify_btn">وثّق حسابي في البوت</span></button>
@@ -561,7 +562,7 @@
          and the form below are never blocked by it. -->
     <div class="card reg-gate-card" id="topupGate">
       <p class="hint" data-i18n="reg_gate_text">الشحن أسهل بحساب YuanSwap — أنشئ حسابك في دقيقة، أو افتح التطبيق من تيليغرام فيُفعَّل حسابك تلقائياً.</p>
-      <button class="primary" data-goto="register"><span data-i18n="reg_cta_btn">إنشاء حساب</span></button>
+      <button type="button" class="primary" data-goto="register"><span data-i18n="reg_cta_btn">إنشاء حساب</span></button>
       <button type="button" id="topupGateCheck" class="btn-secondary"><span data-i18n="gate_check">سجّلت من قبل في المحادثة؟ تحقّق من حسابك في البوت</span></button>
       <p class="hint" id="topupGateResult"></p>
     </div>
@@ -618,25 +619,25 @@
       <!-- Quick amounts — DZD first (Algerian-friendly) -->
       <p class="chips-label"><svg class="ic ic-sm"><use href="#i-note"/></svg><span data-i18n="quick_dzd">مبالغ سريعة بالدينار</span></p>
       <div class="chips" id="dzdChips">
-        <button class="chip" data-dzd="5000">5,000 دج</button>
-        <button class="chip" data-dzd="10000">10,000 دج</button>
-        <button class="chip" data-dzd="20000">20,000 دج</button>
-        <button class="chip" data-dzd="50000">50,000 دج</button>
+        <button type="button" class="chip" data-dzd="5000">5,000 دج</button>
+        <button type="button" class="chip" data-dzd="10000">10,000 دج</button>
+        <button type="button" class="chip" data-dzd="20000">20,000 دج</button>
+        <button type="button" class="chip" data-dzd="50000">50,000 دج</button>
       </div>
       <p class="chips-label"><svg class="ic ic-sm"><use href="#i-trend"/></svg><span data-i18n="quick_cny">مبالغ سريعة باليوان</span></p>
       <div class="chips" id="cnyChips">
-        <button class="chip" data-cny="50">¥50</button>
-        <button class="chip" data-cny="100">¥100</button>
-        <button class="chip" data-cny="500">¥500</button>
-        <button class="chip" data-cny="1000">¥1,000</button>
+        <button type="button" class="chip" data-cny="50">¥50</button>
+        <button type="button" class="chip" data-cny="100">¥100</button>
+        <button type="button" class="chip" data-cny="500">¥500</button>
+        <button type="button" class="chip" data-cny="1000">¥1,000</button>
       </div>
       <p class="hint" id="chipNote"></p>
 
       <!-- Direction toggle — the single direction control (v8 D-01) -->
       <div class="seg" style="margin-top:14px">
-        <button data-dir="CNY" class="dir active" id="dirCnyBtn"><span class="cur-dot cny" style="width:20px;height:20px;font-size:10px">¥</span><span data-i18n="dir_cny">أكتب باليوان CNY</span></button>
-        <button data-dir="PAY" class="dir" id="dirPayBtn"><span data-i18n="dir_pay">أكتب بالدينار DZD</span></button>
-        <button data-dir="USD" class="dir" id="dirUsdBtn"><span class="cur-dot usd" style="width:20px;height:20px;font-size:10px">$</span><span data-i18n="dir_pay_usd">أكتب بالدولار USD</span></button>
+        <button type="button" data-dir="CNY" class="dir active" id="dirCnyBtn"><span class="cur-dot cny" style="width:20px;height:20px;font-size:10px">¥</span><span data-i18n="dir_cny">أكتب باليوان CNY</span></button>
+        <button type="button" data-dir="PAY" class="dir" id="dirPayBtn"><span data-i18n="dir_pay">أكتب بالدينار DZD</span></button>
+        <button type="button" data-dir="USD" class="dir" id="dirUsdBtn"><span class="cur-dot usd" style="width:20px;height:20px;font-size:10px">$</span><span data-i18n="dir_pay_usd">أكتب بالدولار USD</span></button>
       </div>
     </div>
 
@@ -728,8 +729,8 @@
     <!-- Pay currency -->
     <p class="field-label"><svg class="ic ic-sm"><use href="#i-wallet"/></svg><span data-i18n="pay_currency_label">عملة الدفع — بأي عملة تدفع؟</span></p>
     <div class="seg" id="payCurrencySeg">
-      <button data-pay="DZD" class="pay-cur active"><svg class="ic"><use href="#i-note"/></svg><span data-i18n="pay_dzd">دينار DZD — BaridiMob / CCP</span></button>
-      <button data-pay="USD" class="pay-cur"><svg class="ic"><use href="#i-dollar"/></svg><span data-i18n="pay_usd">دولار USD — USDT (TRC20)</span></button>
+      <button type="button" data-pay="DZD" class="pay-cur active"><svg class="ic"><use href="#i-note"/></svg><span data-i18n="pay_dzd">دينار DZD — BaridiMob / CCP</span></button>
+      <button type="button" data-pay="USD" class="pay-cur"><svg class="ic"><use href="#i-dollar"/></svg><span data-i18n="pay_usd">دولار USD — USDT (TRC20)</span></button>
     </div>
     <p class="hint hidden" id="usdRailNote" data-i18n="usd_rail_note">مسار الدولار قيد التأكيد من admin — الخيار الافتراضي USDT (TRC20)، والعنوان XXXX حتى يؤكده admin. سعر الدولار المرجعي: 1 USD = ‏6.67 CNY — السعر النهائي يثبّته admin عند قبول الطلب.</p>
 
@@ -739,9 +740,9 @@
       <p id="payPreviewLine">BaridiMob / CCP — <b>XXXX</b></p>
       <p class="hint" data-i18n="pay_details_hint">لا ترسل أي مبلغ قبل أن يؤكد admin الطلب وتظهر بيانات الدفع الحقيقية في البوت.</p>
     </div>
-    <button id="calcTopupBtn" class="primary"><svg class="ic ic-sm"><use href="#i-chart"/></svg><span data-i18n="topup_calc">اعرض السعر</span></button>
+    <button type="button" id="calcTopupBtn" class="primary"><svg class="ic ic-sm"><use href="#i-chart"/></svg><span data-i18n="topup_calc">اعرض السعر</span></button>
     <div id="topupCard" class="price-card hidden"></div>
-    <button id="startTopupBtn" class="primary hidden"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="topup_start">أرسل الطلب إلى admin</span></button>
+    <button type="button" id="startTopupBtn" class="primary hidden"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="topup_start">أرسل الطلب إلى admin</span></button>
     <p id="topupError" class="hint" style="color:var(--red);font-weight:700"></p>
 
     <!-- Real order tracking -->
@@ -814,7 +815,7 @@
       </div>
 
       <div id="topupReceipt" class="receipt-card hidden"></div>
-      <button id="shareReceiptBtn" class="primary hidden"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="receipt_share">شارك الإيصال</span></button>
+      <button type="button" id="shareReceiptBtn" class="primary hidden"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="receipt_share">شارك الإيصال</span></button>
       <p id="shareResult" class="hint"></p>
     </div>
   </section>
@@ -837,20 +838,20 @@
         <p class="hint" id="marketRefCount"></p>
         <p class="hint" id="marketShareResult"></p>
       </div>
-      <button class="primary" id="marketPromoCtaBtn" data-goto="topup"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="promo_cta">ابدأ أول طلب مجاني</span></button>
+      <button type="button" class="primary" id="marketPromoCtaBtn" data-goto="topup"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="promo_cta">ابدأ أول طلب مجاني</span></button>
     </div>
     <div class="seg">
-      <button data-side="buy" class="side active buy-side"><svg class="ic"><use href="#i-trend"/></svg><span data-i18n="market_buy">شراء يوان</span></button>
-      <button data-side="sell" class="side sell-side"><svg class="ic"><use href="#i-chart"/></svg><span data-i18n="market_sell">بيع يوان</span></button>
+      <button type="button" data-side="buy" class="side active buy-side"><svg class="ic"><use href="#i-trend"/></svg><span data-i18n="market_buy">شراء يوان</span></button>
+      <button type="button" data-side="sell" class="side sell-side"><svg class="ic"><use href="#i-chart"/></svg><span data-i18n="market_sell">بيع يوان</span></button>
     </div>
     <div class="seg">
-      <button data-pair="CNY" class="filter active" data-i18n="market_pair_cny">يوان (CNY)</button>
-      <button data-pair="USDT" class="filter" data-i18n="market_pair_usdt">USDT</button>
-      <button data-pair="ALL" class="filter" data-i18n="v13_market_pair_all">الكل</button>
+      <button type="button" data-pair="CNY" class="filter active" data-i18n="market_pair_cny">يوان (CNY)</button>
+      <button type="button" data-pair="USDT" class="filter" data-i18n="market_pair_usdt">USDT</button>
+      <button type="button" data-pair="ALL" class="filter" data-i18n="v13_market_pair_all">الكل</button>
     </div>
     <div class="seg filters">
-      <button data-filter="cheapest" class="filter active" data-i18n="filter_cheapest">الأرخص أولاً</button>
-      <button data-filter="all" class="filter" data-i18n="filter_all">الكل</button>
+      <button type="button" data-filter="cheapest" class="filter active" data-i18n="filter_cheapest">الأرخص أولاً</button>
+      <button type="button" data-filter="all" class="filter" data-i18n="filter_all">الكل</button>
     </div>
     <!-- v13 market rows: company offer (pinned, badged) → Most traded
          (top-5 by volume; honest empty state until the bot sends
@@ -876,7 +877,7 @@
       <button type="button" id="usdtSeeAll"><span data-i18n="v13_market_see_all">اعرض الكل</span></button>
     </div>
     <div id="marketEmpty" class="card empty-state"><svg class="ic"><use href="#i-search"/></svg><p data-i18n="market_empty">لا توجد إعلانات بعد — كن أول من ينشر إعلاناً في السوق.</p></div>
-    <button class="primary" data-goto="create"><svg class="ic ic-sm"><use href="#i-plus"/></svg><span data-i18n="market_create">انشر إعلاناً</span></button>
+    <button type="button" class="primary" data-goto="create"><svg class="ic ic-sm"><use href="#i-plus"/></svg><span data-i18n="market_create">انشر إعلاناً</span></button>
     <button class="primary-qr" id="marketAlertBtn" type="button"><svg class="ic ic-sm"><use href="#i-clock"/></svg><span data-i18n="market_alert">تنبيه سعر</span></button>
     <button type="button" id="myAlertsBtn" class="btn-secondary"><svg class="ic ic-sm"><use href="#i-clock"/></svg><span data-i18n="my_alerts_btn">تنبيهاتي</span></button>
     <button type="button" id="marketViewBtn" class="btn-secondary"><svg class="ic ic-sm"><use href="#i-users"/></svg><span data-i18n="market_view_btn">عرض السوق الحقيقي في البوت</span></button>
@@ -923,13 +924,13 @@
     <!-- v9 (§6.6): invitation, NOT a gate — same rule as the Top-up card. -->
     <div class="card reg-gate-card" id="createGate">
       <p class="hint" data-i18n="reg_gate_text_create">النشر أسهل بحساب YuanSwap — أنشئ حسابك في دقيقة، أو افتح التطبيق من تيليغرام فيُفعَّل حسابك تلقائياً.</p>
-      <button class="primary" data-goto="register"><span data-i18n="reg_cta_btn">إنشاء حساب</span></button>
+      <button type="button" class="primary" data-goto="register"><span data-i18n="reg_cta_btn">إنشاء حساب</span></button>
       <button type="button" id="createGateCheck" class="btn-secondary"><span data-i18n="gate_check">سجّلت من قبل في المحادثة؟ تحقّق من حسابك في البوت</span></button>
       <p class="hint" id="createGateResult"></p>
     </div>
     <div class="seg">
-      <button data-adtype="sell" class="adtype active" data-i18n="create_sell">أبيع يواناً</button>
-      <button data-adtype="buy" class="adtype" data-i18n="create_buy">أشتري يواناً</button>
+      <button type="button" data-adtype="sell" class="adtype active" data-i18n="create_sell">أبيع يواناً</button>
+      <button type="button" data-adtype="buy" class="adtype" data-i18n="create_buy">أشتري يواناً</button>
     </div>
     <label><span data-i18n="create_price">السعر (دج / ¥1)</span>
       <input id="adPrice" type="text" value="40.50" inputmode="decimal" class="num-input">
@@ -944,7 +945,7 @@
       <input id="adMax" type="text" value="5000" inputmode="decimal" class="num-input">
     </label>
     <p class="hint" data-i18n="create_ref">أسعار الشركة: 40.80 / 40.50 / 40.30 حسب المبلغ · رسم المنفّذ 0.5% (50–500 دج)، الصانع 0%.</p>
-    <button id="publishAdBtn" class="primary"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="create_publish">انشر إعلاني</span></button>
+    <button type="button" id="publishAdBtn" class="primary"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="create_publish">انشر إعلاني</span></button>
     <div id="adResult" class="card hidden"></div>
   </section>
 
@@ -952,9 +953,9 @@
   <section id="tab-order" class="tab">
     <h2 class="screen-title"><svg class="ic" style="vertical-align:-4px;color:var(--yellow)"><use href="#i-box"/></svg> <span data-i18n="orders_title">طلباتي</span></h2>
     <div class="seg">
-      <button data-ostatus="all" class="ofilter active" data-i18n="orders_all">الكل</button>
-      <button data-ostatus="active" class="ofilter" data-i18n="orders_active">نشطة</button>
-      <button data-ostatus="completed" class="ofilter" data-i18n="orders_done">مكتملة</button>
+      <button type="button" data-ostatus="all" class="ofilter active" data-i18n="orders_all">الكل</button>
+      <button type="button" data-ostatus="active" class="ofilter" data-i18n="orders_active">نشطة</button>
+      <button type="button" data-ostatus="completed" class="ofilter" data-i18n="orders_done">مكتملة</button>
     </div>
     <button type="button" id="ordersViewBtn" class="btn-secondary"><svg class="ic ic-sm"><use href="#i-box"/></svg><span data-i18n="orders_view_in_bot">عرض طلباتي في البوت</span></button>
     <p class="hint" id="ordersViewResult"></p>
@@ -970,7 +971,7 @@
       <p class="big"><span id="myRefCode">—</span></p>
       <p class="hint">t.me/YuanSwapbot?start=<span id="myRefLink">—</span></p>
       <p class="hint" data-i18n="agents_code_hint">افتح التطبيق من داخل تيليغرام لعرض كود الإحالة الخاص بك.</p>
-      <button id="copyRefBtn" class="primary"><svg class="ic ic-sm"><use href="#i-copy"/></svg><span data-i18n="agents_copy">نسخ رابط الإحالة</span></button>
+      <button type="button" id="copyRefBtn" class="primary"><svg class="ic ic-sm"><use href="#i-copy"/></svg><span data-i18n="agents_copy">نسخ رابط الإحالة</span></button>
       <p id="copyResult" class="hint"></p>
     </div>
     <!-- Invite friends — self-promotion: every referral = one free ¥1 order -->
@@ -1007,7 +1008,7 @@
     <div class="card">
       <h3><svg class="ic"><use href="#i-users"/></svg><span data-i18n="agents_apply">قدّم كوكيل</span></h3>
       <p data-i18n="agents_apply_text">وكلاء التسويق (أفراد وشركات) يجلبون المستخدمين مقابل عمولة. admin يوافق على كل وكيل فردياً.</p>
-      <button id="applyAgentBtn" class="primary"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="agents_apply_btn">قدّم طلب وكيل</span></button>
+      <button type="button" id="applyAgentBtn" class="primary"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="agents_apply_btn">قدّم طلب وكيل</span></button>
       <p id="applyResult" class="hint"></p>
       <p class="hint" data-i18n="agents_rules">قواعد الوكيل: ممنوع الوعود الكاذبة («اربح»، «مضمون 100%»)، ممنوع الرسائل الجماعية العشوائية، ممنوع انتحال صفة الشركة. مخالفة واحدة مثبتة = إيقاف العمولة + إلغاء الوكالة.</p>
     </div>
@@ -1074,7 +1075,7 @@
         <li data-i18n="verify_step_selfie">3 — سيلفي وأنت تحمل الهوية</li>
       </ul>
       <div class="promo-share-row">
-        <button id="pfVerifyBtn" class="primary"><svg class="ic ic-sm"><use href="#i-shield"/></svg><span data-i18n="profile_verify_btn">وثّق حسابي في البوت</span></button>
+        <button type="button" id="pfVerifyBtn" class="primary"><svg class="ic ic-sm"><use href="#i-shield"/></svg><span data-i18n="profile_verify_btn">وثّق حسابي في البوت</span></button>
         <button id="acctVerifyWaitingBtn" type="button" class="btn-secondary hidden" disabled><span data-i18n="acct_verify_waiting">بانتظار المراجعة</span></button>
         <button id="pfVerifyStatusBtn" type="button" class="btn-secondary hidden"><svg class="ic ic-sm"><use href="#i-user"/></svg><span data-i18n="verify_status_btn">عرض حالتي في البوت</span></button>
       </div>
@@ -1320,7 +1321,7 @@
       <label><span data-i18n="reg_referral_label">كود الإحالة (اختياري)</span>
         <input id="regLinkReferral" type="text" maxlength="16" class="num-input" placeholder="YS..." autocomplete="off">
       </label>
-      <button class="primary" id="regLinkBtn"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="reg_link_btn">اربط حساب تيليغرام — أوافق على الشروط</span></button>
+      <button type="button" class="primary" id="regLinkBtn"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="reg_link_btn">اربط حساب تيليغرام — أوافق على الشروط</span></button>
       <p id="regLinkResult" class="hint"></p>
       <p class="hint" data-i18n="reg_launch_hint">تلميح: افتح التطبيق من زر «فتح YuanSwap» في محادثة البوت لأفضل اتصال.</p>
     </div>
@@ -1356,7 +1357,7 @@
         <p class="hint" data-i18n="reg_terms_summary">الشروط باختصار: +18 فقط، حساب واحد لكل شخص، التوثيق اختياري دائماً، ممنوع الاحتيال وأي استعمال غير قانوني، الأسعار مثبّتة 30 دقيقة، ولا تدفع إلا بعد قبول admin للطلب. الشروط الكاملة في المحادثة.</p>
         <p class="hint" data-i18n="reg_name_notice">نعرض اسم تيليغرام الخاص بك في ملفك — ويمكنك حذفه في أي وقت من /profile.</p>
         <p class="hint" data-i18n="reg_handoff_note">الرمز وكلمة السر والشروط تتم في محادثة البوت — التطبيق لا يملك خادماً يتحقق من كلمة السر.</p>
-        <button class="primary" id="regSendBtn"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="reg_send_btn">أرسل لي الرمز في تيليغرام</span></button>
+        <button type="button" class="primary" id="regSendBtn"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="reg_send_btn">أرسل لي الرمز في تيليغرام</span></button>
         <p id="regError" class="hint reg-error"></p>
       </div>
       <!-- Waiting room (B-4): worded so it stays true even if the bot
@@ -1366,7 +1367,7 @@
         <p class="hint" data-i18n="reg_sent_text">إن قُبلت بياناتك، فوصل رمز التحقق إلى محادثة تيليغرام — اكتبه هناك، ثم اختر كلمة سر، ثم وافق على الشروط، وبعدها حسابك جاهز.</p>
         <p class="hint" data-i18n="reg_wait_check">إن قُبلت بياناتك، فالرمز في المحادثة — تحقّق من رسائل البوت.</p>
         <p class="hint" data-i18n="reg_sent_note">الرمز يثبت حساب تيليغرام فقط — بريدك/هاتفك يبقى «مُدَّعى، غير موثَّق» حتى يصلك رمز بالبريد/الرسائل.</p>
-        <button class="primary" id="regOpenBotBtn"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="reg_open_bot">افتح محادثة البوت</span></button>
+        <button type="button" class="primary" id="regOpenBotBtn"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="reg_open_bot">افتح محادثة البوت</span></button>
         <button type="button" id="regResendBtn" class="btn-secondary"><svg class="ic ic-sm"><use href="#i-refresh"/></svg><span data-i18n="reg_resend_btn">أرسل رمزاً جديداً</span></button>
         <p id="regResendResult" class="hint"></p>
       </div>
@@ -1394,7 +1395,7 @@
       <h3><svg class="ic"><use href="#i-check"/></svg><span data-i18n="reg_done_title">حسابك جاهز — أهلاً بك!</span></h3>
       <p class="hint" data-i18n="reg_done_text">يمكنك الآن الشحن والبيع والشراء في السوق. التوثيق (/verify) اختياري — شارة «موثّق» وثقة أكبر.</p>
       <p class="hint" data-i18n="reg_done_status_note">حالة التوثيق تظهر في البوت فقط: /profile</p>
-      <button class="primary" id="regVerifyBtn"><svg class="ic ic-sm"><use href="#i-shield"/></svg><span data-i18n="reg_done_verify">وثّق حسابي في البوت</span></button>
+      <button type="button" class="primary" id="regVerifyBtn"><svg class="ic ic-sm"><use href="#i-shield"/></svg><span data-i18n="reg_done_verify">وثّق حسابي في البوت</span></button>
       <p id="regDoneResult" class="hint"></p>
       <button type="button" id="regDoneHomeBtn"><span data-i18n="reg_done_home">عودة إلى الرئيسية</span></button>
     </div>
@@ -1406,7 +1407,7 @@
     <div class="card">
       <h3><svg class="ic"><use href="#i-share"/></svg><span data-i18n="feed_card">بطاقة السعر اليومية — قابلة للمشاركة</span></h3>
       <p id="dailyCard" class="daily-card">¥1 = <span class="num">40.50</span> دج (الشركة)</p>
-      <button id="shareDailyBtn" class="primary"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="feed_share">شارك بطاقة اليوم</span></button>
+      <button type="button" id="shareDailyBtn" class="primary"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="feed_share">شارك بطاقة اليوم</span></button>
       <p id="shareDailyResult" class="hint"></p>
     </div>
     <!-- v38: the public-orders feed + receipts cards are removed — they
@@ -1418,7 +1419,7 @@
   <footer id="appFooter">
     <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot">@YuanSwapbot</a></p>
     <p data-i18n="footer_promo">شارك YuanSwap مع أصدقائك — كل إحالة = ¥1 في رصيد يوان محفظتك.</p>
-    <p data-i18n="footer_2">Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v58</p>
+    <p data-i18n="footer_2">Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v59</p>
   </footer>
 </div>
 
@@ -1429,24 +1430,24 @@
      owns them — reached from inside the face, not from the bar. ===== -->
 <nav id="bottomNav">
   <span id="navPill" aria-hidden="true"></span>
-  <button data-tab="home" class="active"><svg class="ic"><use href="#i-home"/></svg><span data-i18n="nav_home">الرئيسية</span></button>
-  <button data-tab="market"><svg class="ic"><use href="#i-chart"/></svg><span data-i18n="nav_market">السوق</span></button>
-  <button data-tab="wallet"><svg class="ic"><use href="#i-wallet"/></svg><span data-i18n="nav_wallet">محفظتي</span></button>
-  <button data-tab="profile"><svg class="ic"><use href="#i-user"/></svg><span data-i18n="nav_profile">حسابي</span></button>
+  <button type="button" data-tab="home" class="active"><svg class="ic"><use href="#i-home"/></svg><span data-i18n="nav_home">الرئيسية</span></button>
+  <button type="button" data-tab="market"><svg class="ic"><use href="#i-chart"/></svg><span data-i18n="nav_market">السوق</span></button>
+  <button type="button" data-tab="wallet"><svg class="ic"><use href="#i-wallet"/></svg><span data-i18n="nav_wallet">محفظتي</span></button>
+  <button type="button" data-tab="profile"><svg class="ic"><use href="#i-user"/></svg><span data-i18n="nav_profile">حسابي</span></button>
 </nav>
 
 <!-- More sheet — v5: Agents moved here from the nav; FAQ, anti-scam, language, about live here -->
 <div class="sheet-scrim" id="moreScrim"></div>
 <div id="moreSheet">
-  <button data-tab="agents"><svg class="ic"><use href="#i-gift"/></svg><span data-i18n="nav_agents">الوكلاء</span></button>
-  <button data-tab="feed"><svg class="ic"><use href="#i-feed"/></svg><span data-i18n="nav_feed">الخلاصة</span></button>
-  <button id="moreFaqBtn" data-scroll="faqCard"><svg class="ic"><use href="#i-help"/></svg><span data-i18n="more_faq">الأسئلة الشائعة</span></button>
-  <button id="moreScamBtn" data-scroll="scamBlock"><svg class="ic"><use href="#i-shield"/></svg><span data-i18n="more_antiscam">مكافحة الاحتيال</span></button>
-  <button id="moreLangBtn"><svg class="ic"><use href="#i-globe"/></svg><span data-i18n="more_language">اللغة</span></button>
-  <button id="moreAboutBtn" data-scroll="appFooter"><svg class="ic"><use href="#i-info"/></svg><span data-i18n="more_about">عن YuanSwap</span></button>
-  <button id="moreHomeBtn"><svg class="ic"><use href="#i-home"/></svg><span data-i18n="more_homescreen">أضف إلى الشاشة الرئيسية</span></button>
+  <button type="button" data-tab="agents"><svg class="ic"><use href="#i-gift"/></svg><span data-i18n="nav_agents">الوكلاء</span></button>
+  <button type="button" data-tab="feed"><svg class="ic"><use href="#i-feed"/></svg><span data-i18n="nav_feed">الخلاصة</span></button>
+  <button type="button" id="moreFaqBtn" data-scroll="faqCard"><svg class="ic"><use href="#i-help"/></svg><span data-i18n="more_faq">الأسئلة الشائعة</span></button>
+  <button type="button" id="moreScamBtn" data-scroll="scamBlock"><svg class="ic"><use href="#i-shield"/></svg><span data-i18n="more_antiscam">مكافحة الاحتيال</span></button>
+  <button type="button" id="moreLangBtn"><svg class="ic"><use href="#i-globe"/></svg><span data-i18n="more_language">اللغة</span></button>
+  <button type="button" id="moreAboutBtn" data-scroll="appFooter"><svg class="ic"><use href="#i-info"/></svg><span data-i18n="more_about">عن YuanSwap</span></button>
+  <button type="button" id="moreHomeBtn"><svg class="ic"><use href="#i-home"/></svg><span data-i18n="more_homescreen">أضف إلى الشاشة الرئيسية</span></button>
   <p class="hint" id="homeScreenResult"></p>
-  <button id="moreClose"><svg class="ic"><use href="#i-close"/></svg><span data-i18n="nav_close">إغلاق</span></button>
+  <button type="button" id="moreClose"><svg class="ic"><use href="#i-close"/></svg><span data-i18n="nav_close">إغلاق</span></button>
 </div>
 
 <!-- First-run welcome is now an inline card inside #tab-home (v8.1) — see above. -->
