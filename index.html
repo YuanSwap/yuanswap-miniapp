@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>YuanSwap — Yuan P2P Market | Buy &amp; Sell CNY</title>
+<title>YuanSwap — سعر اليوان اليوم في الجزائر | شراء يوان وشحن Alipay</title>
 <meta name="description" content="اشترِ وبِع اليوان الصيني (CNY) في الجزائر بضمان. اشحن Alipay وWeChat Pay والحسابات البنكية الصينية بالدينار عبر BaridiMob/CCP بأسعار السوق — بلا زيادة.">
 <meta name="keywords" content="Yuan P2P, CNY P2P, buy yuan, sell yuan, Chinese yuan exchange, Alipay top-up, WeChat Pay, USDT P2P, yuan exchange Telegram, Algeria, DZD to CNY, DZD, BaridiMob, CCP, اليوان, الدينار الجزائري, الجزائر, صرف العملات, شحن Alipay, سعر اليوان اليوم, سعر اليوان مقابل الدينار الجزائري, سعر اليوان في الجزائر, شراء يوان, شراء يوان بالدينار, بيع يوان, شحن Alipay الجزائر, شحن WeChat Pay الجزائر, تحويل دينار يوان, يوان مقابل دينار, USD P2P, تداول الدولار, سعر الدولار, سعر الدولار اليوم, شراء دولار بالدينار, تحويل دينار إلى يوان">
 <meta name="robots" content="index, follow">
@@ -12,11 +12,15 @@
 <link rel="apple-touch-icon" href="yuanswap-icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://yuanswap.github.io/yuanswap-miniapp/">
+<link rel="alternate" hreflang="ar" href="https://yuanswap.github.io/yuanswap-miniapp/">
+<link rel="alternate" hreflang="en" href="https://yuanswap.github.io/yuanswap-miniapp/">
+<link rel="alternate" hreflang="fr" href="https://yuanswap.github.io/yuanswap-miniapp/">
+<link rel="alternate" hreflang="x-default" href="https://yuanswap.github.io/yuanswap-miniapp/">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="YuanSwap">
-<meta property="og:title" content="YuanSwap — Yuan P2P Market | Buy &amp; Sell CNY">
+<meta property="og:title" content="YuanSwap — سعر اليوان اليوم في الجزائر | شراء يوان وشحن Alipay">
 <meta property="og:description" content="اشترِ وبِع اليوان الصيني (CNY) في الجزائر بضمان. اشحن Alipay وWeChat Pay والحسابات البنكية الصينية بالدينار عبر BaridiMob/CCP بأسعار السوق — بلا زيادة. Buy &amp; sell CNY P2P in Algeria with escrow.">
 <meta property="og:url" content="https://yuanswap.github.io/yuanswap-miniapp/">
 <meta property="og:locale" content="ar_AR">
@@ -32,7 +36,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://yuanswap.github.io/yuanswap-miniapp/yuanswap-logo.png">
 <meta name="twitter:image:alt" content="YuanSwap — buy &amp; sell CNY for DZD in Algeria, top up Alipay &amp; WeChat Pay">
-<meta name="twitter:title" content="YuanSwap — Yuan P2P Market | Buy &amp; Sell CNY">
+<meta name="twitter:title" content="YuanSwap — سعر اليوان اليوم في الجزائر | شراء يوان وشحن Alipay">
 <meta name="twitter:description" content="اشترِ وبِع اليوان الصيني (CNY) في الجزائر بضمان. اشحن Alipay وWeChat Pay والحسابات البنكية الصينية بالدينار عبر BaridiMob/CCP بأسعار السوق — بلا زيادة. Buy &amp; sell CNY P2P in Algeria with escrow.">
 
 <!-- Structured data -->
@@ -57,6 +61,12 @@
       "availableLanguage": ["en", "ar", "fr"],
       "currenciesAccepted": ["CNY", "USDT", "DZD"],
       "paymentAccepted": ["Alipay", "WeChat Pay", "BaridiMob", "CCP", "USDT TRC20"],
+      "makesOffer": [
+        {"@type": "Offer", "name": "CNY top-up under ¥1,000", "price": "40.80", "priceCurrency": "DZD", "description": "1 CNY = 40.80 DZD for orders under ¥1,000, paid via BaridiMob/CCP, delivered to Alipay, WeChat Pay or a Chinese bank account."},
+        {"@type": "Offer", "name": "CNY top-up ¥1,000–¥4,999", "price": "40.50", "priceCurrency": "DZD", "description": "1 CNY = 40.50 DZD for orders from ¥1,000 to ¥4,999, paid via BaridiMob/CCP, delivered to Alipay, WeChat Pay or a Chinese bank account."},
+        {"@type": "Offer", "name": "CNY top-up ¥5,000", "price": "40.30", "priceCurrency": "DZD", "description": "1 CNY = 40.30 DZD for ¥5,000 orders, paid via BaridiMob/CCP, delivered to Alipay, WeChat Pay or a Chinese bank account."}
+      ],
+      "potentialAction": {"@type": "TradeAction", "target": "https://t.me/YuanSwapbot", "name": "Open the official YuanSwap bot"},
       "sameAs": [
         "https://t.me/YuanSwapbot",
         "https://t.me/YuanSwapP2P",
@@ -312,11 +322,12 @@
     </div>
 
     <div class="trust-strip" id="trustStrip" data-v5-slot="trust-strip">
-      <span class="trust-chip"><svg class="ic ic-xs"><use href="#i-shield"/></svg><span data-i18n="trust_1">الدينار عند admin حتى وصول اليوان</span></span>
+      <span class="trust-chip"><svg class="ic ic-xs"><use href="#i-shield"/></svg><span data-i18n="trust_1">ضمان: الدينار محجوز حتى يصلك اليوان</span></span>
       <span class="trust-chip"><svg class="ic ic-xs"><use href="#i-check"/></svg><span data-i18n="trust_2">طلباتك حقيقية — توصل مباشرة إلى admin</span></span>
       <span class="trust-chip"><svg class="ic ic-xs"><use href="#i-clock"/></svg><span data-i18n="trust_3">إلغاء مجاني قبل الدفع</span></span>
       <span class="trust-chip"><svg class="ic ic-xs"><use href="#i-card"/></svg><span data-i18n="trust_4">الدفع عبر BaridiMob و CCP و USDT</span></span>
       <span class="trust-chip"><svg class="ic ic-xs"><use href="#i-clock"/></svg><span data-i18n="trust_5">الإفراج تلقائي بعد ساعتين بلا نزاع</span></span>
+      <a class="trust-chip" href="https://t.me/YuanSwapbot" target="_blank" rel="noopener"><svg class="ic ic-xs"><use href="#i-shield"/></svg><span data-i18n="trust_6">البوت الرسمي الوحيد: @YuanSwapbot</span></a>
     </div>
     <div class="card hidden" id="socialProofSlot" data-v5-slot="social-proof" aria-hidden="true"></div>
 
@@ -1477,7 +1488,7 @@
   <footer id="appFooter">
     <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot" target="_blank" rel="noopener">@YuanSwapbot</a></p>
     <p data-i18n="footer_promo">شارك YuanSwap مع أصدقائك — كل إحالة = ¥1 في رصيد يوان محفظتك.</p>
-    <p data-i18n="footer_2">Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v66</p>
+    <p data-i18n="footer_2">Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v67</p>
   </footer>
 </div>
 
