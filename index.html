@@ -372,7 +372,7 @@
           <button type="button" id="promoShareSiteBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="promo_share_site">شارك رابط الموقع</span></button>
         </div>
         <p class="hint" id="promoRefCount"></p>
-        <p class="hint" id="promoShareResult"></p>
+        <p class="hint" id="promoShareResult" role="status" aria-live="polite"></p>
       </div>
       <button type="button" class="primary" id="promoCtaBtn" data-goto="topup"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="promo_cta">ابدأ أول طلب مجاني</span></button>
     </div>
@@ -401,7 +401,7 @@
           <textarea id="alipaySvcNote" rows="3" maxlength="500" data-i18n-ph="alipay_svc_note_ph" placeholder="مثال: أريد حساب Alipay باسمي لاستلام اليوان"></textarea>
         </label>
         <button class="primary" id="alipaySvcSendBtn" type="button"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="alipay_svc_send">أرسل الطلب إلى admin</span></button>
-        <p class="hint" id="alipaySvcResult"></p>
+        <p class="hint" id="alipaySvcResult" role="status" aria-live="polite"></p>
       </div>
     </div>
 
@@ -429,7 +429,7 @@
           <textarea id="visaSvcNote" rows="3" maxlength="500" data-i18n-ph="visa_svc_note_ph" placeholder="مثال: أريد بطاقة فيزا باسمي للدفع عبر الإنترنت"></textarea>
         </label>
         <button class="primary" id="visaSvcSendBtn" type="button"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="visa_svc_send">أرسل الطلب إلى admin</span></button>
-        <p class="hint" id="visaSvcResult"></p>
+        <p class="hint" id="visaSvcResult" role="status" aria-live="polite"></p>
       </div>
     </div>
 
@@ -453,7 +453,7 @@
         <p class="hint hidden" id="walletTodayRow"><span id="walletTodayText"></span></p>
         <p class="hint" id="walletSnapInfo"></p>
         <button type="button" id="walletRefreshBtn" class="primary"><svg class="ic ic-sm"><use href="#i-wallet"/></svg><span data-i18n="wallet_refresh">تحديث الأرصدة</span></button>
-        <p class="hint" id="walletRefreshResult"></p>
+        <p class="hint" id="walletRefreshResult" role="status" aria-live="polite"></p>
         <div class="wallet-foot" id="walletStatsFoot">
           <span><span data-i18n="wallet_received">يوان مستلم حتى الآن: </span><b id="walletReceived">—</b></span>
           <span><span data-i18n="wallet_orders">طلبات مكتملة: </span><b id="walletOrders">—</b></span>
@@ -474,7 +474,7 @@
     </div>
     <p class="hint" id="walletDepositFeeLine"></p>
     <button type="button" id="walletDepositBtn" class="primary"><svg class="ic ic-sm"><use href="#i-plus"/></svg><span data-i18n="wallet_deposit_submit">أرسل طلب الإيداع</span></button>
-    <p class="hint" id="walletDepositResult"></p>
+    <p class="hint" id="walletDepositResult" role="status" aria-live="polite"></p>
   </div>
   <!-- v14: deposit payment details (masked XXXX until the owner provides real ones — never invented). -->
   <div class="card" id="walletDepositDetailsCard">
@@ -515,7 +515,7 @@
       <input id="walletWithdrawTotp" type="text" maxlength="6" inputmode="numeric" class="num-input" autocomplete="one-time-code" enterkeyhint="done"></label>
     <p class="hint" id="walletWithdrawFeeLine"></p>
     <button type="button" id="walletWithdrawBtn" class="primary"><svg class="ic ic-sm"><use href="#i-swap"/></svg><span data-i18n="wallet_withdraw_submit">أرسل طلب السحب</span></button>
-    <p class="hint" id="walletWithdrawResult"></p>
+    <p class="hint" id="walletWithdrawResult" role="status" aria-live="polite"></p>
     <p class="hint" data-i18n="wallet_verify_note">السحب يحتاج توثيقاً معتمداً — وثّق حسابك أولاً، ثم اطلب السحب.</p>
     <button id="walletVerifyBtn" type="button" class="btn-secondary"><svg class="ic ic-sm"><use href="#i-shield"/></svg><span data-i18n="wallet_verify_btn">وثّق حسابي في البوت</span></button>
   </div>
@@ -538,7 +538,7 @@
     <ul id="walletAllRequests" class="orders"></ul>
     <div id="walletAllRequestsEmpty" class="card empty-state"><svg class="ic"><use href="#i-box"/></svg><p data-i18n="wallet_req_all_empty">لا طلبات بعد — طلباتك (شحن مباشر وP2P) تظهر هنا بحالتها الحقيقية.</p></div>
     <p class="hint" data-i18n="wallet_req_services_note">طلبات فتح حساب Alipay وبطاقة فيزا تظهر هنا بحالتها الحقيقية.</p>
-    <p class="hint" id="walletRequestsResult"></p>
+    <p class="hint" id="walletRequestsResult" role="status" aria-live="polite"></p>
   </div>
   <div class="card">
     <h3><svg class="ic"><use href="#i-box"/></svg><span data-i18n="wallet_tab_rules_title">قواعد المحفظة</span></h3>
@@ -564,7 +564,7 @@
       <p class="hint" data-i18n="reg_gate_text">الشحن أسهل بحساب YuanSwap — أنشئ حسابك في دقيقة، أو افتح التطبيق من تيليغرام فيُفعَّل حسابك تلقائياً.</p>
       <button type="button" class="primary" data-goto="register"><span data-i18n="reg_cta_btn">إنشاء حساب</span></button>
       <button type="button" id="topupGateCheck" class="btn-secondary"><span data-i18n="gate_check">سجّلت من قبل في المحادثة؟ تحقّق من حسابك في البوت</span></button>
-      <p class="hint" id="topupGateResult"></p>
+      <p class="hint" id="topupGateResult" role="status" aria-live="polite"></p>
     </div>
 
     <!-- 3-step stepper -->
@@ -816,7 +816,7 @@
 
       <div id="topupReceipt" class="receipt-card hidden"></div>
       <button type="button" id="shareReceiptBtn" class="primary hidden"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="receipt_share">شارك الإيصال</span></button>
-      <p id="shareResult" class="hint"></p>
+      <p id="shareResult" class="hint" role="status" aria-live="polite"></p>
     </div>
   </section>
 
@@ -836,7 +836,7 @@
           <button type="button" id="marketShareSiteBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="promo_share_site">شارك رابط الموقع</span></button>
         </div>
         <p class="hint" id="marketRefCount"></p>
-        <p class="hint" id="marketShareResult"></p>
+        <p class="hint" id="marketShareResult" role="status" aria-live="polite"></p>
       </div>
       <button type="button" class="primary" id="marketPromoCtaBtn" data-goto="topup"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="promo_cta">ابدأ أول طلب مجاني</span></button>
     </div>
@@ -881,7 +881,7 @@
     <button class="primary-qr" id="marketAlertBtn" type="button"><svg class="ic ic-sm"><use href="#i-clock"/></svg><span data-i18n="market_alert">تنبيه سعر</span></button>
     <button type="button" id="myAlertsBtn" class="btn-secondary"><svg class="ic ic-sm"><use href="#i-clock"/></svg><span data-i18n="my_alerts_btn">تنبيهاتي</span></button>
     <button type="button" id="marketViewBtn" class="btn-secondary"><svg class="ic ic-sm"><use href="#i-users"/></svg><span data-i18n="market_view_btn">عرض السوق الحقيقي في البوت</span></button>
-    <p class="hint" id="marketAlertResult"></p>
+    <p class="hint" id="marketAlertResult" role="status" aria-live="polite"></p>
     <p class="hint" data-i18n="market_alert_hint">حدّد السعر المستهدف في البوت — تصلك رسالة عندما يصل السوق إليه.</p>
     <p class="hint" data-i18n="market_verify_hint">التوثيق يزيد ثقة الطرف الآخر في صفقاتك — /verify في البوت.</p>
     <button type="button" id="marketVerifyBtn" class="btn-secondary"><svg class="ic ic-sm"><use href="#i-shield"/></svg><span data-i18n="wallet_verify_btn">وثّق حسابي في البوت</span></button>
@@ -911,7 +911,7 @@
           <b data-i18n="v13_tool_alerts">تنبيهات الأسعار</b>
           <span class="hint" data-i18n="v13_tool_alerts_sub">حدّد السعر المستهدف في البوت.</span>
           <button type="button" id="toolAlertsOpen"><span data-i18n="v13_tool_open">فتح</span></button>
-          <p class="hint" id="toolAlertsResult"></p>
+          <p class="hint" id="toolAlertsResult" role="status" aria-live="polite"></p>
         </div>
       </div>
     </div>
@@ -926,7 +926,7 @@
       <p class="hint" data-i18n="reg_gate_text_create">النشر أسهل بحساب YuanSwap — أنشئ حسابك في دقيقة، أو افتح التطبيق من تيليغرام فيُفعَّل حسابك تلقائياً.</p>
       <button type="button" class="primary" data-goto="register"><span data-i18n="reg_cta_btn">إنشاء حساب</span></button>
       <button type="button" id="createGateCheck" class="btn-secondary"><span data-i18n="gate_check">سجّلت من قبل في المحادثة؟ تحقّق من حسابك في البوت</span></button>
-      <p class="hint" id="createGateResult"></p>
+      <p class="hint" id="createGateResult" role="status" aria-live="polite"></p>
     </div>
     <div class="seg">
       <button type="button" data-adtype="sell" class="adtype active" data-i18n="create_sell">أبيع يواناً</button>
@@ -946,7 +946,7 @@
     </label>
     <p class="hint" data-i18n="create_ref">أسعار الشركة: 40.80 / 40.50 / 40.30 حسب المبلغ · رسم المنفّذ 0.5% (50–500 دج)، الصانع 0%.</p>
     <button type="button" id="publishAdBtn" class="primary"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="create_publish">انشر إعلاني</span></button>
-    <div id="adResult" class="card hidden"></div>
+    <div id="adResult" class="card hidden" role="status" aria-live="polite"></div>
   </section>
 
   <!-- ===== MY ORDERS ===== -->
@@ -958,7 +958,7 @@
       <button type="button" data-ostatus="completed" class="ofilter" data-i18n="orders_done">مكتملة</button>
     </div>
     <button type="button" id="ordersViewBtn" class="btn-secondary"><svg class="ic ic-sm"><use href="#i-box"/></svg><span data-i18n="orders_view_in_bot">عرض طلباتي في البوت</span></button>
-    <p class="hint" id="ordersViewResult"></p>
+    <p class="hint" id="ordersViewResult" role="status" aria-live="polite"></p>
     <div id="ordersEmpty" class="card empty-state"><svg class="ic"><use href="#i-box"/></svg><p data-i18n="orders_empty">لا توجد طلبات بعد — اطلب من تبويب الشحن أو السوق. طلباتك الحقيقية (رقمها وحالتها) تظهر في البوت: /orders.</p></div>
     <ul id="ordersList" class="orders"></ul>
   </section>
@@ -972,7 +972,7 @@
       <p class="hint">t.me/YuanSwapbot?start=<span id="myRefLink">—</span></p>
       <p class="hint" data-i18n="agents_code_hint">افتح التطبيق من داخل تيليغرام لعرض كود الإحالة الخاص بك.</p>
       <button type="button" id="copyRefBtn" class="primary"><svg class="ic ic-sm"><use href="#i-copy"/></svg><span data-i18n="agents_copy">نسخ رابط الإحالة</span></button>
-      <p id="copyResult" class="hint"></p>
+      <p id="copyResult" class="hint" role="status" aria-live="polite"></p>
     </div>
     <!-- Invite friends — self-promotion: every referral = one free ¥1 order -->
     <div class="card promo-card" id="inviteCard">
@@ -982,7 +982,7 @@
         <button type="button" class="primary-qr" id="inviteShareRefBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="invite_share">شارك رابط الدعوة</span></button>
         <button type="button" id="inviteShareSiteBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="promo_share_site">شارك رابط الموقع</span></button>
       </div>
-      <p class="hint" id="inviteShareResult"></p>
+      <p class="hint" id="inviteShareResult" role="status" aria-live="polite"></p>
       <h4><svg class="ic"><use href="#i-users"/></svg><span data-i18n="invite_ideas_title">أفكار سهلة للترويج</span></h4>
       <ul>
         <li data-i18n="invite_idea_1">شارك رابطك مع عائلتك وأصدقائك في تيليغرام وواتساب.</li>
@@ -998,7 +998,7 @@
       </div>
       <p class="hint" data-i18n="agents_levels">كل إحالة ناجحة = ¥1 في رصيد يوان محفظتك. مستويات الوكلاء والعمولات تُعلن لاحقاً من admin في البوت — لا أرقام هنا بعد.</p>
       <button type="button" id="agentsProfileBtn" class="btn-secondary"><svg class="ic ic-sm"><use href="#i-user"/></svg><span data-i18n="agents_view_in_bot">عرض إحالاتي في البوت</span></button>
-      <p class="hint" id="agentsProfileResult"></p>
+      <p class="hint" id="agentsProfileResult" role="status" aria-live="polite"></p>
     </div>
     <!-- v31: the leaderboard strings existed but no section rendered them. -->
     <div class="card">
@@ -1009,7 +1009,7 @@
       <h3><svg class="ic"><use href="#i-users"/></svg><span data-i18n="agents_apply">قدّم كوكيل</span></h3>
       <p data-i18n="agents_apply_text">وكلاء التسويق (أفراد وشركات) يجلبون المستخدمين مقابل عمولة. admin يوافق على كل وكيل فردياً.</p>
       <button type="button" id="applyAgentBtn" class="primary"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="agents_apply_btn">قدّم طلب وكيل</span></button>
-      <p id="applyResult" class="hint"></p>
+      <p id="applyResult" class="hint" role="status" aria-live="polite"></p>
       <p class="hint" data-i18n="agents_rules">قواعد الوكيل: ممنوع الوعود الكاذبة («اربح»، «مضمون 100%»)، ممنوع الرسائل الجماعية العشوائية، ممنوع انتحال صفة الشركة. مخالفة واحدة مثبتة = إيقاف العمولة + إلغاء الوكالة.</p>
     </div>
   </section>
@@ -1025,7 +1025,7 @@
   <section id="tab-profile" class="tab">
     <h2 class="screen-title"><svg class="ic" style="vertical-align:-4px;color:var(--yellow)"><use href="#i-user"/></svg> <span data-i18n="acct_title">حسابي</span></h2>
     <p class="hint hidden acct-frozen-banner" id="acctFrozenBanner" data-i18n="acct_frozen_banner">حسابك مجمّد — السحب والطلبات الجديدة متوقفة.</p>
-    <p class="hint hidden acct-toast" id="acctToast"></p>
+    <p class="hint hidden acct-toast" id="acctToast" role="status" aria-live="polite"></p>
 
     <!-- 1. Overview -->
     <div class="card acct-section acct-member-card" id="acctOverviewCard">
@@ -1080,7 +1080,7 @@
         <button id="pfVerifyStatusBtn" type="button" class="btn-secondary hidden"><svg class="ic ic-sm"><use href="#i-user"/></svg><span data-i18n="verify_status_btn">عرض حالتي في البوت</span></button>
       </div>
       <button id="pfVerifyDeleteBtn" type="button" class="btn-secondary btn-danger"><svg class="ic ic-sm"><use href="#i-close"/></svg><span data-i18n="verify_delete_btn">احذف بيانات التوثيق</span></button>
-      <p id="pfVerifyResult" class="hint"></p>
+      <p id="pfVerifyResult" class="hint" role="status" aria-live="polite"></p>
     </div>
 
     <!-- 3. Security center — password / email / Authenticator (v11,
@@ -1102,7 +1102,7 @@
           <input id="secPwNew" type="password" class="num-input" autocomplete="new-password" enterkeyhint="next"></label>
         <p class="hint" data-i18n="sec_password_hint">8 أحرف على الأقل — حرف كبير وحرف صغير ورقم. مطلوبة لتغييرات الحساب الحساسة.</p>
         <button type="button" id="secPwBtn" class="primary"><span data-i18n="sec_password_btn">تعيين كلمة السر</span></button>
-        <p class="hint" id="secPwResult"></p>
+        <p class="hint" id="secPwResult" role="status" aria-live="polite"></p>
       </div>
 
       <div style="margin-top:12px">
@@ -1115,7 +1115,7 @@
         <label><span data-i18n="sec_email_code_label">رمز الربط (6 أرقام، يصلك في المحادثة)</span>
           <input id="secEmailCode" type="text" maxlength="6" inputmode="numeric" class="num-input" autocomplete="one-time-code" enterkeyhint="done"></label>
         <button type="button" id="secEmailVerifyBtn" class="btn-secondary"><span data-i18n="sec_email_verify_btn">تأكيد البريد</span></button>
-        <p class="hint" id="secEmailResult"></p>
+        <p class="hint" id="secEmailResult" role="status" aria-live="polite"></p>
       </div>
 
       <div style="margin-top:12px">
@@ -1129,7 +1129,7 @@
         <label><span data-i18n="sec_totp_code_label">رمز Authenticator (6 أرقام)</span>
           <input id="secTotpCode" type="text" maxlength="6" inputmode="numeric" class="num-input" autocomplete="one-time-code" enterkeyhint="done"></label>
         <button type="button" id="secTotpVerifyBtn" class="primary"><span data-i18n="sec_totp_verify_btn">تفعيل Authenticator</span></button>
-        <p class="hint" id="secTotpResult"></p>
+        <p class="hint" id="secTotpResult" role="status" aria-live="polite"></p>
         <p class="hint" data-i18n="sec_totp_recovery_note">رموز الاسترداد تصلك في المحادثة ولن تظهر مجدداً — احفظها فوراً؛ هي البديل الوحيد إن فقدت هاتفك.</p>
         <label><span data-i18n="sec_totp_disable_label">إيقاف Authenticator — رمز أو كلمة سر</span>
           <input id="secTotpDisableInput" type="text" class="num-input" autocomplete="off" enterkeyhint="next"></label>
@@ -1138,7 +1138,7 @@
           <button type="button" data-disable-mode="password" class="filter"><span data-i18n="acct_totp_mode_password">كلمة السر</span></button>
         </div>
         <button type="button" id="secTotpDisableBtn" class="btn-secondary"><span data-i18n="sec_totp_disable_btn">إيقاف Authenticator</span></button>
-        <p class="hint" id="secTotpDisableResult"></p>
+        <p class="hint" id="secTotpDisableResult" role="status" aria-live="polite"></p>
       </div>
 
       <div style="margin-top:12px">
@@ -1152,7 +1152,7 @@
         <label><span data-i18n="acct_antiphish_remove_code_label">رمز Authenticator أو كلمة السر (لإزالة الرمز)</span>
           <input id="acctAntiphishRemoveCode" type="text" maxlength="32" class="num-input" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next"></label>
         <button type="button" id="acctAntiphishRemoveBtn" class="btn-secondary"><span data-i18n="acct_antiphish_remove_btn">إزالة الرمز</span></button>
-        <p class="hint" id="acctAntiphishResult"></p>
+        <p class="hint" id="acctAntiphishResult" role="status" aria-live="polite"></p>
       </div>
 
       <div style="margin-top:12px">
@@ -1175,7 +1175,7 @@
         <p class="hint hidden" id="acctWlMaxNote" data-i18n="acct_wl_max">الحد 10 عناوين.</p>
         <ul id="acctWlEntries" class="acct-wl-list"></ul>
         <p class="hint" id="acctWlEmpty" data-i18n="acct_wl_empty">لا عناوين محفوظة بعد.</p>
-        <p class="hint" id="acctWlResult"></p>
+        <p class="hint" id="acctWlResult" role="status" aria-live="polite"></p>
       </div>
 
       <div style="margin-top:12px">
@@ -1192,7 +1192,7 @@
             <input id="acctUnfreezeCode" type="text" maxlength="16" class="num-input" autocomplete="off" enterkeyhint="next"></label>
           <button type="button" id="acctUnfreezeBtn" class="primary"><span data-i18n="acct_unfreeze_btn">إلغاء التجميد</span></button>
         </div>
-        <p class="hint" id="acctFreezeResult"></p>
+        <p class="hint" id="acctFreezeResult" role="status" aria-live="polite"></p>
       </div>
     </div>
 
@@ -1212,7 +1212,7 @@
       <label><span data-i18n="profile_residence_label">مكان الإقامة</span>
         <input id="pfResidence" type="text" class="num-input" autocomplete="off" enterkeyhint="next"></label>
       <button type="button" id="pfSaveBtn" class="primary"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="profile_save_btn">احفظ بياناتي</span></button>
-      <p class="hint" id="pfSaveResult"></p>
+      <p class="hint" id="pfSaveResult" role="status" aria-live="polite"></p>
     </div>
 
     <!-- v13 Account hubs: live previews that open the sub-views.
@@ -1240,7 +1240,7 @@
         <button type="button" class="primary-qr" id="pfCopyBtn"><svg class="ic ic-sm"><use href="#i-copy"/></svg><span data-i18n="profile_copy">نسخ رابط الإحالة</span></button>
         <button type="button" id="pfShareBtn"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="profile_share">شارك رابط الدعوة</span></button>
       </div>
-      <p id="pfCopyResult" class="hint"></p>
+      <p id="pfCopyResult" class="hint" role="status" aria-live="polite"></p>
     </div>
 
     <div class="card acct-section" id="acctToolsCard">
@@ -1250,7 +1250,7 @@
         <button type="button" id="myToolsSavedBtn"><span data-i18n="v13_tools_my_saved">تصفح السوق</span></button>
         <button type="button" id="myToolsHistoryBtn"><span data-i18n="v13_tools_my_history">السجلّ</span></button>
       </div>
-      <p class="hint" id="myToolsResult"></p>
+      <p class="hint" id="myToolsResult" role="status" aria-live="polite"></p>
     </div>
 
     <!-- 5. Activity & Sessions -->
@@ -1322,7 +1322,7 @@
         <input id="regLinkReferral" type="text" maxlength="16" class="num-input" placeholder="YS..." autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next">
       </label>
       <button type="button" class="primary" id="regLinkBtn"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="reg_link_btn">اربط حساب تيليغرام — أوافق على الشروط</span></button>
-      <p id="regLinkResult" class="hint"></p>
+      <p id="regLinkResult" class="hint" role="status" aria-live="polite"></p>
       <p class="hint" data-i18n="reg_launch_hint">تلميح: افتح التطبيق من زر «فتح YuanSwap» في محادثة البوت لأفضل اتصال.</p>
     </div>
     <!-- Outside Telegram: the Telegram card cannot work here. -->
@@ -1369,7 +1369,7 @@
         <p class="hint" data-i18n="reg_sent_note">الرمز يثبت حساب تيليغرام فقط — بريدك/هاتفك يبقى «مُدَّعى، غير موثَّق» حتى يصلك رمز بالبريد/الرسائل.</p>
         <button type="button" class="primary" id="regOpenBotBtn"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="reg_open_bot">افتح محادثة البوت</span></button>
         <button type="button" id="regResendBtn" class="btn-secondary"><svg class="ic ic-sm"><use href="#i-refresh"/></svg><span data-i18n="reg_resend_btn">أرسل رمزاً جديداً</span></button>
-        <p id="regResendResult" class="hint"></p>
+        <p id="regResendResult" class="hint" role="status" aria-live="polite"></p>
       </div>
     </div>
 
@@ -1387,7 +1387,7 @@
       <h3><svg class="ic"><use href="#i-user"/></svg><span data-i18n="reg_already_have_title">لديك حساب بالفعل؟</span></h3>
       <p class="hint" data-i18n="reg_already_have_note">التحقق اختياري — /verify يمنحك شارة «موثّق» وثقة أكبر.</p>
       <button type="button" id="regAlreadyBtn" class="btn-secondary"><svg class="ic ic-sm"><use href="#i-user"/></svg><span data-i18n="reg_already_have_btn">تحقّق من حسابي في البوت</span></button>
-      <p id="regAlreadyResult" class="hint"></p>
+      <p id="regAlreadyResult" class="hint" role="status" aria-live="polite"></p>
     </div>
 
     <!-- Done (reached only via the bot's reg_done deep link) -->
@@ -1396,7 +1396,7 @@
       <p class="hint" data-i18n="reg_done_text">يمكنك الآن الشحن والبيع والشراء في السوق. التوثيق (/verify) اختياري — شارة «موثّق» وثقة أكبر.</p>
       <p class="hint" data-i18n="reg_done_status_note">حالة التوثيق تظهر في البوت فقط: /profile</p>
       <button type="button" class="primary" id="regVerifyBtn"><svg class="ic ic-sm"><use href="#i-shield"/></svg><span data-i18n="reg_done_verify">وثّق حسابي في البوت</span></button>
-      <p id="regDoneResult" class="hint"></p>
+      <p id="regDoneResult" class="hint" role="status" aria-live="polite"></p>
       <button type="button" id="regDoneHomeBtn"><span data-i18n="reg_done_home">عودة إلى الرئيسية</span></button>
     </div>
   </section>
@@ -1408,7 +1408,7 @@
       <h3><svg class="ic"><use href="#i-share"/></svg><span data-i18n="feed_card">بطاقة السعر اليومية — قابلة للمشاركة</span></h3>
       <p id="dailyCard" class="daily-card">¥1 = <span class="num">40.50</span> دج (الشركة)</p>
       <button type="button" id="shareDailyBtn" class="primary"><svg class="ic ic-sm"><use href="#i-share"/></svg><span data-i18n="feed_share">شارك بطاقة اليوم</span></button>
-      <p id="shareDailyResult" class="hint"></p>
+      <p id="shareDailyResult" class="hint" role="status" aria-live="polite"></p>
     </div>
     <!-- v38: the public-orders feed + receipts cards are removed — they
          could never fill (the bot sends no public feed), so they were
@@ -1419,7 +1419,7 @@
   <footer id="appFooter">
     <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot" target="_blank" rel="noopener">@YuanSwapbot</a></p>
     <p data-i18n="footer_promo">شارك YuanSwap مع أصدقائك — كل إحالة = ¥1 في رصيد يوان محفظتك.</p>
-    <p data-i18n="footer_2">Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v62</p>
+    <p data-i18n="footer_2">Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v63</p>
   </footer>
 </div>
 
@@ -1446,7 +1446,7 @@
   <button type="button" id="moreLangBtn"><svg class="ic"><use href="#i-globe"/></svg><span data-i18n="more_language">اللغة</span></button>
   <button type="button" id="moreAboutBtn" data-scroll="appFooter"><svg class="ic"><use href="#i-info"/></svg><span data-i18n="more_about">عن YuanSwap</span></button>
   <button type="button" id="moreHomeBtn"><svg class="ic"><use href="#i-home"/></svg><span data-i18n="more_homescreen">أضف إلى الشاشة الرئيسية</span></button>
-  <p class="hint" id="homeScreenResult"></p>
+  <p class="hint" id="homeScreenResult" role="status" aria-live="polite"></p>
   <button type="button" id="moreClose"><svg class="ic"><use href="#i-close"/></svg><span data-i18n="nav_close">إغلاق</span></button>
 </div>
 
