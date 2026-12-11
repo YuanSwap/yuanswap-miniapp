@@ -148,7 +148,7 @@
     <h1 class="sr-only">YuanSwap — شراء وبيع اليوان الصيني CNY في الجزائر بالدينار، شحن Alipay وWeChat Pay</h1>
     <div class="brand-row">
       <div class="brand-lockup">
-        <img class="brand-logo" src="yuanswap-logo-sm.png" alt="YuanSwap" width="118">
+        <img class="brand-logo" src="yuanswap-logo-sm.png" alt="YuanSwap" width="118" height="111" decoding="async">
         <div class="brand-sub" data-i18n="brand_sub">سوق اليوان P2P · الجزائر</div>
       </div>
       <div class="header-actions">
@@ -389,13 +389,13 @@
       <button class="primary" id="alipaySvcBtn" type="button"><svg class="ic ic-sm"><use href="#i-plus"/></svg><span data-i18n="alipay_svc_btn">اطلب فتح حساب Alipay</span></button>
       <div id="alipaySvcForm" class="hidden" style="margin-top:12px">
         <label><span data-i18n="alipay_svc_name_label">الاسم الكامل</span>
-          <input id="alipaySvcName" type="text" maxlength="100" data-i18n-ph="alipay_svc_name_ph" placeholder="اكتب اسمك الكامل" autocomplete="off">
+          <input id="alipaySvcName" type="text" maxlength="100" data-i18n-ph="alipay_svc_name_ph" placeholder="اكتب اسمك الكامل" autocomplete="name">
         </label>
         <label><span data-i18n="alipay_svc_phone_label">رقم الهاتف</span>
-          <input id="alipaySvcPhone" type="tel" inputmode="tel" maxlength="30" data-i18n-ph="alipay_svc_phone_ph" placeholder="مثال: 0550123456" autocomplete="off">
+          <input id="alipaySvcPhone" type="tel" inputmode="tel" maxlength="30" data-i18n-ph="alipay_svc_phone_ph" placeholder="مثال: 0550123456" autocomplete="tel">
         </label>
         <label><span data-i18n="alipay_svc_wechat_label">WeChat (اختياري)</span>
-          <input id="alipaySvcWechat" type="text" maxlength="30" data-i18n-ph="alipay_svc_wechat_ph" placeholder="معرّف WeChat إن وجد" autocomplete="off">
+          <input id="alipaySvcWechat" type="text" maxlength="30" data-i18n-ph="alipay_svc_wechat_ph" placeholder="معرّف WeChat إن وجد" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
         </label>
         <label><span data-i18n="alipay_svc_note_label">ملاحظة (اختياري)</span>
           <textarea id="alipaySvcNote" rows="3" maxlength="500" data-i18n-ph="alipay_svc_note_ph" placeholder="مثال: أريد حساب Alipay باسمي لاستلام اليوان"></textarea>
@@ -417,13 +417,13 @@
       <button class="primary" id="visaSvcBtn" type="button"><svg class="ic ic-sm"><use href="#i-plus"/></svg><span data-i18n="visa_svc_btn">اطلب فتح بطاقة فيزا</span></button>
       <div id="visaSvcForm" class="hidden" style="margin-top:12px">
         <label><span data-i18n="visa_svc_name_label">الاسم الكامل</span>
-          <input id="visaSvcName" type="text" maxlength="100" data-i18n-ph="visa_svc_name_ph" placeholder="اكتب اسمك الكامل" autocomplete="off">
+          <input id="visaSvcName" type="text" maxlength="100" data-i18n-ph="visa_svc_name_ph" placeholder="اكتب اسمك الكامل" autocomplete="name">
         </label>
         <label><span data-i18n="visa_svc_phone_label">رقم الهاتف</span>
-          <input id="visaSvcPhone" type="tel" inputmode="tel" maxlength="30" data-i18n-ph="visa_svc_phone_ph" placeholder="مثال: 0550123456" autocomplete="off">
+          <input id="visaSvcPhone" type="tel" inputmode="tel" maxlength="30" data-i18n-ph="visa_svc_phone_ph" placeholder="مثال: 0550123456" autocomplete="tel">
         </label>
         <label><span data-i18n="visa_svc_wechat_label">WeChat (اختياري)</span>
-          <input id="visaSvcWechat" type="text" maxlength="30" data-i18n-ph="visa_svc_wechat_ph" placeholder="معرّف WeChat إن وجد" autocomplete="off">
+          <input id="visaSvcWechat" type="text" maxlength="30" data-i18n-ph="visa_svc_wechat_ph" placeholder="معرّف WeChat إن وجد" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
         </label>
         <label><span data-i18n="visa_svc_note_label">ملاحظة (اختياري)</span>
           <textarea id="visaSvcNote" rows="3" maxlength="500" data-i18n-ph="visa_svc_note_ph" placeholder="مثال: أريد بطاقة فيزا باسمي للدفع عبر الإنترنت"></textarea>
@@ -507,7 +507,7 @@
     <p class="hint" id="walletWithdrawMinLine" data-i18n="wallet_withdraw_min_dzd">الحد الأدنى للسحب: 2,000 دج.</p>
     <p class="hint hidden" id="walletWithdrawAvailLine"></p>
     <label><span id="walletWithdrawDestLabel" data-i18n="wallet_withdraw_dest_dzd">رقم BaridiMob أو CCP لاستلام الدينار</span>
-      <input id="walletWithdrawDest" type="text" maxlength="100" class="num-input" autocomplete="off"></label>
+      <input id="walletWithdrawDest" type="text" maxlength="100" class="num-input" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
     <!-- v11 Wave 2: TOTP code for the withdrawal — shown only when
          Google Authenticator is enabled on the account (the bot
          refuses the withdrawal without it). -->
@@ -660,7 +660,7 @@
     <!-- Alipay fields -->
     <div id="railFieldsAlipay" class="rail-fields">
       <label><span data-i18n="topup_alipay">حساب Alipay المستلم (ID أو رقم الهاتف)</span>
-        <input id="alipayId" type="text" maxlength="100" data-i18n-ph="ph_alipay_id" placeholder="مثال: 138****1234 أو Alipay ID" autocomplete="off">
+        <input id="alipayId" type="text" maxlength="100" data-i18n-ph="ph_alipay_id" placeholder="مثال: 138****1234 أو Alipay ID" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
       </label>
       <label><span data-i18n="topup_name">الاسم الحقيقي على حساب Alipay</span>
         <input id="alipayName" type="text" maxlength="100" data-i18n-ph="ph_alipay_name" placeholder="يجب أن يطابق اسم الحساب الموثّق" autocomplete="off">
@@ -675,7 +675,7 @@
         <input type="file" id="alipayQrScan" accept="image/*" capture="environment" class="hidden">
         <input type="file" id="alipayQrUpload" accept="image/*" class="hidden">
         <div class="qr-preview hidden" id="alipayQrPreview">
-          <img id="alipayQrImg" alt="QR">
+          <img id="alipayQrImg" alt="QR" width="64" height="64" decoding="async">
           <span class="qr-ok"><svg class="ic ic-sm"><use href="#i-check"/></svg><span data-i18n="qr_attached">اختيرت صورة الرمز — ستُرسل في محادثة البوت بعد إنشاء الطلب</span></span>
           <p class="hint" id="alipayQrNote"></p>
         </div>
@@ -685,7 +685,7 @@
     <!-- WeChat Pay fields -->
     <div id="railFieldsWechat" class="rail-fields hidden">
       <label><span data-i18n="topup_wechat">حساب WeChat Pay المستلم (WeChat ID أو رقم الهاتف)</span>
-        <input id="wechatId" type="text" maxlength="64" data-i18n-ph="ph_wechat_id" placeholder="مثال: WeChat ID أو رقم الهاتف" autocomplete="off">
+        <input id="wechatId" type="text" maxlength="64" data-i18n-ph="ph_wechat_id" placeholder="مثال: WeChat ID أو رقم الهاتف" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
       </label>
       <label><span data-i18n="topup_wechat_name">الاسم الحقيقي على حساب WeChat</span>
         <input id="wechatName" type="text" maxlength="100" data-i18n-ph="ph_alipay_name" placeholder="يجب أن يطابق اسم الحساب الموثّق" autocomplete="off">
@@ -700,7 +700,7 @@
         <input type="file" id="wechatQrScan" accept="image/*" capture="environment" class="hidden">
         <input type="file" id="wechatQrUpload" accept="image/*" class="hidden">
         <div class="qr-preview hidden" id="wechatQrPreview">
-          <img id="wechatQrImg" alt="QR">
+          <img id="wechatQrImg" alt="QR" width="64" height="64" decoding="async">
           <span class="qr-ok"><svg class="ic ic-sm"><use href="#i-check"/></svg><span data-i18n="qr_attached">اختيرت صورة الرمز — ستُرسل في محادثة البوت بعد إنشاء الطلب</span></span>
           <p class="hint" id="wechatQrNote"></p>
         </div>
@@ -713,16 +713,16 @@
         <input id="bankName" type="text" maxlength="100" data-i18n-ph="ph_bank_name" placeholder="الاسم الكامل كما في البنك" autocomplete="off">
       </label>
       <label><span data-i18n="topup_bank_account">رقم الحساب البنكي</span>
-        <input id="bankAccount" type="text" maxlength="32" data-i18n-ph="ph_bank_account" placeholder="رقم الحساب" autocomplete="off" inputmode="numeric">
+        <input id="bankAccount" type="text" maxlength="32" data-i18n-ph="ph_bank_account" placeholder="رقم الحساب" autocomplete="off" inputmode="numeric" autocapitalize="none" autocorrect="off" spellcheck="false">
       </label>
       <label><span data-i18n="topup_bank_bank">اسم البنك</span>
         <input id="bankBankName" type="text" maxlength="100" data-i18n-ph="ph_bank_bank" placeholder="مثال: Bank of China" autocomplete="off">
       </label>
       <label><span data-i18n="topup_bank_swift">SWIFT / BIC</span>
-        <input id="bankSwift" type="text" maxlength="11" data-i18n-ph="ph_bank_swift" placeholder="مثال: BKCHCNBJ" autocomplete="off">
+        <input id="bankSwift" type="text" maxlength="11" data-i18n-ph="ph_bank_swift" placeholder="مثال: BKCHCNBJ" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false">
       </label>
       <label><span data-i18n="topup_bank_cnaps">CNAPS (رمز المقاصة الصيني)</span>
-        <input id="bankCnaps" type="text" maxlength="12" data-i18n-ph="ph_bank_cnaps" placeholder="رمز CNAPS للفرع" autocomplete="off" inputmode="numeric">
+        <input id="bankCnaps" type="text" maxlength="12" data-i18n-ph="ph_bank_cnaps" placeholder="رمز CNAPS للفرع" autocomplete="off" inputmode="numeric" autocapitalize="none" autocorrect="off" spellcheck="false">
       </label>
     </div>
 
@@ -1123,7 +1123,7 @@
         <p class="hint" data-i18n="sec_totp_note">فعّل Authenticator لحماية السحب: يصلك المفتاح في المحادثة، الصقه هنا لعرض رمز QR، ثم أدخل الرمز المكوّن من 6 أرقام.</p>
         <button type="button" id="secTotpSetupBtn" class="primary"><span data-i18n="sec_totp_setup_btn">إعداد Authenticator</span></button>
         <label><span data-i18n="sec_totp_key_label">المفتاح (من المحادثة)</span>
-          <input id="secTotpKey" type="text" maxlength="64" class="num-input mono" autocomplete="off" placeholder="XXXX XXXX XXXX XXXX"></label>
+          <input id="secTotpKey" type="text" maxlength="64" class="num-input mono" autocomplete="off" placeholder="XXXX XXXX XXXX XXXX" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
         <div id="secTotpQr" class="hidden" style="text-align:center;max-width:220px;margin:8px auto"></div>
         <p class="hint mono hidden" id="secTotpKeyShow" style="text-align:center"></p>
         <label><span data-i18n="sec_totp_code_label">رمز Authenticator (6 أرقام)</span>
@@ -1146,11 +1146,11 @@
         <p class="hint" data-i18n="acct_sec_antiphish_note">يظهر هذا الرمز أعلى كل رسالة من YuanSwap — إن غاب عن رسالة، فهي ليست منا.</p>
         <p class="hint hidden" id="acctAntiphishSetNote" data-i18n="acct_antiphish_set_note">الرمز مفعّل — يظهر كـ •••••••• هنا، وقيمته الحقيقية تظهر في المحادثة فقط.</p>
         <label><span data-i18n="acct_antiphish_code_label">رمز مكافحة الاحتيال (4–20 حرفاً: أحرف وأرقام و_)</span>
-          <input id="acctAntiphishCode" type="text" maxlength="32" class="num-input mono" autocomplete="off"></label>
+          <input id="acctAntiphishCode" type="text" maxlength="32" class="num-input mono" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
         <button type="button" id="acctAntiphishSetBtn" class="primary"><span data-i18n="acct_antiphish_set_btn">تعيين الرمز</span></button>
         <button type="button" id="acctAntiphishShowBtn" class="btn-secondary"><span data-i18n="acct_antiphish_show_btn">اعرض رمزي في المحادثة</span></button>
         <label><span data-i18n="acct_antiphish_remove_code_label">رمز Authenticator أو كلمة السر (لإزالة الرمز)</span>
-          <input id="acctAntiphishRemoveCode" type="text" maxlength="32" class="num-input" autocomplete="off"></label>
+          <input id="acctAntiphishRemoveCode" type="text" maxlength="32" class="num-input" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
         <button type="button" id="acctAntiphishRemoveBtn" class="btn-secondary"><span data-i18n="acct_antiphish_remove_btn">إزالة الرمز</span></button>
         <p class="hint" id="acctAntiphishResult"></p>
       </div>
@@ -1166,7 +1166,7 @@
         <label><span data-i18n="acct_wl_label">الاسم (مثال: Alipay الخاص بي)</span>
           <input id="acctWlLabel" type="text" maxlength="30" class="num-input" autocomplete="off"></label>
         <label><span data-i18n="acct_wl_value">العنوان / رقم الحساب</span>
-          <input id="acctWlValue" type="text" maxlength="100" class="num-input" autocomplete="off"></label>
+          <input id="acctWlValue" type="text" maxlength="100" class="num-input" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
         <label><span data-i18n="acct_wl_code_label">رمز Authenticator أو كلمة السر (مطلوب لتغيير القائمة البيضاء)</span>
           <input id="acctWlCode" type="text" maxlength="16" class="num-input" autocomplete="off"></label>
         <p class="hint" data-i18n="acct_wl_code_hint">إن لم تكن كلمة السر أو Authenticator مفعّلة، اتركه فارغاً.</p>
@@ -1319,7 +1319,7 @@
       <p class="hint" data-i18n="reg_terms_summary">الشروط باختصار: +18 فقط، حساب واحد لكل شخص، التوثيق اختياري دائماً، ممنوع الاحتيال وأي استعمال غير قانوني، الأسعار مثبّتة 30 دقيقة، ولا تدفع إلا بعد قبول admin للطلب. الشروط الكاملة في المحادثة.</p>
       <p class="hint" data-i18n="reg_name_notice">نعرض اسم تيليغرام الخاص بك في ملفك — ويمكنك حذفه في أي وقت من /profile.</p>
       <label><span data-i18n="reg_referral_label">كود الإحالة (اختياري)</span>
-        <input id="regLinkReferral" type="text" maxlength="16" class="num-input" placeholder="YS..." autocomplete="off">
+        <input id="regLinkReferral" type="text" maxlength="16" class="num-input" placeholder="YS..." autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
       </label>
       <button type="button" class="primary" id="regLinkBtn"><svg class="ic ic-sm"><use href="#i-send"/></svg><span data-i18n="reg_link_btn">اربط حساب تيليغرام — أوافق على الشروط</span></button>
       <p id="regLinkResult" class="hint"></p>
@@ -1352,7 +1352,7 @@
           <input id="regContact" type="text" maxlength="254" inputmode="email" class="num-input" placeholder="name@example.com / +213..." autocomplete="off">
         </label>
         <label><span data-i18n="reg_referral_label">كود الإحالة (اختياري)</span>
-          <input id="regReferral" type="text" maxlength="16" class="num-input" placeholder="YS..." autocomplete="off">
+          <input id="regReferral" type="text" maxlength="16" class="num-input" placeholder="YS..." autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
         </label>
         <p class="hint" data-i18n="reg_terms_summary">الشروط باختصار: +18 فقط، حساب واحد لكل شخص، التوثيق اختياري دائماً، ممنوع الاحتيال وأي استعمال غير قانوني، الأسعار مثبّتة 30 دقيقة، ولا تدفع إلا بعد قبول admin للطلب. الشروط الكاملة في المحادثة.</p>
         <p class="hint" data-i18n="reg_name_notice">نعرض اسم تيليغرام الخاص بك في ملفك — ويمكنك حذفه في أي وقت من /profile.</p>
@@ -1419,7 +1419,7 @@
   <footer id="appFooter">
     <p><span class="foot-brand">YuanSwap</span> · <span data-i18n="footer_1">يديره admin — الجزائر</span> · <a class="foot-link" href="https://t.me/YuanSwapbot">@YuanSwapbot</a></p>
     <p data-i18n="footer_promo">شارك YuanSwap مع أصدقائك — كل إحالة = ¥1 في رصيد يوان محفظتك.</p>
-    <p data-i18n="footer_2">Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v59</p>
+    <p data-i18n="footer_2">Mini App حقيقية · استضافة GitHub Pages: YuanSwap.github.io/yuanswap-miniapp · v60</p>
   </footer>
 </div>
 
