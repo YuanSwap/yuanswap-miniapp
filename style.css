@@ -717,7 +717,11 @@ footer .foot-link { color: var(--gold-dark); font-weight: 600; text-decoration: 
   background: #FFFFFF;
   border-top: 1px solid var(--border);
   padding: 6px 6px calc(8px + var(--safe-bottom)); z-index: 50;
+  transition: transform var(--t-sheet) var(--ease);
 }
+/* v77: while the on-screen keyboard is open the nav slides away
+   instead of floating over the form fields and submit buttons. */
+body.kb-open #bottomNav { transform: translate(-50%, 110%); pointer-events: none; }
 #bottomNav button {
   flex: 1; background: none; border: none; color: var(--muted-3);
   display: flex; flex-direction: column; align-items: center; gap: 3px;
