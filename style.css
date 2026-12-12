@@ -175,7 +175,7 @@
   --font-mono: "IBM Plex Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 * { box-sizing: border-box; }
-:root { color-scheme: light; }
+:root { color-scheme: light; --safe-top: max(env(safe-area-inset-top,0px), var(--tg-safe-area-inset-top,0px), var(--tg-content-safe-area-inset-top,0px)); --safe-bottom: max(env(safe-area-inset-bottom,0px), var(--tg-safe-area-inset-bottom,0px), var(--tg-content-safe-area-inset-bottom,0px)); } /* v68: Telegram content safe area (its own controls) on top of device env() */
 :focus-visible { outline: 2px solid var(--yellow-deep); outline-offset: 2px; box-shadow: 0 0 0 4px rgba(240,185,11,0.28); border-radius: 6px; }
 .skip-link{position:absolute;inset-inline-start:12px;top:-60px;z-index:100;background:#14181D;color:#F7C948;padding:10px 16px;border-radius:0 0 10px 10px;font-weight:700;text-decoration:none;transition:top 150ms ease}.skip-link:focus{top:0}
 ::selection { background: rgba(240,185,11,0.35); color: var(--text); }
@@ -189,7 +189,7 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
-#app { max-width: 560px; margin: 0 auto; padding: max(12px, env(safe-area-inset-top)) 16px 110px; } /* v40 (L3): safe-area top padding restored — the inline <style> copy in index.html was silently overridden here, so it now lives only in this file. */
+#app { max-width: 560px; margin: 0 auto; padding: calc(12px + var(--safe-top)) 16px calc(110px + var(--safe-bottom)); } /* v40 (L3): safe-area top padding restored — the inline <style> copy in index.html was silently overridden here, so it now lives only in this file. */
 .num, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
 .ic { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .ic-sm { width: 18px; height: 18px; }
@@ -716,7 +716,7 @@ footer .foot-link { color: var(--gold-dark); font-weight: 600; text-decoration: 
   width: 100%; max-width: 560px; display: flex; align-items: flex-end;
   background: #FFFFFF;
   border-top: 1px solid var(--border);
-  padding: 6px 6px calc(8px + env(safe-area-inset-bottom)); z-index: 50;
+  padding: 6px 6px calc(8px + var(--safe-bottom)); z-index: 50;
 }
 #bottomNav button {
   flex: 1; background: none; border: none; color: var(--muted-3);
@@ -739,7 +739,7 @@ footer .foot-link { color: var(--gold-dark); font-weight: 600; text-decoration: 
   position: fixed; bottom: 0; left: 50%; transform: translate(-50%, 105%);
   width: 100%; max-width: 560px; background: var(--surface-1);
   border: 1px solid var(--border); border-bottom: none;
-  border-radius: var(--r-xl) var(--r-xl) 0 0; padding: 10px 10px calc(16px + env(safe-area-inset-bottom));
+  border-radius: var(--r-xl) var(--r-xl) 0 0; padding: 10px 10px calc(16px + var(--safe-bottom));
   z-index: 61; box-shadow: 0 -6px 24px rgba(16,24,40,0.18);
   transition: transform var(--t-sheet) var(--ease);
 }
@@ -1047,7 +1047,7 @@ body.low-end .hero-coins { display: none; }
 
 /* ---- v5 nav: 6 tabs, sliding gold pill + icon pop on the active tab ---- */
 #navPill {
-  position: absolute; bottom: calc(6px + env(safe-area-inset-bottom)); left: 0; /* v40 (L3): 6px matches the old inline rule — style.css said 4px and silently won. */
+  position: absolute; bottom: calc(6px + var(--safe-bottom)); left: 0; /* v40 (L3): 6px matches the old inline rule — style.css said 4px and silently won. */
   height: 3px; width: 36px; border-radius: 2px; background: var(--gold-grad);
   transition: left 180ms var(--ease), transform 180ms var(--ease), width 180ms var(--ease);
   pointer-events: none;
