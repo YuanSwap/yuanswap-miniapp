@@ -722,6 +722,16 @@ footer .foot-link { color: var(--gold-dark); font-weight: 600; text-decoration: 
 /* v77: while the on-screen keyboard is open the nav slides away
    instead of floating over the form fields and submit buttons. */
 body.kb-open #bottomNav { transform: translate(-50%, 110%); pointer-events: none; }
+/* v78: offline banner — fixed under the Telegram header, never
+   covering the bottom nav or the submit buttons. */
+.offline-banner {
+  position: fixed; top: calc(var(--safe-top, 0px) + 8px); left: 50%;
+  transform: translateX(-50%); width: calc(100% - 24px); max-width: 536px;
+  z-index: 60; background: #14181D; color: #F7C948; text-align: center;
+  font-size: 13px; font-weight: 600; line-height: 1.5;
+  padding: 10px 14px; border-radius: var(--r-md);
+  box-shadow: var(--shadow-2);
+}
 #bottomNav button {
   flex: 1; background: none; border: none; color: var(--muted-3);
   display: flex; flex-direction: column; align-items: center; gap: 3px;
